@@ -1,0 +1,207 @@
+{
+  "task": "REVIEW_RETRIEVED_MEDICAL_EVIDENCE",
+  "payload": {
+    "task": "REVIEW_RETRIEVED_MEDICAL_EVIDENCE",
+    "purpose": "USER_CONCLUSION",
+    "retrieval_source": "WEB",
+    "clinical_question": "đau đầu",
+    "patient_group": {
+      "age": 30,
+      "sex": null,
+      "pregnancy_status": null
+    },
+    "field_guidance": {
+      "present_illness.onset": "When it started. 'Bắt đầu một tuần trước' answers onset; do not ask sudden/gradual instead.",
+      "present_illness.duration": "Overall duration of the problem, e.g. 'bị trong một tuần'; never duration of each episode.",
+      "present_illness.episode_duration": "Length of each episode, e.g. 'mỗi lần vài phút'.",
+      "present_illness.frequency": "How often episodes occur, e.g. 'thỉnh thoảng', 'ba lần mỗi ngày'.",
+      "present_illness.course": "Change over time, e.g. 'không thay đổi', 'nặng dần'; not intermittent frequency.",
+      "present_illness.location": "Where the main symptom is felt; ask about radiation separately only when relevant.",
+      "present_illness.character": "What it feels like, e.g. pressing, tightening or pulsating; not pain intensity.",
+      "present_illness.severity": "Intensity and effect on normal activity, in the patient's words or their reported score.",
+      "clinical_data.other": "Additional named history items. Sudden/gradual onset is key onset_pattern here, never present_illness.onset. A reported symptom is not an examination finding.",
+      "present_illness.associated_symptoms": "Other symptoms occurring with the main complaint; accept an explicit denial as ABSENT.",
+      "present_illness.aggravating_factors": "What makes the symptom worse; accept an explicit denial as ABSENT.",
+      "present_illness.relieving_factors": "What makes the symptom better; accept an explicit denial as ABSENT."
+    },
+    "field_keys": {
+      "medical_history.conditions": [],
+      "medical_history.surgical_history": [],
+      "medical_history.current_medications": [
+        "thuốc giảm đau"
+      ],
+      "medical_history.allergies": [],
+      "medical_history.family_history": [],
+      "present_illness.associated_symptoms": [
+        "associated_symptoms",
+        "buồn nôn hay nôn",
+        "co giật",
+        "cứng cổ",
+        "lú lẫn",
+        "nghẹt mũi hay chảy mũi",
+        "nhìn mờ hay nhìn đôi",
+        "nói khó",
+        "sốt",
+        "sợ ánh sáng hay tiếng động",
+        "yếu liệt"
+      ],
+      "present_illness.aggravating_factors": [
+        "làm việc căng thẳng và ngủ ít",
+        "đi lại, ho, gắng sức hay thay đổi tư thế"
+      ],
+      "present_illness.relieving_factors": [
+        "nghỉ ngơi và ngủ"
+      ],
+      "clinical_data.vitals": [],
+      "clinical_data.lab_results": [],
+      "clinical_data.imaging": [],
+      "clinical_data.other": [
+        "onset_pattern"
+      ]
+    },
+    "documents": [
+      {
+        "chunk_id": "web_abfbcf1b63f9cf4c5ecc6a45",
+        "text": "# The relationship between lifestyle behaviors and tension-type headache and migraine: A systematic review and meta-analysis Tao Gao, Hongdan Luo, Xiyan Zhang, Xiaxia Jin, Zhengquan Lei Medicine · 2025-12-26 · 104(52):e46868 · DOI: 10.1097/MD.0000000000046868 · PMID: 41465923 · PMCID: PMC12746948 ## Abstract ### Background: Despite the growing recognition of lifestyle factors as potential modifiable influencers of headache disorders, research on the association between lifestyle behaviors and migraine or tension-type headache (TTH) remains limited. Therefore, the objective of this study was to evaluate the potential association between lifestyle behaviors and these 2 headache disorders (migraine and TTH). ### Methods: A comprehensive database search was conducted in PubMed, Embase, Cochrane Library, Scopus, and Web of Science up to May 2024 to identify observational studies. Relative risk (RR) values were extracted from the eligible studies, and pooled RRs were calculated through meta-analysis. Two independent investigators performed data screening to ensure the accuracy and reliability of the data. ### Results: A total of 7 studies (32,197 participants) were included. The results showed no significant association between alcohol consumption and migraine (RR = 0.87, 95% confidence interval (CI): 0.47–1.62), body mass index (BMI) and migraine (RR = 1.13, 95% CI: 0.87–1.48), or smoking/physical activity/alcohol consumption and TTH (RR = 1.12, 95% CI: 0.96–1.30; RR = 0.91, 95% CI: 0.70–1.20; RR = 1.07, 95% CI: 0.78–1.45, respectively). ### Conclusion: Consistent with these findings, the present study concludes that no significant association was observed between lifestyle behaviors (alcohol consumption, BMI, smoking, physical activity) and the risk of migraine or TTH. Further studies are warranted to explore this association. However, only 7 studies were included in this analysis, so the conclusion requires further verification through additional high-quality research. ## Keywords lifestyle behaviors, meta-analysis, migraine, systematic review, tension-type headache ## 1. Introduction Migraine is a highly prevalent and disabling neurological disorder that manifests as recurrent headache attacks, often accompanied by nausea and hypersensitivity to light and sound (photophobia and phonophobia).[1] Migraine affects approximately 12% of the global population and represents the leading neurological cause of years lived with disability. In roughly 20% of individuals with migraine, sensory alterations-predominantly visual disturbances-occur immediately prior to headache onset; this phenomenon is termed an aura.[2,3] Tension-type headache (TTH) is a prevalent primary headache in clinical practice, primarily distinguished by non-pulsating, bilateral pain of mild to moderate intensity that presents as a sensation of tightness or pressure. According to the Global Burden of Disease Study 2023, approximately 52.0% of the global population experiences headaches, with TTH accounting for 26.0% of these cases.[4] The annual prevalence of frequent episodic TTH is approximately 21.6%[5]; TTH patients constitute 60% of the headache population, with reports indicating that pain impairs their daily activities, work productivity, and social functioning.[6,7] Lifestyle modifications represent a cornerstone in the management of migraine and TTH. Key recommendations include maintaining circadian regularity via consistent sleep-wake cycles, adhering to a balanced diet, engaging in moderate aerobic exercise (3–4 sessions per week, 30 minutes per session), and practicing stress-reduction techniques (such as mindfulness meditation). These interventions have been proven effective in randomized controlled trials to reduce monthly migraine frequency by 30 to 40% and alleviate headache-related functional impairment. Clinical studies have also confirmed the individual efficacy of each component, thereby reinforcing their role as evidence-based interventions.[8–12] Migraine and TTH impose significant burdens on individuals, society, and the economy. While lifestyle factors (e.g., diet, sleep, physical activity) are widely recognized as modifiable influencers of chronic pain conditions, critical evidence gaps persist: most prior studies on lifestyle-headache associations are small-scale, cross-sectional, or focus solely on migraine, with inconsistent findings on TTH and limited synthesis of data across populations. Addressing this gap is urgent, as targeted lifestyle interventions could serve as low-cost, accessible strategies to mitigate headache burden – yet their effectiveness depends on a clear understanding of which lifestyle factors are truly associated with migraine/TTH risk. This study hypothesized that specific lifestyle behaviors (e.g., alcohol consumption, irregular sleep, sedentary behavior) are significantly associated with the risk of migraine and TTH, with consistent directional effects across eligible observational studies. Unlike previous reviews that focused exclusively on migraine or omitted key lifestyle factors (e.g., circadian rhythm disruptions), this study conducts a comprehensive systematic review and meta-analysis of observational studies, simultaneously evaluating lifestyle associations with both migraine and TTH. By pooling data from diverse populations and standardizing effect sizes (e.g., relative risk [RR]), this work provides the first integrated evidence base to guide clinical recommendations for lifestyle-based headache prevention. The wider impact of this study is threefold: for clinicians, it offers evidence-based guidance to tailor lifestyle counseling for patients with migraine/TTH; for public health policymakers, it identifies prioritized lifestyle targets (e.g., improving sleep regularity) to reduce population-level headache burden; and for researchers, it highlights unresolved gaps (e.g., dose-response relationships between lifestyle factors and headaches) to inform future longitudinal studies. To elucidate these associations and address existing evidence limitations, this study conducted a systematic review and meta-analysis of observational studies. ## 2. Materials and methods This meta-analysis adhered to the Preferred Reporting Items for Systematic Reviews and Meta-analyses (2020) guidelines for reporting. Its registration number is CRD420251052624. ### 2.1. Methods To identify studies on lifestyle behaviors in relation to tension-type headache (TTH) and migraine, we conducted a systematic search of PubMed, Embase, the Cochrane Library, Scopus, and Web of Science up to May 15, 2025. The search was performed using the terms (“lifestyle factors” OR “behavior” OR “healthy lifestyle” OR “lifestyle modification” OR “healthy habits” OR “healthy living”) AND (“tension - type headache” OR “tension headache” OR “migraine”). Two researchers independently screened the studies. Discrepancies were resolved by a third researcher through full-text review. We imposed no restrictions on language or filters. Furthermore, to ensure comprehensiveness, we hand – searched the reference lists of relevant reviews, articles, and books to identify additional references. ### 2.2. Inclusion and exclusion criteria The meta-analysis included studies that met the following criteria: Observational designs (case control, cohort, or cross-sectional); Assessment of lifestyle factors, including smoking status, alcohol consumption, dietary patterns, physical activity, sleep behaviors, body weight, and mental activity; and Studies reporting effect estimates with 95% confidence intervals (CIs) or providing data to calculate RRs for the association between lifestyle factors and the incidence of TTH or migraine. Studies were excluded based on the following criteria: publications available only as letters, abstracts, or conference proceedings; failure to report quantitative outcome data; non-English language; and inaccessible full text despite reasonable attempts to obtain it. ### 2.3. Study selection and data extract Before the review process, a pre-designed Excel spreadsheet was used to extract data from the selected studies. Two researchers collected the following information: general details (e.g., title, author, study country, year of publication), study characteristics (e.g., design), study population (e.g., age, sex, sample size), exposure characteristics (e.g., type of headache, follow-up duration), and outcomes (e.g., primary and secondary outcomes, assessment time points, evaluation methods). When necessary, original study authors were contacted to request additional data or clarifications. Any discrepancies in data extraction were resolved through discussion until a consensus was reached. ### 2.4. Study quality assessment The quality of the included cohort studies was assessed using the Newcastle–Ottawa scale (NOS), which evaluates 3 domains: study group selection, comparability of groups, and outcome assessment. A NOS score of 7 or higher is considered indicative of high quality, whereas lower scores suggest a higher risk of bias. For cross-sectional studies, quality assessment was performed using the 2013 version of the Agency for Healthcare Research and Quality criteria. This tool consists of 11 items, with responses categorized as “yes,” “no,” or “unclear,” where each “yes” receives 1 point and “no” or “unclear” responses receive 0 points. The total score (0–11) is categorized as: low quality (0–3), moderate quality (4–7), and high quality (8–11). Study quality was initially assessed by one author, and the evaluations were independently verified by a second author. Any discrepancies were resolved through discussion and consensus. ### 2.5. Statistical analysis RRs were utilized as the unified effect metrics to quantify the strength of associations between lifestyle behaviors and incident cases of TTH or migraine. Given the low incidence rates, odds ratios from primary studies were considered approximations of RRs. A random-effects model was employed, using the group with minimal lifestyle modifications as the reference category. Heterogeneity across studies was assessed using Cochran Q statistic and the I2 statistic. An I2 value exceeding 50% was considered indicative of significant inter-study heterogeneity. For meta-analyses involving ≥10 studies, publication bias was evaluated through funnel plot analysis and Egger test for asymmetry. In cases where significant publication bias was detected, the trim- and -fill method was applied to evaluate the impacts of missing studies on the pooled effect size. ## 3. Results ### 3.1. Study characteristic A systematic search was conducted to identify eligible studies for this meta-analysis, as depicted in Figure 1. The search initially yielded 613 studies, which were subjected to a comprehensive review process: duplicate removal, title or abstract screening, and full-text evaluation. Ultimately, 606 articles were excluded for being literature reviews, systematic reviews, animal studies, or conference abstracts. A total of 7 articles[13–19] were included in this study. **Figure 1.** · Flow diagram of the study selection process. The total sample size ranged from 644 to 13,498 participants, with a median of approximately 3000. The proportion of males varied widely, from 0%[19] to 48.25%,[17] with most studies showing a male ratio <30%. The age span was 14 to >80 years, with adults (≥18 years) as the primary study population. Cohort studies[13–15,18] accounted for 50% (n = 4) as the main design type, followed by one longitudinal study,[17] one cross-sectional survey,[19] and one database-based cohort study.[16] Only one study[15] simultaneously compared migraine with TTH. Exposure factors focused on: Lifestyle: body mass index (BMI), smoking, alcohol consumption, physical activity, sleep patterns; Occupational and environmental: shift work, job stress, and physical work burden; Psychosocial: family dysfunction, parenting style, and perceived stress. For outcome assessment, 5 studies used self-reported questionnaires (such as International Headache Society criteria, ICD-10 coding),[13,14,16,17,19] 1 relied on clinical diagnosis (Nord-Trøndelag Health Study 3 database),[15] and 1 used physician-confirmed reports[18] (see Table 1 for details). **Table 1** · Characteristics of included studies. - Study | Country | Design | Sample size | Males (%) | Mean or median age (yr) | Occupation | Follow-up years | Outcome, assessment | Lifestyle composition - Migraine - Appel AM[14] (2020) | Denmark | Cohort | 2272 | 27.8 vs 14.7 | 47.0 (9.7) vs 41.7 (10.0) | Various | / | Common mental disorder questionnaire | Shift workers, smoking, alcohol drinking, physical activity, body mass index, perceived stress, disturbed sleep, difficulties awaking - Evans EW[19] (2015) | USA | Cross-sectional surveys designed | 3023 | 0 | 35.5 ± 0.4 vs 35.6 ± 0.3 | Various | / | Self-report in the NHANES pain questionnaire | Smoking, body mass index, alcohol drinking, dietary intake pattern - Le H[17] (2013) | Denmark | Longitudinal study | 13,498 | 48.25 | 18–41 yr | Various | / | Questionnaire | Environmental factors, hard physical work load, hard physical activity, BMI, alcohol consumption - Santos IS[16] (2014) | Brazil | Brazilian longitudinal study of adult health (ELSA-Brasil). | 6372 | 2116 (68.0) vs 770 (23.6) | 52 (46, 47) vs 48 (43, 52) | Various | 12 mo | A detailed questionnaire based on the International Headache Society (IHS) criteria | Job stress - Hagen K[15] (2018) | Norway | Cohort | 644 | 243 (37.73) | 42.8 (14.9) | Various | / | Headache diagnosis in HUNT3 | Smoking, alcohol drinking, hard physical exercise, body mass index - Hammond NG[18] (2019) | Canada | Cohort | 2313 | 3.0 | 14–25 yr | Various | 14 yr | Self-reported physician-diagnosed migraine | High family dysfunction, high hostile parenting, high punitive parenting, parental depressive symptoms, low symptoms, moderate symptoms, severe symptoms - Lei Y[13] (2024) | China | UK Biobank cohort study | 3225 | 913 (28.3) | 58.00 yr | Various | 13.58 yr | Tenth revision of the International Classification of Diseases (ICD-10) | BMI, smoking status, alcohol consumption, physical activity, diet, sleep pattern and sedentary time - TTH - Hagen K[15] (2018) | Norway | Cohort | 850 | 404 (47.53) | 41.9 (12.6) | Various | / | Headache diagnosis in HUNT-3 | Smoking, alcohol drinking, hard physical exercise, body mass index BMI = body mass index, HUNT3 = Nord-Trøndelag Health Study 3, NHANES = National Health and Nutrition Examination Surveys, TTH = tension-type headache. ### 3.2. Quality assessment of included literature All 7 studies were deemed to be of high quality, with quality assessment scores ranging from 7 to 9. Cohort studies achieved an average NOS score of 8, demonstrating strength in selection, comparability, and follow-up domains. Conversely, cross-sectional studies obtained an average score of 8 on the Agency for Healthcare Research and Quality scale, meeting 8 out of 11 assessment items. No significant bias was identified in either the selection or assessment processes, thereby ensuring the reliability of the pooled results (see Tables 2 and 3 for details). **Table 2** · Quality evaluation of included studies. | Study (cohort) | Representative of the exposed cohort | Selection of non-exposed cohort | Ascertainment of exposure | Outcome not present before study | Comparability | Assessment of outcome | Follow-up long enough | Adequacy of follow up | Quality score | |---|---|---|---|---|---|---|---|---|---| | Appel AM[14] (2020) | ✳ | ✳ | ✳ | ✳ | ✳✳ | ✳ | | | 7 | | Le H[17] (2013) | ✳ | ✳ | ✳ | ✳ | ✳✳ | ✳ | | | 7 | | Santos IS[16] (2014) | ✳ | ✳ | ✳ | ✳ | ✳✳ | ✳ | ✳ | ✳ | 9 | | Hagen K[15] (2018) | ✳ | ✳ | ✳ | ✳ | ✳✳ | ✳ | | | 7 | | Hammond NG[18] (2019) | ✳ | ✳ | ✳ | ✳ | ✳✳ | ✳ | ✳ | ✳ | 9 | | Lei Y[13] (2024) | ✳ | ✳ | ✳ | ✳ | ✳✳ | ✳ | ✳ | ✳ | 9 | ✳ Indicates a score of one. **Table 3** · Quality evaluation of included studies. | List of items | Evans EW[19] (2015) | |---|---| | 1.Is the source of the data identified (survey, literature review)? | ✳ | | 2.Are the inclusion and exclusion criteria for the exposed and unexposed groups (cases and controls) listed? | ✳ | | 3.Is a period given for the identification of patients? | ✳ | | 4.Were the subjects continuous, if not population-derived? | ✳ | | 5.Do the subjective factors of the evaluators obscure other aspects of the subjects? | ✳ | | 6.The rationale for excluding any patients from the analysis was explained. | ✳ | | 7.Describe measures to evaluate and/or control for confounding factors. | ✳ | | 8.If possible, explain how missing data were handled in the analysis. | | | 9.The summary of patient response rates and the completeness of data collection. | ✳ | | 10.Response rates and the completeness of data collection are summarized. | | | 11.If there is a follow-up, identify the percentage of patients with expected incomplete data or follow-up results. | | | Total quality assessment score | 8 | ### 3.3. The relationship between alcohol consumption and migraine Three articles[15,17,19] reported the association between alcohol consumption and migraine. Due to substantial heterogeneity (I2 = 98%, P < .1), a random-effects model was used. No association was found between alcohol use and risk of migraine (Z = −0.444, P = .657, RR: 0.87, 95% CI: 0.47–1.62) (see Fig. 2 for details). It should be noted that these findings require cautious interpretation due to the limited number of included studies. **Figure 2.** · Forest plot of the relationship between alcohol consumption and migraine. ### 3.4. Subgroup analysis We conducted a subgroup analysis to explore the potential impact of specific study characteristics on the results. Subgroup analyses were performed based on regions (Europe vs USA) and research quality scores (7 vs 8 points) (see Table 4). When analyzing regional subgroups, the pooled results showed that country/region and research quality score significantly influenced migraine risk (P < .01). This discrepancy may be attributed to differences in demographic characteristics of study population (e.g., age, sex ratio), and alcohol consumption amount (e.g., daily vs weekly intake). Notably, these findings should be interpreted with caution, primarily due to 2 key limitations: first, the limited number of included studies constrains the statistical power and generalizability of the results; second, several subgroup analyses conducted in this study are purely exploratory in nature, lacking sufficient statistical rigor and consistent validation to draw definitive conclusions. **Table 4** · The results of subgroup analysis. - Subgroup | N | I2 (%) | P (heterogeneity) | RRs | Pooled model | Statistically significant P-values - USA - Evans EW[19] (2015) | 3023 | 0% | <.01 | 1.5 (1.3–1.8) | Random effects model | <.01 - Europe - Hagen K[15] (2018) | 644 | 53.6% | .142 | 0.73 (0.57–0.94) | Random effects model | <.01 - Le H[17] (2013) | 13,498 | 53.6% | .142 | 0.6 (0.6–07) | Random effects model | <.01 - 7 score - Hagen K[15] (2018) | 644 | 53.6% | .142 | 0.73 (0.57–0.94) | Random effects model | <.01 - Le H[17] (2013) | 13,498 | 53.6% | .142 | 0.6 (0.6–07) | Random effects model | <.01 - 8 score - Evans EW[19] (2015) | 3023 | 0% | <.01 | 1.5 (1.3–1.8) | Random effects model | <.01 RR = relative risk, USA = United States of America. ### 3.5. The relationship between BMI and migraine Two articles[15,17] reported the association between BMI and migraine. Due to substantial heterogeneity (I2 = 77.4%, P = .036), a random-effects model was used. No association was found between BMI and risk of Migraine (Z = 0.907, P = .365, RR: 1.13, 95% CI: 0.87–1.48) (see Fig. 3 for details). Due to the limited number of included studies, subgroup analysis was not performed. It should be noted that these findings require cautious interpretation due to the limited number of included studies. **Figure 3.** · Forest plot of the relation",
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12746948",
+        "pages": [],
+        "heading_path": [
+          "The relationship between lifestyle behaviors and tension-type headache and migraine: A systematic review and meta-analysis"
+        ]
+      },
+      {
+        "chunk_id": "web_ebfaf7c33e2f0cfce2403338",
+        "text": "[Skip navigation](#start) ![](https://medlineplus.gov/uswds/img/us_flag_small.png) An official website of the United States government Here’s how you know ![](https://medlineplus.gov/uswds/img/icon-dot-gov.svg) **Official websites use .gov** A **.gov** website belongs to an official government organization in the United States. ![](https://medlineplus.gov/uswds/img/icon-https.svg) **Secure .gov websites use HTTPS** A **lock** ( ) or **https://** means you’ve safely connected to the .gov website. Share sensitive information only on official, secure websites. [![National Institutes of Health](https://medlineplus.gov/images/nihlogo.png)](//www.nih.gov/ \"National Institutes of Health\") [National Library of Medicine](https://www.nlm.nih.gov/) [![MedlinePlus Trusted Health Information for You](https://medlineplus.gov/images/m_logo.png \"MedlinePlus Trusted Health Information for You\")](https://medlineplus.gov) The navigation menu has been collapsed. * [Health Topics](https://medlineplus.gov/healthtopics.html) * [Drugs & Supplements](https://medlineplus.gov/druginformation.html) * [Genetics](https://medlineplus.gov/genetics/) * [Medical Tests](https://medlineplus.gov/lab-tests/) * [Medical Encyclopedia](https://medlineplus.gov/encyclopedia.html) * [About MedlinePlus](https://medlineplus.gov/about/) * [About MedlinePlus](https://medlineplus.gov/about/) * [What's New](https://medlineplus.gov/whatsnew/) * [Site Map](https://medlineplus.gov/sitemap.html) * [Customer Support](https://support.nlm.nih.gov/knowledgebase/category/?id=CAT-01231&category=medlineplus&from=//medlineplus.gov/ency/patientinstructions/000421.htm) * [Health Topics](https://medlineplus.gov/healthtopics.html) * [Drugs & Supplements](https://medlineplus.gov/druginformation.html) * [Genetics](https://medlineplus.gov/genetics/) * [Medical Tests](https://medlineplus.gov/lab-tests/) * [Medical Encyclopedia](https://medlineplus.gov/encyclopedia.html) [Español](../../spanish/ency/patientinstructions/000421.htm \"Español\") You Are Here: [Home](https://medlineplus.gov) → [Medical Encyclopedia](https://medlineplus.gov/encyclopedia.html) → Managing tension headaches at home URL of this page: //medlineplus.gov/ency/patientinstructions/000421.htm # Managing tension headaches at home A [tension headache](../article/000797.htm) causes pain or discomfort in your head, scalp, or neck. A tension headache is a common type of headache. It can occur at any age, but it is most common in teens and adults. A tension headache occurs when neck and scalp muscles become tense or contract. The muscle contractions can be a response to stress, depression, a head injury, or anxiety. ## When You Have a Tension Headache Hot or cold showers or baths may relieve a headache for some people. You may also want to rest in a quiet room with a cool cloth on your forehead. Gently massaging your head and neck muscles may provide relief. If your headaches are due to stress or anxiety, you may want to learn ways to relax. Over-the-counter pain medicine, such as aspirin, ibuprofen, naproxen, or acetaminophen, may relieve pain. If you are planning to take part in an activity that you know will trigger a headache, taking pain medicine beforehand may help. Avoid [smoking](../article/001992.htm) and [drinking alcohol](../patientinstructions/000523.htm). Follow your health care provider's instructions about how to take your medicines. Rebound headaches are headaches that keep coming back. They can occur from overuse of pain medicine. If you take pain medicine more than 3 days a week on a regular basis, you can develop rebound headaches. Be aware that aspirin, ibuprofen, and naproxen can irritate your stomach. If you take acetaminophen (Tylenol), do not take more than a total of 4,000 milligrams (mg) or 4 grams (g) of acetaminophen a day to avoid liver damage. Taking acetaminophen with alcohol (3 or more drinks a day) also increases the risk of liver damage. ## Preventing Tension Headaches Knowing your headache triggers can help you avoid situations that cause your headaches. A headache diary can help. When you get a headache, write down the following: * Day and time the pain began * What you ate and drank over the past 24 hours * How much you slept * What you were doing and where you were right before the pain started * How long the headache lasted and what made it stop Review your diary with your provider to identify triggers or a pattern to your headaches. This can help you and your provider create a treatment plan. Knowing your triggers can help you avoid them. Lifestyle changes that may help include: * Use a different pillow or change sleeping positions. * Practice good posture when reading, working, or doing other activities. * Exercise and stretch your back, neck, and shoulders often when typing, working on computers, or doing other close-up work. * Get more vigorous exercise. This is an exercise that gets your heart beating fast. (Check with your provider about what kind of exercise is best for you.) * Have your eyes checked. If you have glasses, use them. * Learn and practice [stress management](../article/001942.htm). Some people find relaxation exercises or meditation helpful. If your provider prescribes medicines to prevent headaches or help with stress, follow instructions exactly on how to take them. Tell your provider about any side effects. ## When to Call the Doctor Call 911 or the local emergency number if: * You are experiencing \"the worst headache of your life.\" * You have [speech](../article/003204.htm), [vision](../article/003029.htm), or movement problems or loss of balance, especially if you have not had these symptoms with a headache before. * You have a fever with your headache. * Your headache starts suddenly or is explosive in nature. Contact your provider if: * Your headache pattern or pain changes. * Treatments that once worked no longer help. * You have side effects from your medicine. * You are pregnant or could become pregnant. Some medicines should not be taken during pregnancy. * You need to take pain medicines more than 3 days a week. * Your headaches are more severe when lying down. ## Alternative Names Tension-type headache - self-care; Muscle contraction headache - self-care; Headache - benign - self-care; Headache - tension- self-care; Chronic headaches - tension - self-care; Rebound headaches - tension - self-care ## Images * ![Tension-type headache](//medlineplus.gov/ency/images/ency/tnails/19247t.jpg \"Tension-type headache\")[Tension-type headache](../imagepages/19247.htm) * ![Headache](//medlineplus.gov/ency/images/ency/tnails/17204t.jpg \"Headache\")[Headache](../imagepages/17204.htm) * ![CT scan of the brain](//medlineplus.gov/ency/images/ency/tnails/19237t.jpg \"CT scan of the brain\")[CT scan of the brain](../imagepages/19237.htm) * ![Migraine headache](//medlineplus.gov/ency/images/ency/tnails/18146t.jpg \"Migraine headache\")[Migraine headache](../imagepages/18146.htm) ## References Digre KB. Headaches and other head pain. In: Goldman L, Cooney KA, eds. *Goldman-Cecil Medicine*. 27th ed. Philadelphia, PA: Elsevier; 2024:chap 367. Garza I, Robertson CE, Smith JH, Whealy MA. Headache and other craniofacial pain. In: Jankovic J, Mazziotta JC, Pomeroy SL, Newman NJ, eds. *Bradley's and Daroff's Neurology in Clinical Practice*. 8th ed. Philadelphia, PA: Elsevier; 2022:chap 102. Waldman SD. Tension-type headache. In: Waldman SD, ed. *Atlas of Common Pain Syndromes*. 5th ed. Philadelphia, PA: Elsevier; 2024:chap 3. ## Review Date 10/27/2025 Updated by: Joseph V. Campellone, MD, Department of Neurology, Cooper Medical School at Rowan University, Camden, NJ. Review provided by VeriMed Healthcare Network. Also reviewed by David C. Dugdale, MD, Medical Director, Brenda Conaway, Editorial Director, and the A.D.A.M. Editorial team. ## Related MedlinePlus Health Topics [Browse the Encyclopedia](https://medlineplus.gov/encyclopedia.html)",
+        "source": "https://medlineplus.gov/ency/patientinstructions/000421.htm",
+        "pages": [],
+        "heading_path": [
+          "Managing tension headaches at home: MedlinePlus Medical Encyclopedia"
+        ]
+      },
+      {
+        "chunk_id": "web_1eaddf03c6b9ba7ccf2e5608",
+        "text": "by J Preston · 2023 · Cited by 1 — Regular physical activity, good sleep practices, stress management, and regular meals are lifestyle changes that are known to reduce headache burden.",
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10065216",
+        "pages": [],
+        "heading_path": [
+          "Educational and Supportive Self-Management Program for the ..."
+        ]
+      },
+      {
+        "chunk_id": "web_d3610381ef1f266888b2d03f",
+        "text": "# EFNS guideline on the treatment of tension-type headache - report of an EFNS task force. L Bendtsen, S Evers, M Linde, D D Mitsikostas, G Sandrini, J Schoenen, EFNS European journal of neurology · 2010-11-01 · 17(11):1318-25 · DOI: 10.1111/j.1468-1331.2010.03070.x · PMID: 20482606 Publication type: Journal Article, Review ## Background Tension-type headache (TTH) is the most prevalent headache type and is causing a high degree of disability. Treatment of frequent TTH is often difficult. ## Objectives To give evidence-based or expert recommendations for the different treatment procedures in TTH based on a literature search and the consensus of an expert panel. ## Methods All available medical reference systems were screened for the range of clinical studies on TTH. The findings in these studies were evaluated according to the recommendations of the EFNS resulting in level A, B or C recommendations and good practice points. ## Recommendations Non-drug management should always be considered although the scientific basis is limited. Information, reassurance and identification of trigger factors may be rewarding. Electromyography (EMG) biofeedback has a documented effect in TTH, whilst cognitive-behavioural therapy and relaxation training most likely are effective. Physical therapy and acupuncture may be valuable options for patients with frequent TTH, but there is no robust scientific evidence for efficacy. Simple analgesics and non-steroidal anti-inflammatory drugs are recommended for the treatment of episodic TTH. Combination analgesics containing caffeine are drugs of second choice. Triptans, muscle relaxants and opioids should not be used. It is crucial to avoid frequent and excessive use of analgesics to prevent the development of medication-overuse headache. The tricyclic antidepressant amitriptyline is drug of first choice for the prophylactic treatment of chronic TTH. Mirtazapine and venlafaxine are drugs of second choice. The efficacy of the prophylactic drugs is often limited, and treatment may be hampered by side effects. ## MeSH Terms - Acupuncture / methods - Analgesics / therapeutic use - Analgesics, Opioid / therapeutic use - Anti-Inflammatory Agents, Non-Steroidal / therapeutic use - Clinical Trials as Topic - Databases, Factual / statistics & numerical data - Evidence-Based Medicine / methods - Guidelines as Topic* - Humans - Meta-Analysis as Topic - Nerve Block / methods - Neuromuscular Agents / therapeutic use - Tension-Type Headache / diagnosis, epidemiology, therapy* - Tryptamines / therapeutic use",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/20482606",
+        "pages": [],
+        "heading_path": [
+          "EFNS guideline on the treatment of tension-type headache - report of an EFNS task force."
+        ]
+      }
+    ]
+  },
+  "response": {
+    "action": "READY_FOR_REVIEW",
+    "search_web_required": false,
+    "web_query": null,
+    "evidence_type": "CLINICAL_GUIDELINE",
+    "supported_claims": [
+      "Tension-type headache is characterized by non-pulsating, bilateral pain of mild to moderate intensity, presenting as tightness or pressure.",
+      "Red flags requiring urgent evaluation include the worst headache of life, sudden or explosive onset, and associated neurological deficits or fever.",
+      "Simple analgesics and non-steroidal anti-inflammatory drugs are recommended for episodic tension-type headaches, while avoiding overuse to prevent rebound headaches.",
+      "Lifestyle modifications such as stress management, regular sleep, and physical activity help reduce headache burden."
+    ],
+    "assessment_support": [
+      {
+        "chunk_id": "web_abfbcf1b63f9cf4c5ecc6a45",
+        "statement": "Describes tension-type headache characteristics including bilateral, non-pulsating pain of mild to moderate intensity with pressure or tightness."
+      },
+      {
+        "chunk_id": "web_ebfaf7c33e2f0cfce2403338",
+        "statement": "Outlines warning signs and red flags associated with headaches requiring emergency or medical attention."
+      }
+    ],
+    "management_support": [
+      {
+        "chunk_id": "web_ebfaf7c33e2f0cfce2403338",
+        "statement": "Recommends over-the-counter pain medicines for tension headaches while warning against medication overuse causing rebound headaches."
+      },
+      {
+        "chunk_id": "web_d3610381ef1f266888b2d03f",
+        "statement": "Suggests non-drug management, simple analgesics, and non-steroidal anti-inflammatory drugs for tension-type headaches."
+      }
+    ],
+    "decision_criteria": [
+      {
+        "key": "onset",
+        "target": "present_illness.onset",
+        "priority": "CRITICAL",
+        "reason": "Determines when the headache started to evaluate acute vs chronic presentation.",
+        "evidence_ids": [
+          "web_ebfaf7c33e2f0cfce2403338"
+        ]
+      },
+      {
+        "key": "onset_pattern",
+        "target": "clinical_data.other",
+        "priority": "CRITICAL",
+        "reason": "Evaluates whether the headache started suddenly or explosively as a red flag.",
+        "evidence_ids": [
+          "web_ebfaf7c33e2f0cfce2403338"
+        ]
+      },
+      {
+        "key": "severity",
+        "target": "present_illness.severity",
+        "priority": "HIGH",
+        "reason": "Assesses pain intensity to differentiate mild/moderate tension headaches from severe conditions.",
+        "evidence_ids": [
+          "web_abfbcf1b63f9cf4c5ecc6a45"
+        ]
+      },
+      {
+        "key": "character",
+        "target": "present_illness.character",
+        "priority": "HIGH",
+        "reason": "Identifies if pain is pressing, tightening, or pressure-like typical of tension-type headache.",
+        "evidence_ids": [
+          "web_abfbcf1b63f9cf4c5ecc6a45"
+        ]
+      },
+      {
+        "key": "co giật",
+        "target": "present_illness.associated_symptoms",
+        "priority": "CRITICAL",
+        "reason": "Checks for neurological deficits or seizure activity associated with dangerous headache causes.",
+        "evidence_ids": [
+          "web_ebfaf7c33e2f0cfce2403338"
+        ]
+      },
+      {
+        "key": "sốt",
+        "target": "present_illness.associated_symptoms",
+        "priority": "CRITICAL",
+        "reason": "Screens for fever accompanying headache as a red flag sign.",
+        "evidence_ids": [
+          "web_ebfaf7c33e2f0cfce2403338"
+        ]
+      },
+      {
+        "key": "thuốc giảm đau",
+        "target": "medical_history.current_medications",
+        "priority": "HIGH",
+        "reason": "Identifies frequent analgesic use that may lead to medication-overuse headaches.",
+        "evidence_ids": [
+          "web_ebfaf7c33e2f0cfce2403338",
+          "web_d3610381ef1f266888b2d03f"
+        ]
+      }
+    ],
+    "requirements": [],
+    "missing_fields": [],
+    "evidence_ids": [
+      "web_abfbcf1b63f9cf4c5ecc6a45",
+      "web_ebfaf7c33e2f0cfce2403338",
+      "web_d3610381ef1f266888b2d03f"
+    ],
+    "reason": "Evaluated retrieved guidelines on headache diagnosis, tension headache characteristics, red flags, and management to build decision criteria."
+  }
+}

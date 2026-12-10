@@ -164,11 +164,14 @@ def update_clinical_state(
                 reason="Older message cannot overwrite the latest accepted value"))
             continue
         if isinstance(current, list) and fact.status == FactStatus.ABSENT and previous is None and current:
-            # A plain list has no semantic keys: never guess which element to remove.
-            old = list(current)
-            result.conflicts.append(PendingConflict(proposed=fact, old_value=old,
-                reason="Cannot remove an untracked list entry; supply its original fact metadata"))
-            continue
+            tracked = [f.value for f in result.facts if f.field == fact.field
+                       and f.target_case_id == fact.target_case_id and f.status == FactStatus.PRESENT]
+            # A new item denial leaves other tracked items intact. A blanket
+            # denial or a legacy list without metadata still needs clarification.
+            if fact.key == name or any(value not in tracked for value in current):
+                result.conflicts.append(PendingConflict(proposed=fact, old_value=list(current),
+                    reason="Denial contradicts existing list data or lacks original fact metadata"))
+                continue
         if changed and not _has_change_evidence(proposal):
             result.conflicts.append(PendingConflict(proposed=fact, old_value=old,
                                                     reason="Change requires explicit correction or temporal evidence"))

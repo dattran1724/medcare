@@ -39,6 +39,18 @@ class FactField(StrEnum):
     IMAGING = "clinical_data.imaging"
     OTHER = "clinical_data.other"
 
+    def canonical_key(self, key: str) -> str:
+        name = self.value.rsplit(".", 1)[-1]
+        while True:
+            if key == self.value:
+                return name
+            for prefix in (self.value + ".", name + ".", name + "_"):
+                if key.startswith(prefix) and len(key) > len(prefix):
+                    key = key[len(prefix):]
+                    break
+            else:
+                return key
+
     @property
     def is_case_field(self) -> bool:
         return not self.value.startswith(("patient_info.", "medical_history."))
@@ -58,6 +70,9 @@ INTAKE_FIELD_GUIDANCE = {
     "present_illness.frequency": "How often episodes occur, e.g. 'thỉnh thoảng', 'ba lần mỗi ngày'.",
     "present_illness.course": "Change over time, e.g. 'không thay đổi', 'nặng dần'; not intermittent frequency.",
     "present_illness.location": "Where the main symptom is felt; ask about radiation separately only when relevant.",
+    "present_illness.character": "What it feels like, e.g. pressing, tightening or pulsating; not pain intensity.",
+    "present_illness.severity": "Intensity and effect on normal activity, in the patient's words or their reported score.",
+    "clinical_data.other": "Additional named history items. Sudden/gradual onset is key onset_pattern here, never present_illness.onset. A reported symptom is not an examination finding.",
     "present_illness.associated_symptoms": "Other symptoms occurring with the main complaint; accept an explicit denial as ABSENT.",
     "present_illness.aggravating_factors": "What makes the symptom worse; accept an explicit denial as ABSENT.",
     "present_illness.relieving_factors": "What makes the symptom better; accept an explicit denial as ABSENT.",
@@ -81,6 +96,7 @@ class Fact(Schema):
 
     @model_validator(mode="after")
     def check_scope_and_value(self) -> Self:
+        self.key = self.field.canonical_key(self.key)
         if self.field.is_case_field != (self.target_case_id is not None):
             raise PydanticCustomError("fact_scope_mismatch", "Case facts require a target; patient facts cannot have one")
         if self.status == FactStatus.PRESENT and self.value is None:

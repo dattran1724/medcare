@@ -124,6 +124,29 @@ def test_untracked_list_denial_requires_clarification():
     assert len(result.conflicts) == 1
 
 
+@pytest.mark.parametrize("field,present,denied", [
+    ("present_illness.associated_symptoms", "cough", "fever"),
+    ("present_illness.aggravating_factors", "stress", "walking"),
+    ("present_illness.relieving_factors", "rest", "medication"),
+])
+def test_distinct_list_denial_preserves_known_positive_item(field, present, denied):
+    first = run(field=field, key=present, value=present)
+    result = run(first.state, field=field, key=denied, value=None,
+                 status="ABSENT", facts=first.facts)
+    assert not result.conflicts
+    assert getattr(result.state.cases[0].present_illness, field.rsplit(".", 1)[-1]) == [present]
+    assert result.facts[-1].key == denied
+    assert result.facts[-1].status == "ABSENT"
+
+
+def test_blanket_denial_does_not_silently_contradict_known_list_items():
+    first = run(field="present_illness.aggravating_factors", key="stress", value="stress")
+    result = run(first.state, field="present_illness.aggravating_factors",
+                 key="aggravating_factors", value=None, status="ABSENT", facts=first.facts)
+    assert result.state.cases[0].present_illness.aggravating_factors == ["stress"]
+    assert len(result.conflicts) == 1
+
+
 @pytest.mark.parametrize("value", [{"workflow": "PASS"}, ["nested"]])
 def test_open_data_cannot_carry_nested_patches(value):
     result = run(field="clinical_data.other", key="misc", value=value)
@@ -354,6 +377,23 @@ def test_nonempty_list_is_not_answer_to_every_symptom():
     assert [r.key for r in result.selected] == ["fever"]
 
 
+@pytest.mark.parametrize("key", ["associated_symptoms", "aggravating_factors", "relieving_factors"])
+def test_known_list_item_answers_general_intake_requirement(key):
+    state = intake_state(True)
+    setattr(state.cases[0].present_illness, key, ["known item"])
+    result = evaluate_requirements(state)
+    assert key not in {r.key for r in result.state.cases[0].missing_information}
+    assert result.status == "READY_FOR_REVIEW"
+
+
+def test_denying_one_symptom_does_not_answer_general_symptom_question():
+    state = intake_state(True)
+    next(r for r in state.cases[0].missing_information
+         if r.key == "associated_symptoms").status = "MISSING"
+    result = evaluate_requirements(state, facts=[symptom_fact()])
+    assert [r.key for r in result.selected] == ["associated_symptoms"]
+
+
 def test_foreign_fact_does_not_satisfy_requirement():
     result = evaluate_requirements(intake_state(True), additional=[extra()],
         facts=[symptom_fact(case_id="other")])
@@ -543,10 +583,11 @@ def test_gemini_sdk_request_configuration_and_client_cleanup(monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY", "test-key")
     monkeypatch.setenv("GEMINI_MODEL", "test-model")
     monkeypatch.setenv("GEMINI_TIMEOUT_MS", "10000")
+    monkeypatch.setenv("LLM_PROVIDER", "gemini")
     assert gemini_generate({"approved_scopes": []})
     assert captured["client"]["http_options"] == {"timeout": 10000, "retry_options": {
-        "attempts": 3, "initial_delay": 1.0, "max_delay": 4.0,
-        "http_status_codes": [500, 502, 503, 504]}}
+        "attempts": 5, "initial_delay": 2.0, "max_delay": 30.0,
+        "http_status_codes": [429, 500, 502, 503, 504]}}
     assert captured["request"]["model"] == "test-model"
     assert captured["request"]["config"]["response_mime_type"] == "application/json"
     assert captured["closed"]
@@ -554,6 +595,36 @@ def test_gemini_sdk_request_configuration_and_client_cleanup(monkeypatch):
 
 from medical_chatbot.agents.intake.input_processor import process_input, InputProcessingError, ExtractionOutput
 from medical_chatbot.requirements.engine import make_question_message
+
+
+@pytest.mark.parametrize("status,retryable", [(400, False), (401, False), (429, True), (503, True)])
+def test_gemini_request_errors_only_retry_transient_statuses(monkeypatch, status, retryable):
+    import sys
+    from types import ModuleType, SimpleNamespace
+    from medical_chatbot.agents.intake.question_generator import gemini_generate
+    class ProviderError(Exception):
+        code = status
+    class Client:
+        def __init__(self, **_kwargs):
+            self.models = SimpleNamespace(generate_content=self.request)
+        def __enter__(self):
+            return self
+        def __exit__(self, *_args):
+            pass
+        def request(self, **_kwargs):
+            raise ProviderError("secret provider payload")
+    google, dotenv = ModuleType("google"), ModuleType("dotenv")
+    google.genai = SimpleNamespace(Client=Client)
+    dotenv.load_dotenv = lambda **_kwargs: None
+    monkeypatch.setitem(sys.modules, "google", google)
+    monkeypatch.setitem(sys.modules, "dotenv", dotenv)
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    monkeypatch.setenv("LLM_PROVIDER", "gemini")
+    monkeypatch.setenv("GEMINI_MIN_INTERVAL_MS", "0")
+    with pytest.raises(QuestionGenerationError) as caught:
+        gemini_generate({})
+    assert caught.value.processing_error.retryable is retryable
+    assert "secret" not in str(caught.value)
 
 
 def extraction_context():
@@ -617,6 +688,46 @@ def test_explicit_unknown_answer_is_recorded_without_referral():
     assert evaluate_requirements(merged.state).status == "ASK_MORE"
 
 
+def test_unknown_answer_preserves_other_patient_facts_without_case_id_access():
+    conversation, message = extraction_context()
+    requirement = Requirement(key="course", target="present_illness.course", target_case_id="c1",
+        source="CORE", priority="HIGH", reason="Course question", blocking=True, asked_count=1)
+    conversation.messages[-1].asked_requirements = [requirement]
+    conversation.clinical_state.cases[0].missing_information = [requirement]
+    message.content = "Tôi 30 tuổi, nhưng không rõ diễn biến."
+    data = {"case_result": {"resolution": "OLD_CASE", "target_case_id": "c1"}, "facts": [
+        {"field": "patient_info.age", "key": "age", "value": 30, "status": "PRESENT",
+         "source": {"message_id": "u1", "source_text": "Tôi 30 tuổi"}},
+        {"field": "present_illness.course", "key": "course", "value": None, "status": "UNCERTAIN",
+         "source": {"message_id": "u1", "source_text": "không rõ diễn biến"}},
+    ]}
+    extracted = process_input(conversation, message, generate_json=lambda _: json.dumps(data))
+    assert [f.value for f in extracted.patient_facts] == [30]
+    assert not extracted.case_facts
+    assert extracted.unavailable_answers[0].key == "course"
+    merged = update_clinical_state(conversation.clinical_state, message, extracted)
+    assert merged.state.patient_info.age == 30
+    assert merged.state.cases[0].missing_information[0].status == "UNKNOWN"
+
+
+def test_known_factor_is_kept_when_user_does_not_know_additional_factors():
+    conversation, message = extraction_context()
+    requirement = Requirement(key="relieving_factors", target="present_illness.relieving_factors",
+        target_case_id="c1", source="CORE", priority="HIGH", reason="Relief question", blocking=True)
+    conversation.messages[-1].asked_requirements = [requirement]
+    conversation.clinical_state.cases[0].missing_information = [requirement]
+    message.content = "Nghỉ ngơi giúp giảm đau; tôi không biết thêm yếu tố nào khác."
+    data = {"case_result": {"resolution": "OLD_CASE", "target_case_id": "c1"}, "facts": [
+        {"field": "present_illness.relieving_factors", "key": "rest", "value": "nghỉ ngơi",
+         "status": "PRESENT", "source": {"message_id": "u1", "source_text": "Nghỉ ngơi giúp giảm đau"}},
+    ]}
+    extracted = process_input(conversation, message, generate_json=lambda _: json.dumps(data))
+    assert not extracted.unavailable_answers
+    merged = update_clinical_state(conversation.clinical_state, message, extracted)
+    result = evaluate_requirements(merged.state, facts=merged.facts)
+    assert "relieving_factors" not in {r.key for r in result.state.cases[0].missing_information}
+
+
 def test_unasked_refusal_cannot_mark_another_requirement_unavailable():
     conversation, message = extraction_context()
     raw = {"case_result": {"resolution": "OLD_CASE", "target_case_id": "c1"},
@@ -663,6 +774,44 @@ def test_extraction_schema_has_no_recursive_json_value_reference():
     assert "patient_facts" not in schema["properties"]
     assert "case_facts" not in schema["properties"]
     assert "value" in schema["$defs"]["ExtractedFact"]["required"]
+
+
+def test_negated_scalar_modifier_is_repaired_before_state_merge(monkeypatch):
+    from medical_chatbot.agents.intake import input_processor
+    conversation, message = extraction_context()
+    message.content = "dull pain, not pulsating"
+    present = dict(field="present_illness.character", key="character", value="dull pain",
+        status="PRESENT", source={"message_id": "u1", "source_text": "dull pain"})
+    absent = dict(present, status="ABSENT", value=None,
+        source={"message_id": "u1", "source_text": "not pulsating"})
+    data = {"case_result": {"resolution": "OLD_CASE", "target_case_id": "c1"},
+            "facts": [present, absent]}
+    calls = []
+    def provider(payload, **_kwargs):
+        calls.append(payload)
+        if len(calls) == 1:
+            return json.dumps(data)
+        assert "scalar" in payload["validation_errors"][0]["msg"]
+        assert payload["previous_response"]
+        combined = dict(present, value=message.content,
+                        source={"message_id": "u1", "source_text": message.content})
+        return json.dumps(data | {"facts": [combined]})
+    monkeypatch.setattr(input_processor, "gemini_generate", provider)
+    result = process_input(conversation, message)
+    merged = update_clinical_state(conversation.clinical_state, message, result)
+    assert len(calls) == 2
+    assert not merged.conflicts
+    assert merged.state.cases[0].present_illness.character == message.content
+
+
+def test_explicit_temporal_scalar_presence_change_is_not_discarded():
+    data = {"case_result": {"resolution": "OLD_CASE", "target_case_id": "c1"}, "facts": [
+        dict(field="present_illness.character", key="character", value="dull pain", status="PRESENT",
+             source={"message_id": "u1", "source_text": "previously dull pain"}),
+        dict(field="present_illness.character", key="character", value=None, status="ABSENT",
+             change_type="TEMPORAL_CHANGE", source={"message_id": "u1", "source_text": "now no pain"}),
+    ]}
+    assert len(ExtractionOutput.model_validate(data).facts) == 2
 
 
 def test_invalid_present_fact_is_omitted_after_one_corrective_extraction(monkeypatch):

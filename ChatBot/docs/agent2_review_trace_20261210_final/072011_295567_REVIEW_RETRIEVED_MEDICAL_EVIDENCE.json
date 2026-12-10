@@ -1,0 +1,172 @@
+{
+  "task": "REVIEW_RETRIEVED_MEDICAL_EVIDENCE",
+  "payload": {
+    "task": "REVIEW_RETRIEVED_MEDICAL_EVIDENCE",
+    "purpose": "USER_CONCLUSION",
+    "retrieval_source": "ATLAS",
+    "clinical_question": "đau đầu",
+    "patient_group": {
+      "age": 30,
+      "sex": null,
+      "pregnancy_status": null
+    },
+    "field_guidance": {
+      "present_illness.onset": "When it started. 'Bắt đầu một tuần trước' answers onset; do not ask sudden/gradual instead.",
+      "present_illness.duration": "Overall duration of the problem, e.g. 'bị trong một tuần'; never duration of each episode.",
+      "present_illness.episode_duration": "Length of each episode, e.g. 'mỗi lần vài phút'.",
+      "present_illness.frequency": "How often episodes occur, e.g. 'thỉnh thoảng', 'ba lần mỗi ngày'.",
+      "present_illness.course": "Change over time, e.g. 'không thay đổi', 'nặng dần'; not intermittent frequency.",
+      "present_illness.location": "Where the main symptom is felt; ask about radiation separately only when relevant.",
+      "present_illness.character": "What it feels like, e.g. pressing, tightening or pulsating; not pain intensity.",
+      "present_illness.severity": "Intensity and effect on normal activity, in the patient's words or their reported score.",
+      "clinical_data.other": "Additional named history items. Sudden/gradual onset is key onset_pattern here, never present_illness.onset. A reported symptom is not an examination finding.",
+      "present_illness.associated_symptoms": "Other symptoms occurring with the main complaint; accept an explicit denial as ABSENT.",
+      "present_illness.aggravating_factors": "What makes the symptom worse; accept an explicit denial as ABSENT.",
+      "present_illness.relieving_factors": "What makes the symptom better; accept an explicit denial as ABSENT."
+    },
+    "documents": [
+      {
+        "chunk_id": "ee9e6667ce55d3914e815820",
+        "text": "###### Questions box 31.3. Những câu hỏi để hỏi BN bị đau đầu.\n\n1. Cơn đau như thế nào (ví dụ như: âm ỉ, rõ ràng, đau nhói hay đau như siết chặt)?\n2. Ông/bà cảm thấy đau ở đâu – ở trước hay sau, một bên hay ở vùng mặt?\n3. Cơn đau trầm trọng thế nào, kéo dài bao lâu?\n4. Nó xuất hiện đột ngột và dữ dội không? (gặp trong xuất huyết khoang dưới nhện)\n5. Có dấu hiệu báo trước khi xuất hiện cơn đau đầu không (ví dụ: BN thấy ánh sáng chớp hoặc đường zigzag)? (đau đầu migraine)\n6. Ông/bà có nhạy cảm với ánh sáng không (chứng sợ ánh sáng)? (đau đầu migraine)\n7. Ông/bà có ngủ gà hoặc buồn nôn không? (tăng áp lực nội sọ)\n8. Ông/bà có đau đầu một bên hoặc vùng thái dương và có nhìn đôi, đau hàm khi nhai hay mờ m ắt không? (viêm động mạch thái dương)\n9. Cơn đau nặng nề nhất xuất hiện ở vùng xương gò má? (viêm xoang)\n10. Cơn đau đầu xuất hiện thành từng cụm và có chảy nước mắt một bên không? ( đau đầu từng cụm)\n11. Cơn đau đầu có kéo dài, xuất hiện khi đầu óc căng thẳng không và không có triệu chứng gì khác? (đau đầu Tension)\n12. Ông/bà có uống nhiều rượu vào buổi tối không? (hangover: nôn nao, khó chịu sau khi uống rượu)\n\n\n\n- Bảng chưa có chú thích — hàng nguồn 3.\n  Good signs guide 31.1. Viêm động mạch thái dương. - Dấu hiệu:\n      Nhìn đôi\n  Good signs guide 31.1. Viêm động mạch thái dương. - LR+:\n    3,6\n  Good signs guide 31.1. Viêm động mạch thái dương. - LR-:\n    0,96\n\n- Bảng chưa có chú thích — hàng nguồn 4.\n  Good signs guide 31.1. Viêm động mạch thái dương. - Dấu hiệu:\n      Đau hàm khi nhai (đau hàm dưới gần khớp thái dương hàm sau  khi nhai một ít thức ăn dai)\n  Good signs guide 31.1. Viêm động mạch thái dương. - LR+:\n    4,3\n  Good signs guide 31.1. Viêm động mạch thái dương. - LR-:\n    0,72\n\n- Bảng chưa có chú thích — hàng nguồn 5.\n  Good signs guide 31.1. Viêm động mạch thái dương. - Dấu hiệu:\n      Da đầu nhạy cảm\n  Good signs guide 31.1. Viêm động mạch thái dương. - LR+:\n    1,7\n  Good signs guide 31.1. Viêm động mạch thái dương. - LR-:\n    0,73\n\n- Bảng chưa có chú thích — hàng nguồn 6.\n  Good signs guide 31.1. Viêm động mạch thái dương. - Dấu hiệu:\n      Cơn đau đầu bất kỳ\n  Good signs guide 31.1. Viêm động mạch thái dương. - LR+:\n    1,7\n  Good signs guide 31.1. Viêm động mạch thái dương. - LR-:\n    0,67\n\n- Bảng chưa có chú thích — hàng nguồn 7.\n  Good signs guide 31.1. Viêm động mạch thái dương. - Dấu hiệu:\n      Rối loạn thị giác (thường đột ngột mù một mắt)\n  Good signs guide 31.1. Viêm động mạch thái dương. - LR+:\n    1,1\n  Good signs guide 31.1. Viêm động mạch thái dương. - LR-:\n    0,97\n\nCơn đau đầu lan tỏa có tính chất trở nên nặng hơn vào buổi sáng và có kèm theo ngủ gà hay nôn ói thì có thể đây là tình trạng tăng áp lực nội sọ. Trong khi đó cơn đau đầu có kèm theo sợ ánh sáng và sốt cũng như có cổ cứng và diễn tiến từ từ có thể nguyên nhân là do viêm màng não. Cơn đau đầu một bên dai dẳng ở vùng thái dương thường liên quan đến sự tổn thương ở động mạch thái dương nông và kết hợp với mờ mắt hay nhìn đôi thì gợi ý đến viêm động mạch thái dương nông. Bệnh cảnh này (xem Good signs guide 31.1) thường có kèm theo đau hàm khi nhai (jaw claudication). Điều này thường làm cho BN bị giảm cân đáng kể. Đau đầu kèm theo đau vùng sau mắt, vùng má hay vùng trán hay gặp trong viêm xoang cấp. Sự khởi phát kịch phát ngay lập tức của một cơn đau đầu dữ đội thường khởi đầu khu trú nhưng sau đó trở thành lan tỏa và có kèm theo cứng cổ thì nguyên\n\n\n\n589\n\nnhân có thể là do xuất huyết khoang dưới nhện. Cơn đau đầu xuất hiện vào buổi sáng, trầm trọng hơn khi ho, đặc biệt là thường gặp ở người béo phì thì có thể là do tăng áp lực nội sọ vô căn; giảm thị giác cũng có thể xuất hiện.\n\nSau cùng, loại đau đầu phổ biến nhất là đau đầu do căng thẳng (tension – type headache) xảy ra mạn tính hoặc đau đầu từng cơn. Loại này thường đau ở cả hai bên, xuất hiện ở vùng trán, vùng chẩm hoặc vùng thái dương và có thể được diễn tả như cảm giác siết chặt, kéo dài hàng giờ và thường xuyên tái xuất hiện. Nó thường không có các triệu chứng kèm theo như buồn nôn, nôn ói, yếu chi hay dị cảm (như ngứa ở chi) và đau không làm BN thức giấc khi ngủ.\n\nGhi nhớ từ POUND khi cần phân biệt đau đầu migraine với đâu đầu do căng thẳng:\n\nPulsatile headache: đau thoeo nhịp đập\n\nOurs duration: kéo dài 4 – 72 giờ\n\nUnilateral (not bilateral): một bên\n\nNauseau and/or vomiting: buồn nôn/nôn ói\n\nDisabling headache: đau đầu làm mất khả năng\n\nNếu có 4 đến 5 đặc điểm này thì LR+ của đau đầu migraine là rất cao.\n\nĐau vùng mặt có thể là hậu quả của đau dây thần kinh sinh ba, viêm khớp thái dương – hàm dưới, glaucoma, đau đầu từng cụm, viêm động mạch thái dương nông, tâm thần, phình động mạch cảnh trong hoặc động mạch thông sau và gặp trong hội chứng khe ổ mắt trên.",
+        "source": "[YhocData.com] Tham Kham Lam Sang.md",
+        "pages": [
+          595,
+          596
+        ],
+        "heading_path": [
+          "BỆNH SỬ BỆNH LÝ",
+          "31.1.1. Triệu chứng đau đầu và đau vùng mặt",
+          "Questions box 31.3. Những câu hỏi để hỏi BN bị đau đầu."
+        ]
+      },
+      {
+        "chunk_id": "c6cf299becddb55702970b88",
+        "text": "##### 31.1.1. Triệu chứng đau đầu và đau vùng mặt\n\nĐau đầu là triệu chứng rất thường gặp (xem Questions box 31.3). Khi xảy ra cơn đau đầu, điều quan trọng là phải xác định rõ đặc điểm, mức độ, vị trí, thời gian, tấn số xuất hiện, hướng lan, yếu tố làm tăng, làm giảm và các triệu chứng kèm theo. Đau đầu một bên có dấu hiệu báo trước như thấy được tia chớp hoặc đường zigzag và có cảm giác sợ ánh sáng (photophobia: sợ ánh sáng) có khả năng là đau đầu migraine có tiền triệu (hay đau đầu kinh điển); nhưng đau đầu migraine lại thường không có tiền triệu. Cơn đau đầu ở vùng mắt (hoặc vùng thái dương) kéo dài vài phút đến vài giờ, thường có kèm theo chảy nước mắt, chảy nước mũi và đổ mồ hôi vùng trán, nó thường xuất hiện thành những đợt c ấp kéo dài vài tuần, mỗi năm có một đến vài đợt thì gợi ý đến đau đầu từng cụm (cluster headache). Loại đau đầu này thường xuất hiện trội hơn ở nam giới và họ thường than phiền là đau không thể chịu nổi. Đau đầu xuất hiện ở vùng chẩm và thường kèm theo cứng cổ, có thể nguyên nhân do gai đốt sống cổ (cervical spondylosis). Đau đầu do sex (coital headache) xuất hiện trong khi quan hệ tình dục gần đạt tới cực khoái. Cơn đau đầu này\n\n\n\n588\n\nthường xảy ra ở tuổi trung niên. Nó thường khởi phát đột ngột, giai đoạn đau dữ dội kéo dài khoảng 15 phút và có thể gây cho BN cảm giác khó chịu đến vài giờ sau đó. BN không có buồn nôn hay cứng cổ. Đây là bệnh lý lành tính, nguyên nhân không rõ ràng và cần được chẩn đoán phân biệt với xuất huyết khoang dưới nhện vì nó cũng có thể xảy ra trong lúc quan hệ tình dục.",
+        "source": "[YhocData.com] Tham Kham Lam Sang.md",
+        "pages": [
+          594,
+          595
+        ],
+        "heading_path": [
+          "BỆNH SỬ BỆNH LÝ",
+          "31.1.1. Triệu chứng đau đầu và đau vùng mặt"
+        ]
+      },
+      {
+        "chunk_id": "57753411000db9dd479ebc73",
+        "text": "#### 1.1. Triệu chứng chủ quan của người bệnh\n\n-  Nhức đầu: là triệu chứng hay gặp nhất (87%), có thể chỉ nhức đầu thoáng qua nhưng cũng có trường hợp đau đầu thường xuyên, dữ dội kịch liệt, thường đau nhiều ở vùng trán, vùng thái dương.\n\nĐau đầu có thể do u chèn ép vào hoành yên, hay do phát triển quá mức các xoang ở mặt, xoang trán; nếu bị viêm xoang kèm theo, người bệnh càng đau đầu nhiều.",
+        "source": "3hdnititchuynha.md",
+        "pages": [
+          16
+        ],
+        "heading_path": [
+          "III. CHẨN ĐOÁN",
+          "1. Lâm sàng",
+          "1.1. Triệu chứng chủ quan của người bệnh"
+        ]
+      },
+      {
+        "chunk_id": "d6b6a49523e5c6c3d832b85f",
+        "text": "+ Biểu hiện sớm là dấu hiệu tê bì và mất sự khéo léo của hai bàn tay, teo cơ hai tay, đi lại khó khăn, nhanh mỏi. Giai đoạn muộn tùy vị trí tổn thương có thể thấy liệt trung ương tứ chi; liệt ngoại vi hai tay và liệt trung ương hai chân; rối loạn phản xạ đại tiểu tiện.\n\n###### − Các triệu chứng khác:\n\n+ Hội chứng động mạch sống nền: Đau đầu vùng chẩm, chóng mặt, ù tai, mờ m ắt, đôi khi có giảm thị lực thoáng qua, mất thăng bằng, mệt mỏi.\n+ Có thể có các rối loạn thần kinh thực vật: Đau kèm theo ù tai, rối loạn thị lực, rối loạn vận mạch vùng chẩm vai hoặc tay.",
+        "source": "HDĐT-Cơ-Xương-Khớp.md",
+        "pages": [
+          150
+        ],
+        "heading_path": [
+          "3. CHẨN ĐOÁN",
+          "HỘI CHỨNG CỔ VAI CÁNH TAY",
+          "− Các triệu chứng khác:"
+        ]
+      },
+      {
+        "chunk_id": "a8388e5c2b04d22176b6554c",
+        "text": "##### 35.2.2. Tổn thương chèn ép và thâm nhiễm\n\nCác khối u có khuynh hướng phát triển ở các thùy não và các dấu thần kinh khu trú phụ thuộc vào vị trí khối u. Các dấu hiệu định vị thùy đỉnh, thùy thái dương, thùy chẩm và thùy trán gợi ý quá trình diễn tiến của bệnh. Tuy nhiên, khi có tăng áp lực nội sọ, có thể có các triệu chứng định vị giả, ví dụ như liệt dây VI một bên hoặc hai bên (bởi vì đường đi của dây thần kinh này trong sọ khá dài). Phù gai thị thường xuất hiện kèm theo nếu có tăng áp lực nội sọ.",
+        "source": "[YhocData.com] Tham Kham Lam Sang.md",
+        "pages": [
+          706
+        ],
+        "heading_path": [
+          "CHƯƠNG 35 SỰ TƯƠNG QUAN GIỮA",
+          "35.2. NGUYÊN NHÂN LIỆT NỬA NGƯỜI (TỔN THƯƠNG NEURON VẬN ĐỘNG TRÊN)",
+          "35.2.2. Tổn thương chèn ép và thâm nhiễm"
+        ]
+      }
+    ]
+  },
+  "response": {
+    "action": "READY_FOR_REVIEW",
+    "search_web_required": false,
+    "web_query": null,
+    "evidence_type": "CLINICAL_GUIDELINE",
+    "supported_claims": [
+      "Đau đầu là triệu chứng rất thường gặp và cần khai thác kỹ đặc điểm, mức độ, vị trí, thời gian, tần số xuất hiện, hướng lan, yếu tố tăng/giảm và triệu chứng kèm theo.",
+      "Đau đầu đột ngột dữ dội cần loại trừ xuất huyết khoang dưới nhện.",
+      "Đau đầu kèm sợ ánh sáng, buồn nôn, đau một bên gợi ý đau đầu migraine hoặc có thể phân biệt với đau đầu căng thẳng bằng bộ tiêu chuẩn POUND."
+    ],
+    "assessment_support": [
+      {
+        "chunk_id": "ee9e6667ce55d3914e815820",
+        "statement": "Tài liệu hướng dẫn các câu hỏi khai thác triệu chứng đau đầu như tính chất cơn đau, vị trí, mức độ, thời gian, sự khởi phát đột ngột, triệu chứng báo trước, sợ ánh sáng, buồn nôn, đau hàm và các dấu hiệu gợi ý nguyên nhân như xuất huyết dưới nhện, migraine, viêm động mạch thái dương, tăng áp lực nội sọ."
+      },
+      {
+        "chunk_id": "c6cf299becddb55702970b88",
+        "statement": "Nhấn mạnh việc xác định đặc điểm, mức độ, vị trí, thời gian, tần số, hướng lan, yếu tố ảnh hưởng và triệu chứng kèm theo của đau đầu, đồng thời phân biệt các thể đau đầu như migraine, đau đầu từng cụm, hay xuất huyết dưới nhện."
+      }
+    ],
+    "management_support": [],
+    "decision_criteria": [
+      {
+        "key": "character",
+        "target": "present_illness.character",
+        "priority": "CRITICAL",
+        "reason": "Cần biết tính chất cơn đau đầu (âm lỉ, nhói, siết chặt, theo nhịp đập) để định hướng nguyên nhân như đau đầu căng thẳng hay migraine.",
+        "evidence_ids": [
+          "ee9e6667ce55d3914e815820"
+        ]
+      },
+      {
+        "key": "location",
+        "target": "present_illness.location",
+        "priority": "HIGH",
+        "reason": "Xác định vị trí đau (một bên, hai bên, vùng trán, chẩm, thái dương) giúp phân loại các dạng đau đầu.",
+        "evidence_ids": [
+          "ee9e6667ce55d3914e815820"
+        ]
+      },
+      {
+        "key": "severity",
+        "target": "present_illness.severity",
+        "priority": "HIGH",
+        "reason": "Đánh giá mức độ trầm trọng để phát hiện các dấu hiệu đau đầu dữ dội nguy hiểm.",
+        "evidence_ids": [
+          "ee9e6667ce55d3914e815820"
+        ]
+      },
+      {
+        "key": "onset_pattern",
+        "target": "clinical_data.other",
+        "priority": "CRITICAL",
+        "reason": "Cần biết cơn đau xuất hiện đột ngột và dữ dội hay từ từ để loại trừ xuất huyết khoang dưới nhện.",
+        "evidence_ids": [
+          "ee9e6667ce55d3914e815820"
+        ]
+      },
+      {
+        "key": "associated_symptoms",
+        "target": "present_illness.associated_symptoms",
+        "priority": "HIGH",
+        "reason": "Khảo sát triệu chứng kèm theo như buồn nôn, nôn, sợ ánh sáng, cứng cổ hoặc rối loạn thị giác.",
+        "evidence_ids": [
+          "ee9e6667ce55d3914e815820"
+        ]
+      }
+    ],
+    "requirements": [],
+    "missing_fields": [],
+    "evidence_ids": [
+      "ee9e6667ce55d3914e815820",
+      "c6cf299becddb55702970b88"
+    ],
+    "reason": "Đã thu thập đủ tài liệu hướng dẫn lâm sàng về cách đánh giá và phân loại triệu chứng đau đầu."
+  }
+}

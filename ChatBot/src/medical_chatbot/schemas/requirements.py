@@ -21,6 +21,7 @@ class Requirement(Schema):
 
     @model_validator(mode="after")
     def check_policy(self) -> Self:
+        self.key = self.target.canonical_key(self.key)
         if self.priority == "CRITICAL" and not self.blocking:
             raise ValueError("CRITICAL must block PASS")
         if self.priority == "OPTIONAL" and self.blocking:

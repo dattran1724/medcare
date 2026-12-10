@@ -73,7 +73,7 @@ class DoctorHandoff(DoctorHandoffContent):
     doctor_id: NonEmpty
     source_message_ids: list[NonEmpty] = Field(min_length=1)
     confirmed_at: AwareDatetime
-    action: Literal["RETURN_TO_AI", "CLOSE_CASE"]
+    action: Literal["RETURN_TO_AI", "CLEAR_DANGER", "CLOSE_CASE"]
 
 
 class ClinicalCase(Schema):

@@ -1,0 +1,139 @@
+conversation_id: conv_40911f181b6d442bbcfe97695d21479b
+completed: False
+stop_reason: Agent 1 completed intake; Agent 2 draft failed with Gemini HTTP 503, 503, 504 across three consultation attempts.
+
+PERSISTED CONVERSATION
+
+msg_001 | USER
+Tôi 30 tuổi, bị đau đầu.
+
+ai_ce2d666f5f8f41e6bd2fb2109060d320 | AI
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, triệu chứng đau đầu của bạn bắt đầu xuất hiện từ khi nào và tính đến nay là kéo dài trong bao lâu rồi ạ?
+
+msg_002 | USER
+Cơn đau hiện tại bắt đầu từ sáng hôm qua. Cơn đau hiện tại kéo dài khoảng một ngày.
+
+ai_ff0bc557fa1b4a52a551836f421af034 | AI
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Cơn đau đầu của bạn từ lúc bắt đầu đến giờ có đỡ hơn, nặng hơn hay vẫn giữ nguyên, và bạn thấy đau ở vị trí nào trên đầu ạ?
+
+msg_003 | USER
+Từ lúc bắt đầu đến nay mức độ đau nhìn chung không thay đổi. Đau ở cả hai bên vùng trán, không lan ra nơi khác.
+
+ai_bce53af60430426fa3783b10543f728b | AI
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Ngoài đau đầu, bạn có gặp thêm triệu chứng nào khác không và điều gì làm cơn đau của bạn trở nên nặng hơn?
+
+msg_004 | USER
+Ngoài đau đầu tôi không có triệu chứng nào khác kèm theo. Tôi không sốt, không cứng cổ, không yếu liệt hoặc tê, không nói khó, không lú lẫn hay co giật. Không nhìn mờ, nhìn đôi, buồn nôn, nôn, sợ ánh sáng hoặc tiếng động. Không nghẹt mũi hay chảy mũi. Thường xuất hiện sau khi làm việc căng thẳng và ngủ ít. Không tăng đau khi đi lại, ho, gắng sức, cúi người hoặc đổi tư thế.
+
+ai_962c54fb8a75407ab01b2d19e4351ca5 | AI
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Điều gì làm cho cơn đau đầu của bạn giảm bớt hoặc khá hơn không?
+
+msg_005 | USER
+Nghỉ ngơi và ngủ giúp giảm đau phần nào; tôi chưa dùng thuốc giảm đau.
+
+ai_0c159812b04c43cbb118e67da550084d | AI
+Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+
+CONSULTATION RESULTS
+
+Attempt 1: HTTP 200
+{
+  "status": "FAILED",
+  "summary": "Chưa hoàn tất đánh giá. Vui lòng thử lại để tiếp tục xử lý thông tin đã cung cấp.",
+  "draft_response": null,
+  "error": {
+    "stage": "consultation_draft",
+    "code": "PROVIDER",
+    "message": "Gemini request failed (HTTP 503)",
+    "retryable": true
+  },
+  "rag_sources": [
+    {
+      "chunk_id": "web_fb2109b6e786bb722bf8288c",
+      "source": "https://www.nottsapc.nhs.uk/media/wxchuyhn/gp-headache-pathway.pdf",
+      "pages": [],
+      "heading_path": [
+        "ADULT HEADACHE PATHWAY"
+      ]
+    },
+    {
+      "chunk_id": "web_6c3a5dc87b2e415b7e4632b4",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3444224",
+      "pages": [],
+      "heading_path": [
+        "Tension type headache"
+      ]
+    }
+  ],
+  "safety_check": null
+}
+
+Attempt 2: HTTP 200
+{
+  "status": "FAILED",
+  "summary": "Chưa hoàn tất đánh giá. Vui lòng thử lại để tiếp tục xử lý thông tin đã cung cấp.",
+  "draft_response": null,
+  "error": {
+    "stage": "consultation_draft",
+    "code": "PROVIDER",
+    "message": "Gemini request failed (HTTP 503)",
+    "retryable": true
+  },
+  "rag_sources": [
+    {
+      "chunk_id": "ee9e6667ce55d3914e815820",
+      "source": "[YhocData.com] Tham Kham Lam Sang.md",
+      "pages": [
+        595,
+        596
+      ],
+      "heading_path": [
+        "BỆNH SỬ BỆNH LÝ",
+        "31.1.1. Triệu chứng đau đầu và đau vùng mặt",
+        "Questions box 31.3. Những câu hỏi để hỏi BN bị đau đầu."
+      ]
+    },
+    {
+      "chunk_id": "c6cf299becddb55702970b88",
+      "source": "[YhocData.com] Tham Kham Lam Sang.md",
+      "pages": [
+        594,
+        595
+      ],
+      "heading_path": [
+        "BỆNH SỬ BỆNH LÝ",
+        "31.1.1. Triệu chứng đau đầu và đau vùng mặt"
+      ]
+    }
+  ],
+  "safety_check": null
+}
+
+Attempt 3: HTTP 200
+{
+  "status": "FAILED",
+  "summary": "Chưa hoàn tất đánh giá. Vui lòng thử lại để tiếp tục xử lý thông tin đã cung cấp.",
+  "draft_response": null,
+  "error": {
+    "stage": "consultation_draft",
+    "code": "PROVIDER",
+    "message": "Gemini request failed (HTTP 504)",
+    "retryable": true
+  },
+  "rag_sources": [
+    {
+      "chunk_id": "ee9e6667ce55d3914e815820",
+      "source": "[YhocData.com] Tham Kham Lam Sang.md",
+      "pages": [
+        595,
+        596
+      ],
+      "heading_path": [
+        "BỆNH SỬ BỆNH LÝ",
+        "31.1.1. Triệu chứng đau đầu và đau vùng mặt",
+        "Questions box 31.3. Những câu hỏi để hỏi BN bị đau đầu."
+      ]
+    }
+  ],
+  "safety_check": null
+}

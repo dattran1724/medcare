@@ -19,11 +19,16 @@ class IntakeSession(Schema):
     pending: list[FactProposal] = Field(default_factory=list)
     risk_by_case: dict[str, RiskResult] = Field(default_factory=dict)
     unbound_risk: RiskResult | None = None
+    # Latest screening result is needed by Agent 2 before a case-specific
+    # danger result exists. Danger results remain persisted in risk_by_case/
+    # unbound_risk and therefore cannot be replaced by this provisional value.
+    latest_risk: RiskResult | None = None
     pending_question: RequirementResult | None = None
     pending_question_for: str | None = None
     pending_question_risk: RiskResult | None = None
     pending_question_case: CaseResolution | None = None
     question_attempts: int = 0
+    doctor_summary_mode: bool = False
 
 
 class TurnResult(Schema):

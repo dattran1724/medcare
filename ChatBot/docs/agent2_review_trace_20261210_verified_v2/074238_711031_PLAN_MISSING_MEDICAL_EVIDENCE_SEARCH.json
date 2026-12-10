@@ -1,0 +1,16 @@
+{
+  "task": "PLAN_MISSING_MEDICAL_EVIDENCE_SEARCH",
+  "payload": {
+    "task": "PLAN_MISSING_MEDICAL_EVIDENCE_SEARCH",
+    "clinical_question": "đau đầu",
+    "patient_group": {
+      "age": 30,
+      "sex": null,
+      "pregnancy_status": null
+    },
+    "evidence_gap": "Đánh giá triệu chứng đau đầu dựa trên tài liệu lâm sàng hướng dẫn khai thác tính chất, vị trí và dấu hiệu nguy hiểm."
+  },
+  "response": {
+    "search_query": "headache clinical assessment guide red flags characteristics"
+  }
+}

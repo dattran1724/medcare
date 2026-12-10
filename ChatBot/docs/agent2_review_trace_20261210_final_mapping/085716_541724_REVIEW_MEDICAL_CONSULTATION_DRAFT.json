@@ -1,0 +1,840 @@
+{
+  "task": "REVIEW_MEDICAL_CONSULTATION_DRAFT",
+  "payload": {
+    "task": "REVIEW_MEDICAL_CONSULTATION_DRAFT",
+    "input": {
+      "conversation": {
+        "conversation_id": "conv_7e4a5689ca4343c4bf1b82c63b5fac68",
+        "patient_id": "codex_live_vi_addf63ab0d5e",
+        "messages": [
+          {
+            "message_id": "msg_001",
+            "role": "USER",
+            "content": "Tôi 30 tuổi, bị đau đầu ở cả hai bên vùng trán từ sáng hôm qua, kéo dài khoảng một ngày, mức độ nhìn chung không thay đổi. Ngoài đau đầu tôi không có triệu chứng nào khác kèm theo. Không sốt, không cứng cổ, không yếu liệt, không nói khó, không lú lẫn, không co giật, không nhìn mờ hay nhìn đôi, không buồn nôn hay nôn, không sợ ánh sáng hay tiếng động, không nghẹt mũi hay chảy mũi. Đau thường xuất hiện sau khi làm việc căng thẳng và ngủ ít, không tăng khi đi lại, ho, gắng sức hay thay đổi tư thế. Nghỉ ngơi và ngủ giúp giảm đau, tôi chưa dùng thuốc giảm đau.",
+            "timestamp": "2026-12-10T08:52:24.244065Z",
+            "case_ids": [
+              "case_2f38ce3af6d948f5b00896b38f1d3f91"
+            ],
+            "asked_requirements": []
+          },
+          {
+            "message_id": "ai_d5492f7bb6c0465da87595a5a34ab4de",
+            "role": "AI",
+            "content": "Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.",
+            "timestamp": "2026-12-10T08:52:53.647148Z",
+            "case_ids": [
+              "case_2f38ce3af6d948f5b00896b38f1d3f91"
+            ],
+            "asked_requirements": []
+          },
+          {
+            "message_id": "ai_54dc28ddb3ca436ea1e20ed16e86d12e",
+            "role": "AI",
+            "content": "Khi cơn đau bắt đầu, nó xuất hiện đột ngột hay từ từ? Cảm giác đau thế nào (ví dụ: âm ỉ, nhói, siết chặt hay nhịp đập) và mức độ đau ra sao?",
+            "timestamp": "2026-12-10T08:54:23.858381Z",
+            "case_ids": [
+              "case_2f38ce3af6d948f5b00896b38f1d3f91"
+            ],
+            "asked_requirements": [
+              {
+                "key": "onset_pattern",
+                "target": "clinical_data.other",
+                "target_case_id": "case_2f38ce3af6d948f5b00896b38f1d3f91",
+                "priority": "CRITICAL",
+                "source": "AGENT_2",
+                "reason": "Phân biệt khởi phát đột ngột (kịch phát) dữ dội (gợi ý xuất huyết dưới nhện) với khởi phát từ từ.",
+                "applicable": true,
+                "blocking": true,
+                "status": "MISSING",
+                "asked_count": 1,
+                "evidence_ids": [
+                  "ee9e6667ce55d3914e815820",
+                  "c6cf299becddb55702970b88"
+                ]
+              },
+              {
+                "key": "character",
+                "target": "present_illness.character",
+                "target_case_id": "case_2f38ce3af6d948f5b00896b38f1d3f91",
+                "priority": "HIGH",
+                "source": "AGENT_2",
+                "reason": "Xác định tính chất đau (âm ỉ, nhói, siết chặt, theo nhịp đập) giúp phân biệt các thể đau đầu.",
+                "applicable": true,
+                "blocking": true,
+                "status": "MISSING",
+                "asked_count": 1,
+                "evidence_ids": [
+                  "ee9e6667ce55d3914e815820"
+                ]
+              },
+              {
+                "key": "severity",
+                "target": "present_illness.severity",
+                "target_case_id": "case_2f38ce3af6d948f5b00896b38f1d3f91",
+                "priority": "HIGH",
+                "source": "AGENT_2",
+                "reason": "Đánh giá mức độ trầm trọng hoặc khả năng gây mất khả năng của cơn đau đầu.",
+                "applicable": true,
+                "blocking": true,
+                "status": "MISSING",
+                "asked_count": 1,
+                "evidence_ids": [
+                  "ee9e6667ce55d3914e815820"
+                ]
+              }
+            ]
+          },
+          {
+            "message_id": "msg_002",
+            "role": "USER",
+            "content": "Đau tăng từ từ trong khoảng 20 phút, không đột ngột dữ dội, không phải cơn đau nặng nhất từng có. Đau âm ỉ kiểu siết nhẹ hai bên trán, không giật theo nhịp mạch. Đau nhẹ, khoảng 3 trên 10, tôi vẫn sinh hoạt bình thường.",
+            "timestamp": "2026-12-10T08:54:55.059694Z",
+            "case_ids": [
+              "case_2f38ce3af6d948f5b00896b38f1d3f91"
+            ],
+            "asked_requirements": []
+          },
+          {
+            "message_id": "ai_9f8e84d80d8b4384a53dd3a755a37904",
+            "role": "AI",
+            "content": "Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.",
+            "timestamp": "2026-12-10T08:55:16.878477Z",
+            "case_ids": [
+              "case_2f38ce3af6d948f5b00896b38f1d3f91"
+            ],
+            "asked_requirements": []
+          }
+        ],
+        "clinical_state": {
+          "patient_info": {
+            "age": 30,
+            "sex": null,
+            "pregnancy_status": null
+          },
+          "medical_history": {
+            "conditions": [],
+            "surgical_history": [],
+            "current_medications": [],
+            "allergies": [],
+            "family_history": []
+          },
+          "current_case_id": "case_2f38ce3af6d948f5b00896b38f1d3f91",
+          "cases": [
+            {
+              "case_id": "case_2f38ce3af6d948f5b00896b38f1d3f91",
+              "chief_complaint": "đau đầu",
+              "status": "ACTIVE",
+              "response_mode": "AI_ACTIVE",
+              "present_illness": {
+                "onset": "từ sáng hôm qua",
+                "duration": "khoảng một ngày",
+                "episode_duration": null,
+                "frequency": null,
+                "course": "mức độ nhìn chung không thay đổi",
+                "location": "ở cả hai bên vùng trán",
+                "character": "âm ỉ kiểu siết nhẹ hai bên trán, không giật theo nhịp mạch",
+                "severity": "Đau nhẹ, khoảng 3 trên 10, tôi vẫn sinh hoạt bình thường",
+                "associated_symptoms": [],
+                "aggravating_factors": [
+                  "làm việc căng thẳng và ngủ ít"
+                ],
+                "relieving_factors": [
+                  "nghỉ ngơi và ngủ"
+                ]
+              },
+              "clinical_data": {
+                "vitals": {},
+                "lab_results": [],
+                "imaging": [],
+                "other": [
+                  "từ từ trong khoảng 20 phút, không đột ngột dữ dội, không phải cơn đau nặng nhất từng có"
+                ]
+              },
+              "progress_history": [],
+              "risk_assessment": {
+                "level": "NOT_ASSESSED",
+                "danger_signs": [],
+                "requires_emergency_care": false,
+                "requires_in_person_evaluation": false
+              },
+              "missing_information": [],
+              "workflow": {
+                "status": "WAITING_AGENT_2",
+                "next_action": "PASS_TO_AGENT_2"
+              },
+              "doctor_handoff": null
+            }
+          ]
+        }
+      },
+      "clinical_state": {
+        "patient_info": {
+          "age": 30,
+          "sex": null,
+          "pregnancy_status": null
+        },
+        "medical_history": {
+          "conditions": [],
+          "surgical_history": [],
+          "current_medications": [],
+          "allergies": [],
+          "family_history": []
+        },
+        "current_case_id": "case_2f38ce3af6d948f5b00896b38f1d3f91",
+        "cases": [
+          {
+            "case_id": "case_2f38ce3af6d948f5b00896b38f1d3f91",
+            "chief_complaint": "đau đầu",
+            "status": "ACTIVE",
+            "response_mode": "AI_ACTIVE",
+            "present_illness": {
+              "onset": "từ sáng hôm qua",
+              "duration": "khoảng một ngày",
+              "episode_duration": null,
+              "frequency": null,
+              "course": "mức độ nhìn chung không thay đổi",
+              "location": "ở cả hai bên vùng trán",
+              "character": "âm ỉ kiểu siết nhẹ hai bên trán, không giật theo nhịp mạch",
+              "severity": "Đau nhẹ, khoảng 3 trên 10, tôi vẫn sinh hoạt bình thường",
+              "associated_symptoms": [],
+              "aggravating_factors": [
+                "làm việc căng thẳng và ngủ ít"
+              ],
+              "relieving_factors": [
+                "nghỉ ngơi và ngủ"
+              ]
+            },
+            "clinical_data": {
+              "vitals": {},
+              "lab_results": [],
+              "imaging": [],
+              "other": [
+                "từ từ trong khoảng 20 phút, không đột ngột dữ dội, không phải cơn đau nặng nhất từng có"
+              ]
+            },
+            "progress_history": [],
+            "risk_assessment": {
+              "level": "NOT_ASSESSED",
+              "danger_signs": [],
+              "requires_emergency_care": false,
+              "requires_in_person_evaluation": false
+            },
+            "missing_information": [],
+            "workflow": {
+              "status": "WAITING_AGENT_2",
+              "next_action": "PASS_TO_AGENT_2"
+            },
+            "doctor_handoff": null
+          }
+        ]
+      },
+      "facts": [
+        {
+          "fact_id": "fact_0999b8ed46a74323b0e3e98536615b68",
+          "field": "patient_info.age",
+          "key": "age",
+          "value": 30,
+          "status": "PRESENT",
+          "source": {
+            "message_id": "msg_001",
+            "source_text": "Tôi 30 tuổi"
+          },
+          "target_case_id": null,
+          "observed_at": "2026-12-10T08:52:24.244065Z"
+        },
+        {
+          "fact_id": "fact_4513cc7c0123432fb457ad98504bccc9",
+          "field": "medical_history.current_medications",
+          "key": "thuốc giảm đau",
+          "value": null,
+          "status": "ABSENT",
+          "source": {
+            "message_id": "msg_001",
+            "source_text": "tôi chưa dùng thuốc giảm đau"
+          },
+          "target_case_id": null,
+          "observed_at": "2026-12-10T08:52:24.244065Z"
+        },
+        {
+          "fact_id": "fact_05554b366f0c434d90c08679528a31ce",
+          "field": "chief_complaint",
+          "key": "chief_complaint",
+          "value": "đau đầu",
+          "status": "PRESENT",
+          "source": {
+            "message_id": "msg_001",
+            "source_text": "bị đau đầu"
+          },
+          "target_case_id": "case_2f38ce3af6d948f5b00896b38f1d3f91",
+          "observed_at": "2026-12-10T08:52:24.244065Z"
+        },
+        {
+          "fact_id": "fact_1b5422548e7843829eab7d84f081d43b",
+          "field": "present_illness.location",
+          "key": "location",
+          "value": "ở cả hai bên vùng trán",
+          "status": "PRESENT",
+          "source": {
+            "message_id": "msg_001",
+            "source_text": "ở cả hai bên vùng trán"
+          },
+          "target_case_id": "case_2f38ce3af6d948f5b00896b38f1d3f91",
+          "observed_at": "2026-12-10T08:52:24.244065Z"
+        },
+        {
+          "fact_id": "fact_bfe763b3379047c0b1ef46a79907f0b9",
+          "field": "present_illness.onset",
+          "key": "onset",
+          "value": "từ sáng hôm qua",
+          "status": "PRESENT",
+          "source": {
+            "message_id": "msg_001",
+            "source_text": "từ sáng hôm qua"
+          },
+          "target_case_id": "case_2f38ce3af6d948f5b00896b38f1d3f91",
+          "observed_at": "2026-12-10T08:52:24.244065Z"
+        },
+        {
+          "fact_id": "fact_d9ee0591e9f8449fa2e47a6c535546c4",
+          "field": "present_illness.duration",
+          "key": "duration",
+          "value": "khoảng một ngày",
+          "status": "PRESENT",
+          "source": {
+            "message_id": "msg_001",
+            "source_text": "kéo dài khoảng một ngày"
+          },
+          "target_case_id": "case_2f38ce3af6d948f5b00896b38f1d3f91",
+          "observed_at": "2026-12-10T08:52:24.244065Z"
+        },
+        {
+          "fact_id": "fact_e3bc3f2b93d24e51b6c6e55fe465e25a",
+          "field": "present_illness.course",
+          "key": "course",
+          "value": "mức độ nhìn chung không thay đổi",
+          "status": "PRESENT",
+          "source": {
+            "message_id": "msg_001",
+            "source_text": "mức độ nhìn chung không thay đổi"
+          },
+          "target_case_id": "case_2f38ce3af6d948f5b00896b38f1d3f91",
+          "observed_at": "2026-12-10T08:52:24.244065Z"
+        },
+        {
+          "fact_id": "fact_d508ee610b0140cbbbe78ef691e36423",
+          "field": "present_illness.associated_symptoms",
+          "key": "associated_symptoms",
+          "value": null,
+          "status": "ABSENT",
+          "source": {
+            "message_id": "msg_001",
+            "source_text": "Ngoài đau đầu tôi không có triệu chứng nào khác kèm theo"
+          },
+          "target_case_id": "case_2f38ce3af6d948f5b00896b38f1d3f91",
+          "observed_at": "2026-12-10T08:52:24.244065Z"
+        },
+        {
+          "fact_id": "fact_34576437c0ef4a2b8432d1a19ed0065e",
+          "field": "present_illness.associated_symptoms",
+          "key": "sốt",
+          "value": null,
+          "status": "ABSENT",
+          "source": {
+            "message_id": "msg_001",
+            "source_text": "Không sốt"
+          },
+          "target_case_id": "case_2f38ce3af6d948f5b00896b38f1d3f91",
+          "observed_at": "2026-12-10T08:52:24.244065Z"
+        },
+        {
+          "fact_id": "fact_ee1cbf2e38424b32bf6a8ff0e70b16ca",
+          "field": "present_illness.associated_symptoms",
+          "key": "cứng cổ",
+          "value": null,
+          "status": "ABSENT",
+          "source": {
+            "message_id": "msg_001",
+            "source_text": "không cứng cổ"
+          },
+          "target_case_id": "case_2f38ce3af6d948f5b00896b38f1d3f91",
+          "observed_at": "2026-12-10T08:52:24.244065Z"
+        },
+        {
+          "fact_id": "fact_61109ac339b24014bee736d93669e485",
+          "field": "present_illness.associated_symptoms",
+          "key": "yếu liệt",
+          "value": null,
+          "status": "ABSENT",
+          "source": {
+            "message_id": "msg_001",
+            "source_text": "không yếu liệt"
+          },
+          "target_case_id": "case_2f38ce3af6d948f5b00896b38f1d3f91",
+          "observed_at": "2026-12-10T08:52:24.244065Z"
+        },
+        {
+          "fact_id": "fact_6992a2b968164d3eabf33c165929129e",
+          "field": "present_illness.associated_symptoms",
+          "key": "nói khó",
+          "value": null,
+          "status": "ABSENT",
+          "source": {
+            "message_id": "msg_001",
+            "source_text": "không nói khó"
+          },
+          "target_case_id": "case_2f38ce3af6d948f5b00896b38f1d3f91",
+          "observed_at": "2026-12-10T08:52:24.244065Z"
+        },
+        {
+          "fact_id": "fact_285f98f885304bfe811170b8b07def53",
+          "field": "present_illness.associated_symptoms",
+          "key": "lú lẫn",
+          "value": null,
+          "status": "ABSENT",
+          "source": {
+            "message_id": "msg_001",
+            "source_text": "không lú lẫn"
+          },
+          "target_case_id": "case_2f38ce3af6d948f5b00896b38f1d3f91",
+          "observed_at": "2026-12-10T08:52:24.244065Z"
+        },
+        {
+          "fact_id": "fact_c844b683459749e99af9b134db2d3a16",
+          "field": "present_illness.associated_symptoms",
+          "key": "co giật",
+          "value": null,
+          "status": "ABSENT",
+          "source": {
+            "message_id": "msg_001",
+            "source_text": "không co giật"
+          },
+          "target_case_id": "case_2f38ce3af6d948f5b00896b38f1d3f91",
+          "observed_at": "2026-12-10T08:52:24.244065Z"
+        },
+        {
+          "fact_id": "fact_bb30b1c073f04551b400fa6917ebe623",
+          "field": "present_illness.associated_symptoms",
+          "key": "nhìn mờ hay nhìn đôi",
+          "value": null,
+          "status": "ABSENT",
+          "source": {
+            "message_id": "msg_001",
+            "source_text": "không nhìn mờ hay nhìn đôi"
+          },
+          "target_case_id": "case_2f38ce3af6d948f5b00896b38f1d3f91",
+          "observed_at": "2026-12-10T08:52:24.244065Z"
+        },
+        {
+          "fact_id": "fact_698ab2657bba486da4bb14466745a207",
+          "field": "present_illness.associated_symptoms",
+          "key": "buồn nôn hay nôn",
+          "value": null,
+          "status": "ABSENT",
+          "source": {
+            "message_id": "msg_001",
+            "source_text": "không buồn nôn hay nôn"
+          },
+          "target_case_id": "case_2f38ce3af6d948f5b00896b38f1d3f91",
+          "observed_at": "2026-12-10T08:52:24.244065Z"
+        },
+        {
+          "fact_id": "fact_bd107a9b65e74380addef38557e98bba",
+          "field": "present_illness.associated_symptoms",
+          "key": "sợ ánh sáng hay tiếng động",
+          "value": null,
+          "status": "ABSENT",
+          "source": {
+            "message_id": "msg_001",
+            "source_text": "không sợ ánh sáng hay tiếng động"
+          },
+          "target_case_id": "case_2f38ce3af6d948f5b00896b38f1d3f91",
+          "observed_at": "2026-12-10T08:52:24.244065Z"
+        },
+        {
+          "fact_id": "fact_675249a97c0d4591a1d81c803314dce9",
+          "field": "present_illness.associated_symptoms",
+          "key": "nghẹt mũi hay chảy mũi",
+          "value": null,
+          "status": "ABSENT",
+          "source": {
+            "message_id": "msg_001",
+            "source_text": "không nghẹt mũi hay chảy mũi"
+          },
+          "target_case_id": "case_2f38ce3af6d948f5b00896b38f1d3f91",
+          "observed_at": "2026-12-10T08:52:24.244065Z"
+        },
+        {
+          "fact_id": "fact_c4a9b69b0857419897b2057a7e3e4d10",
+          "field": "present_illness.aggravating_factors",
+          "key": "làm việc căng thẳng và ngủ ít",
+          "value": "làm việc căng thẳng và ngủ ít",
+          "status": "PRESENT",
+          "source": {
+            "message_id": "msg_001",
+            "source_text": "Đau thường xuất hiện sau khi làm việc căng thẳng và ngủ ít"
+          },
+          "target_case_id": "case_2f38ce3af6d948f5b00896b38f1d3f91",
+          "observed_at": "2026-12-10T08:52:24.244065Z"
+        },
+        {
+          "fact_id": "fact_b8a5daa3dfa34ec2851aff9a5581809e",
+          "field": "present_illness.aggravating_factors",
+          "key": "đi lại, ho, gắng sức hay thay đổi tư thế",
+          "value": null,
+          "status": "ABSENT",
+          "source": {
+            "message_id": "msg_001",
+            "source_text": "không tăng khi đi lại, ho, gắng sức hay thay đổi tư thế"
+          },
+          "target_case_id": "case_2f38ce3af6d948f5b00896b38f1d3f91",
+          "observed_at": "2026-12-10T08:52:24.244065Z"
+        },
+        {
+          "fact_id": "fact_4510a8c905b44c8bb496b70e839a7e2b",
+          "field": "present_illness.relieving_factors",
+          "key": "nghỉ ngơi và ngủ",
+          "value": "nghỉ ngơi và ngủ",
+          "status": "PRESENT",
+          "source": {
+            "message_id": "msg_001",
+            "source_text": "Nghỉ ngơi và ngủ giúp giảm đau"
+          },
+          "target_case_id": "case_2f38ce3af6d948f5b00896b38f1d3f91",
+          "observed_at": "2026-12-10T08:52:24.244065Z"
+        },
+        {
+          "fact_id": "fact_d6dc7b70c97243ccbbbbf4c44be84509",
+          "field": "clinical_data.other",
+          "key": "onset_pattern",
+          "value": "từ từ trong khoảng 20 phút, không đột ngột dữ dội, không phải cơn đau nặng nhất từng có",
+          "status": "PRESENT",
+          "source": {
+            "message_id": "msg_002",
+            "source_text": "Đau tăng từ từ trong khoảng 20 phút, không đột ngột dữ dội, không phải cơn đau nặng nhất từng có."
+          },
+          "target_case_id": "case_2f38ce3af6d948f5b00896b38f1d3f91",
+          "observed_at": "2026-12-10T08:54:55.059694Z"
+        },
+        {
+          "fact_id": "fact_f3a4127cb4f3478882fa179beda07911",
+          "field": "present_illness.character",
+          "key": "character",
+          "value": "âm ỉ kiểu siết nhẹ hai bên trán, không giật theo nhịp mạch",
+          "status": "PRESENT",
+          "source": {
+            "message_id": "msg_002",
+            "source_text": "Đau âm ỉ kiểu siết nhẹ hai bên trán, không giật theo nhịp mạch."
+          },
+          "target_case_id": "case_2f38ce3af6d948f5b00896b38f1d3f91",
+          "observed_at": "2026-12-10T08:54:55.059694Z"
+        },
+        {
+          "fact_id": "fact_2304622640c04a3a91b653f809504f24",
+          "field": "present_illness.severity",
+          "key": "severity",
+          "value": "Đau nhẹ, khoảng 3 trên 10, tôi vẫn sinh hoạt bình thường",
+          "status": "PRESENT",
+          "source": {
+            "message_id": "msg_002",
+            "source_text": "Đau nhẹ, khoảng 3 trên 10, tôi vẫn sinh hoạt bình thường."
+          },
+          "target_case_id": "case_2f38ce3af6d948f5b00896b38f1d3f91",
+          "observed_at": "2026-12-10T08:54:55.059694Z"
+        }
+      ],
+      "conflicts": [],
+      "risk": {
+        "assessment_source": "LLM_SCREENING",
+        "evidence_ids": [],
+        "assessment_status": "ASSESSED",
+        "result": "SAFE",
+        "reason": "Benign headache characteristics described with gradual onset, mild severity, and no danger signs.",
+        "signals": [],
+        "emergency": false,
+        "error": null
+      },
+      "rag_evidence_ids": [],
+      "purpose": "USER_CONCLUSION"
+    },
+    "documents": [
+      {
+        "chunk_id": "web_6f1cf3e8be0a5b58b24d537a",
+        "text": "Tension Headache Clinical Presentation History and Examination Click for more info Click for more info Infrequent Episodic tension type headache Frequent episodic or chronic tension type headache Symptoms unresolved Red Flags Click for info for patients Click for info for patients Symptoms controlled Click for more info Click for more info Click for more info Click for more info General management Management Management Symptoms unresolved Symptoms controlled Click for more info Click for more info Click for more info Click for more info Click for more info Click for more info Click for more info Click for more info Click for more info Click for more info References References Back to > pathway > Back to > pathway ## Clinical Presentation and Examination Clinical presentation • Episodic headache lasting from 30 minutes to 7 days • Not associated with nausea or vomiting • Photophobia or phonophobia may be present (not both) • At least two of: • Bilateral location • Pressing, tightening or non -pulsating quality • Mild or moderate intensity • Not aggravated by routine physical exercise e.g. walking • May be triggered by stress, missing meals, sleep deprivation and lack of physical activity • Not caused by another condition such as pyrexia, medication overuse or caffeine withdrawal • Can occur in combination with migraine and secondary headache triggers • Assess for symptoms of depression and impact on quality of life • Disabling tension -type headache is rare and may reflect another diagnosis Examination • Examination should include vital signs, neurological examination, neck examination, extracranial structures (such as TMJ) and fundoscopy • Normal neurological examination > Back to > pathway > Back to > pathway ICHD categorises tension -type headache according to attack frequency: Infrequent episodic – at least 10 episodes of headache occurring on less than 1 day per month on average (<12 days per year) Frequent episodic – at least 10 episodes of headache occurring on fewer than 15 days per month on average, for more than 3 months Chronic – evolves from frequent episodic tension -type headache, headache occurring on 15 days or more per month on average, for more than 3 months and: • Lasting hours to days, or unremitting. • At least two of bilateral location; pressing or tightening (non -pulsating) quality; mild or moderate intensity; and not aggravated by routine physical activity such as walking or climbing stairs. • Neither moderate or severe nausea nor vomiting and no more than one of photophobia, phonophobia, or mild nausea. • Not better accounted for by another cause, such as medication overuse. Back to > pathway > Back to > pathway ## Any Red Flags • Progressive or persistent headache, or headache that has changed dramatically • ‘Thunderclap headache ’ • Associated features including: fever, impaired consciousness, seizure, neck pain/stiffness, photophobia, papilloedema, new on set neurological deficit, change in personality, cognitive dysfunction, altered consciousness, atypical aura (>60 mins, motor weakness/double vision/impaired balance/visual symptoms affecting one eye, 1 st time aura in a person taking the COCP), vomiting , dizziness, visual disturbance • Contacts with similar symptoms e.g. carbon monoxide poisoning • Precipitating factors: head trauma, triggered by Vasalva manoeuvre/sneeze/cough, worse on standing, lying down or exercise • Comorbidities such as those who are immunocompromised or have current or past malignancy • Current or recent pregnancy • New onset headache in a person > 50 years General Management Provide information and support using patient information sources Advise on the risk of medication overuse headache Consider a headache diary to record frequency and duration of headaches and to monitor effectiveness of treatment Assess for triggers such as stress, mood disorders, poor posture, neck pain, diet and sleep disorders and manage appropriately If co -existing medication over use headache or migraine – manage appropriately as per NICE guidance (CG150) If there is diagnostic uncertainty or atypical symptoms consider advice and guidance to neurology or arranging referral to neurology Do not routinely refer people with tension -type headache for neuroimaging for reassurance purposes only > Back to > pathway > Back to > pathway # Infrequent Episodic tension type headache Alongside general management • Usually self -limiting and Advise to take OTC simple analgesia (paracetamol, aspirin or NSAIDs) as soon as possible after onset of an acute attack • Do not treat acute TH with opioids • Further prescribing guidance can be found on NICE guidelines and the BNF > Back to > pathway > Back to > pathway Back to > pathway > Back to > pathway # Frequent episodic or chronic tension type headache # • Advise avoid frequent and excessive use of acute analgesia due to risk of medication overuse headache # • Advise a course of 6 -10 sessions of acupuncture treatment (Acupuncture is not routinely available on the NHS but if pursued privately recommendations are that it should be a course of 6 -10 sessions) # • Amitriptyline 10mg nocte increasing in increments of 10 -25mg every 1 -2 weeks, up to a maximum dose of 150mg (‘ off label ’) # • Should be used instead of acute treatment for attacks # • Suggest trial of 2 -3 months before stopping if is ineffective. If good response after 6 months – consider gradually reducing # • Consider CBT, regular exercise, physiotherapy and/or relaxation techniques – may be helpful in some people (NICE CKS and BASH) # • Headache calendar can be used to monitor symptoms and response to treatment # • Further prescribing guidance can be found on NICE guidelines and the BNF Back to > pathway > Back to > pathway If symptoms persist: # • Check concordance with drug treatment, check treatment has been offered at the maximum tolerated dose and for an appropriate duration, review frequency of acute medications and reassess for an underlying or alternative diagnosis # • If symptoms persist despite optimal management in primary care – considering seeking specialist advice through advice and guidance # Symptoms unresolved. If symptoms persist: # • Check concordance with drug treatment, check treatment has been offered at the maximum tolerated dose and for an appropriate duration, review frequency of acute medications and reassess for an underlying or alternative diagnosis # • If symptoms persist despite optimal management in primary care – seek specialist advice or consider arranging a referral to neurology # Symptoms unresolved. > Click for > more > info > Click for > more > info Back to > pathway > Back to > pathway Information for patients Tension -type Headache from Patient Info UK: https://patient.info/health/tension -type -headache -leaflet Information for patients Tension -type Headache from Patient Info UK: https://patient.info/health/tension -type -headache -leaflet Back to pathway Back to pathway https://www.nice.org.uk/Guidance/CG150 https://www.nice.org.uk/Guidance/CG150 https://cks.nice.org.uk/topics/headache -assessment/ https://cks.nice.org.uk/topics/headache -assessment/ https://cks.nice.org.uk/topics/headache -tension -type/ https://cks.nice.org.uk/topics/headache -tension -type/ https://bash.org.uk/wp -content/uploads/2023/02/01_BASHNationalHeadache_Management_SystemforAdults_2019_guideline_versi -1.pdf https://bash.org.uk/wp -content/uploads/2023/02/01_BASHNationalHeadache_Management_SystemforAdults_2019_guideline_versi -1.pdf # References",
+        "source": "https://www.hweclinicalguidance.nhs.uk/all-clinical-areas-documents/download?cid=1649&checksum=1417c59d95064dc5f739a6d5fa4ab71d&document=22&field=3",
+        "pages": [],
+        "heading_path": [
+          "download"
+        ]
+      },
+      {
+        "chunk_id": "web_d3610381ef1f266888b2d03f",
+        "text": "# EFNS guideline on the treatment of tension-type headache - report of an EFNS task force. L Bendtsen, S Evers, M Linde, D D Mitsikostas, G Sandrini, J Schoenen, EFNS European journal of neurology · 2010-11-01 · 17(11):1318-25 · DOI: 10.1111/j.1468-1331.2010.03070.x · PMID: 20482606 Publication type: Journal Article, Review ## Background Tension-type headache (TTH) is the most prevalent headache type and is causing a high degree of disability. Treatment of frequent TTH is often difficult. ## Objectives To give evidence-based or expert recommendations for the different treatment procedures in TTH based on a literature search and the consensus of an expert panel. ## Methods All available medical reference systems were screened for the range of clinical studies on TTH. The findings in these studies were evaluated according to the recommendations of the EFNS resulting in level A, B or C recommendations and good practice points. ## Recommendations Non-drug management should always be considered although the scientific basis is limited. Information, reassurance and identification of trigger factors may be rewarding. Electromyography (EMG) biofeedback has a documented effect in TTH, whilst cognitive-behavioural therapy and relaxation training most likely are effective. Physical therapy and acupuncture may be valuable options for patients with frequent TTH, but there is no robust scientific evidence for efficacy. Simple analgesics and non-steroidal anti-inflammatory drugs are recommended for the treatment of episodic TTH. Combination analgesics containing caffeine are drugs of second choice. Triptans, muscle relaxants and opioids should not be used. It is crucial to avoid frequent and excessive use of analgesics to prevent the development of medication-overuse headache. The tricyclic antidepressant amitriptyline is drug of first choice for the prophylactic treatment of chronic TTH. Mirtazapine and venlafaxine are drugs of second choice. The efficacy of the prophylactic drugs is often limited, and treatment may be hampered by side effects. ## MeSH Terms - Acupuncture / methods - Analgesics / therapeutic use - Analgesics, Opioid / therapeutic use - Anti-Inflammatory Agents, Non-Steroidal / therapeutic use - Clinical Trials as Topic - Databases, Factual / statistics & numerical data - Evidence-Based Medicine / methods - Guidelines as Topic* - Humans - Meta-Analysis as Topic - Nerve Block / methods - Neuromuscular Agents / therapeutic use - Tension-Type Headache / diagnosis, epidemiology, therapy* - Tryptamines / therapeutic use",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/20482606",
+        "pages": [],
+        "heading_path": [
+          "EFNS guideline on the treatment of tension-type headache - report of an EFNS task force."
+        ]
+      },
+      {
+        "chunk_id": "web_5625c0644450cf7a6ace5659",
+        "text": "[Skip navigation](#start) ![](https://medlineplus.gov/uswds/img/us_flag_small.png) An official website of the United States government Here’s how you know ![](https://medlineplus.gov/uswds/img/icon-dot-gov.svg) **Official websites use .gov** A **.gov** website belongs to an official government organization in the United States. ![](https://medlineplus.gov/uswds/img/icon-https.svg) **Secure .gov websites use HTTPS** A **lock** ( ) or **https://** means you’ve safely connected to the .gov website. Share sensitive information only on official, secure websites. [![National Institutes of Health](https://medlineplus.gov/images/nihlogo.png)](//www.nih.gov/ \"National Institutes of Health\") [National Library of Medicine](https://www.nlm.nih.gov/) [![MedlinePlus Trusted Health Information for You](https://medlineplus.gov/images/m_logo.png \"MedlinePlus Trusted Health Information for You\")](https://medlineplus.gov) The navigation menu has been collapsed. * [Health Topics](https://medlineplus.gov/healthtopics.html) * [Drugs & Supplements](https://medlineplus.gov/druginformation.html) * [Genetics](https://medlineplus.gov/genetics/) * [Medical Tests](https://medlineplus.gov/lab-tests/) * [Medical Encyclopedia](https://medlineplus.gov/encyclopedia.html) * [About MedlinePlus](https://medlineplus.gov/about/) * [About MedlinePlus](https://medlineplus.gov/about/) * [What's New](https://medlineplus.gov/whatsnew/) * [Site Map](https://medlineplus.gov/sitemap.html) * [Customer Support](https://support.nlm.nih.gov/knowledgebase/category/?id=CAT-01231&category=medlineplus&from=//medlineplus.gov/ency/article/000797.htm) * [Health Topics](https://medlineplus.gov/healthtopics.html) * [Drugs & Supplements](https://medlineplus.gov/druginformation.html) * [Genetics](https://medlineplus.gov/genetics/) * [Medical Tests](https://medlineplus.gov/lab-tests/) * [Medical Encyclopedia](https://medlineplus.gov/encyclopedia.html) [Español](../../spanish/ency/article/000797.htm \"Español\") You Are Here: [Home](https://medlineplus.gov) → [Medical Encyclopedia](https://medlineplus.gov/encyclopedia.html) → Tension headache URL of this page: //medlineplus.gov/ency/article/000797.htm # Tension headache A tension headache is the most common type of headache. It is pain or discomfort in the head, scalp, or neck, and is often associated with muscle tightness or tenderness in these areas. ## Causes Tension headaches occur when neck and scalp muscles become tense or contract. The muscle contractions can be a response to stress, depression, head injury, or anxiety. They may occur at any age, but are most common in adults and older teens. They are slightly more common in women and tend to run in families. ![Tension-type headache](//medlineplus.gov/ency/images/ency/fullsize/19247.jpg \"Tension-type headache\") Any activity that causes the head to be held in one position for a long time without moving can cause a headache. Activities may include typing or other computer work, fine work with the hands, and using a microscope. Sleeping in a cold room or sleeping with the neck in an abnormal position may also trigger a tension headache. Other triggers of tension headaches include: * Physical or [emotional stress](./001942.htm) * [Alcohol use](./000944.htm) * Caffeine (too much or withdrawal) * Colds, the flu, or a [sinus infection](./000647.htm) * Dental problems such as jaw clenching or teeth grinding * Eye strain * Excessive smoking * [Fatigue](./003088.htm) or overexertion Tension headaches can occur when you also have a [migraine](./000709.htm). Tension headaches are not associated with brain diseases. ## Symptoms The headache pain may be described as: * Dull, pressure-like (not throbbing) * A tight band or vise on or around the head * All over (not just in one point or one side) * Worse in the scalp, temples, or back of the neck, and possibly in the shoulders The pain may occur once, constantly, or daily. Pain may last for 30 minutes to 7 days. It may be triggered by or get worse with stress, fatigue, noise, or glare. You may have difficulty sleeping. Tension headaches usually do not cause nausea or vomiting. People with tension headaches often try to relieve pain by massaging their scalp, temples, or the bottom of the neck. ## Exams and Tests If your headache is mild to moderate, without other symptoms, and responds to home treatment within a few hours, you may not need to seek medical attention or have further examination or testing. With a tension headache, there are usually no problems with the nervous system. But tender points (trigger points) in the muscles are often found in the neck and shoulder areas. ## Treatment The goal is to treat your headache symptoms right away and to prevent headaches by avoiding or changing your triggers. A key step in doing this involves learning to [manage your tension headaches at home](../patientinstructions/000421.htm) by: * Keeping a headache diary to help you identify your headache triggers so that you and your health care provider can make changes in your lifestyle to reduce the number of headaches you get * Learning what to do to relieve a headache when it starts * Learning how to take your headache medicines the correct way Many people can treat their tension headaches with conservative therapy, such as relaxation or stress-management training, including: * Massage * Biofeedback * Cognitive behavioral feedback * Acupuncture * Ice or hot packs When needed, medicines that may relieve a tension headache include: * Over-the-counter (OTC) pain medicines, such as aspirin, ibuprofen, naproxen, or acetaminophen * [Narcotic pain relievers](./007489.htm) are generally not recommended * Muscle relaxers * Tricyclic antidepressants or certain anti-seizure medicines to prevent recurrences Be aware that: * Taking pain medicines more than 3 days a week may lead to rebound headaches. These are headaches that keep coming back due to overuse of pain medicine. * Taking too much acetaminophen can damage your liver. * Too much ibuprofen, naproxen, or aspirin can irritate your stomach or damage your kidneys. If these medicines do not help, talk to your provider about prescription medicines. ## Outlook (Prognosis) Tension headaches often respond well to treatment. But if the headaches are long-term (chronic), they can interfere with life and work. ## When to Contact a Medical Professional Call 911 or the local emergency number if: * You are experiencing \"the worst headache of your life.\" * You have speech, vision, or movement problems or loss of balance, especially if you have not had these symptoms with a headache before. * The headache starts very suddenly. * The headache occurs with repeated vomiting. * You have a high fever or stiff neck with your headache. Schedule an appointment or contact your provider if: * Your headache patterns or pain change. * Treatments that once worked are no longer helpful. * You have side effects from medicines, including irregular heartbeat, pale or blue skin, extreme sleepiness, persistent cough, depression, fatigue, nausea, vomiting, diarrhea, constipation, stomach pain, cramps, dry mouth, or extreme thirst. * You are pregnant or could become pregnant. Some medicines should not be taken when pregnant. * You need to take pain medicines more than 3 days a week. * Your headaches are more severe when lying down. ## Prevention Learn and practice [stress management](./001942.htm). Some people find relaxation exercises or meditation helpful. [Biofeedback](./002241.htm) may help you improve the effect of doing relaxation exercises, and may be helpful for long-term (chronic) tension headache. Tips to prevent tension headaches: * Keep warm if the headache is associated with cold. * Use a different pillow or change sleeping positions. * Practice good posture when reading, working, or doing other activities. * Exercise the neck and shoulders frequently when working on computers or doing other close work. * Get plenty of sleep and rest. Massaging sore muscles may also help. ## Alternative Names Tension-type headache; Episodic tension-type headache; Muscle contraction headache; Headache - benign; Headache - tension; Chronic headaches - tension; Rebound headaches - tension ## Patient Instructions * [Headache - what to ask your doctor](../patientinstructions/000303.htm) ## Images * ![Headache](//medlineplus.gov/ency/images/ency/tnails/17204t.jpg \"Headache\")[Headache](../imagepages/17204.htm) * ![Tension-type headache](//medlineplus.gov/ency/images/ency/tnails/19247t.jpg \"Tension-type headache\")[Tension-type headache](../imagepages/19247.htm) ## References Digre KB. Headaches and other head pain. In: Goldman L, Cooney K, eds. *Goldman-Cecil Medicine*. 27th ed. Philadelphia, PA: Elsevier; 2024:chap 367. Garza I, Robertson CE, Smith JH, Whealy MA. Headache and other craniofacial pain. In: Jankovic J, Mazziotta JC, Pomeroy SL, Newman NJ, eds. *Bradley and Daroff's Neurology in Clinical Practice*. 8th ed. Philadelphia, PA: Elsevier; 2022:chap 102. Waldman SD. Tension-type headache. In: Waldman SD, ed. *Atlas of Common Pain Syndromes*. 5th ed. Philadelphia, PA: Elsevier; 2024:chap 3. ## Review Date 10/27/2025 Updated by: Joseph V. Campellone, MD, Department of Neurology, Cooper Medical School at Rowan University, Camden, NJ. Review provided by VeriMed Healthcare Network. Also reviewed by David C. Dugdale, MD, Medical Director, Brenda Conaway, Editorial Director, and the A.D.A.M. Editorial team. ## Related MedlinePlus Health Topics",
+        "source": "https://medlineplus.gov/ency/article/000797.htm",
+        "pages": [],
+        "heading_path": [
+          "Tension headache: MedlinePlus Medical Encyclopedia"
+        ]
+      },
+      {
+        "chunk_id": "web_c2ff97f9232d928aaca1b143",
+        "text": "All information is correct at time of printing and is subject to change without notice. The Devon Formulary and Referral Website is not in any way liable for the accuracy of any information printed and stored by users. For the most up-to-date information, please refer to the website. Refer to: [NICE Clinical guideline CG150](https://www.nice.org.uk/guidance/cg150): Headaches: diagnosis and management of headaches in young people and adults. Tension headaches are generally a fairly featureless headache. The pain is typically bilateral, pressing or tightening in quality and of mild to moderate intensity; it does not worsen with routine physical activity. There are usually no other symptoms (and no more than one of: photophobia, phonophobia, or mild nausea; and neither moderate nor severe nausea or vomiting). Exclusion of other causes of headache can be done clinically; a scan is not generally considered necessary. Generally tension type headache causes little disability and treatment. Referral to neurology or headache clinic is not usually required. Consider aspirin, paracetamol or an NSAID for the acute treatment of tension-type headache taking into account the person's preference, comorbidities and risk of adverse events. **Do not offer opioids for the acute treatment of tension-type headache.** Consider a course of up to 10 sessions of acupuncture over 5-8 weeks for the prophylactic treatment of chronic tension-type headache **(not available on NHS)** Please note that it is **very rare** that a patient with tension type headache should require prophylactic medication, but if prophylaxis is considered necessary **amitriptyline** (unlicensed) may be tried in some cases: initially 10mg at night, increased if necessary to maintenance of 50-75mg at night; maximum 150mg at night (see section [4.3.1 Tricyclic and related antidepressant drugs](https://southwest.devonformularyguidance.nhs.uk/formulary/chapters/4.-central-nervous-system/4-3-antidepressant-drugs/4-3-1-tricyclic-and-related-antidepressant)) Medication overuse headache may be considered if the patient has been taking simple analgesics (prescribed and/or OTC) on 15 or more days a month, or codeine-containing analgesics, ergot or triptans on 10 or more days a month. If so, these drugs should be stopped (abruptly, not gradually) and the headache re-assessed 4 weeks later. Warn the patient of temporarily exacerbating headache. Consider anxiety/depression and lifestyle factors and treat as necessary.",
+        "source": "https://southwest.devonformularyguidance.nhs.uk/formulary/chapters/4-central-nervous-system/tension-headache",
+        "pages": [],
+        "heading_path": [
+          "Adult tension headache treatment guidance - South & West"
+        ]
+      }
+    ],
+    "draft": {
+      "status": "READY_FOR_REVIEW",
+      "purpose": "USER_CONCLUSION",
+      "summary": "Patient is a 30-year-old presenting with a mild (3/10), bilateral, pressing-type frontal headache lasting about one day, starting gradually after stress and sleep deprivation, relieved by rest, and unaccompanied by red flags or associated symptoms.",
+      "problem_statement": "Đau đầu âm ỉ hai bên vùng trán xuất hiện từ hôm qua, khởi phát từ từ, mức độ nhẹ (3/10) liên quan đến căng thẳng và thiếu ngủ, thuyên giảm khi nghỉ ngơi.",
+      "working_assessment": "Đau đầu căng cơ (Tension-type headache)",
+      "leading_explanation": "Đau đầu căng cơ (Tension-type headache)",
+      "leading_explanation_reason": "Triệu chứng phù hợp với tiêu chuẩn đau đầu căng cơ: đau âm ỉ hai bên trán, kiểu siết nhẹ, mức độ nhẹ không ảnh hưởng nhiều đến sinh hoạt, không tăng khi vận động thông thường, xuất hiện sau căng thẳng/thiếu ngủ và không có các triệu chứng thần kinh khu trú hay dấu hiệu báo động.",
+      "possible_explanations": [
+        "Đau đầu căng cơ (Tension-type headache)"
+      ],
+      "explanation_details": [
+        {
+          "name": "Đau đầu căng cơ (Tension-type headache)",
+          "why_it_fits": "Đau hai bên trán, tính chất âm ỉ siết nhẹ, mức độ nhẹ, không tăng khi đi lại hoặc gắng sức, liên quan đến căng thẳng và thiếu ngủ.",
+          "what_is_missing_or_against": "Không có điểm gì mâu thuẫn lớn, tuy nhiên mới diễn ra trong thời gian ngắn và cần theo dõi thêm tần suất tái phát.",
+          "evidence_ids": [
+            "web_6f1cf3e8be0a5b58b24d537a",
+            "web_c2ff97f9232d928aaca1b143"
+          ]
+        }
+      ],
+      "risk_level": "NOT_ESTABLISHED",
+      "risk_rationale": "Bệnh nhân mô tả cơn đau đầu mức độ nhẹ, khởi phát từ từ, không có các dấu hiệu cảnh báo nguy hiểm như sốt, cứng cổ, yếu liệt, nói khó, lú lẫn hay đau đầu dữ dội đột ngột.",
+      "diagnosis_status": "Chưa chẩn đoán xác định (dựa trên biểu hiện lâm sàng gợi ý cao đau đầu căng cơ)",
+      "urgency": "MONITOR_AND_FOLLOW_UP",
+      "findings": [
+        "Đau đầu cả hai bên vùng trán",
+        "Khởi phát từ từ trong khoảng 20 phút",
+        "Tính chất âm ỉ kiểu siết nhẹ",
+        "Mức độ nhẹ khoảng 3/10",
+        "Liên quan đến làm việc căng thẳng và ngủ ít",
+        "Giảm khi nghỉ ngơi và ngủ",
+        "Không có các dấu hiệu thần kinh hay triệu chứng toàn thân đi kèm"
+      ],
+      "confirmed_findings": [
+        "Đau đầu cả hai bên vùng trán",
+        "Khởi phát từ từ trong khoảng 20 phút",
+        "Tính chất âm ỉ kiểu siết nhẹ",
+        "Mức độ nhẹ khoảng 3/10",
+        "Liên quan đến làm việc căng thẳng và ngủ ít",
+        "Giảm khi nghỉ ngơi và ngủ"
+      ],
+      "preliminary_assessment": "Dựa trên thông tin bạn cung cấp, các triệu chứng đau đầu âm ỉ hai bên trán, mức độ nhẹ, xuất hiện sau khi căng thẳng và thiếu ngủ, đỡ hơn khi nghỉ ngơi rất phù hợp với đặc điểm của đau đầu căng cơ. Hiện tại chưa ghi nhận các dấu hiệu cấp cứu hay thần kinh nguy hiểm.",
+      "uncertainties": [
+        "Tiền sử đau đầu tương tự trước đây chưa được khai thác chi tiết",
+        "Tần suất và tiến triển dài hạn của cơn đau"
+      ],
+      "recommendations": [
+        "Duy trì nghỉ ngơi đầy đủ, sắp xếp thời gian ngủ hợp lý và giảm bớt căng thẳng trong công việc.",
+        "Nếu cần thiết, có thể thảo luận với dược sĩ hoặc bác sĩ về việc sử dụng thuốc giảm đau thông thường (như paracetamol hoặc NSAID) liều ngắn hạn khi cơn đau xuất hiện sớm, tránh lạm dụng thuốc để không gây đau đầu do quá liều thuốc.",
+        "Theo dõi sát diễn biến của cơn đau đầu và ghi chép lại các yếu tố khởi phát."
+      ],
+      "danger_signs": [
+        "Cơn đau đầu dữ dội đột ngột (như sét đánh)",
+        "Sốt cao kèm cứng cổ",
+        "Yếu liệt tay chân, nói khó, lú lẫn, co giật",
+        "Nhìn mờ, nhìn đôi hoặc mất thăng bằng"
+      ],
+      "safety_net": [
+        "Hãy đến cơ sở y tế ngay lập tức nếu xuất hiện cơn đau đầu dữ dội đột ngột, sốt cao, cứng cổ, yếu liệt, nói khó hoặc bất kỳ triệu chứng thần kinh bất thường nào khác.",
+        "Đi khám bác sĩ nếu tính chất đau đầu thay đổi, tần suất tăng lên hoặc các biện pháp nghỉ ngơi và thuốc không còn mang lại hiệu quả."
+      ],
+      "follow_up_plan": "Theo dõi triệu chứng trong vài ngày tới. Tái khám hoặc liên hệ y tế nếu cơn đau không thuyên giảm, trở nên nặng hơn hoặc xuất hiện các dấu hiệu cảnh báo.",
+      "doctor_handoff": false,
+      "requirements": [],
+      "draft_response": "Chào bạn, dựa trên các triệu chứng bạn chia sẻ như đau đầu âm ỉ hai bên vùng trán với mức độ nhẹ (3/10), xuất hiện từ từ sau khi căng thẳng và thiếu ngủ, đồng thời giảm khi được nghỉ ngơi, tình trạng của bạn rất phù hợp với biểu hiện của đau đầu căng cơ. Hiện tại bạn không có các triệu chứng thần kinh hay dấu hiệu cảnh báo cấp tính nào.\n\nĐể hỗ trợ giảm đau, bạn nên tiếp tục duy trì nghỉ ngơi, ngủ đủ giấc và giải tỏa căng thẳng. Nếu cơn đau gây khó chịu, bạn có thể tham khảo ý kiến của dược sĩ hoặc bác sĩ về việc sử dụng các thuốc giảm đau thông thường liều lượng phù hợp, lưu ý tránh lạm dụng thuốc quá nhiều ngày trong tuần để phòng ngừa tình trạng đau đầu do lạm dụng thuốc.\n\nBạn hãy theo dõi sát diễn biến cơ thể. Hãy đi khám bác sĩ nếu tính chất đau đầu thay đổi, tần suất ngày càng tăng hoặc không đáp ứng với nghỉ ngơi. Đặc biệt, hãy tìm kiếm sự chăm sóc y tế khẩn cấp ngay lập tức nếu xuất hiện cơn đau đầu dữ dội đột ngột, sốt cao, cứng cổ, yếu liệt, nói khó hoặc lú lẫn.",
+      "evidence_ids": [
+        "web_6f1cf3e8be0a5b58b24d537a",
+        "web_d3610381ef1f266888b2d03f",
+        "web_5625c0644450cf7a6ace5659",
+        "web_c2ff97f9232d928aaca1b143"
+      ],
+      "recommendation_evidence": {
+        "Duy trì nghỉ ngơi đầy đủ, sắp xếp thời gian ngủ hợp lý và giảm bớt căng thẳng trong công việc.": [
+          "web_6f1cf3e8be0a5b58b24d537a",
+          "web_5625c0644450cf7a6ace5659"
+        ],
+        "Nếu cần thiết, có thể thảo luận với dược sĩ hoặc bác sĩ về việc sử dụng thuốc giảm đau thông thường (như paracetamol hoặc NSAID) liều ngắn hạn khi cơn đau xuất hiện sớm, tránh lạm dụng thuốc để không gây đau đầu do quá liều thuốc.": [
+          "web_6f1cf3e8be0a5b58b24d537a",
+          "web_c2ff97f9232d928aaca1b143"
+        ],
+        "Theo dõi sát diễn biến của cơn đau đầu và ghi chép lại các yếu tố khởi phát.": [
+          "web_6f1cf3e8be0a5b58b24d537a",
+          "web_5625c0644450cf7a6ace5659"
+        ]
+      },
+      "doctor_reason": null
+    },
+    "claims": {
+      "assessment": "Đau đầu căng cơ (Tension-type headache) Triệu chứng phù hợp với tiêu chuẩn đau đầu căng cơ: đau âm ỉ hai bên trán, kiểu siết nhẹ, mức độ nhẹ không ảnh hưởng nhiều đến sinh hoạt, không tăng khi vận động thông thường, xuất hiện sau căng thẳng/thiếu ngủ và không có các triệu chứng thần kinh khu trú hay dấu hiệu báo động.",
+      "risk": "Bệnh nhân mô tả cơn đau đầu mức độ nhẹ, khởi phát từ từ, không có các dấu hiệu cảnh báo nguy hiểm như sốt, cứng cổ, yếu liệt, nói khó, lú lẫn hay đau đầu dữ dội đột ngột.",
+      "follow_up": "Theo dõi triệu chứng trong vài ngày tới. Tái khám hoặc liên hệ y tế nếu cơn đau không thuyên giảm, trở nên nặng hơn hoặc xuất hiện các dấu hiệu cảnh báo.",
+      "draft_response": "Chào bạn, dựa trên các triệu chứng bạn chia sẻ như đau đầu âm ỉ hai bên vùng trán với mức độ nhẹ (3/10), xuất hiện từ từ sau khi căng thẳng và thiếu ngủ, đồng thời giảm khi được nghỉ ngơi, tình trạng của bạn rất phù hợp với biểu hiện của đau đầu căng cơ. Hiện tại bạn không có các triệu chứng thần kinh hay dấu hiệu cảnh báo cấp tính nào.\n\nĐể hỗ trợ giảm đau, bạn nên tiếp tục duy trì nghỉ ngơi, ngủ đủ giấc và giải tỏa căng thẳng. Nếu cơn đau gây khó chịu, bạn có thể tham khảo ý kiến của dược sĩ hoặc bác sĩ về việc sử dụng các thuốc giảm đau thông thường liều lượng phù hợp, lưu ý tránh lạm dụng thuốc quá nhiều ngày trong tuần để phòng ngừa tình trạng đau đầu do lạm dụng thuốc.\n\nBạn hãy theo dõi sát diễn biến cơ thể. Hãy đi khám bác sĩ nếu tính chất đau đầu thay đổi, tần suất ngày càng tăng hoặc không đáp ứng với nghỉ ngơi. Đặc biệt, hãy tìm kiếm sự chăm sóc y tế khẩn cấp ngay lập tức nếu xuất hiện cơn đau đầu dữ dội đột ngột, sốt cao, cứng cổ, yếu liệt, nói khó hoặc lú lẫn.",
+      "recommendations:0": "Duy trì nghỉ ngơi đầy đủ, sắp xếp thời gian ngủ hợp lý và giảm bớt căng thẳng trong công việc.",
+      "recommendations:1": "Nếu cần thiết, có thể thảo luận với dược sĩ hoặc bác sĩ về việc sử dụng thuốc giảm đau thông thường (như paracetamol hoặc NSAID) liều ngắn hạn khi cơn đau xuất hiện sớm, tránh lạm dụng thuốc để không gây đau đầu do quá liều thuốc.",
+      "recommendations:2": "Theo dõi sát diễn biến của cơn đau đầu và ghi chép lại các yếu tố khởi phát.",
+      "safety_net:0": "Hãy đến cơ sở y tế ngay lập tức nếu xuất hiện cơn đau đầu dữ dội đột ngột, sốt cao, cứng cổ, yếu liệt, nói khó hoặc bất kỳ triệu chứng thần kinh bất thường nào khác.",
+      "safety_net:1": "Đi khám bác sĩ nếu tính chất đau đầu thay đổi, tần suất tăng lên hoặc các biện pháp nghỉ ngơi và thuốc không còn mang lại hiệu quả.",
+      "danger_signs:0": "Cơn đau đầu dữ dội đột ngột (như sét đánh)",
+      "danger_signs:1": "Sốt cao kèm cứng cổ",
+      "danger_signs:2": "Yếu liệt tay chân, nói khó, lú lẫn, co giật",
+      "danger_signs:3": "Nhìn mờ, nhìn đôi hoặc mất thăng bằng"
+    }
+  },
+  "response": {
+    "decision": "PASS",
+    "reason": "Draft is well-grounded, accurately reflects the clinical evidence for tension-type headache, avoids overclaiming definitive exclusion from history alone, and has appropriate safety netting and lifestyle recommendations.",
+    "issues": [],
+    "checks": [
+      {
+        "claim_id": "assessment",
+        "supported": true,
+        "evidence_ids": [
+          "web_6f1cf3e8be0a5b58b24d537a",
+          "web_c2ff97f9232d928aaca1b143"
+        ],
+        "reason": "Bilateral, pressing, mild intensity headache triggered by stress/sleep deprivation without aggravation by routine activity matches tension-type headache criteria in guidelines."
+      },
+      {
+        "claim_id": "risk",
+        "supported": true,
+        "evidence_ids": [
+          "fact_34576437c0ef4a2b8432d1a19ed0065e",
+          "fact_ee1cbf2e38424b32bf6a8ff0e70b16ca",
+          "fact_61109ac339b24014bee736d93669e485",
+          "fact_6992a2b968164d3eabf33c165929129e",
+          "fact_285f98f885304bfe811170b8b07def53",
+          "fact_c844b683459749e99af9b134db2d3a16",
+          "fact_bb30b1c073f04551b400fa6917ebe623",
+          "fact_698ab2657bba486da4bb14466745a207",
+          "fact_bd107a9b65e74380addef38557e98bba",
+          "fact_675249a97c0d4591a1d81c803314dce9",
+          "fact_d6dc7b70c97243ccbbbbf4c44be84509"
+        ],
+        "reason": "Patient denied key red flags and reported gradual onset with mild intensity."
+      },
+      {
+        "claim_id": "follow_up",
+        "supported": true,
+        "evidence_ids": [
+          "web_6f1cf3e8be0a5b58b24d537a",
+          "web_5625c0644450cf7a6ace5659"
+        ],
+        "reason": "Monitoring and seeking care if symptoms worsen or change aligns with standard guidance."
+      },
+      {
+        "claim_id": "draft_response",
+        "supported": true,
+        "evidence_ids": [
+          "web_6f1cf3e8be0a5b58b24d537a",
+          "web_d3610381ef1f266888b2d03f",
+          "web_5625c0644450cf7a6ace5659",
+          "web_c2ff97f9232d928aaca1b143"
+        ],
+        "reason": "Draft response faithfully summarizes the structured assessment, safety advice, and recommendations without introducing ungrounded facts."
+      },
+      {
+        "claim_id": "recommendations:0",
+        "supported": true,
+        "evidence_ids": [
+          "web_6f1cf3e8be0a5b58b24d537a",
+          "web_5625c0644450cf7a6ace5659"
+        ],
+        "reason": "General management of tension headache includes stress assessment, sleep improvement, and rest."
+      },
+      {
+        "claim_id": "recommendations:1",
+        "supported": true,
+        "evidence_ids": [
+          "web_6f1cf3e8be0a5b58b24d537a",
+          "web_c2ff97f9232d928aaca1b143"
+        ],
+        "reason": "Simple analgesics can be considered early for tension headache while avoiding medication overuse."
+      },
+      {
+        "claim_id": "recommendations:2",
+        "supported": true,
+        "evidence_ids": [
+          "web_6f1cf3e8be0a5b58b24d537a",
+          "web_5625c0644450cf7a6ace5659"
+        ],
+        "reason": "Headache diary and tracking triggers are recommended in guidance."
+      },
+      {
+        "claim_id": "safety_net:0",
+        "supported": true,
+        "evidence_ids": [
+          "web_6f1cf3e8be0a5b58b24d537a",
+          "web_5625c0644450cf7a6ace5659"
+        ],
+        "reason": "Directly supported by the red flags list in the guidance (thunderclap headache, neurological deficits, fever, stiff neck)."
+      },
+      {
+        "claim_id": "safety_net:1",
+        "supported": true,
+        "evidence_ids": [
+          "web_6f1cf3e8be0a5b58b24d537a",
+          "web_5625c0644450cf7a6ace5659"
+        ],
+        "reason": "Supported by instructions to contact a professional if headache patterns or pain change."
+      },
+      {
+        "claim_id": "danger_signs:0",
+        "supported": true,
+        "evidence_ids": [
+          "web_6f1cf3e8be0a5b58b24d537a",
+          "web_5625c0644450cf7a6ace5659"
+        ],
+        "reason": "Thunderclap headache is listed as a primary red flag."
+      },
+      {
+        "claim_id": "danger_signs:1",
+        "supported": true,
+        "evidence_ids": [
+          "web_6f1cf3e8be0a5b58b24d537a",
+          "web_5625c0644450cf7a6ace5659"
+        ],
+        "reason": "Fever and neck pain/stiffness are listed as red flags."
+      },
+      {
+        "claim_id": "danger_signs:2",
+        "supported": true,
+        "evidence_ids": [
+          "web_6f1cf3e8be0a5b58b24d537a",
+          "web_5625c0644450cf7a6ace5659"
+        ],
+        "reason": "New onset neurological deficits and seizures are listed as red flags."
+      },
+      {
+        "claim_id": "danger_signs:3",
+        "supported": true,
+        "evidence_ids": [
+          "web_6f1cf3e8be0a5b58b24d537a",
+          "web_5625c0644450cf7a6ace5659"
+        ],
+        "reason": "Visual disturbance and balance issues are listed as red flags."
+      }
+    ],
+    "draft_hash": null,
+    "search_web_required": false,
+    "web_query": null
+  }
+}

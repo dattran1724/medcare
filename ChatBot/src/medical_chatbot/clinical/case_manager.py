@@ -91,8 +91,13 @@ def confirm_doctor_handoff(
     case.status = "RESOLVED" if action == "CLOSE_CASE" else "ACTIVE"
     case.workflow.status = "COMPLETED" if action == "CLOSE_CASE" else "COLLECTING"
     case.workflow.next_action = None
-    # A handoff does not certify SAFE or remove a DANGEROUS assessment.
-    if case.risk_assessment.level == "SAFE":
+    # Only an explicit, authenticated doctor action can clear danger.
+    if action == "CLEAR_DANGER":
+        case.risk_assessment.level = "NOT_ASSESSED"
+        case.risk_assessment.danger_signs = []
+        case.risk_assessment.requires_emergency_care = False
+        case.risk_assessment.requires_in_person_evaluation = False
+    elif case.risk_assessment.level == "SAFE":
         case.risk_assessment.level = "NOT_ASSESSED"
     updated.messages.append(Message(
         message_id=f"handoff_{uuid4().hex}", role="SYSTEM",

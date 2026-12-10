@@ -85,6 +85,34 @@ def test_graph_multiple_turns_persists_history_and_question_metadata():
     assert case.response_mode == "AI_ACTIVE"  # A request is not doctor acceptance.
 
 
+def test_known_factors_and_distinct_denials_advance_to_agent2_without_reasking():
+    def extract(payload):
+        data = json.loads(extraction(payload))
+        current = payload["new_message"]
+        if current["message_id"] == "u2":
+            for field, key, value, quote in [
+                ("aggravating_factors", "stress", "stress", "stress makes it worse"),
+                ("aggravating_factors", "walking", None, "walking does not make it worse"),
+                ("relieving_factors", "rest", "rest", "rest helps"),
+            ]:
+                data["case_facts"].append(dict(field=f"present_illness.{field}", key=key,
+                    value=value, status="ABSENT" if value is None else "PRESENT",
+                    source=dict(message_id=current["message_id"], source_text=quote)))
+        return json.dumps(data)
+
+    flow = graph(extract_json=extract)
+    first = run_turn(flow, session(), message())
+    second = run_turn(flow, first.session, message(
+        "started yesterday and unchanged; forehead, no other symptoms; "
+        "stress makes it worse, walking does not make it worse, rest helps", "u2"))
+    assert second.output.next_action == "PASS_TO_AGENT_2"
+    assert not second.session.conflicts
+    case = second.session.conversation.clinical_state.cases[0]
+    assert case.present_illness.aggravating_factors == ["stress"]
+    assert case.present_illness.relieving_factors == ["rest"]
+    assert not case.missing_information
+
+
 def test_unanswered_question_after_correction_keeps_intake_open():
     def extract(payload):
         data = json.loads(extraction(payload))
@@ -224,8 +252,9 @@ def test_rag_request_is_not_silently_ignored():
 def test_existing_danger_is_not_downgraded_by_later_safe_assessment():
     first = run_turn(graph(risk_json=lambda p: screening(p, result="DANGEROUS", emergency=True)), session(), message())
     second = run_turn(graph(), first.session, message("started yesterday", "u2"))
-    assert second.output.next_action == "EMERGENCY"
+    assert second.output.next_action == "ASK_MORE"
     assert second.output.risk.result == "DANGEROUS"
+    assert second.output.risk_warning
 
 
 def test_local_api_idempotency_conflict_and_state_read():
@@ -267,7 +296,9 @@ def test_pending_doctor_handoff_does_not_restart_normal_questions():
     initial = run_turn(graph(risk_json=lambda p: screening(p, result="DANGEROUS")), session(), message("headache since yesterday for two days unchanged")).session
     assert initial.conversation.clinical_state.cases[0].workflow.status == "WAITING_DOCTOR"
     result = run_turn(graph(), initial, message("still headache", "u2"))
-    assert result.output.status == "NO_REPLY"
+    assert result.output.status == "COMPLETED"
+    assert result.output.next_action == "ASK_MORE"
+    assert result.output.risk_warning
 
 
 def test_explicit_doctor_request_routes_to_handoff():
@@ -606,7 +637,7 @@ def test_doctor_review_allows_follow_up_without_stale_provisional_danger():
     draft = prepare_doctor_handoff(first.conversation, case.case_id, doctor)
     first.conversation = confirm_doctor_handoff(first.conversation, draft,
         DoctorHandoffContent(summary="Reviewed", follow_up="Ask onset/course"), doctor,
-        action="RETURN_TO_AI", confirmed_at=at + timedelta(seconds=1))
+            action="CLEAR_DANGER", confirmed_at=at + timedelta(seconds=1))
     result = run_turn(graph(), first, Message(message_id="u2", role="USER", content="started yesterday",
                                              timestamp=at + timedelta(seconds=2)))
     assert result.output.next_action == "ASK_MORE"
@@ -617,7 +648,8 @@ def test_new_raw_emergency_is_not_hidden_by_old_nonemergency_when_extraction_fai
     initial = run_turn(graph(risk_json=lambda p: screening(p, result="DANGEROUS")), session(), message()).session
     result = run_turn(graph(risk_json=lambda p: screening(p, result="DANGEROUS", emergency=True),
                             extract_json=lambda _: "invalid"), initial, message("new emergency", "u2"))
-    assert result.output.next_action == "EMERGENCY"
+    assert result.output.next_action == "CONTINUE_AI"
+    assert result.output.risk_warning
 
 
 def test_unmapped_danger_is_not_forgotten_on_the_next_safe_screen():

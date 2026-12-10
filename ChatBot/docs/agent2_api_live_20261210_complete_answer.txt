@@ -1,0 +1,61 @@
+LIVE API - FINAL CODE TEST - 2026-12-10
+Gemini/Atlas/Tavily real; synthetic patient; no fake provider or state edits.
+Final result: FAILED. All three API attempts ended with Gemini HTTP 503.
+The last attempt generated clinical fields but its review failed. No new approved patient conclusion.
+Conversation: conv_75e05bbe0a134b0388acf3d3e914c236
+
+STORED USER INPUTS:
+msg_001
+Tôi 30 tuổi, bị đau đầu ở cả hai bên vùng trán từ sáng hôm qua, kéo dài khoảng một ngày, mức độ nhìn chung không thay đổi. Ngoài đau đầu tôi không có triệu chứng nào khác kèm theo. Không sốt, không cứng cổ, không yếu liệt, không nói khó, không lú lẫn, không co giật, không nhìn mờ hay nhìn đôi, không buồn nôn hay nôn, không sợ ánh sáng hay tiếng động, không nghẹt mũi hay chảy mũi. Đau thường xuất hiện sau khi làm việc căng thẳng và ngủ ít, không tăng khi đi lại, ho, gắng sức hay thay đổi tư thế. Nghỉ ngơi và ngủ giúp giảm đau, tôi chưa dùng thuốc giảm đau.
+
+msg_002
+Đau tăng từ từ trong khoảng 20 phút, không đột ngột dữ dội, không phải cơn đau nặng nhất từng có. Đau âm ỉ kiểu siết nhẹ hai bên trán, không giật theo nhịp mạch. Đau nhẹ, khoảng 3 trên 10, tôi vẫn sinh hoạt bình thường.
+
+ATTEMPT 1: POST /conversations/conv_75e05bbe0a134b0388acf3d3e914c236/consultation
+UTC 2026-12-10T16:00:06.336535+00:00; HTTP 200; elapsed 231.09s
+INPUT: null
+OUTPUT: {
+  "status": "FAILED",
+  "draft_response": null,
+  "error": {
+    "stage": "consultation_draft",
+    "code": "PROVIDER",
+    "message": "Gemini request failed (HTTP 503)",
+    "retryable": true
+  },
+  "safety_check": null
+}
+
+ATTEMPT 2: POST /conversations/conv_75e05bbe0a134b0388acf3d3e914c236/consultation
+UTC 2026-12-10T16:04:27.434894+00:00; HTTP 200; elapsed 89.72s
+INPUT: null
+OUTPUT: {
+  "status": "FAILED",
+  "draft_response": null,
+  "error": {
+    "stage": "evidence_review",
+    "code": "PROVIDER",
+    "message": "Gemini request failed (HTTP 503)",
+    "retryable": true
+  },
+  "safety_check": null
+}
+
+ATTEMPT 3: POST /conversations/conv_75e05bbe0a134b0388acf3d3e914c236/consultation
+UTC 2026-12-10T16:06:27.162385+00:00; HTTP 200; elapsed 219.89s
+INPUT: null
+OUTPUT: {
+  "status": "FAILED",
+  "draft_response": null,
+  "error": {
+    "stage": "conclusion_review",
+    "code": "PROVIDER",
+    "message": "Gemini request failed (HTTP 503)",
+    "retryable": true
+  },
+  "safety_check": null
+}
+
+UNREVIEWED PREVIEW: docs\agent2_complete_answer_preview_20261210.txt
+Clinical field source: docs\agent2_quality_trace_20261210\160852_624348_MEDICAL_CONSULTATION_DRAFT.json
+Preview is not an approved API reply. It demonstrates verbatim field coverage only.

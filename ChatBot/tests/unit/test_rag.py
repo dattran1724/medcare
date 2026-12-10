@@ -4,7 +4,9 @@ import json
 import pytest
 
 from medical_chatbot.agents.intake.graph import IntakeSession, build_intake_graph, run_turn
-from medical_chatbot.rag import IntakeRag
+from medical_chatbot.rag import (IntakeRag, _is_intake_only_chunk, _is_pediatric_chunk,
+                                 build_search_query, extract_search_keywords,
+                                 generate_search_query, tavily_search)
 from medical_chatbot.schemas.clinical_state import ClinicalCase, ClinicalState
 from medical_chatbot.schemas.conversation import Conversation, Message
 
@@ -16,10 +18,12 @@ def chunk():
             "heading_path": ["Section A"]}
 
 
-def context():
+def context(age=None):
     case = ClinicalCase(case_id="case1", chief_complaint="headache")
+    state = ClinicalState(current_case_id="case1", cases=[case], **(
+        {"patient_info": {"age": age}} if age is not None else {}))
     conversation = Conversation(conversation_id="conv", patient_id="synthetic",
-        clinical_state=ClinicalState(current_case_id="case1", cases=[case]))
+        clinical_state=state)
     message = Message(message_id="u1", role="USER", content="headache",
                       timestamp="2026-11-08T10:00:00+07:00")
     return conversation, message
@@ -31,7 +35,7 @@ def rag_answer(**changes):
         "priority": "HIGH", "reason": "Synthetic question support",
         "evidence_ids": ["c1"]}],
         "red_flags_to_check": [],
-        "evidence": [{"chunk_id": "c1", "quote": TEXT}]} | changes
+        "evidence": [{"chunk_id": "c1"}]} | changes
 
 
 def test_atlas_fields_are_passed_to_gemini_and_citation_is_checked():
@@ -49,13 +53,210 @@ def test_atlas_fields_are_passed_to_gemini_and_citation_is_checked():
     assert result.requirements[0].key == "symptom_context"
 
 
-def test_quote_matching_ignores_only_whitespace_differences():
+def test_tavily_fallback_is_used_after_empty_atlas_result():
     conversation, message = context()
+    web_chunk = chunk() | {"chunk_id": "web_c1", "source": "https://www.who.int/headache"}
     answer = rag_answer()
-    answer["evidence"] = [{"chunk_id": "c1", "quote": TEXT.replace("source passage", "source\npassage")}]
-    result = IntakeRag(search_fn=lambda _: [chunk()],
+    answer["evidence"] = [{"chunk_id": "web_c1"}]
+    answer["requirements"][0]["evidence_ids"] = ["web_c1"]
+    result = IntakeRag(search_fn=lambda _: [], web_search_fn=lambda _: [web_chunk],
         generate_json=lambda _: json.dumps(answer)).assess(conversation, message, "case1")
     assert result.status == "READY"
+    assert result.retrieval_source == "WEB"
+    assert result.sources[0].source.startswith("https://")
+
+
+def test_consultation_skips_atlas_question_bank_for_web_guidance():
+    conversation, message = context()
+    atlas_chunk = chunk() | {
+        "heading_path": ["Questions box 31.3. headache questions"],
+        "text": "Questions box\n1. Is the pain sudden?\n2. Is there vomiting?",
+    }
+    web_chunk = chunk() | {"chunk_id": "web_c1", "source": "https://www.who.int/headache"}
+    answer = rag_answer()
+    answer["evidence"] = [{"chunk_id": "web_c1"}]
+    answer["requirements"][0]["evidence_ids"] = ["web_c1"]
+    called = []
+    result = IntakeRag(
+        search_fn=lambda _: [atlas_chunk],
+        web_search_fn=lambda _: called.append(True) or [web_chunk],
+        generate_json=lambda _: json.dumps(answer),
+    ).assess(conversation, message, "case1", purpose="CONSULTATION")
+    assert result.status == "READY"
+    assert result.retrieval_source == "WEB"
+    assert called == [True]
+    assert result.sources[0].chunk_id == "web_c1"
+
+
+def test_consultation_keeps_retrieved_chunks_for_agent2_review():
+    conversation, message = context()
+    first = chunk()
+    second = first | {"chunk_id": "c2", "text": "Complementary risk guidance."}
+    result = IntakeRag(
+        search_fn=lambda _: [first, second],
+        generate_json=lambda _: json.dumps(rag_answer()),
+    ).assess(conversation, message, "case1", purpose="CONSULTATION")
+    assert result.status == "READY"
+    assert [item.chunk_id for item in result.sources] == ["c1", "c2"]
+    assert [item.chunk_id for item in result.evidence] == ["c1", "c2"]
+
+
+def test_consultation_web_uses_reviewers_targeted_query():
+    conversation, message = context()
+    queries = []
+    def redundant_keyword_extraction(_query):
+        raise AssertionError("The reviewer's prepared query must not be rewritten")
+    result = IntakeRag(web_search_fn=lambda query: queries.append(query) or [chunk()],
+                      keyword_fn=redundant_keyword_extraction).assess(
+        conversation, message, "case1", purpose="CONSULTATION", force_web=True,
+        query_override="adult headache self care guideline")
+    assert result.status == "READY"
+    assert queries == ["adult headache self care guideline"]
+
+
+def test_mixed_question_box_chunk_is_kept_for_consultation():
+    clinical_chunk = chunk() | {
+        "heading_path": ["Headache", "Questions box 31.3"],
+        "text": "Questions box\n1. Is the pain sudden?\n2. Is there vomiting?\n"
+                "Sudden severe headache with neck stiffness can suggest subarachnoid hemorrhage.",
+    }
+    assert not _is_intake_only_chunk(clinical_chunk)
+
+
+def test_question_list_chunk_is_filtered_for_consultation():
+    question_chunk = chunk() | {
+        "heading_path": ["Questions box 31.3"],
+        "text": "Questions box\n1. Where is the pain?\n2. How severe is it?",
+    }
+    assert _is_intake_only_chunk(question_chunk)
+
+
+def test_adult_consultation_filters_pediatric_chunks():
+    conversation, message = context(age=30)
+    adult = chunk() | {"chunk_id": "adult", "source": "adult-guide.md"}
+    pediatric = chunk() | {
+        "chunk_id": "child", "source": "Sach-huong-dan-benh-tre-em.md",
+        "heading_path": ["Nhi khoa"],
+    }
+    captured = {}
+    def generate(payload):
+        captured["documents"] = payload["documents"]
+        return json.dumps(rag_answer() | {
+            "evidence": [{"chunk_id": "adult"}],
+            "requirements": [{
+                "key": "symptom_context", "target": "present_illness.associated_symptoms",
+                "priority": "HIGH", "reason": "Synthetic question support",
+                "evidence_ids": ["adult"],
+            }],
+        })
+    result = IntakeRag(search_fn=lambda _: [pediatric, adult], generate_json=generate).assess(
+        conversation, message, "case1", purpose="CONSULTATION")
+    assert result.status == "READY"
+    assert [item.chunk_id for item in result.sources] == ["adult"]
+    assert not captured  # Agent 2, not the retrieval adapter, interprets these chunks.
+
+
+def test_pediatric_marker_detection_is_conservative():
+    assert _is_pediatric_chunk({"source": "pediatric-guide.md", "heading_path": [], "text": ""})
+    assert not _is_pediatric_chunk({"source": "adult-guide.md", "heading_path": [], "text": "Adult headache"})
+
+
+def test_tavily_requires_explicit_configuration(monkeypatch):
+    monkeypatch.delenv("TAVILY_API_KEY", raising=False)
+    assert tavily_search("headache") == []
+
+
+def test_search_query_uses_case_context_without_full_history():
+    conversation, message = context()
+    query = build_search_query(conversation.clinical_state.cases[0], message)
+    assert query.startswith("clinical guideline headache")
+    assert "headache" in query
+
+
+def test_consultation_query_prioritizes_clinical_guidance():
+    conversation, message = context()
+    query = build_search_query(conversation.clinical_state.cases[0], message,
+                               purpose="CONSULTATION")
+    assert "dấu hiệu nguy hiểm" in query
+    assert "chẩn đoán phân biệt" not in query
+    assert "ngÆ°" not in query
+    assert "information to assess" not in query
+
+
+def test_consultation_query_uses_known_patient_group():
+    conversation, message = context(age=30)
+    conversation.clinical_state.cases[0].present_illness.location = "vùng trán"
+    query = build_search_query(conversation.clinical_state.cases[0], message,
+                               purpose="CONSULTATION", patient_group="người lớn")
+    assert "người lớn" in query
+    assert "vùng trán" in query
+
+
+def test_search_keywords_are_structured_and_limited():
+    raw = json.dumps({"keywords": ["chóng mặt", "dấu hiệu nguy hiểm"]}, ensure_ascii=False)
+    assert extract_search_keywords("long user message", generate_json=lambda *_args, **_kwargs: raw) == [
+        "chóng mặt", "dấu hiệu nguy hiểm"
+    ]
+
+
+def test_search_query_is_rewritten_from_keywords():
+    raw = json.dumps({"search_query": "hướng dẫn đánh giá chóng mặt từng cơn ở người lớn"},
+                     ensure_ascii=False)
+    assert generate_search_query(["chóng mặt từng cơn", "người lớn"],
+                                 generate_json=lambda *_args, **_kwargs: raw) == \
+        "hướng dẫn đánh giá chóng mặt từng cơn ở người lớn"
+
+
+def test_web_search_receives_extracted_keywords():
+    conversation, message = context()
+    captured = {}
+    def web(query):
+        captured["query"] = query
+        return []
+    IntakeRag(search_fn=lambda _: [], web_search_fn=web,
+              keyword_fn=lambda _: ["chóng mặt", "dấu hiệu nguy hiểm"]).assess(
+                  conversation, message, "case1")
+    assert captured["query"] == "chóng mặt dấu hiệu nguy hiểm"
+
+
+def test_web_search_receives_llm_query_from_keywords():
+    conversation, message = context()
+    captured = {}
+    def web(query):
+        captured["query"] = query
+        return []
+    IntakeRag(search_fn=lambda _: [], web_search_fn=web,
+              keyword_fn=lambda _: ["chóng mặt từng cơn", "người lớn"],
+              query_fn=lambda keys: "hướng dẫn đánh giá chóng mặt từng cơn ở người lớn").assess(
+                  conversation, message, "case1")
+    assert captured["query"] == "hướng dẫn đánh giá chóng mặt từng cơn ở người lớn"
+
+
+def test_atlas_only_mode_does_not_call_web_fallback():
+    conversation, message = context()
+    result = IntakeRag(search_fn=lambda _: [], web_search_fn=lambda _: pytest.fail("web search called"),
+                       allow_web_search=False).assess(conversation, message, "case1")
+    assert result.status == "UNAVAILABLE"
+
+
+def test_force_web_bypasses_atlas_for_consultation_retry():
+    conversation, message = context()
+    called = {"atlas": False, "web": False}
+
+    def atlas(_):
+        called["atlas"] = True
+        pytest.fail("Atlas must be bypassed")
+
+    def web(_):
+        called["web"] = True
+        return [chunk()]
+
+    result = IntakeRag(search_fn=atlas, web_search_fn=web,
+                       generate_json=lambda _: json.dumps(rag_answer())).assess(
+                           conversation, message, "case1", purpose="CONSULTATION",
+                           force_web=True)
+    assert result.status == "READY"
+    assert called == {"atlas": False, "web": True}
 
 
 @pytest.mark.parametrize("search_fn", [lambda _: [], lambda _: (_ for _ in ()).throw(ConnectionError())])
@@ -69,18 +270,14 @@ def test_no_atlas_evidence_or_search_error_does_not_call_gemini(search_fn):
 
 @pytest.mark.parametrize("answer,expected_status,expected_stage", [
     ({"requirements": [], "red_flags_to_check": [],
-      "evidence": [{"chunk_id": "c1", "quote": TEXT}]}, "INSUFFICIENT", "rag"),
+      "evidence": [{"chunk_id": "c1"}]}, "READY", "rag"),
     ({"requirements": [{"key": "x", "target": "present_illness.associated_symptoms",
        "priority": "HIGH", "reason": "Unsupported", "evidence_ids": ["missing"]}],
-      "red_flags_to_check": [], "evidence": [{"chunk_id": "c1", "quote": TEXT}]},
+      "red_flags_to_check": [], "evidence": [{"chunk_id": "c1"}]},
      "FAILED", "requirement_evidence_validation"),
     ({"requirements": [{"key": "x", "target": "present_illness.associated_symptoms",
        "priority": "HIGH", "reason": "Unsupported", "evidence_ids": ["c1"]}],
-      "red_flags_to_check": [], "evidence": [{"chunk_id": "c1", "quote": "fabricated quote"}]},
-     "FAILED", "citation_quote_not_found_validation"),
-    ({"requirements": [{"key": "x", "target": "present_illness.associated_symptoms",
-       "priority": "HIGH", "reason": "Unsupported", "evidence_ids": ["c1"]}],
-      "red_flags_to_check": [], "evidence": [{"chunk_id": "unknown", "quote": TEXT}]},
+      "red_flags_to_check": [], "evidence": [{"chunk_id": "unknown"}]},
      "FAILED", "citation_chunk_validation"),
 ])
 def test_invalid_or_insufficient_evidence_is_classified(answer, expected_status, expected_stage):
@@ -91,17 +288,6 @@ def test_invalid_or_insufficient_evidence_is_classified(answer, expected_status,
     if result.error:
         assert result.error.stage == expected_stage
         assert result.error.code == "VALIDATION"
-
-
-def test_quote_from_another_retrieved_chunk_is_classified_as_wrong_chunk():
-    conversation, message = context()
-    other = chunk() | {"chunk_id": "c2", "text": "A separate source passage."}
-    answer = rag_answer()
-    answer["evidence"] = [{"chunk_id": "c1", "quote": other["text"]}]
-    result = IntakeRag(search_fn=lambda _: [chunk(), other],
-        generate_json=lambda _: json.dumps(answer)).assess(conversation, message, "case1")
-    assert result.status == "FAILED"
-    assert result.error.stage == "citation_quote_wrong_chunk_validation"
 
 
 def graph_with(service):

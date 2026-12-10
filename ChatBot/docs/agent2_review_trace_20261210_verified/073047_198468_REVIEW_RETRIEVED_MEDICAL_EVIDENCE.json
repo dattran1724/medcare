@@ -1,0 +1,154 @@
+{
+  "task": "REVIEW_RETRIEVED_MEDICAL_EVIDENCE",
+  "payload": {
+    "task": "REVIEW_RETRIEVED_MEDICAL_EVIDENCE",
+    "purpose": "USER_CONCLUSION",
+    "retrieval_source": "WEB",
+    "clinical_question": "đau đầu",
+    "patient_group": {
+      "age": 30,
+      "sex": null,
+      "pregnancy_status": null
+    },
+    "field_guidance": {
+      "present_illness.onset": "When it started. 'Bắt đầu một tuần trước' answers onset; do not ask sudden/gradual instead.",
+      "present_illness.duration": "Overall duration of the problem, e.g. 'bị trong một tuần'; never duration of each episode.",
+      "present_illness.episode_duration": "Length of each episode, e.g. 'mỗi lần vài phút'.",
+      "present_illness.frequency": "How often episodes occur, e.g. 'thỉnh thoảng', 'ba lần mỗi ngày'.",
+      "present_illness.course": "Change over time, e.g. 'không thay đổi', 'nặng dần'; not intermittent frequency.",
+      "present_illness.location": "Where the main symptom is felt; ask about radiation separately only when relevant.",
+      "present_illness.character": "What it feels like, e.g. pressing, tightening or pulsating; not pain intensity.",
+      "present_illness.severity": "Intensity and effect on normal activity, in the patient's words or their reported score.",
+      "clinical_data.other": "Additional named history items. Sudden/gradual onset is key onset_pattern here, never present_illness.onset. A reported symptom is not an examination finding.",
+      "present_illness.associated_symptoms": "Other symptoms occurring with the main complaint; accept an explicit denial as ABSENT.",
+      "present_illness.aggravating_factors": "What makes the symptom worse; accept an explicit denial as ABSENT.",
+      "present_illness.relieving_factors": "What makes the symptom better; accept an explicit denial as ABSENT."
+    },
+    "documents": [
+      {
+        "chunk_id": "web_d91b43bbfa51df70b3a1782f",
+        "text": "# The adult patient with headache Vivien Min Er Lee, Lai Lai Ang, Derek Tuck Loong Soon, Jonathan Jia Yuan Ong, Victor Weng Keong Loh Singapore Medical Journal · 2018-08-01 · 59(8):399-406 · DOI: 10.11622/smedj.2018094 · PMID: 30175370 · PMCID: PMC6109828 ## Abstract Headaches are common in primary care. For safe assessment and management of the patient with headache, a focused history and physical examination are important to identify secondary headache, and find out whether an immediate referral to the emergency department or a non-emergent referral to the neurologist is warranted. The majority of patients with primary headache may be safely managed in the outpatient setting. Key steps include proper categorisation of the primary headache, attention to lifestyle and psychosocial factors, prescription of analgesics for acute pain relief, and the use of preventive medication when indicated. The patient with a cluster headache, a headache of uncertain diagnosis and/or poor response to preventive strategies or a migraine with persistent aura, or a headache with associated motor weakness, should be referred to a neurologist. Secondary headache and the diagnosis of medication overuse headache should be considered in a patient on long-term analgesics with unremitting headache. ## Keywords cluster headache, headache, migraine disorder, primary care, tension-type headache",
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6109828",
+        "pages": [],
+        "heading_path": [
+          "The adult patient with headache"
+        ]
+      },
+      {
+        "chunk_id": "web_08d368d13c7e23151c919016",
+        "text": "## Adult with HeadacheNorth-East and North Cumbria Adult Headache Guideline Reviewed by regional headache team. Dr Gina Kennedy SRH, Augsut 2026. Next review August 2028 Emergency YesRefer to appropriate on-call hospital team 1 symptoms? No ## Urgent referral to rheumatology or Ophthalmology² Giant cell arteritis?² Yes ## Check ESR and CRP No Consider CT brain Refer urgently to Red flags?³ pre-referral Neurology No **Use Advice & Guidance** ## Service or refer general neurology No Can you make a diagnosis of primary Advice or Refer to YesCluster Try acute headache disorder? headache? treatments5headache clinic Consideration for advanced migraine Prescribe acute treatment 4 Migraine or tension headache preventatives (Botox (< 10 days/month) and CGRP treatments as per NICE guidance - Direct patient to <u>[https://migrainetrust.org](https://migrainetrust.org)</u>; <u>www.bash.org.uk/guidelines</u>; **Use headache diaries** (see box below) and local Trust - Consider stopping combined oral contraceptive. **Note**: combined oral contraceptive pill is contraindicated in migraine with aura policies) - **Ensure not overusing analgesics or triptans<sup>6:</sup>** - **Lifestyle modifiers** for headaches (regular sleep, fixed wake times, hydration, cut out caffeine, trigger avoidance, stress management techniques, normalise BMI, daily aerobic exercise)Yes - **Migraine prophylaxis**: Try the following for **2- 3 months at the highest tolerated target dose** before judging efficacy: a) Propranolol modified release 80mg o.d. increasing gradually to a maximum of 240mg per day. (note risk of toxicity in overdose see <u>[https://www.hssib.org.uk](https://www.hssib.org.uk)</u>) b) Candesartan 4mg o.d. increasing in 4mg steps to at least 12-16mg od (max 32mg off licence) with renal blood monitoring. Teratogenic. Inadequate response, intolerance or contraindication c) Amitriptyline or nortriptyline (off licence) 10mg nocte, titrate up to highest effective or tolerable dose, target 50-70mg. to 3 classes of migraine d) Topiramate 25mg o.d. increasing by 25mg every 1-2 weeks aiming for a target of 50mg-100mg b.d. <u>NOTE</u>: Teratogenic-see new preventatives June 2024 Pregnancy Prevention Programme measures <u>Drug Safety Update</u> and potential interaction with oral contraceptives. Increasing in 15mg increments can enhance tolerability. e) If natural products preferred: riboflavin 400mg od (over the counter) or acupuncture. - www.newcastle-hospitals.nhs.uk/services/neurosciences/neurology/headache-clinic/ - Migraine and headache diary-National Migraine Centre / MIGRAINE DIARIES (bash.org.uk) ### Emergency Symptoms/signs 1) Thunderclap onset (i.e. max intensity in <5 mins) Accelerated/Malignant hypertension Acute onset with papilloedema Acute onset with focal neurological signs Head trauma with raised intracranial pressure headache Photophobia + nuchal rigidity + fever +/-rash Reduced consciousness Acute red eye: ?acute angle closure glaucoma **New** onset headache in: - 3rd trimester pregnancy/early postpartum - Significant head injury (esp. elderly/ alcoholics / on anticoagulants) - >50 years old (consider giant cell arteritis) - Patients with focal neurological signs or change in personality - Immunosuppressed / HIV **Migraine**: Moderate to severe pounding /throbbing headache lasting hours - 3 days. 4) Associated nausea, phonophobia or photophobia. Aura (if present):-evolves slowly (in contrast to TIA/stroke), lasts minutes - 60min ### ‘Chronic Migraine’ ≥15 headache days/month of which ≥8 are migraine **Acute treatments:** Non-steroidal inflammatories (NSAIDS): Aspirin dispersable 900mg or ibuprofen 400- 600mg, naproxen 250-500mg Triptan no more than 10 days per month (best <6/month) Better efficacy with anti-emetic, or non-oral route (e.g. diclofenac suppositories), subcutaneous or nasal triptan) Gepants: If no response or poor tolerance to 2 triptans, NSAIDS and paracetamol, or contraindications to triptans consider Rimegepant 75mg prn or Atogepant 60mg prn maximum once daily. Recommended to avoid <6 months of acute cardiovascular or cerebrovascular event. The safety, efficacy and cost effectiveness of taking gepants for acute and prevention in combination is unknown. ### Tension Type Headache Mostly featureless, band-like ache headache Can have mild photo OR phonophobia but NO nausea Not functionally limiting 2) <u>Giant Cell arteritis</u> (Incidence 2/10,000/ year) - New headache in >50 year old - Symptoms of classical GCA can include: jaw/tongue claudication, visual disturbance, temporal artery: prominent, tender, diminished pulse; other cranial nerve palsies, limb claudication - Other headaches may briefly respond to high dose steroids, so do not use response as the sole diagnostic factor. - ESR can be normal in 10% (check CRP as well) Urgently refer whilst awaiting results **Urgent verbal/telephone referral**: rheumatology if GCA diagnosis suspected, ophthalmology or TIA clinic if amaurosis fugax / visual loss / diplopia (not migrainous auras!). Consult local pathway when considering prednisolone treatment. ### <u>Red Flags</u> # 3)• Headache rapidly increasing in severity and frequency despite appropriate treatment. - Undifferentiated headache (not migraine / tension headache) or new persistent daily headache of recent origin and present for >8 weeks with focal neurological signs or high clinical suspicion of underlying structural cause. - New onset headaches during exertion <u>Reference:</u> Overview | Headaches in over 12s: diagnosis and management | Guidance | <u>NICE</u> (www.nice.org.uk/Guidance/CG150) May 2021 # 5)Cluster Headache Most severe pain lasting 30-120 minutes Unilateral, side-locked Agitation, pacing (migraineurs prefer to keep still) Unilateral cranial autonomic features:- tearing, red conjunctiva, ptosis, miosis, nasal stuffiness ### Acute treatments: Sumatriptan injection 6mg subcutaneous or nasal spray (Contraindication.: ischaemic heart disease and stroke) Hi-flow oxygen through a non-rebreathe bag and mask or demand valve (12- 15litres/min) via HOOF form on [https://sintesi.dolbyvivisol.com/](https://sintesi.dolbyvivisol.com/) Prednisolone 60mg o.d. for 1 week, reducing by 10mg every 2 days with proton pump inhibitor can abort a bout of attacks (off licence) ### Analgesic/Triptan Overuse Headache # 6)Often mixture migraine and background headache Analgesic intake ≥15 days/month (opiates/triptans ≥10 days) for ≥3 consecutive months **Treatment**: stop analgesic and triptan for 2 months and follow up [https://migrainetrust.org/understanding-migraine/types-of-migraine/medication-](https://migrainetrust.org/understanding-migraine/types-of-migraine/medication-) <u>overuse-headache/</u>",
+        "source": "https://ntag.nhs.uk/wp-content/uploads/2026/09/North-East-and-North-Cumbria-Adult-Headache-Guideline-Aug-2026.pdf",
+        "pages": [],
+        "heading_path": [
+          "Slide 1"
+        ]
+      },
+      {
+        "chunk_id": "web_91a821253a573ed231c368b7",
+        "text": "# Diagnosis and Management of Headache in Older Adults. Amaal J Starling Mayo Clinic proceedings · 2018-02-01 · 93(2):252-262 · DOI: 10.1016/j.mayocp.2017.12.002 · PMID: 29406202 Publication type: Journal Article, Review ## Abstract Headache is a common, disabling neurologic problem in all age groups, including older adults. In older adults, headache is most likely a primary disorder, such as tension-type headache or migraine; however, there is a higher risk of secondary causes, such as giant cell arteritis or intracranial lesions, than in younger adults. Thus, based on the headache history, clinical examination, and presence of headache red flags, a focused diagnostic evaluation is recommended, ranging from blood tests to neuroimaging, depending on the headache characteristics. Regardless of the primary or secondary headache disorder diagnosis, treatment options may be limited in older patients and may need to be tailored to the presence of comorbid medical conditions. The purpose of this review is to provide an update on the management of headache in older adults, from diagnosis to treatment. ## MeSH Terms - Aged - Diagnosis, Differential - Headache / diagnosis, etiology, therapy* - Humans - Patient Care Management / methods*",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/29406202",
+        "pages": [],
+        "heading_path": [
+          "Diagnosis and Management of Headache in Older Adults."
+        ]
+      },
+      {
+        "chunk_id": "web_f1dc6575c081c122f083c7c5",
+        "text": "# Acute Headache in Adults: A Diagnostic Approach. Anthony J Viera, Brian Antono American family physician · 2022-09-01 · 106(3):260-268 · PMID: 36126007 Publication type: Journal Article ## Abstract A detailed history and physical examination can distinguish between key features of a benign primary headache and concerning symptoms that warrant further evaluation for a secondary headache. Most headaches that are diagnosed in the primary care setting are benign. Among primary headache disorders, tension-type headache is the most common, although a migraine headache is more debilitating and likely to present in the primary care setting. Signs such as predictable timing, sensitivity to smells or sounds, family history of migraine, recurrent sinus headache, or recurrent severe headaches with a normal neurologic examination could indicate migraine headache. Evaluating acute headaches using a systematic framework such as the SNNOOP10 mnemonic can help detect life-threatening secondary causes of headaches. Red flag signs or symptoms such as acute thunderclap headache, fever, meningeal irritation on physical examination, papilledema with focal neurologic signs, impaired consciousness, and concern for acute glaucoma warrant immediate evaluation. For emergent evaluations, noncontrast computed tomography of the head is recommended to exclude acute intracranial hemorrhage or mass effect. A lumbar puncture is also needed to rule out subarachnoid hemorrhage if the scan result is normal. For less urgent cases, magnetic resonance imaging of the brain is preferred for evaluating headaches with concerning features. Primary headache disorders without red flags or abnormal examination findings do not need neuroimaging. ## MeSH Terms - Acute Pain* - Adult - Headache / diagnosis, etiology - Humans - Migraine Disorders / complications, diagnosis* - Neuroimaging - Neurologic Examination - Spinal Puncture / adverse effects",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/36126007",
+        "pages": [],
+        "heading_path": [
+          "Acute Headache in Adults: A Diagnostic Approach."
+        ]
+      }
+    ]
+  },
+  "response": {
+    "action": "READY_FOR_REVIEW",
+    "search_web_required": false,
+    "web_query": null,
+    "evidence_type": "CLINICAL_GUIDELINE",
+    "supported_claims": [
+      "Đau đầu là triệu chứng phổ biến và việc khai thác bệnh sử chi tiết cùng khám thực thể giúp phân biệt đau đầu nguyên phát lành tính với đau đầu thứ phát nguy hiểm.",
+      "Các dấu hiệu cảnh báo đỏ (red flags) như khởi phát đột ngột như sét đánh, sốt, dấu hiệu màng não, hoặc phù gai thị kèm dấu hiệu thần kinh khu trú cần được đánh giá khẩn cấp.",
+      "Chứng đau nửa đầu (migraine) thường biểu hiện với đau vừa đến dữ dội, đau nhói, kéo dài từ vài giờ đến 3 ngày, kèm buồn nôn, sợ ánh sáng hoặc sợ tiếng động."
+    ],
+    "assessment_support": [
+      {
+        "chunk_id": "web_08d368d13c7e23151c919016",
+        "statement": "Tài liệu cung cấp tiêu chuẩn nhận diện các triệu chứng cấp cứu, đau nửa đầu (migraine), đau đầu căng cơ (tension headache) và đau đầu chùm (cluster headache)."
+      },
+      {
+        "chunk_id": "web_f1dc6575c081c122f083c7c5",
+        "statement": "Khung hệ thống SNNOOP10 giúp phát hiện các nguyên nhân thứ phát đe dọa tính mạng khi đánh giá triệu chứng đau đầu cấp."
+      }
+    ],
+    "management_support": [
+      {
+        "chunk_id": "web_08d368d13c7e23151c919016",
+        "statement": "Khuyến cáo điều trị cắt cơn cho đau nửa đầu bằng NSAIDs hoặc triptans (dưới 10 ngày/tháng) và các thuốc dự phòng khi có chỉ định."
+      }
+    ],
+    "decision_criteria": [
+      {
+        "key": "onset_pattern",
+        "target": "clinical_data.other",
+        "priority": "CRITICAL",
+        "reason": "Phân biệt khởi phát đột ngột như sét đánh (thunderclap) hoặc tiến triển cấp tính với các dạng đau đầu khác.",
+        "evidence_ids": [
+          "web_08d368d13c7e23151c919016"
+        ]
+      },
+      {
+        "key": "character",
+        "target": "present_illness.character",
+        "priority": "HIGH",
+        "reason": "Xác định tính chất đau (ví dụ: đau nhói, âm ỉ, siết chặt như vòng băng) để định hướng phân loại loại đau đầu.",
+        "evidence_ids": [
+          "web_08d368d13c7e23151c919016"
+        ]
+      },
+      {
+        "key": "severity",
+        "target": "present_illness.severity",
+        "priority": "HIGH",
+        "reason": "Đánh giá mức độ đau và ảnh hưởng đến hoạt động thông thường.",
+        "evidence_ids": [
+          "web_08d368d13c7e23151c919016"
+        ]
+      },
+      {
+        "key": "associated_symptoms_nausea",
+        "target": "present_illness.associated_symptoms",
+        "priority": "HIGH",
+        "reason": "Kiểm tra sự hiện diện của buồn nôn, sợ ánh sáng hoặc sợ tiếng động hay các triệu chứng thần kinh khu trú.",
+        "evidence_ids": [
+          "web_08d368d13c7e23151c919016"
+        ]
+      }
+    ],
+    "requirements": [
+      {
+        "key": "onset_pattern",
+        "target": "clinical_data.other",
+        "priority": "CRITICAL",
+        "reason": "Cần khai thác kiểu khởi phát để loại trừ các dấu hiệu nguy hiểm cấp tính.",
+        "evidence_ids": [
+          "web_08d368d13c7e23151c919016"
+        ]
+      }
+    ],
+    "missing_fields": [
+      "present_illness.character",
+      "present_illness.severity",
+      "present_illness.associated_symptoms"
+    ],
+    "evidence_ids": [
+      "web_d91b43bbfa51df70b3a1782f",
+      "web_08d368d13c7e23151c919016",
+      "web_91a821253a573ed231c368b7",
+      "web_f1dc6575c081c122f083c7c5"
+    ],
+    "reason": "Các tài liệu cung cấp hướng dẫn đầy đủ về chẩn đoán và phân loại đau đầu, giúp đánh giá các triệu chứng và dấu hiệu cảnh báo."
+  }
+}

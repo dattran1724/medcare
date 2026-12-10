@@ -1,0 +1,38 @@
+BẢN XEM TRƯỚC CHƯA ĐƯỢC DUYỆT
+Các trường y khoa do Gemini thật tạo trong lần API gần nhất; code chỉ ghép lại để trình bày.
+Bước duyệt không hoàn tất vì Gemini HTTP 503. Không có Agent 3 PASS cho bản này.
+Trace nguồn: docs\agent2_quality_trace_20261210\160852_624348_MEDICAL_CONSULTATION_DRAFT.json
+
+Nhận định sơ bộ:
+- Đau đầu căng cơ
+- Đau đầu căng cơ (Tension-type headache)
+
+Căn cứ từ thông tin bạn cung cấp:
+- Bệnh nhân có đặc điểm đau hai bên, tính chất âm ỉ siết nhẹ, cường độ nhẹ (3/10), không nặng lên khi hoạt động thể chất thông thường (đi lại, ho, gắng sức) và không kèm theo buồn nôn, sợ ánh sáng hay tiếng động.
+
+Mức độ chắc chắn và giới hạn đánh giá:
+- Chẩn đoán dựa trên triệu chứng lâm sàng đặc trưng, chưa cần thực hiện các kỹ thuật chẩn đoán hình ảnh như chụp chiếu não.
+- Chưa có thông tin về tiền sử bệnh lý nền hoặc dị ứng thuốc chi tiết của bệnh nhân (dù hiện tại chưa dùng thuốc).
+- Không có điểm gì mâu thuẫn rõ rệt với tiêu chuẩn chẩn đoán đau đầu căng cơ episodic.
+
+Đánh giá nguy cơ theo thông tin đã khai thác:
+- Bệnh nhân mô tả đau đầu mức độ nhẹ, tăng từ từ, không đột ngột dữ dội, không có sốt, cứng cổ, yếu liệt hay rối loạn ý thức. Các dấu hiệu nguy hiểm cấp tính đều đã được phủ định.
+
+Hướng xử trí:
+- Nghỉ ngơi đầy đủ, sắp xếp thời gian ngủ hợp lý để giúp giảm đau tự nhiên và hạn chế các yếu tố khởi phát căng thẳng.
+- Thảo luận với bác sĩ hoặc dược sĩ về việc sử dụng các thuốc giảm đau đơn giản như paracetamol hoặc NSAID (như ibuprofen) với liều lượng phù hợp nếu cần thiết cho cơn đau cấp tính.
+- Tránh lạm dụng thuốc giảm đau quá thường xuyên (dùng từ 15 ngày trở lên mỗi tháng) để phòng ngừa tình trạng đau đầu do lạm dụng thuốc.
+
+Theo dõi và tái khám:
+- Theo dõi mức độ đau đầu, tần suất xuất hiện và khả năng đáp ứng với việc nghỉ ngơi. Nên đi khám bác sĩ ngoại trú nếu cơn đau trở nên thường xuyên hơn, kéo dài hơn hoặc không cải thiện với các biện pháp chăm sóc tại nhà.
+
+Dấu hiệu cảnh báo cần lưu ý:
+- Đau đầu dữ dội đột ngột (cơn đau sét đánh)
+- Sốt cao kèm cứng cổ
+- Yếu liệt tay chân, tê bì một bên cơ thể
+- Nói khó, lú lẫn, thay đổi tính cách hoặc ý thức
+- Nhìn mờ, nhìn đôi hoặc mất thị lực đột ngột
+- Co giật
+
+Dấu hiệu cảnh báo và hành động cần thực hiện:
+- Nếu xuất hiện bất kỳ dấu hiệu nguy hiểm nào kể trên, cần đến ngay cơ sở y tế gần nhất hoặc gọi cấp cứu để được đánh giá và xử trí kịp thời.

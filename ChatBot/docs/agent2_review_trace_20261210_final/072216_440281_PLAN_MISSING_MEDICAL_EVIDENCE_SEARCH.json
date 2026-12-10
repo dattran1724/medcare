@@ -1,0 +1,16 @@
+{
+  "task": "PLAN_MISSING_MEDICAL_EVIDENCE_SEARCH",
+  "payload": {
+    "task": "PLAN_MISSING_MEDICAL_EVIDENCE_SEARCH",
+    "clinical_question": "đau đầu",
+    "patient_group": {
+      "age": 30,
+      "sex": null,
+      "pregnancy_status": null
+    },
+    "evidence_gap": "Đã có tài liệu hướng dẫn khai thác và chẩn đoán phân biệt các nguyên nhân đau đầu."
+  },
+  "response": {
+    "search_query": "headache assessment management guidelines adult"
+  }
+}

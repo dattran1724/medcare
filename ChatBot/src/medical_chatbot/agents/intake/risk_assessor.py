@@ -57,6 +57,9 @@ requests for a doctor in the NEW message using doctor_requested=true; otherwise 
 No ungrounded escalation or lowering existing DANGEROUS to SAFE.
 Do not add unreported descriptors such as mild or severe in the reason. Evidence
 IDs must exactly match supplied USER message IDs; never invent IDs.
+Return exactly these keys: result, reason, evidence_message_ids, emergency,
+needs_external_evidence, doctor_requested. Never return evidence, safety_level,
+or any other key.
 """
 
 

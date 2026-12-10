@@ -1,10 +1,9 @@
-# MedCare - Agent 1 foundation
+# MedCare medical chatbot
 
-Python >=3.11, src layout. Includes validated schemas, structured intake updates,
-doctor handoff review, and a minimal requirement/question engine. No running
-bundled medical corpus or Agent 2/3 implementation yet. LangGraph now runs intake turns,
-with Gemini extraction, experimental risk screening and question wording.
-An optional local HTTP API supports Thunder Client tests with memory or SQLite sessions.
+Python >=3.11, src layout. Includes Agent 1 intake, Atlas RAG, Agent 2 consultation,
+Agent 3 draft checks, and doctor handoff review. Gemini provides extraction,
+experimental risk screening, question wording and source-based consultation reviews.
+The HTTP API supports Thunder Client tests with memory, SQLite or MongoDB sessions.
 
 Only implemented modules are kept. Empty API/RAG/adapter scaffolding and unused
 scripts have been removed; add modules when implementing their functionality.
@@ -925,52 +924,26 @@ Vector Search index. It does not remove documents omitted from the selected loca
 files. A flat source heading structure still cannot prove missing disease/chapter
 relationships; section expansion solves split sections, not missing source hierarchy.
 
-## Local medical RAG pipeline
+## Atlas medical RAG pipeline
 
-`rag.py` contains document metadata, lexical retrieval, Gemini intake support and
-evidence validation. No medical guidance is bundled, and no embedding/vector
-database is selected. This lexical baseline supports UTF-8 text/Markdown and
-Vietnamese accent normalization; it does not provide semantic synonym search.
+`src/medical_chatbot/rag.py` connects the agents to `rag/search.py` for Atlas
+retrieval. Configure `MONGODB_URI` and `MONGODB_DATABASE`; document preparation,
+embedding and upload commands are described above. Retrieval uses the uploaded
+vectors, not a local JSONL corpus. The model receives up to five relevant results
+with `chunk_id`, `text`, `source`, `pages` and `heading_path`.
 
-Ingest a document (PDF must first be converted to text/Markdown):
-
-```powershell
-$env:PYTHONPATH = 'src'
-.venv\Scripts\python.exe scripts\ingest_documents.py .\documents\guideline.md --source-id guideline_001 --title "Document title" --version "2026-01"
-```
-
-The generated index is `data/rag/corpus.jsonl`. Each chunk has source_id, title,
-version, chunk_id, source location and text. Re-ingesting the same source replaces
-its active chunks, including older versions, to avoid mixing conflicting editions.
-The original document is never overwritten. Corpus files are excluded from git.
-
-Documents default to UNREVIEWED. Only when the corpus owner has actually approved
-the source, ingest with BOTH `--reviewed-by` and `--reviewed-at` (ISO timestamp with
-timezone). These fields are owner-supplied metadata, not proof of medical review
-performed by this software. Do not mark arbitrary/test documents medically approved.
-Without reviewed retrieved chunks, the model is not called for a clinical outcome.
-
-Configure before starting uvicorn:
+Start the API:
 
 ```powershell
-$env:MEDCARE_RAG_PATH = '.\data\rag\corpus.jsonl'
-$env:PYTHONPATH = 'src'
 .venv\Scripts\python.exe -m uvicorn medical_chatbot.api:app --host 127.0.0.1 --port 8000
 ```
 
-Gemini key/model configuration is unchanged. /health distinguishes RAG support
-from `rag_corpus_configured`; a configured path does not certify usable documents.
-There is no new RAG HTTP endpoint: existing POST /messages invokes retrieval when
-extraction/screening identifies a concrete need for specialist follow-up questions.
-Completing basic intake does not automatically invoke RAG. Danger or an explicit
-doctor request is not delayed for retrieval. Doctor and
-pending-doctor cases do not run routine RAG automatically.
-
-Response `rag` shows READY / UNAVAILABLE / INSUFFICIENT / FAILED, supporting
-quotes, chunk IDs and source versions. Bad citations, unreviewed sources, fabricated
-patient excerpts, unsupported requirement evidence or conflicting requirement
-policies fail closed. RAG failures appear in processing_errors and can use the
-existing retry endpoint subject to the same danger/staleness/attempt safeguards.
+`/health` reports the configured Atlas backend and available agents. Its
+`rag_corpus_configured` flag checks connection configuration, not document quality
+or vector-index readiness. Agent 1 calls Atlas for specialist intake questions;
+Agent 2 retrieves assessment/care evidence and may request one targeted Tavily
+fallback. Web search is restricted to Agent 2. Retrieval failures do not authorize
+invented specialist questions or clinical advice.
 
 When `rag` is null, `rag_skip_reason` explains why: `extraction_failed`,
 `risk_failed`, `case_unbound`, `doctor_mode`, `direct_escalation`, or `not_requested`.
@@ -997,12 +970,109 @@ in this repository: API consumers must render user_notice and expose the retry a
 
 RAG returns additional requirements, red flags to ask about, and a recommendation.
 Red flags to check become CRITICAL requirements, never confirmed patient facts.
-The engine runs again; danger is handled before ordinary questions or PASS. SAFE
-requires reviewed document citations AND patient evidence. PASS is only the
+The engine runs again; danger is handled before ordinary questions or PASS. A
+document is not a finding in the patient. PASS_TO_AGENT_2 is only the
 Agent 1 handoff contract: it does not run Agent 2 or send treatment advice.
 
 Scope/source checks establish provenance, not semantic or medical correctness.
 Validate corpus suitability, recall, interpretation and routing before real patient
-use. Tests use artificial text and fake models only; they do not validate medical
+use. Offline tests use artificial text and fake models; they do not validate medical
 content. Separate live diagnostics on synthetic conversations exercise actual Gemini
 and the local API; their success does not validate medical screening or RAG content.
+
+## Agent 2 evidence and conclusion review
+
+Agent 2 first extracts decision criteria from complete retrieved chunks without
+seeing the patient's symptom answers or fact statuses. A catalogue of existing
+field/key names keeps equivalent questions consistent without asserting their answers. The application then
+compares these `decision_criteria` with accepted state/facts. It returns specific
+requirements to Agent 1 when an answer
+could change assessment or urgency. Extra details without a dedicated field use
+`clinical_data.other` with a stable key (for example `onset_pattern`); a known onset
+date does not answer sudden versus gradual onset. Unavailable answers are not asked
+indefinitely. Missing clinical knowledge can trigger one targeted Tavily search after
+Atlas; patient information must still come from the patient.
+
+Model-written clinical fields include a provisional assessment, ranked explanations,
+supporting findings, limitations, practical actions, follow-up and warning signs.
+For USER_CONCLUSION, Agent 2 assembles the patient message verbatim from these
+fields with presentation labels before review, so a second free-form summary cannot
+omit or alter the care plan. No diagnosis, treatment or deadline is inserted by code.
+Repairs update the deficient fields and rebuild the answer; the reviewer and Agent 3
+check the resulting text and its hash. DOCTOR_SUMMARY retains its internal model text.
+A second model check reviews each supplied claim ID against the actual patient data
+and cited documents. It must cover the assessment, risk, each recommendation,
+follow-up, warnings and final text. Four additional `quality:` checks evaluate the
+actual patient-facing answer: explanation, actionable care, follow-up decisions,
+and consistency with the structured conclusion. The writer and reviewer share
+these criteria. An overall `PASS` cannot override a missing or failed quality check.
+Writer/reviewer context retains USER and DOCTOR messages, state and accepted facts;
+prior AI conclusions are excluded to avoid recycling unsupported old answers.
+The persisted conversation history is unchanged.
+These are prose-quality checks; their source-ID lists may be empty, while the
+existing medical-claim evidence requirements remain mandatory. Quality checks may
+reference accepted patient facts for consistency; facts cannot replace medical
+documents as evidence for treatment recommendations.
+It may request patient information, targeted
+web evidence, or one draft repair. The application
+never inserts a diagnosis or replaces the draft with a fixed medical answer.
+When data and sources suffice but the prose is vague or omits useful content,
+the reviewer requests a draft repair, not repeated patient questions or another
+search. If the repair still fails, the outcome is `FAILED`, not a fabricated answer
+or an automatic medical handoff. Doctor-summary mode does not require patient advice.
+Risk-history checks may cite accepted patient fact IDs; treatment/action checks
+must cite medical documents. Invalid review metadata gets one correction against
+the same draft and sources, without rewriting a valid clinical draft to fix metadata.
+`evidence_review` and `conclusion_review` in the output expose these decisions.
+The evidence review names what each selected chunk supports for assessment and
+management. Paraphrases are allowed; the final review checks their meaning against
+the full sources, rather than requiring exact textual matches to the response.
+Diagnostic descriptions do not count as treatment evidence. Agent 3 requires the
+complete passing claim review, checks its source mappings, and verifies the
+server-assigned hash of the reviewed conclusion. Changing the conclusion invalidates
+the old review. Provider schemas retain dictionary value types; Pydantic retains
+the local length and count constraints omitted from the compact provider schema.
+Malformed/provider responses return `FAILED`, not a clinical doctor request.
+Transient Gemini errors can be retried; invalid requests and authentication errors cannot.
+These checks reduce failure modes; they are not independent clinical validation.
+
+Offline checks:
+
+```powershell
+.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider
+```
+
+Opt-in real Gemini/Atlas tests (synthetic cases, Atlas read-only, Tavily may be used):
+
+```powershell
+$env:MEDCARE_TEST_CONSULTATION_LIVE = '1'
+$agent2TestDir = Join-Path (Get-Location) ('.pytest-agent2-' + [guid]::NewGuid().ToString('N'))
+.venv\Scripts\python.exe -m pytest tests\integration\test_consultation_live.py -s -q -p no:cacheprovider --basetemp $agent2TestDir
+Remove-Item Env:\MEDCARE_TEST_CONSULTATION_LIVE
+```
+
+This test expects the original incomplete headache case to request more information
+and the detailed case to produce a reviewed conclusion. It prints the full synthetic
+input/output and saves a JSON report in pytest's temporary directory. Provider quotas,
+network connectivity and the five saved Atlas chunk IDs must be available.
+
+To exercise the real HTTP conversation from intake through Agent 3, start the API
+in one terminal with conservative Gemini spacing:
+
+```powershell
+$env:LLM_PROVIDER = 'gemini'
+$env:GEMINI_MIN_INTERVAL_MS = '20000'
+$env:GEMINI_TIMEOUT_MS = '60000'
+.venv\Scripts\python.exe -m uvicorn medical_chatbot.api:app --host 127.0.0.1 --port 8767
+```
+
+Then run in another terminal:
+
+```powershell
+.venv\Scripts\python.exe scripts\test_api_real_vi.py --base-url http://127.0.0.1:8767 --output docs\agent2_api_live_result.json --delay 30
+```
+
+This creates a synthetic test conversation in the configured database and records
+each real HTTP input/output. Answers come from one fixed test profile; providers
+and clinical state are not replaced. `completed=true` requires an Agent 2 conclusion
+and Agent 3 `PASS`; it does not certify clinical accuracy.

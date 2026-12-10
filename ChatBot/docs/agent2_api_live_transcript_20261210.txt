@@ -1,0 +1,143 @@
+CASE 1
+conversation_id: conv_e7c094df1c494006b1f6ba4bdf6a1143
+completed: False
+stop_reason: Unresolved list-entry conflicts caused repeated clarification.
+
+msg_001 | USER
+Tôi 30 tuổi, bị đau đầu.
+
+ai_f4b63197e2c14c5cbeb8649985ea35f0 | AI
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Mong bạn chia sẻ rõ hơn là tình trạng đau đầu của bạn đã bắt đầu khi nào và kéo dài tổng cộng trong bao lâu rồi ạ?
+
+msg_002 | USER
+Cơn đau hiện tại bắt đầu từ sáng hôm qua. Cơn đau hiện tại kéo dài khoảng một ngày.
+
+ai_2518257e0dc54238a00c288b7cb43ce2 | AI
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Cơn đau đầu của bạn từ lúc bắt đầu đến giờ có đỡ hơn, nặng lên hay vẫn giữ nguyên, và vị trí chính xác bạn cảm thấy đau là ở đâu ạ?
+
+msg_003 | USER
+Từ lúc bắt đầu đến nay mức độ đau nhìn chung không thay đổi. Đau ở cả hai bên vùng trán, không lan ra nơi khác.
+
+ai_06a44ff2095d44569aaa3fe3f3a179c0 | AI
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Ngoài triệu chứng đau đầu, bạn có cảm giác hay gặp phải triệu chứng nào khác đi kèm không? Có yếu tố hay hoạt động nào làm cho cơn đau đầu của bạn trở nên nặng hơn không?
+
+msg_004 | USER
+Tôi không sốt, không cứng cổ, không yếu liệt hoặc tê, không nói khó, không lú lẫn hay co giật. Không nhìn mờ, nhìn đôi, buồn nôn, nôn, sợ ánh sáng hoặc tiếng động. Không nghẹt mũi hay chảy mũi. Thường xuất hiện sau khi làm việc căng thẳng và ngủ ít. Không tăng đau khi đi lại, ho, gắng sức, cúi người hoặc đổi tư thế.
+
+ai_8d1b79b9cd0646b09c115f951d438b3b | AI
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Bạn vừa nhắc đến việc làm việc căng thẳng và ngủ ít liên quan đến cơn đau, nhưng cũng cho biết các hoạt động khác không làm tăng đau. Bạn có thể giúp mình làm rõ hơn liệu yếu tố căng thẳng và thiếu ngủ này có làm cơn đau nặng hơn không nhé?
+
+msg_005 | USER
+Căng thẳng và thiếu ngủ có làm cơn đau tăng nhẹ. Các hoạt động như đi lại, ho, gắng sức, cúi người hay đổi tư thế thì không làm tăng đau.
+
+ai_1b3be71aa8904c528b8509e02b4ebf06 | AI
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Mình muốn xác nhận lại một chút về các yếu tố làm tăng đau đầu: vừa rồi bạn có chia sẻ việc làm việc căng thẳng và thiếu ngủ làm cơn đau tăng nhẹ, đồng thời cũng cho biết các hoạt động khác không làm tăng đau. Ý bạn là căng thẳng và thiếu ngủ là yếu tố duy nhất làm tăng đau phải không?
+
+msg_006 | USER
+Căng thẳng và thiếu ngủ có làm cơn đau tăng nhẹ. Các hoạt động như đi lại, ho, gắng sức, cúi người hay đổi tư thế thì không làm tăng đau.
+
+ai_34c51bf51825482fa853b0c5341bb9cd | AI
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Cảm ơn bạn đã chia sẻ. Mình muốn xác nhận lại một chút để thông tin được chính xác: bạn vừa cho biết căng thẳng và thiếu ngủ làm cơn đau tăng nhẹ, đồng thời cũng liệt kê các hoạt động khác không làm tăng đau. Ý bạn là căng thẳng và thiếu ngủ là những yếu tố duy nhất làm tăng đau, hay tình trạng này đã thay đổi như thế nào?
+
+msg_007 | USER
+Căng thẳng và thiếu ngủ có làm cơn đau tăng nhẹ. Các hoạt động như đi lại, ho, gắng sức, cúi người hay đổi tư thế thì không làm tăng đau.
+
+HTTP message results:
+{"endpoint": "/conversations/conv_e7c094df1c494006b1f6ba4bdf6a1143/messages", "input": {"message_id": "msg_001", "content": "Tôi 30 tuổi, bị đau đầu."}, "http_status": 200, "status": "COMPLETED", "next_action": "ASK_MORE", "ai": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Mong bạn chia sẻ rõ hơn là tình trạng đau đầu của bạn đã bắt đầu khi nào và kéo dài tổng cộng trong bao lâu rồi ạ?", "error": null}
+{"endpoint": "/conversations/conv_e7c094df1c494006b1f6ba4bdf6a1143/messages", "input": {"message_id": "msg_002", "content": "Cơn đau hiện tại bắt đầu từ sáng hôm qua. Cơn đau hiện tại kéo dài khoảng một ngày."}, "http_status": 200, "status": "COMPLETED", "next_action": "ASK_MORE", "ai": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Cơn đau đầu của bạn từ lúc bắt đầu đến giờ có đỡ hơn, nặng lên hay vẫn giữ nguyên, và vị trí chính xác bạn cảm thấy đau là ở đâu ạ?", "error": null}
+{"endpoint": "/conversations/conv_e7c094df1c494006b1f6ba4bdf6a1143/messages", "input": {"message_id": "msg_003", "content": "Từ lúc bắt đầu đến nay mức độ đau nhìn chung không thay đổi. Đau ở cả hai bên vùng trán, không lan ra nơi khác."}, "http_status": 200, "status": "COMPLETED", "next_action": "ASK_MORE", "ai": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Ngoài triệu chứng đau đầu, bạn có cảm giác hay gặp phải triệu chứng nào khác đi kèm không? Có yếu tố hay hoạt động nào làm cho cơn đau đầu của bạn trở nên nặng hơn không?", "error": null}
+{"endpoint": "/conversations/conv_e7c094df1c494006b1f6ba4bdf6a1143/messages", "input": {"message_id": "msg_004", "content": "Tôi không sốt, không cứng cổ, không yếu liệt hoặc tê, không nói khó, không lú lẫn hay co giật. Không nhìn mờ, nhìn đôi, buồn nôn, nôn, sợ ánh sáng hoặc tiếng động. Không nghẹt mũi hay chảy mũi. Thường xuất hiện sau khi làm việc căng thẳng và ngủ ít. Không tăng đau khi đi lại, ho, gắng sức, cúi người hoặc đổi tư thế."}, "http_status": 200, "status": "COMPLETED", "next_action": "ASK_MORE", "ai": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Bạn vừa nhắc đến việc làm việc căng thẳng và ngủ ít liên quan đến cơn đau, nhưng cũng cho biết các hoạt động khác không làm tăng đau. Bạn có thể giúp mình làm rõ hơn liệu yếu tố căng thẳng và thiếu ngủ này có làm cơn đau nặng hơn không nhé?", "error": null}
+{"endpoint": "/conversations/conv_e7c094df1c494006b1f6ba4bdf6a1143/messages", "input": {"message_id": "msg_005", "content": "Căng thẳng và thiếu ngủ có làm cơn đau tăng nhẹ. Các hoạt động như đi lại, ho, gắng sức, cúi người hay đổi tư thế thì không làm tăng đau."}, "http_status": 200, "status": "COMPLETED", "next_action": "ASK_MORE", "ai": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Mình muốn xác nhận lại một chút về các yếu tố làm tăng đau đầu: vừa rồi bạn có chia sẻ việc làm việc căng thẳng và thiếu ngủ làm cơn đau tăng nhẹ, đồng thời cũng cho biết các hoạt động khác không làm tăng đau. Ý bạn là căng thẳng và thiếu ngủ là yếu tố duy nhất làm tăng đau phải không?", "error": null}
+{"endpoint": "/conversations/conv_e7c094df1c494006b1f6ba4bdf6a1143/messages", "input": {"message_id": "msg_006", "content": "Căng thẳng và thiếu ngủ có làm cơn đau tăng nhẹ. Các hoạt động như đi lại, ho, gắng sức, cúi người hay đổi tư thế thì không làm tăng đau."}, "http_status": 200, "status": "COMPLETED", "next_action": "ASK_MORE", "ai": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Cảm ơn bạn đã chia sẻ. Mình muốn xác nhận lại một chút để thông tin được chính xác: bạn vừa cho biết căng thẳng và thiếu ngủ làm cơn đau tăng nhẹ, đồng thời cũng liệt kê các hoạt động khác không làm tăng đau. Ý bạn là căng thẳng và thiếu ngủ là những yếu tố duy nhất làm tăng đau, hay tình trạng này đã thay đổi như thế nào?", "error": null}
+
+------------------------------------------------------------
+
+CASE 2
+conversation_id: conv_1523138929f54bed8b808d218801faab
+completed: False
+stop_reason: Repeated collection requirements, then extraction VALIDATION failed on the original call and both retries.
+
+msg_001 | USER
+Tôi 30 tuổi, bị đau đầu.
+
+ai_46cbba91d2034680a6f881a23bfef7fa | AI
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, triệu chứng đau đầu của bạn đã bắt đầu từ khi nào và tình trạng này kéo dài tổng cộng trong bao lâu rồi ạ?
+
+msg_002 | USER
+Cơn đau hiện tại bắt đầu từ sáng hôm qua. Cơn đau hiện tại kéo dài khoảng một ngày.
+
+ai_53cd0879ca8c4ae3bfc749752199e8b5 | AI
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, vị trí chính xác mà bạn cảm thấy đau đầu ở đâu và từ lúc khởi phát đến nay, tình trạng đau của bạn có thuyên giảm, nặng hơn hay vẫn giữ nguyên ạ?
+
+msg_003 | USER
+Từ lúc bắt đầu đến nay mức độ đau nhìn chung không thay đổi. Đau ở cả hai bên vùng trán, không lan ra nơi khác.
+
+ai_332d9ada6bee4ae3bab3f9718d039461 | AI
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Ngoài đau đầu, bạn có gặp thêm triệu chứng nào khác không và có yếu tố nào làm cho cơn đau này trở nên tồi tệ hơn không?
+
+msg_004 | USER
+Ngoài đau đầu tôi không có triệu chứng nào khác kèm theo. Tôi không sốt, không cứng cổ, không yếu liệt hoặc tê, không nói khó, không lú lẫn hay co giật. Không nhìn mờ, nhìn đôi, buồn nôn, nôn, sợ ánh sáng hoặc tiếng động. Không nghẹt mũi hay chảy mũi. Không có yếu tố nào làm đau tăng rõ rệt. Đi lại, ho, gắng sức, cúi người hoặc đổi tư thế đều không làm đau tăng.
+
+ai_2f4e7bdc4dd7447e9fe8b8591f2bd544 | AI
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Ngoài các thông tin trên, bạn có gặp thêm bất kỳ triệu chứng nào khác kèm theo không?
+
+msg_005 | USER
+Ngoài đau đầu tôi không có triệu chứng nào khác kèm theo. Tôi không sốt, không cứng cổ, không yếu liệt hoặc tê, không nói khó, không lú lẫn hay co giật. Không nhìn mờ, nhìn đôi, buồn nôn, nôn, sợ ánh sáng hoặc tiếng động. Không nghẹt mũi hay chảy mũi.
+
+ai_ccc91642116a45c386f3b0bd34e584e5 | AI
+Bạn đã chia sẻ là không có triệu chứng nào khác kèm theo, mình xin ghi nhận thông tin này nhé.
+
+msg_006 | USER
+Ngoài đau đầu tôi không có triệu chứng nào khác kèm theo. Tôi không sốt, không cứng cổ, không yếu liệt hoặc tê, không nói khó, không lú lẫn hay co giật. Không nhìn mờ, nhìn đôi, buồn nôn, nôn, sợ ánh sáng hoặc tiếng động. Không nghẹt mũi hay chảy mũi.
+
+ai_12b6a6aadf6d46c89c1c702249aef1cb | AI
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Có điều gì giúp cơn đau đầu của bạn thuyên giảm hơn không?
+
+msg_007 | USER
+Nghỉ ngơi và ngủ giúp giảm đau phần nào; tôi chưa dùng thuốc giảm đau.
+
+ai_4abe54b4998f4a16a95835280e687e4f | AI
+Mình đã ghi nhận việc nghỉ ngơi và ngủ giúp bạn đỡ đau. Còn điều gì khác làm cơn đau đầu thuyên giảm hơn không?
+
+msg_008 | USER
+Không có triệu chứng kèm theo.
+
+ai_350c4c9f7ab148bd96be0cca47378527 | AI
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Ngoài việc nghỉ ngơi và ngủ, bạn có biết yếu tố nào khác giúp cơn đau đầu giảm bớt không?
+
+msg_009 | USER
+Nghỉ ngơi và ngủ giúp giảm đau phần nào; tôi chưa dùng thuốc giảm đau.
+
+ai_d05ecc28b16d45cb942d8c8497244f2a | AI
+Ngoài việc nghỉ ngơi và ngủ, bạn có biết yếu tố nào khác giúp cơn đau đầu giảm bớt nữa không?
+
+msg_010 | USER
+Nghỉ ngơi và ngủ giúp giảm đau phần nào; tôi chưa dùng thuốc giảm đau.
+
+ai_8a2ef376758c45779ddc267ee5fc6fb0 | AI
+Dạ, ngoài nghỉ ngơi và ngủ, còn điều gì khác giúp làm dịu cơn đau đầu của bạn không, hay ngoài ra không còn gì khác?
+
+msg_011 | USER
+Nghỉ ngơi và ngủ giúp giảm đau phần nào; tôi chưa dùng thuốc giảm đau.
+
+ai_fc3bd3a5d7814d5ba7d755c0f28d6f31 | AI
+Dạ, ngoài việc nghỉ ngơi và ngủ ra, bạn có thấy điều gì khác giúp giảm cơn đau đầu nữa không ạ?
+
+msg_012 | USER
+Chỉ nghỉ ngơi và ngủ giúp giảm đau phần nào. Tôi không biết thêm yếu tố nào khác giúp giảm đau.
+
+HTTP message results:
+{"endpoint": "/conversations/conv_1523138929f54bed8b808d218801faab/messages", "input": {"message_id": "msg_001", "content": "Tôi 30 tuổi, bị đau đầu."}, "http_status": 200, "status": "COMPLETED", "next_action": "ASK_MORE", "ai": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, triệu chứng đau đầu của bạn đã bắt đầu từ khi nào và tình trạng này kéo dài tổng cộng trong bao lâu rồi ạ?", "error": null}
+{"endpoint": "/conversations/conv_1523138929f54bed8b808d218801faab/messages", "input": {"message_id": "msg_002", "content": "Cơn đau hiện tại bắt đầu từ sáng hôm qua. Cơn đau hiện tại kéo dài khoảng một ngày."}, "http_status": 200, "status": "COMPLETED", "next_action": "ASK_MORE", "ai": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, vị trí chính xác mà bạn cảm thấy đau đầu ở đâu và từ lúc khởi phát đến nay, tình trạng đau của bạn có thuyên giảm, nặng hơn hay vẫn giữ nguyên ạ?", "error": null}
+{"endpoint": "/conversations/conv_1523138929f54bed8b808d218801faab/messages", "input": {"message_id": "msg_003", "content": "Từ lúc bắt đầu đến nay mức độ đau nhìn chung không thay đổi. Đau ở cả hai bên vùng trán, không lan ra nơi khác."}, "http_status": 200, "status": "COMPLETED", "next_action": "ASK_MORE", "ai": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Ngoài đau đầu, bạn có gặp thêm triệu chứng nào khác không và có yếu tố nào làm cho cơn đau này trở nên tồi tệ hơn không?", "error": null}
+{"endpoint": "/conversations/conv_1523138929f54bed8b808d218801faab/messages", "input": {"message_id": "msg_004", "content": "Ngoài đau đầu tôi không có triệu chứng nào khác kèm theo. Tôi không sốt, không cứng cổ, không yếu liệt hoặc tê, không nói khó, không lú lẫn hay co giật. Không nhìn mờ, nhìn đôi, buồn nôn, nôn, sợ ánh sáng hoặc tiếng động. Không nghẹt mũi hay chảy mũi. Không có yếu tố nào làm đau tăng rõ rệt. Đi lại, ho, gắng sức, cúi người hoặc đổi tư thế đều không làm đau tăng."}, "http_status": 200, "status": "COMPLETED", "next_action": "ASK_MORE", "ai": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Ngoài các thông tin trên, bạn có gặp thêm bất kỳ triệu chứng nào khác kèm theo không?", "error": null}
+{"endpoint": "/conversations/conv_1523138929f54bed8b808d218801faab/messages", "input": {"message_id": "msg_005", "content": "Ngoài đau đầu tôi không có triệu chứng nào khác kèm theo. Tôi không sốt, không cứng cổ, không yếu liệt hoặc tê, không nói khó, không lú lẫn hay co giật. Không nhìn mờ, nhìn đôi, buồn nôn, nôn, sợ ánh sáng hoặc tiếng động. Không nghẹt mũi hay chảy mũi."}, "http_status": 200, "status": "COMPLETED", "next_action": "ASK_MORE", "ai": "Bạn đã chia sẻ là không có triệu chứng nào khác kèm theo, mình xin ghi nhận thông tin này nhé.", "error": null}
+{"endpoint": "/conversations/conv_1523138929f54bed8b808d218801faab/messages", "input": {"message_id": "msg_006", "content": "Ngoài đau đầu tôi không có triệu chứng nào khác kèm theo. Tôi không sốt, không cứng cổ, không yếu liệt hoặc tê, không nói khó, không lú lẫn hay co giật. Không nhìn mờ, nhìn đôi, buồn nôn, nôn, sợ ánh sáng hoặc tiếng động. Không nghẹt mũi hay chảy mũi."}, "http_status": 200, "status": "COMPLETED", "next_action": "ASK_MORE", "ai": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Có điều gì giúp cơn đau đầu của bạn thuyên giảm hơn không?", "error": null}
+{"endpoint": "/conversations/conv_1523138929f54bed8b808d218801faab/messages", "input": {"message_id": "msg_008", "content": "Không có triệu chứng kèm theo."}, "http_status": 200, "status": "COMPLETED", "next_action": "ASK_MORE", "ai": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Ngoài việc nghỉ ngơi và ngủ, bạn có biết yếu tố nào khác giúp cơn đau đầu giảm bớt không?", "error": null}
+{"endpoint": "/conversations/conv_1523138929f54bed8b808d218801faab/messages", "input": {"message_id": "msg_009", "content": "Nghỉ ngơi và ngủ giúp giảm đau phần nào; tôi chưa dùng thuốc giảm đau."}, "http_status": 200, "status": "COMPLETED", "next_action": "ASK_MORE", "ai": "Ngoài việc nghỉ ngơi và ngủ, bạn có biết yếu tố nào khác giúp cơn đau đầu giảm bớt nữa không?", "error": null}
+{"endpoint": "/conversations/conv_1523138929f54bed8b808d218801faab/messages", "input": {"message_id": "msg_010", "content": "Nghỉ ngơi và ngủ giúp giảm đau phần nào; tôi chưa dùng thuốc giảm đau."}, "http_status": 200, "status": "COMPLETED", "next_action": "ASK_MORE", "ai": "Dạ, ngoài nghỉ ngơi và ngủ, còn điều gì khác giúp làm dịu cơn đau đầu của bạn không, hay ngoài ra không còn gì khác?", "error": null}
+{"endpoint": "/conversations/conv_1523138929f54bed8b808d218801faab/messages", "input": {"message_id": "msg_012", "content": "Chỉ nghỉ ngơi và ngủ giúp giảm đau phần nào. Tôi không biết thêm yếu tố nào khác giúp giảm đau."}, "http_status": 200, "status": "FAILED", "next_action": null, "ai": null, "error": {"stage": "extraction", "code": "VALIDATION", "message": "Response failed source, case or answer consistency checks", "retryable": true}}
+{"endpoint": "/conversations/conv_1523138929f54bed8b808d218801faab/messages/msg_012/retry", "input": {"retry_id": "retry_12_0"}, "http_status": 200, "status": "FAILED", "next_action": null, "ai": null, "error": {"stage": "extraction", "code": "VALIDATION", "message": "Response failed source, case or answer consistency checks", "retryable": true}}
+{"endpoint": "/conversations/conv_1523138929f54bed8b808d218801faab/messages/msg_012/retry", "input": {"retry_id": "retry_12_1"}, "http_status": 200, "status": "FAILED", "next_action": null, "ai": null, "error": {"stage": "extraction", "code": "VALIDATION", "message": "Response failed source, case or answer consistency checks", "retryable": true}}
+
+------------------------------------------------------------

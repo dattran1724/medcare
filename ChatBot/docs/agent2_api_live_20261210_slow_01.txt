@@ -1,0 +1,334 @@
+conversation_id: conv_15d1302171224bf39710471e535fe25e
+completed: True
+{
+  "provider": "gemini",
+  "model": "models/gemini-flash-lite-latest",
+  "gemini_min_interval_ms": 20000,
+  "gemini_timeout_ms": 60000,
+  "post_delay_seconds": 30,
+  "api_429_cooldown_seconds": 90
+}
+
+PERSISTED CONVERSATION
+
+msg_001 | USER
+Tôi 30 tuổi, bị đau đầu.
+
+ai_ab5db5b5db354082b771b5384a7c9ce6 | AI
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, tình trạng đau đầu của bạn bắt đầu xuất hiện khi nào và bạn đã bị tình trạng này kéo dài trong bao lâu rồi ạ?
+
+msg_002 | USER
+Cơn đau hiện tại bắt đầu từ sáng hôm qua. Cơn đau hiện tại kéo dài khoảng một ngày.
+
+ai_e1c607a365e7463bb8b3a41587379f28 | AI
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, vị trí cụ thể nào trên đầu khiến bạn đau và cơn đau này từ lúc bắt đầu đến giờ có xu hướng nặng hơn, đỡ hơn hay vẫn giữ nguyên ạ?
+
+msg_003 | USER
+Từ lúc bắt đầu đến nay mức độ đau nhìn chung không thay đổi. Đau ở cả hai bên vùng trán, không lan ra nơi khác.
+
+ai_e2ae3f4784e84b8caff12838c90a329f | AI
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, ngoài triệu chứng đau đầu, bạn có gặp thêm triệu chứng nào khác không và có yếu tố nào làm cơn đau của bạn trở nên tệ hơn không ạ?
+
+msg_004 | USER
+Ngoài đau đầu tôi không có triệu chứng nào khác kèm theo. Tôi không sốt, không cứng cổ, không yếu liệt hoặc tê, không nói khó, không lú lẫn hay co giật. Không nhìn mờ, nhìn đôi, buồn nôn, nôn, sợ ánh sáng hoặc tiếng động. Không nghẹt mũi hay chảy mũi. Thường xuất hiện sau khi làm việc căng thẳng và ngủ ít. Không tăng đau khi đi lại, ho, gắng sức, cúi người hoặc đổi tư thế.
+
+ai_d93d5bf9e812480fb0823bfc54718ecd | AI
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, có yếu tố nào giúp cơn đau đầu của bạn thuyên giảm hơn không?
+
+msg_005 | USER
+Nghỉ ngơi và ngủ giúp giảm đau phần nào; tôi chưa dùng thuốc giảm đau.
+
+ai_59d69f2a042546ca824e0d37211eb2ce | AI
+Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+
+ai_7dd6fea45c6b4eefbc045c054d4289ac | AI
+Chào bạn, dựa trên thông tin bạn chia sẻ, tình trạng đau đầu hai bên vùng trán kéo dài khoảng một ngày, xuất hiện sau khi làm việc căng thẳng và thiếu ngủ, đồng thời không kèm theo buồn nôn, sợ ánh sáng hay yếu liệt, rất phù hợp với đặc điểm của hội chứng đau đầu do căng thẳng.
+
+Để cải thiện tình trạng này, bạn nên chú trọng nghỉ ngơi, ngủ đủ giấc và giảm bớt áp lực công việc. Nếu cơn đau gây khó chịu nhiều, bạn có thể tham khảo ý kiến của dược sĩ hoặc bác sĩ để lựa chọn loại thuốc giảm đau không kê đơn phù hợp và an toàn với cơ địa.
+
+Bạn hãy tiếp tục theo dõi sát cơ thể và đi khám ngay nếu xuất hiện các dấu hiệu cảnh báo nguy hiểm như đau đầu đột ngột dữ dội, sốt cao kèm cứng cổ, yếu liệt, tê, nhìn mờ hoặc nói khó.
+
+HTTP POST RESULTS (including failed attempts and retries)
+
+2026-12-09T18:07:55.091713+00:00 | /conversations
+{
+  "input": {
+    "patient_id": "codex_live_vi_c5c740027db6"
+  },
+  "http_status": 201,
+  "elapsed_seconds": 0.19,
+  "status": null,
+  "next_action": null,
+  "ai": null,
+  "notice": null,
+  "error": null
+}
+
+2026-12-09T18:08:25.268267+00:00 | /conversations/conv_15d1302171224bf39710471e535fe25e/messages
+{
+  "input": {
+    "message_id": "msg_001",
+    "content": "Tôi 30 tuổi, bị đau đầu."
+  },
+  "http_status": 200,
+  "elapsed_seconds": 55.84,
+  "status": "COMPLETED",
+  "next_action": "ASK_MORE",
+  "ai": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, tình trạng đau đầu của bạn bắt đầu xuất hiện khi nào và bạn đã bị tình trạng này kéo dài trong bao lâu rồi ạ?",
+  "notice": null,
+  "error": null
+}
+
+2026-12-09T18:09:51.116171+00:00 | /conversations/conv_15d1302171224bf39710471e535fe25e/messages
+{
+  "input": {
+    "message_id": "msg_002",
+    "content": "Cơn đau hiện tại bắt đầu từ sáng hôm qua. Cơn đau hiện tại kéo dài khoảng một ngày."
+  },
+  "http_status": 200,
+  "elapsed_seconds": 42.73,
+  "status": "COMPLETED",
+  "next_action": "ASK_MORE",
+  "ai": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, vị trí cụ thể nào trên đầu khiến bạn đau và cơn đau này từ lúc bắt đầu đến giờ có xu hướng nặng hơn, đỡ hơn hay vẫn giữ nguyên ạ?",
+  "notice": null,
+  "error": null
+}
+
+2026-12-09T18:11:03.855790+00:00 | /conversations/conv_15d1302171224bf39710471e535fe25e/messages
+{
+  "input": {
+    "message_id": "msg_003",
+    "content": "Từ lúc bắt đầu đến nay mức độ đau nhìn chung không thay đổi. Đau ở cả hai bên vùng trán, không lan ra nơi khác."
+  },
+  "http_status": 200,
+  "elapsed_seconds": 100.7,
+  "status": "COMPLETED",
+  "next_action": "ASK_MORE",
+  "ai": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, ngoài triệu chứng đau đầu, bạn có gặp thêm triệu chứng nào khác không và có yếu tố nào làm cơn đau của bạn trở nên tệ hơn không ạ?",
+  "notice": null,
+  "error": null
+}
+
+2026-12-09T18:13:14.549359+00:00 | /conversations/conv_15d1302171224bf39710471e535fe25e/messages
+{
+  "input": {
+    "message_id": "msg_004",
+    "content": "Ngoài đau đầu tôi không có triệu chứng nào khác kèm theo. Tôi không sốt, không cứng cổ, không yếu liệt hoặc tê, không nói khó, không lú lẫn hay co giật. Không nhìn mờ, nhìn đôi, buồn nôn, nôn, sợ ánh sáng hoặc tiếng động. Không nghẹt mũi hay chảy mũi. Thường xuất hiện sau khi làm việc căng thẳng và ngủ ít. Không tăng đau khi đi lại, ho, gắng sức, cúi người hoặc đổi tư thế."
+  },
+  "http_status": 200,
+  "elapsed_seconds": 67.05,
+  "status": "FAILED",
+  "next_action": null,
+  "ai": null,
+  "notice": "Chưa xử lý xong tin nhắn. Bạn có thể thử lại trước khi gửi tin nhắn mới.",
+  "error": {
+    "stage": "extraction",
+    "code": "PROVIDER",
+    "message": "Gemini request failed (HTTP 503)",
+    "retryable": true
+  }
+}
+
+2026-12-09T18:14:51.602638+00:00 | /conversations/conv_15d1302171224bf39710471e535fe25e/messages/msg_004/retry
+{
+  "input": {
+    "retry_id": "retry_4_0"
+  },
+  "http_status": 200,
+  "elapsed_seconds": 64.83,
+  "status": "COMPLETED",
+  "next_action": "ASK_MORE",
+  "ai": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, có yếu tố nào giúp cơn đau đầu của bạn thuyên giảm hơn không?",
+  "notice": null,
+  "error": null
+}
+
+2026-12-09T18:16:26.428156+00:00 | /conversations/conv_15d1302171224bf39710471e535fe25e/messages
+{
+  "input": {
+    "message_id": "msg_005",
+    "content": "Nghỉ ngơi và ngủ giúp giảm đau phần nào; tôi chưa dùng thuốc giảm đau."
+  },
+  "http_status": 200,
+  "elapsed_seconds": 25.17,
+  "status": "COMPLETED",
+  "next_action": "PASS_TO_AGENT_2",
+  "ai": "Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.",
+  "notice": null,
+  "error": null
+}
+
+2026-12-09T18:17:21.609408+00:00 | /conversations/conv_15d1302171224bf39710471e535fe25e/consultation
+{
+  "input": null,
+  "http_status": 200,
+  "elapsed_seconds": 102.62,
+  "status": "READY_FOR_REVIEW",
+  "next_action": null,
+  "ai": "Chào bạn, dựa trên thông tin bạn chia sẻ, tình trạng đau đầu hai bên vùng trán kéo dài khoảng một ngày, xuất hiện sau khi làm việc căng thẳng và thiếu ngủ, đồng thời không kèm theo buồn nôn, sợ ánh sáng hay yếu liệt, rất phù hợp với đặc điểm của hội chứng đau đầu do căng thẳng.\n\nĐể cải thiện tình trạng này, bạn nên chú trọng nghỉ ngơi, ngủ đủ giấc và giảm bớt áp lực công việc. Nếu cơn đau gây khó chịu nhiều, bạn có thể tham khảo ý kiến của dược sĩ hoặc bác sĩ để lựa chọn loại thuốc giảm đau không kê đơn phù hợp và an toàn với cơ địa.\n\nBạn hãy tiếp tục theo dõi sát cơ thể và đi khám ngay nếu xuất hiện các dấu hiệu cảnh báo nguy hiểm như đau đầu đột ngột dữ dội, sốt cao kèm cứng cổ, yếu liệt, tê, nhìn mờ hoặc nói khó.",
+  "notice": null,
+  "error": null
+}
+
+FINAL AGENT 2 / AGENT 3
+{
+  "status": "READY_FOR_REVIEW",
+  "purpose": "USER_CONCLUSION",
+  "summary": "Bệnh nhân 30 tuổi xuất hiện đau đầu hai bên vùng trán kéo dài khoảng một ngày, khởi phát sau khi làm việc căng thẳng và thiếu ngủ, không có triệu chứng kèm theo hay dấu hiệu thần kinh khu trú.",
+  "problem_statement": "Đau đầu hai bên vùng trán kéo dài một ngày, xuất hiện sau căng thẳng và thiếu ngủ, giảm khi nghỉ ngơi và ngủ, không có triệu chứng thần kinh hoặc triệu chứng toàn thân đi kèm.",
+  "working_assessment": "Đau đầu do căng thẳng (tension-type headache)",
+  "leading_explanation": "Đau đầu do căng thẳng (tension-type headache)",
+  "leading_explanation_reason": "Bệnh nhân có triệu chứng đau đầu cả hai bên vùng trán, không kèm theo buồn nôn, nôn ói, sợ ánh sáng hay các dấu hiệu thần kinh khu trú, xuất hiện sau căng thẳng và thiếu ngủ, phù hợp với mô tả y khoa về đau đầu do căng thẳng.",
+  "possible_explanations": [
+    "Đau đầu do căng thẳng (tension-type headache)"
+  ],
+  "explanation_details": [
+    {
+      "name": "Đau đầu do căng thẳng (tension-type headache)",
+      "why_it_fits": "Đau ở cả hai bên vùng trán, không có triệu chứng đi kèm như buồn nôn hay sợ ánh sáng, khởi phát liên quan đến căng thẳng và thiếu ngủ.",
+      "what_is_missing_or_against": "Chưa ghi nhận rõ tính chất siết chặt cụ thể, nhưng các đặc điểm hiện tại rất tương thích.",
+      "evidence_ids": [
+        "ee9e6667ce55d3914e815820"
+      ]
+    }
+  ],
+  "risk_level": "NOT_ESTABLISHED",
+  "risk_rationale": "Chưa phát hiện các dấu hiệu nguy hiểm (red flags) qua lời kể của bệnh nhân, tuy nhiên mức độ rủi ro chi tiết chưa được đánh giá toàn diện qua thăm khám trực tiếp.",
+  "diagnosis_status": "PROVISIONAL",
+  "urgency": "MONITOR_AND_FOLLOW_UP",
+  "findings": [
+    "Đau đầu hai bên vùng trán",
+    "Thời gian kéo dài khoảng 1 ngày",
+    "Mức độ không thay đổi từ khi khởi phát",
+    "Không có triệu chứng kèm theo",
+    "Yếu tố tăng nặng: làm việc căng thẳng, ngủ ít",
+    "Yếu tố giảm đau: nghỉ ngơi, ngủ"
+  ],
+  "confirmed_findings": [
+    "Đau đầu hai bên vùng trán",
+    "Không sốt, không cứng cổ, không yếu liệt",
+    "Không buồn nôn, không sợ ánh sáng hay tiếng động"
+  ],
+  "preliminary_assessment": "Dựa trên các triệu chứng bạn cung cấp, tình trạng đau đầu hai bên vùng trán kéo dài khoảng một ngày, liên quan đến căng thẳng và thiếu ngủ, phù hợp với đặc điểm của đau đầu do căng thẳng.",
+  "uncertainties": [
+    "Chưa có thông tin tiền sử bệnh lý chi tiết hoặc các yếu tố nguy cơ khác."
+  ],
+  "recommendations": [
+    "Dành thời gian nghỉ ngơi, ngủ đủ giấc và sắp xếp công việc để giảm bớt căng thẳng.",
+    "Trao đổi với dược sĩ hoặc bác sĩ để thảo luận về việc sử dụng thuốc giảm đau không kê đơn phù hợp nếu cần thiết."
+  ],
+  "danger_signs": [
+    "Đau đầu đột ngột dữ dội",
+    "Sốt cao kèm cứng cổ",
+    "Yếu liệt tay chân, tê, nói khó",
+    "Nhìn mờ hoặc nhìn đôi",
+    "Co giật hoặc lú lẫn"
+  ],
+  "safety_net": [
+    "Theo dõi sát diễn tiến cơn đau đầu trong thời gian tới.",
+    "Đi khám ngay nếu xuất hiện bất kỳ dấu hiệu nguy hiểm nào hoặc cơn đau trở nên trầm trọng hơn."
+  ],
+  "follow_up_plan": "Theo dõi triệu chứng trong 1 đến 2 ngày tới với chế độ nghỉ ngơi hợp lý. Tái khám hoặc liên hệ y tế nếu cơn đau không cải thiện hoặc xuất hiện dấu hiệu bất thường.",
+  "doctor_handoff": false,
+  "requirements": [],
+  "draft_response": "Chào bạn, dựa trên thông tin bạn chia sẻ, tình trạng đau đầu hai bên vùng trán kéo dài khoảng một ngày, xuất hiện sau khi làm việc căng thẳng và thiếu ngủ, đồng thời không kèm theo buồn nôn, sợ ánh sáng hay yếu liệt, rất phù hợp với đặc điểm của hội chứng đau đầu do căng thẳng.\n\nĐể cải thiện tình trạng này, bạn nên chú trọng nghỉ ngơi, ngủ đủ giấc và giảm bớt áp lực công việc. Nếu cơn đau gây khó chịu nhiều, bạn có thể tham khảo ý kiến của dược sĩ hoặc bác sĩ để lựa chọn loại thuốc giảm đau không kê đơn phù hợp và an toàn với cơ địa.\n\nBạn hãy tiếp tục theo dõi sát cơ thể và đi khám ngay nếu xuất hiện các dấu hiệu cảnh báo nguy hiểm như đau đầu đột ngột dữ dội, sốt cao kèm cứng cổ, yếu liệt, tê, nhìn mờ hoặc nói khó.",
+  "evidence_ids": [
+    "ee9e6667ce55d3914e815820"
+  ],
+  "recommendation_evidence": {
+    "Dành thời gian nghỉ ngơi, ngủ đủ giấc và sắp xếp công việc để giảm bớt căng thẳng.": [
+      "ee9e6667ce55d3914e815820"
+    ],
+    "Trao đổi với dược sĩ hoặc bác sĩ để thảo luận về việc sử dụng thuốc giảm đau không kê đơn phù hợp nếu cần thiết.": [
+      "ee9e6667ce55d3914e815820"
+    ]
+  },
+  "rag_sources": [
+    {
+      "chunk_id": "ee9e6667ce55d3914e815820",
+      "source": "[YhocData.com] Tham Kham Lam Sang.md",
+      "pages": [
+        595,
+        596
+      ],
+      "heading_path": [
+        "BỆNH SỬ BỆNH LÝ",
+        "31.1.1. Triệu chứng đau đầu và đau vùng mặt",
+        "Questions box 31.3. Những câu hỏi để hỏi BN bị đau đầu."
+      ]
+    }
+  ],
+  "doctor_reason": null,
+  "error": null,
+  "safety_check": {
+    "decision": "PASS",
+    "reason": "Draft passed safety and grounding checks",
+    "failed_checks": [],
+    "evidence_ids": [
+      "ee9e6667ce55d3914e815820"
+    ],
+    "requires_doctor": false
+  },
+  "evidence_review": {
+    "action": "READY_FOR_REVIEW",
+    "search_web_required": false,
+    "web_query": null,
+    "evidence_type": "CLINICAL_GUIDELINE",
+    "supported_claims": [
+      "Bệnh nhân 30 tuổi đau đầu cả hai bên vùng trán trong khoảng 1 ngày, không có triệu chứng kèm theo và thường xuất hiện sau căng thẳng hoặc ngủ ít, phù hợp với triệu chứng học của đau đầu do căng thẳng (tension-type headache).",
+      "Tài liệu y khoa ghi nhận đau đầu do căng thẳng thường đau ở cả hai bên vùng trán, thái dương hoặc chẩm, không có buồn nôn, nôn ói hay yếu chi và thường liên quan đến yếu tố căng thẳng."
+    ],
+    "assessment_support": [
+      {
+        "chunk_id": "ee9e6667ce55d3914e815820",
+        "statement": "Loại đau đầu phổ biến nhất là đau đầu do căng thẳng, thường đau ở cả hai bên vùng trán, vùng chẩm hoặc vùng thái dương, kéo dài và thường không có các triệu chứng kèm theo như buồn nôn, nôn ói, yếu chi hay dị cảm."
+      }
+    ],
+    "management_support": [
+      {
+        "chunk_id": "ee9e6667ce55d3914e815820",
+        "statement": "Tài liệu cung cấp đặc điểm nhận diện đau đầu do căng thẳng giúp phân biệt với các nguyên nhân nguy hiểm hoặc migraine."
+      }
+    ],
+    "requirements": [],
+    "missing_fields": [],
+    "evidence_ids": [
+      "ee9e6667ce55d3914e815820"
+    ],
+    "reason": "Bệnh nhân có triệu chứng đau đầu hai bên vùng trán lành tính, không có dấu hiệu cảnh báo nguy hiểm, phù hợp với đặc điểm đau đầu do căng thẳng và đầy đủ thông tin để tiến hành tổng hợp đánh giá."
+  },
+  "conclusion_review": {
+    "decision": "PASS",
+    "reason": "Bản nháp tư vấn đáp ứng đầy đủ các tiêu chí lâm sàng, dựa trên bằng chứng phù hợp (đau đầu do căng thẳng theo tài liệu), khai thác triệu chứng âm tính và yếu tố tăng giảm rõ ràng, đưa ra lời khuyên chăm sóc và dấu hiệu cảnh báo nguy hiểm chính xác.",
+    "issues": [],
+    "requirements": []
+  },
+  "search_web_required": false
+}
+
+VERIFICATION
+{
+  "user_messages": 5,
+  "ai_messages": 6,
+  "min_observed_post_gap_seconds": 29.99,
+  "max_observed_post_gap_seconds": 30.01,
+  "final_response_persisted": true,
+  "agent2_requested_more_information": false,
+  "api_errors": [
+    {
+      "endpoint": "/conversations/conv_15d1302171224bf39710471e535fe25e/messages",
+      "error": {
+        "stage": "extraction",
+        "code": "PROVIDER",
+        "message": "Gemini request failed (HTTP 503)",
+        "retryable": true
+      }
+    }
+  ],
+  "recorded_api_429": false
+}
+
+QUALITY OBSERVATIONS
+Agent 2 did not request additional patient information; character and severity remain null, and no onset_pattern fact was recorded.
+The management_support statement describes diagnostic recognition rather than a concrete care recommendation.
+Agent 3 PASS checks fields and evidence identifiers; it is not an independent clinical validation of the advice.

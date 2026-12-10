@@ -1,0 +1,16 @@
+{
+  "task": "PLAN_MISSING_MEDICAL_EVIDENCE_SEARCH",
+  "payload": {
+    "task": "PLAN_MISSING_MEDICAL_EVIDENCE_SEARCH",
+    "clinical_question": "đau đầu",
+    "patient_group": {
+      "age": 30,
+      "sex": null,
+      "pregnancy_status": null
+    },
+    "evidence_gap": "Tài liệu cung cấp hướng dẫn đánh giá triệu chứng đau đầu và các nguyên nhân thường gặp. Cần thu thập thêm thông tin chi tiết về cơn đau."
+  },
+  "response": {
+    "search_query": "headache assessment and evaluation guidance in 30 year old adult"
+  }
+}

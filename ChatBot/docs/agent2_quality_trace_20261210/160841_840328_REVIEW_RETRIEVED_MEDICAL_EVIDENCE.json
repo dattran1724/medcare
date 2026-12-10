@@ -1,0 +1,181 @@
+{
+  "task": "REVIEW_RETRIEVED_MEDICAL_EVIDENCE",
+  "payload": {
+    "task": "REVIEW_RETRIEVED_MEDICAL_EVIDENCE",
+    "purpose": "USER_CONCLUSION",
+    "retrieval_source": "WEB",
+    "clinical_question": "đau đầu",
+    "patient_group": {
+      "age": 30,
+      "sex": null,
+      "pregnancy_status": null
+    },
+    "field_guidance": {
+      "present_illness.onset": "When it started. 'Bắt đầu một tuần trước' answers onset; do not ask sudden/gradual instead.",
+      "present_illness.duration": "Overall duration of the problem, e.g. 'bị trong một tuần'; never duration of each episode.",
+      "present_illness.episode_duration": "Length of each episode, e.g. 'mỗi lần vài phút'.",
+      "present_illness.frequency": "How often episodes occur, e.g. 'thỉnh thoảng', 'ba lần mỗi ngày'.",
+      "present_illness.course": "Change over time, e.g. 'không thay đổi', 'nặng dần'; not intermittent frequency.",
+      "present_illness.location": "Where the main symptom is felt; ask about radiation separately only when relevant.",
+      "present_illness.character": "What it feels like, e.g. pressing, tightening or pulsating; not pain intensity.",
+      "present_illness.severity": "Intensity and effect on normal activity, in the patient's words or their reported score.",
+      "clinical_data.other": "Additional named history items. Sudden/gradual onset is key onset_pattern here, never present_illness.onset. A reported symptom is not an examination finding.",
+      "present_illness.associated_symptoms": "Other symptoms occurring with the main complaint; accept an explicit denial as ABSENT.",
+      "present_illness.aggravating_factors": "What makes the symptom worse; accept an explicit denial as ABSENT.",
+      "present_illness.relieving_factors": "What makes the symptom better; accept an explicit denial as ABSENT."
+    },
+    "field_keys": {
+      "medical_history.conditions": [],
+      "medical_history.surgical_history": [],
+      "medical_history.current_medications": [
+        "thuốc giảm đau"
+      ],
+      "medical_history.allergies": [],
+      "medical_history.family_history": [],
+      "present_illness.associated_symptoms": [
+        "associated_symptoms",
+        "buồn nôn hay nôn",
+        "co giật",
+        "cứng cổ",
+        "lú lẫn",
+        "nghẹt mũi hay chảy mũi",
+        "nhìn mờ hay nhìn đôi",
+        "nói khó",
+        "sốt",
+        "sợ ánh sáng hay tiếng động",
+        "yếu liệt"
+      ],
+      "present_illness.aggravating_factors": [
+        "làm việc căng thẳng và ngủ ít",
+        "đi lại, ho, gắng sức hay thay đổi tư thế"
+      ],
+      "present_illness.relieving_factors": [
+        "nghỉ ngơi và ngủ"
+      ],
+      "clinical_data.vitals": [],
+      "clinical_data.lab_results": [],
+      "clinical_data.imaging": [],
+      "clinical_data.other": [
+        "onset_pattern"
+      ]
+    },
+    "documents": [
+      {
+        "chunk_id": "web_d3610381ef1f266888b2d03f",
+        "text": "# EFNS guideline on the treatment of tension-type headache - report of an EFNS task force. L Bendtsen, S Evers, M Linde, D D Mitsikostas, G Sandrini, J Schoenen, EFNS European journal of neurology · 2010-11-01 · 17(11):1318-25 · DOI: 10.1111/j.1468-1331.2010.03070.x · PMID: 20482606 Publication type: Journal Article, Review ## Background Tension-type headache (TTH) is the most prevalent headache type and is causing a high degree of disability. Treatment of frequent TTH is often difficult. ## Objectives To give evidence-based or expert recommendations for the different treatment procedures in TTH based on a literature search and the consensus of an expert panel. ## Methods All available medical reference systems were screened for the range of clinical studies on TTH. The findings in these studies were evaluated according to the recommendations of the EFNS resulting in level A, B or C recommendations and good practice points. ## Recommendations Non-drug management should always be considered although the scientific basis is limited. Information, reassurance and identification of trigger factors may be rewarding. Electromyography (EMG) biofeedback has a documented effect in TTH, whilst cognitive-behavioural therapy and relaxation training most likely are effective. Physical therapy and acupuncture may be valuable options for patients with frequent TTH, but there is no robust scientific evidence for efficacy. Simple analgesics and non-steroidal anti-inflammatory drugs are recommended for the treatment of episodic TTH. Combination analgesics containing caffeine are drugs of second choice. Triptans, muscle relaxants and opioids should not be used. It is crucial to avoid frequent and excessive use of analgesics to prevent the development of medication-overuse headache. The tricyclic antidepressant amitriptyline is drug of first choice for the prophylactic treatment of chronic TTH. Mirtazapine and venlafaxine are drugs of second choice. The efficacy of the prophylactic drugs is often limited, and treatment may be hampered by side effects. ## MeSH Terms - Acupuncture / methods - Analgesics / therapeutic use - Analgesics, Opioid / therapeutic use - Anti-Inflammatory Agents, Non-Steroidal / therapeutic use - Clinical Trials as Topic - Databases, Factual / statistics & numerical data - Evidence-Based Medicine / methods - Guidelines as Topic* - Humans - Meta-Analysis as Topic - Nerve Block / methods - Neuromuscular Agents / therapeutic use - Tension-Type Headache / diagnosis, epidemiology, therapy* - Tryptamines / therapeutic use",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/20482606",
+        "pages": [],
+        "heading_path": [
+          "EFNS guideline on the treatment of tension-type headache - report of an EFNS task force."
+        ]
+      },
+      {
+        "chunk_id": "web_c2ff97f9232d928aaca1b143",
+        "text": "All information is correct at time of printing and is subject to change without notice. The Devon Formulary and Referral Website is not in any way liable for the accuracy of any information printed and stored by users. For the most up-to-date information, please refer to the website. Refer to: [NICE Clinical guideline CG150](https://www.nice.org.uk/guidance/cg150): Headaches: diagnosis and management of headaches in young people and adults. Tension headaches are generally a fairly featureless headache. The pain is typically bilateral, pressing or tightening in quality and of mild to moderate intensity; it does not worsen with routine physical activity. There are usually no other symptoms (and no more than one of: photophobia, phonophobia, or mild nausea; and neither moderate nor severe nausea or vomiting). Exclusion of other causes of headache can be done clinically; a scan is not generally considered necessary. Generally tension type headache causes little disability and treatment. Referral to neurology or headache clinic is not usually required. Consider aspirin, paracetamol or an NSAID for the acute treatment of tension-type headache taking into account the person's preference, comorbidities and risk of adverse events. **Do not offer opioids for the acute treatment of tension-type headache.** Consider a course of up to 10 sessions of acupuncture over 5-8 weeks for the prophylactic treatment of chronic tension-type headache **(not available on NHS)** Please note that it is **very rare** that a patient with tension type headache should require prophylactic medication, but if prophylaxis is considered necessary **amitriptyline** (unlicensed) may be tried in some cases: initially 10mg at night, increased if necessary to maintenance of 50-75mg at night; maximum 150mg at night (see section [4.3.1 Tricyclic and related antidepressant drugs](https://southwest.devonformularyguidance.nhs.uk/formulary/chapters/4.-central-nervous-system/4-3-antidepressant-drugs/4-3-1-tricyclic-and-related-antidepressant)) Medication overuse headache may be considered if the patient has been taking simple analgesics (prescribed and/or OTC) on 15 or more days a month, or codeine-containing analgesics, ergot or triptans on 10 or more days a month. If so, these drugs should be stopped (abruptly, not gradually) and the headache re-assessed 4 weeks later. Warn the patient of temporarily exacerbating headache. Consider anxiety/depression and lifestyle factors and treat as necessary.",
+        "source": "https://southwest.devonformularyguidance.nhs.uk/formulary/chapters/4-central-nervous-system/tension-headache",
+        "pages": [],
+        "heading_path": [
+          "Adult tension headache treatment guidance - South & West"
+        ]
+      },
+      {
+        "chunk_id": "web_10b5e9a677107bbe363e2f6a",
+        "text": "All information is correct at time of printing and is subject to change without notice. The Devon Formulary and Referral Website is not in any way liable for the accuracy of any information printed and stored by users. For the most up-to-date information, please refer to the website. Refer to: [NICE Clinical guideline CG150](https://www.nice.org.uk/guidance/cg150): Headaches: diagnosis and management of headaches in young people and adults. Tension headaches are generally a fairly featureless headache. The pain is typically bilateral, pressing or tightening in quality and of mild to moderate intensity; it does not worsen with routine physical activity. There are usually no other symptoms (and no more than one of: photophobia, phonophobia, or mild nausea; and neither moderate nor severe nausea or vomiting). Exclusion of other causes of headache can be done clinically; a scan is not generally considered necessary. Generally tension type headache causes little disability and treatment. Referral to neurology or headache clinic is not usually required. Consider aspirin, paracetamol or an NSAID for the acute treatment of tension-type headache taking into account the person's preference, comorbidities and risk of adverse events. **Do not offer opioids for the acute treatment of tension-type headache.** Consider a course of up to 10 sessions of acupuncture over 5-8 weeks for the prophylactic treatment of chronic tension-type headache **(not available on NHS)** Please note that it is **very rare** that a patient with tension type headache should require prophylactic medication, but if prophylaxis is considered necessary **amitriptyline** (unlicensed) may be tried in some cases: initially 10mg at night, increased if necessary to maintenance of 50-75mg at night; maximum 150mg at night (see section [4.3.1 Tricyclic and related antidepressant drugs](https://southwest.devonformularyguidance.nhs.uk/formulary/chapters/4.-central-nervous-system/4-3-antidepressant-drugs/4-3-1-tricyclic-and-related-antidepressant)) Medication overuse headache may be considered if the patient has been taking simple analgesics (prescribed and/or OTC) on 15 or more days a month, or codeine-containing analgesics, ergot or triptans on 10 or more days a month. If so, these drugs should be stopped (abruptly, not gradually) and the headache re-assessed 4 weeks later. Warn the patient of temporarily exacerbating headache. Consider anxiety/depression and lifestyle factors and treat as necessary.",
+        "source": "https://southwest.devonformularyguidance.nhs.uk/formulary/chapters/4.-central-nervous-system/tension-headache",
+        "pages": [],
+        "heading_path": [
+          "Adult tension headache treatment guidance - South & West"
+        ]
+      },
+      {
+        "chunk_id": "web_0b6e9cc3349b3bdc415b06c9",
+        "text": "All information is correct at time of printing and is subject to change without notice. The Devon Formulary and Referral Website is not in any way liable for the accuracy of any information printed and stored by users. For the most up-to-date information, please refer to the website. Adult tension headache treatment Generally a fairly featureless headache The pain is typically bilateral, pressing or tightening in quality and of mild to moderate intensity, and it does not worsen with routine physical activity. No more than one of photophobia, phonophobia or mild nausea and neither moderate or severe nausea nor vomiting Exclusion of other causes of headache (can be done clinically) A scan is not generally considered necessary. Featureless headaches can also be caused by structural problems, so keep clinical antennae raised. a) Consider Aspirin, Paracetamol or an NSAID for the acute treatment of tension-type headache taking into account the person's preference, comorbidities and risk of adverse events. **Do not offer opioids for the acute treatment of tension-type headache.** a) Consider a course of up to 10 sessions of acupuncture over 5-8 weeks for the prophylactic treatment of chronic tension-type headache (not available on NHS) b) Tricyclics are commonly recommended by neurologists, but there is no robust evidence from randomised clinical trials. a) Consider the diagnosis of Medication Overuse Headache. Determine whether the patient has been taking simple analgesics (prescribed and/or OTC) on 15 or more days a month, or codeine-containing analgesics, ergot or triptans on 10 or more days a month. If so, these drugs should be stopped (warn patients of temporarily exacerbating headache) and the headache re-assessed 4 weeks later. b) Consider anxiety/depression and lifestyle factors – these are often important. Treat as necessary. Generally tension type headache causes little disability and treatment/referral to neurology/headache clinic is not usually required References: NICE Clinical guideline [CG150](https://www.nice.org.uk/guidance/cg150): Headaches: diagnosis and management of headaches in young people and adults This guideline has been signed off on behalf of NHS Devon. Author: S Weatherby, Consultant Neurologist, PHNT / Dr G Lenden Clinical lead DRSS Western Publication date: January 2017",
+        "source": "https://southwest.devonformularyguidance.nhs.uk/referral-guidance/south-devon-torbay/neurology/adult-tension-headache-treatment-guidelines-for-gps",
+        "pages": [],
+        "heading_path": [
+          "Adult Tension Headache - South & West"
+        ]
+      }
+    ]
+  },
+  "response": {
+    "action": "READY_FOR_REVIEW",
+    "search_web_required": false,
+    "web_query": null,
+    "evidence_type": "CLINICAL_GUIDELINE",
+    "supported_claims": [
+      "Đau đầu căng cơ (TTH) thường là loại đau đầu ít đặc điểm, đau hai bên, có tính chất ấn hoặc siết chặt, cường độ nhẹ đến trung bình.",
+      "Đau đầu căng cơ không nặng lên khi hoạt động thể chất thông thường và thường không kèm theo nhiều triệu chứng phụ.",
+      "Có thể cân nhắc sử dụng aspirin, paracetamol hoặc NSAID để điều trị cấp tính đau đầu căng cơ.",
+      "Không nên sử dụng thuốc phiện (opioids) để điều trị cấp tính đau đầu căng cơ.",
+      "Cần cân nhắc chẩn đoán đau đầu do lạm dụng thuốc nếu bệnh nhân dùng thuốc giảm đau đơn giản từ 15 ngày trở lên mỗi tháng."
+    ],
+    "assessment_support": [
+      {
+        "chunk_id": "web_c2ff97f9232d928aaca1b143",
+        "statement": "Đau đầu căng cơ thường là loại đau đầu ít đặc điểm, đau hai bên, tính chất ấn hoặc siết chặt, cường độ nhẹ đến trung bình và không nặng lên khi vận động thể chất."
+      }
+    ],
+    "management_support": [
+      {
+        "chunk_id": "web_c2ff97f9232d928aaca1b143",
+        "statement": "Cân nhắc aspirin, paracetamol hoặc NSAID cho điều trị cấp tính đau đầu căng cơ, đồng thời tránh dùng opioids."
+      }
+    ],
+    "decision_criteria": [
+      {
+        "key": "character",
+        "target": "present_illness.character",
+        "priority": "CRITICAL",
+        "reason": "Đánh giá tính chất đau ấn hoặc siết chặt đặc trưng của đau đầu căng cơ.",
+        "evidence_ids": [
+          "web_c2ff97f9232d928aaca1b143"
+        ]
+      },
+      {
+        "key": "severity",
+        "target": "present_illness.severity",
+        "priority": "HIGH",
+        "reason": "Xác định cường độ đau nhẹ đến trung bình.",
+        "evidence_ids": [
+          "web_c2ff97f9232d928aaca1b143"
+        ]
+      },
+      {
+        "key": "đi lại, ho, gắng sức hay thay đổi tư thế",
+        "target": "present_illness.aggravating_factors",
+        "priority": "HIGH",
+        "reason": "Kiểm tra xem đau đầu có nặng lên khi hoạt động thể chất thông thường hay không.",
+        "evidence_ids": [
+          "web_c2ff97f9232d928aaca1b143"
+        ]
+      },
+      {
+        "key": "associated_symptoms",
+        "target": "present_illness.associated_symptoms",
+        "priority": "HIGH",
+        "reason": "Đánh giá các triệu chứng đi kèm như sợ ánh sáng, sợ tiếng động hoặc buồn nôn.",
+        "evidence_ids": [
+          "web_c2ff97f9232d928aaca1b143"
+        ]
+      },
+      {
+        "key": "thuốc giảm đau",
+        "target": "medical_history.current_medications",
+        "priority": "HIGH",
+        "reason": "Tầm soát nguy cơ đau đầu do lạm dụng thuốc giảm đau.",
+        "evidence_ids": [
+          "web_c2ff97f9232d928aaca1b143"
+        ]
+      }
+    ],
+    "requirements": [],
+    "missing_fields": [],
+    "evidence_ids": [
+      "web_d3610381ef1f266888b2d03f",
+      "web_c2ff97f9232d928aaca1b143",
+      "web_0b6e9cc3349b3bdc415b06c9"
+    ],
+    "reason": "Đã trích xuất hướng dẫn lâm sàng và tiêu chuẩn chẩn đoán, điều trị đau đầu căng cơ từ tài liệu y khoa."
+  }
+}

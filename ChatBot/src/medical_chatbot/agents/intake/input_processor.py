@@ -26,6 +26,18 @@ class ExtractedFact(FactProposal):
     # Flat values match the current merger and avoid recursive JSON schemas.
     value: str | StrictInt | StrictFloat | None
 
+    @model_validator(mode="before")
+    @classmethod
+    def normalize_numeric_age(cls, value):
+        # Providers often serialize an explicitly stated age as "30". Accept
+        # that unambiguous representation, while keeping the strict age check.
+        if isinstance(value, dict) and value.get("field") == FactField.AGE:
+            raw = value.get("value")
+            if isinstance(raw, str) and raw.strip().isdigit():
+                value = dict(value)
+                value["value"] = int(raw.strip())
+        return value
+
 
 class ExtractionOutput(Schema):
     """Provider contract: code, not the model, assigns patient/case scope."""
@@ -52,6 +64,20 @@ class ExtractionOutput(Schema):
                 raise ValueError("Fact collections must be lists")
             value["facts"] = patient + case
         return value
+
+    @model_validator(mode="after")
+    def reject_opposite_scalar_statuses(self):
+        grouped = {}
+        for fact in self.facts:
+            if fact.field.is_scalar:
+                grouped.setdefault((fact.field, fact.source.message_id), []).append(fact)
+        for facts in grouped.values():
+            if ({f.status for f in facts} >= {"PRESENT", "ABSENT"}
+                    and not any(f.change_type in {"CORRECTION", "TEMPORAL_CHANGE"} for f in facts)):
+                raise ValueError("A scalar field cannot be both PRESENT and ABSENT in the same message "
+                                 "without explicit correction or temporal evidence; negated modifiers "
+                                 "belong in the PRESENT value, not an ABSENT whole-field fact")
+        return self
 
     def to_internal(self) -> InputProcessorOutput:
         # One identical sourced statement must not satisfy two different temporal
@@ -123,6 +149,10 @@ a non-null value; ABSENT uses value=null and a key naming the denied item; UNCER
 can use null. No mention is not denial.
 Use allowed field paths only; one item per list fact, one key/value per vital.
 For scalar fields, key is the field's final path component (e.g. duration/onset).
+Emit one combined scalar fact per field unless the user explicitly describes a
+correction or temporal change. A negated modifier is not absence of the whole field:
+'đau âm ỉ, không giật theo nhịp mạch' is one PRESENT character value containing both
+descriptions, not PRESENT character plus ABSENT character. Preserve its exact source.
 Use field_guidance consistently. Never replace onset with duration. A message can
 provide onset and an explicitly stated overall duration, but do not calculate dates
 or durations from relative phrases. Put intermittent frequency in frequency, not course.
@@ -133,6 +163,13 @@ context (e.g. fever), not a new spelling for the same item.
 For an explicit denial of an entire intake list, use its canonical field key
 (associated_symptoms, aggravating_factors or relieving_factors). For one denied
 item, use that item's key instead.
+If the user explicitly denies all associated symptoms, also extract the whole-list
+ABSENT fact even when the same message separately denies named symptoms. For example,
+'Ngoài đau đầu tôi không có triệu chứng nào khác kèm theo' answers associated_symptoms;
+denying fever alone does not. Do not treat 'no other symptoms' as a blanket denial
+when the user has reported an associated symptom that is still present.
+One known aggravating/relieving factor answers the general list question; do not
+mark the whole answer unknown just because the user does not know additional factors.
 change_type belongs to each fact. Only mark CORRECTION or TEMPORAL_CHANGE with
 explicit evidence; include the wording expressing the change in source_text.
 Unknown/refused/unavailable answers go in unavailable_answers only when explicitly
@@ -195,7 +232,7 @@ def process_input(
         validating = True
         try:
             extracted = ExtractionOutput.model_validate_json(raw)
-        except ValidationError:
+        except ValidationError as error:
             if generate_json:
                 raise
             correction = (EXTRACTION_INSTRUCTION + "\nThe previous response failed schema validation. "
@@ -203,7 +240,9 @@ def process_input(
                          "non-null value stated in the new message; otherwise omit it or mark it UNCERTAIN. "
                          "Every fact must include the value field; use null only for ABSENT or UNCERTAIN. "
                          "Do not guess or invent a value.")
-            raw = gemini_generate(payload, system_instruction=correction, response_schema=response_schema)
+            repair_payload = {**payload, "previous_response": raw,
+                "validation_errors": error.errors(include_input=False, include_context=False, include_url=False)}
+            raw = gemini_generate(repair_payload, system_instruction=correction, response_schema=response_schema)
             try:
                 extracted = ExtractionOutput.model_validate_json(raw)
             except ValidationError as retry_error:
@@ -246,21 +285,43 @@ def process_input(
                 and result.case_result.resolution == "OLD_CASE"
                 and result.case_result.target_case_id == asked_requirements[0].target_case_id):
             requirement = asked_requirements[0]
-            identity = (requirement.target_case_id, requirement.key)
-            result.case_facts = [fact for fact in result.case_facts
-                                 if (fact.target_case_id, fact.key) != identity]
-            result.patient_facts = [fact for fact in result.patient_facts
-                                    if (fact.target_case_id, fact.key) != identity]
-            result.unavailable_answers.append(UnavailableAnswer(
-                key=requirement.key, target_case_id=requirement.target_case_id,
-                status="UNKNOWN", source={"message_id": message.message_id,
-                                          "source_text": message.content}))
+            proposals = result.case_facts + result.patient_facts
+            answered = any(f.field == requirement.target and f.status == "PRESENT"
+                           and (f.field.is_scalar or f.key == requirement.key
+                                or requirement.key == f.field.value.rsplit(".", 1)[-1])
+                           for f in proposals)
+            if not answered:
+                result.case_facts = [f for f in result.case_facts
+                                    if (f.field, f.key) != (requirement.target, requirement.key)]
+                result.patient_facts = [f for f in result.patient_facts
+                                       if (f.field, f.key) != (requirement.target, requirement.key)]
+                result.unavailable_answers.append(UnavailableAnswer(
+                    key=requirement.key, target_case_id=requirement.target_case_id,
+                    status="UNKNOWN", source={"message_id": message.message_id,
+                                              "source_text": message.content}))
         resolution = result.case_result
         cases = {c.case_id for c in conversation.clinical_state.cases}
         if resolution.resolution == "OLD_CASE" and resolution.target_case_id not in cases:
             raise ResponseRuleError("extraction_unknown_case")
         if resolution.resolution == "NEW_CASE" and resolution.new_problem not in message.content:
             raise ResponseRuleError("new_problem_not_exact_excerpt")
+        if generate_json is None and result.pending_bindings:
+            # A provider may emit a speculative binding with a paraphrased or
+            # stale confirmation excerpt. Ignore only that binding; keep valid
+            # facts from the same message and let the next turn clarify it.
+            valid_bindings = []
+            for binding in result.pending_bindings:
+                identity = (binding.source_message_id, binding.field, binding.key)
+                candidates = [p for p in pending
+                              if (p.source.message_id, p.field, p.key) == identity]
+                source = binding.confirmation_source
+                if (len(candidates) == 1 and candidates[0].status != "UNCERTAIN"
+                        and binding.field.is_case_field
+                        and resolution.resolution != "UNCERTAIN"
+                        and source.message_id == message.message_id
+                        and source.source_text in message.content):
+                    valid_bindings.append(binding)
+            result = result.model_copy(update={"pending_bindings": valid_bindings})
         bindings = set()
         for binding in result.pending_bindings:
             identity = (binding.source_message_id, binding.field, binding.key)

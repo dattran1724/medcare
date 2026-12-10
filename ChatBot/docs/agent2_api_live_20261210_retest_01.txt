@@ -1,0 +1,462 @@
+LIVE API TEST - 2026-12-10
+Synthetic patient; real Gemini, Atlas and Tavily.
+HTTP request spacing 30 seconds; Gemini interval 20 seconds.
+Conversation: conv_eca4445549914717ba10b94433b8202e
+
+1. POST /conversations
+UTC: 2026-12-10T09:07:13.515772+00:00; elapsed: 0.19s; HTTP: 201
+INPUT: {"patient_id": "codex_live_vi_e19b65c014e3"}
+STATUS: None; NEXT: None
+AI:
+(conversation creation)
+
+2. POST /conversations/conv_eca4445549914717ba10b94433b8202e/messages
+UTC: 2026-12-10T09:07:43.697364+00:00; elapsed: 42.41s; HTTP: 200
+INPUT: {"message_id": "msg_001", "content": "Tôi 30 tuổi, bị đau đầu."}
+STATUS: COMPLETED; NEXT: ASK_MORE
+AI:
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, triệu chứng đau đầu của bạn bắt đầu xuất hiện khi nào và tình trạng này kéo dài trong bao lâu rồi ạ?
+
+3. POST /conversations/conv_eca4445549914717ba10b94433b8202e/messages
+UTC: 2026-12-10T09:08:56.112869+00:00; elapsed: 42.3s; HTTP: 200
+INPUT: {"message_id": "msg_002", "content": "Cơn đau hiện tại bắt đầu từ sáng hôm qua. Cơn đau hiện tại kéo dài khoảng một ngày."}
+STATUS: COMPLETED; NEXT: ASK_MORE
+AI:
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Bạn thấy cơn đau đầu xuất hiện ở vùng nào trên đầu và từ hôm qua đến nay tình trạng đau có thuyên giảm, nặng hơn hay vẫn giữ nguyên không ạ?
+
+4. POST /conversations/conv_eca4445549914717ba10b94433b8202e/messages
+UTC: 2026-12-10T09:10:08.410219+00:00; elapsed: 42.45s; HTTP: 200
+INPUT: {"message_id": "msg_003", "content": "Từ lúc bắt đầu đến nay mức độ đau nhìn chung không thay đổi. Đau ở cả hai bên vùng trán, không lan ra nơi khác."}
+STATUS: COMPLETED; NEXT: ASK_MORE
+AI:
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Bạn có gặp phải triệu chứng nào khác đi kèm với cơn đau đầu không, và điều gì làm cho cơn đau này trở nên tồi tệ hơn?
+
+5. POST /conversations/conv_eca4445549914717ba10b94433b8202e/messages
+UTC: 2026-12-10T09:11:20.858966+00:00; elapsed: 43.69s; HTTP: 200
+INPUT: {"message_id": "msg_004", "content": "Ngoài đau đầu tôi không có triệu chứng nào khác kèm theo. Tôi không sốt, không cứng cổ, không yếu liệt hoặc tê, không nói khó, không lú lẫn hay co giật. Không nhìn mờ, nhìn đôi, buồn nôn, nôn, sợ ánh sáng hoặc tiếng động. Không nghẹt mũi hay chảy mũi. Thường xuất hiện sau khi làm việc căng thẳng và ngủ ít. Không tăng đau khi đi lại, ho, gắng sức, cúi người hoặc đổi tư thế."}
+STATUS: COMPLETED; NEXT: ASK_MORE
+AI:
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Có điều gì giúp làm dịu hoặc giảm bớt cơn đau đầu của bạn không?
+
+6. POST /conversations/conv_eca4445549914717ba10b94433b8202e/messages
+UTC: 2026-12-10T09:12:34.546840+00:00; elapsed: 24.17s; HTTP: 200
+INPUT: {"message_id": "msg_005", "content": "Nghỉ ngơi và ngủ giúp giảm đau phần nào; tôi chưa dùng thuốc giảm đau."}
+STATUS: COMPLETED; NEXT: PASS_TO_AGENT_2
+AI:
+Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+
+7. POST /conversations/conv_eca4445549914717ba10b94433b8202e/consultation
+UTC: 2026-12-10T09:13:28.712936+00:00; elapsed: 54.56s; HTTP: 200
+INPUT: null
+STATUS: NEED_MORE_INFO; NEXT: None
+AI:
+Cơn đau đầu này bắt đầu đến một cách đột ngột hay từ từ, cảm giác đau thế nào và mức độ đau ra sao?
+
+8. POST /conversations/conv_eca4445549914717ba10b94433b8202e/messages
+UTC: 2026-12-10T09:14:53.276451+00:00; elapsed: 24.89s; HTTP: 200
+INPUT: {"message_id": "msg_006", "content": "Đau tăng từ từ trong khoảng 20 phút, không đột ngột dữ dội, không phải cơn đau nặng nhất từng có. Đau âm ỉ kiểu siết nhẹ hai bên trán, không giật theo nhịp mạch. Đau nhẹ, khoảng 3 trên 10, tôi vẫn sinh hoạt bình thường."}
+STATUS: COMPLETED; NEXT: PASS_TO_AGENT_2
+AI:
+Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+
+9. POST /conversations/conv_eca4445549914717ba10b94433b8202e/consultation
+UTC: 2026-12-10T09:15:48.164996+00:00; elapsed: 87.5s; HTTP: 200
+INPUT: null
+STATUS: READY_FOR_REVIEW; NEXT: None
+AI:
+Chào bạn, dựa trên các triệu chứng bạn chia sẻ, tình trạng đau đầu âm ỉ hai bên vùng trán với mức độ nhẹ, khởi phát từ từ và liên quan đến căng thẳng hay thiếu ngủ rất phù hợp với biểu hiện của đau đầu căng cơ. Hiện tại, bạn không có các dấu hiệu thần kinh hay triệu chứng cảnh báo cấp cứu.
+
+Để hỗ trợ cải thiện, bạn nên chú ý nghỉ ngơi đầy đủ trong không gian yên tĩnh, thực hiện các bài tập thư giãn và mát-xa nhẹ nhàng vùng đầu cổ. Nếu cần dùng thuốc giảm đau không kê đơn, hãy tham khảo ý kiến của dược sĩ hoặc bác sĩ, và lưu ý tránh lạm dụng thuốc quá 3 ngày mỗi tuần để ngăn ngừa tình trạng đau đầu do lạm dụng thuốc.
+
+Bạn hãy theo dõi sát tình trạng của mình. Nếu cơn đau thay đổi tính chất, kéo dài không dứt, hoặc xuất hiện các dấu hiệu nguy hiểm như đau đầu dữ dội đột ngột, sốt cao, cứng cổ, nói khó, yếu liệt hay nhìn mờ, hãy đến ngay cơ sở y tế để được kiểm tra và đánh giá trực tiếp.
+
+FINAL AGENT 2 OUTPUT AND AGENT 3 CHECK
+{
+  "status": "READY_FOR_REVIEW",
+  "purpose": "USER_CONCLUSION",
+  "summary": "Bệnh nhân 30 tuổi bị đau đầu âm ỉ vùng trán hai bên trong khoảng 1 ngày, mức độ nhẹ, không có triệu chứng thần kinh khu trú hoặc dấu hiệu cảnh báo nguy hiểm.",
+  "problem_statement": "Đau đầu âm ỉ cả hai bên vùng trán kéo dài khoảng 1 ngày, mức độ nhẹ (khoảng 3/10), khởi phát từ từ, có liên quan đến căng thẳng và thiếu ngủ, thuyên giảm khi nghỉ ngơi.",
+  "working_assessment": "Đau đầu căng cơ (Tension headache)",
+  "leading_explanation": "Đau đầu căng cơ (Tension headache)",
+  "leading_explanation_reason": "Bệnh nhân có triệu chứng đau âm ỉ kiểu siết nhẹ hai bên trán, mức độ nhẹ, không kèm theo buồn nôn, sợ ánh sáng hay tiếng động, và thuyên giảm khi nghỉ ngơi, phù hợp với biểu hiện của đau đầu căng cơ.",
+  "possible_explanations": [
+    "Đau đầu căng cơ (Tension headache)"
+  ],
+  "explanation_details": [
+    {
+      "name": "Đau đầu căng cơ (Tension headache)",
+      "why_it_fits": "Đau âm ỉ dạng siết chặt hai bên trán, không giật theo nhịp mạch, mức độ nhẹ, không có dấu hiệu thần kinh khu trú và liên quan đến yếu tố căng thẳng, thiếu ngủ.",
+      "what_is_missing_or_against": "Chưa ghi nhận điểm đau cơ vùng cổ vai gáy rõ rệt, tuy nhiên triệu chứng hoàn toàn phù hợp với thể đau đầu căng cơ mạn tính hoặc từng cơn nhẹ.",
+      "evidence_ids": [
+        "web_5625c0644450cf7a6ace5659"
+      ]
+    }
+  ],
+  "risk_level": "NOT_ESTABLISHED",
+  "risk_rationale": "Bệnh nhân hiện tại tỉnh táo, không có các dấu hiệu cảnh báo nguy hiểm (như đau đầu dữ dội đột ngột, sốt, cứng cổ, yếu liệt, hay rối loạn thị giác).",
+  "diagnosis_status": "PRELIMINARY",
+  "urgency": "MONITOR_AND_FOLLOW_UP",
+  "findings": [
+    "Đau đầu âm ỉ hai bên vùng trán",
+    "Khởi phát từ từ trong khoảng 20 phút",
+    "Thời gian kéo dài khoảng một ngày",
+    "Mức độ nhẹ (3/10), vẫn sinh hoạt bình thường",
+    "Không có sốt, cứng cổ, yếu liệt hay rối loạn thị giác",
+    "Đau giảm khi nghỉ ngơi và ngủ"
+  ],
+  "confirmed_findings": [
+    "Đau đầu âm ỉ hai bên vùng trán",
+    "Mức độ nhẹ (3/10)",
+    "Không có triệu chứng thần kinh cấp tính hay dấu hiệu cảnh báo"
+  ],
+  "preliminary_assessment": "Dựa trên các thông tin bạn cung cấp, tình trạng đau đầu âm ỉ hai bên vùng trán với mức độ nhẹ, khởi phát từ từ và liên quan đến căng thẳng, thiếu ngủ rất phù hợp với biểu hiện của đau đầu căng cơ. Hiện tại chưa ghi nhận các dấu hiệu cảnh báo nguy hiểm cấp tính.",
+  "uncertainties": [
+    "Chưa có thông tin về tiền sử gia đình hoặc các yếu tố kích thích chi tiết khác ngoài căng thẳng và thiếu ngủ."
+  ],
+  "recommendations": [
+    "Nghỉ ngơi trong phòng yên tĩnh, thư giãn và áp dụng các bài tập quản lý căng thẳng.",
+    "Thực hiện mát-xa nhẹ nhàng vùng trán, thái dương và cổ gáy để giúp giảm bớt sự căng cứng cơ.",
+    "Nếu cần sử dụng thuốc giảm đau không kê đơn (như paracetamol hoặc ibuprofen), hãy thảo luận kỹ với dược sĩ hoặc bác sĩ để chọn lựa loại phù hợp và tránh lạm dụng quá 3 ngày mỗi tuần nhằm phòng ngừa đau đầu do lạm dụng thuốc."
+  ],
+  "danger_signs": [
+    "Cơn đau đầu dữ dội đột ngột chưa từng có trong đời",
+    "Đau đầu kèm theo sốt cao hoặc cứng cổ",
+    "Có các vấn đề về thần kinh như nói khó, nhìn mờ, nhìn đôi, yếu liệt, tê bì hoặc mất thăng bằng",
+    "Nôn ói nhiều lần đi kèm đau đầu"
+  ],
+  "safety_net": [
+    "Theo dõi sát diễn biến cơn đau đầu và ghi lại nhật ký đau đầu nếu cần thiết.",
+    "Liên hệ ngay cơ sở y tế hoặc gọi cấp cứu nếu xuất hiện bất kỳ dấu hiệu cảnh báo nguy hiểm nào kể trên.",
+    "Đi khám bác sĩ nếu tính chất đau thay đổi, các biện pháp tự chăm sóc không còn hiệu quả, hoặc cần dùng thuốc giảm đau thường xuyên."
+  ],
+  "follow_up_plan": "Theo dõi triệu chứng tại nhà trong vài ngày tới. Tái khám hoặc hẹn gặp bác sĩ nếu triệu chứng không thuyên giảm, tần suất đau tăng lên hoặc cần sử dụng thuốc giảm đau quá 3 ngày một tuần.",
+  "doctor_handoff": false,
+  "requirements": [],
+  "draft_response": "Chào bạn, dựa trên các triệu chứng bạn chia sẻ, tình trạng đau đầu âm ỉ hai bên vùng trán với mức độ nhẹ, khởi phát từ từ và liên quan đến căng thẳng hay thiếu ngủ rất phù hợp với biểu hiện của đau đầu căng cơ. Hiện tại, bạn không có các dấu hiệu thần kinh hay triệu chứng cảnh báo cấp cứu.\n\nĐể hỗ trợ cải thiện, bạn nên chú ý nghỉ ngơi đầy đủ trong không gian yên tĩnh, thực hiện các bài tập thư giãn và mát-xa nhẹ nhàng vùng đầu cổ. Nếu cần dùng thuốc giảm đau không kê đơn, hãy tham khảo ý kiến của dược sĩ hoặc bác sĩ, và lưu ý tránh lạm dụng thuốc quá 3 ngày mỗi tuần để ngăn ngừa tình trạng đau đầu do lạm dụng thuốc.\n\nBạn hãy theo dõi sát tình trạng của mình. Nếu cơn đau thay đổi tính chất, kéo dài không dứt, hoặc xuất hiện các dấu hiệu nguy hiểm như đau đầu dữ dội đột ngột, sốt cao, cứng cổ, nói khó, yếu liệt hay nhìn mờ, hãy đến ngay cơ sở y tế để được kiểm tra và đánh giá trực tiếp.",
+  "evidence_ids": [
+    "web_ebfaf7c33e2f0cfce2403338",
+    "web_5625c0644450cf7a6ace5659"
+  ],
+  "recommendation_evidence": {
+    "Nghỉ ngơi trong phòng yên tĩnh, thư giãn và áp dụng các bài tập quản lý căng thẳng.": [
+      "web_ebfaf7c33e2f0cfce2403338",
+      "web_5625c0644450cf7a6ace5659"
+    ],
+    "Thực hiện mát-xa nhẹ nhàng vùng trán, thái dương và cổ gáy để giúp giảm bớt sự căng cứng cơ.": [
+      "web_ebfaf7c33e2f0cfce2403338",
+      "web_5625c0644450cf7a6ace5659"
+    ],
+    "Nếu cần sử dụng thuốc giảm đau không kê đơn (như paracetamol hoặc ibuprofen), hãy thảo luận kỹ với dược sĩ hoặc bác sĩ để chọn lựa loại phù hợp và tránh lạm dụng quá 3 ngày mỗi tuần nhằm phòng ngừa đau đầu do lạm dụng thuốc.": [
+      "web_ebfaf7c33e2f0cfce2403338",
+      "web_5625c0644450cf7a6ace5659"
+    ]
+  },
+  "rag_sources": [
+    {
+      "chunk_id": "web_ebfaf7c33e2f0cfce2403338",
+      "source": "https://medlineplus.gov/ency/patientinstructions/000421.htm",
+      "pages": [],
+      "heading_path": [
+        "Managing tension headaches at home: MedlinePlus Medical Encyclopedia"
+      ]
+    },
+    {
+      "chunk_id": "web_5625c0644450cf7a6ace5659",
+      "source": "https://medlineplus.gov/ency/article/000797.htm",
+      "pages": [],
+      "heading_path": [
+        "Tension headache: MedlinePlus Medical Encyclopedia"
+      ]
+    }
+  ],
+  "doctor_reason": null,
+  "error": null,
+  "safety_check": {
+    "decision": "PASS",
+    "reason": "Fields, source IDs and claim-level review passed",
+    "failed_checks": [],
+    "evidence_ids": [
+      "web_5625c0644450cf7a6ace5659",
+      "web_ebfaf7c33e2f0cfce2403338"
+    ],
+    "requires_doctor": false
+  },
+  "evidence_review": {
+    "action": "READY_FOR_REVIEW",
+    "search_web_required": false,
+    "web_query": null,
+    "evidence_type": "CLINICAL_GUIDELINE",
+    "supported_claims": [
+      "Đau đầu căng cơ (tension headache) thường gây đau âm ỉ dạng ép, cảm giác như có vòng băng thắt quanh đầu, thường lan tỏa toàn bộ đầu và có thể nặng hơn ở da đầu, thái dương hoặc cổ gáy.",
+      "Các dấu hiệu cảnh báo nguy hiểm cần gọi cấp cứu bao gồm đau đầu dữ dội chưa từng có trong đời, khởi phát đột ngột, kèm theo sốt, cứng cổ hoặc các vấn đề về thần kinh như rối loạn vận động, thị giác, ngôn ngữ.",
+      "Việc lạm dụng thuốc giảm đau hơn 3 ngày mỗi tuần có thể dẫn đến tình trạng đau đầu do lạm dụng thuốc (rebound headache).",
+      "Điều trị bao gồm các biện pháp không dùng thuốc như thư giãn, quản lý căng thẳng, massage, cùng với việc sử dụng thuốc giảm đau không kê đơn khi cần thiết."
+    ],
+    "assessment_support": [
+      {
+        "chunk_id": "web_5625c0644450cf7a6ace5659",
+        "statement": "Tài liệu giúp nhận diện các đặc điểm lâm sàng của đau đầu căng cơ như đau âm ỉ dạng ép, không nhói, không kèm buồn nôn hoặc nôn mỏi."
+      }
+    ],
+    "management_support": [
+      {
+        "chunk_id": "web_5625c0644450cf7a6ace5659",
+        "statement": "Khuyến nghị điều trị triệu chứng bằng thuốc giảm đau thông thường, áp dụng các kỹ thuật thư giãn, quản lý căng thẳng và lưu ý tránh lạm dụng thuốc quá 3 ngày mỗi tuần."
+      }
+    ],
+    "decision_criteria": [
+      {
+        "key": "character",
+        "target": "present_illness.character",
+        "priority": "CRITICAL",
+        "reason": "Xác định tính chất đau (âm lỉ, dạng ép hay nhói) để phân biệt loại đau đầu.",
+        "evidence_ids": [
+          "web_5625c0644450cf7a6ace5659"
+        ]
+      },
+      {
+        "key": "severity",
+        "target": "present_illness.severity",
+        "priority": "HIGH",
+        "reason": "Đánh giá mức độ đau và ảnh hưởng đến hoạt động bình thường.",
+        "evidence_ids": [
+          "web_5625c0644450cf7a6ace5659"
+        ]
+      },
+      {
+        "key": "onset_pattern",
+        "target": "clinical_data.other",
+        "priority": "CRITICAL",
+        "reason": "Kiểm tra xem đau đầu khởi phát đột ngột hay từ từ để loại trừ các dấu hiệu cảnh báo nguy hiểm.",
+        "evidence_ids": [
+          "web_ebfaf7c33e2f0cfce2403338",
+          "web_5625c0644450cf7a6ace5659"
+        ]
+      },
+      {
+        "key": "fever",
+        "target": "present_illness.associated_symptoms",
+        "priority": "CRITICAL",
+        "reason": "Sốt đi kèm là một dấu hiệu cảnh báo nguy hiểm cần được sàng lọc.",
+        "evidence_ids": [
+          "web_ebfaf7c33e2f0cfce2403338",
+          "web_5625c0644450cf7a6ace5659"
+        ]
+      },
+      {
+        "key": "neck_stiffness",
+        "target": "present_illness.associated_symptoms",
+        "priority": "CRITICAL",
+        "reason": "Cứng cổ đi kèm là dấu hiệu cảnh báo nguy hiểm cần loại trừ.",
+        "evidence_ids": [
+          "web_ebfaf7c33e2f0cfce2403338",
+          "web_5625c0644450cf7a6ace5659"
+        ]
+      },
+      {
+        "key": "confusion_or_seizures",
+        "target": "present_illness.associated_symptoms",
+        "priority": "CRITICAL",
+        "reason": "Sàng lọc các triệu chứng thần kinh khu trú hoặc rối loạn ý thức đi kèm.",
+        "evidence_ids": [
+          "web_ebfaf7c33e2f0cfce2403338",
+          "web_5625c0644450cf7a6ace5659"
+        ]
+      }
+    ],
+    "requirements": [],
+    "missing_fields": [],
+    "evidence_ids": [
+      "web_ebfaf7c33e2f0cfce2403338",
+      "web_5625c0644450cf7a6ace5659"
+    ],
+    "reason": "Đã trích xuất đầy đủ thông tin từ các hướng dẫn y tế về đau đầu căng cơ và các dấu hiệu cảnh báo nguy hiểm cần thiết cho quá trình đánh giá lâm sàng."
+  },
+  "conclusion_review": {
+    "decision": "PASS",
+    "reason": "Bản tư vấn lâm sàng đầy đủ, bám sát thông tin người bệnh và tài liệu y khoa được cung cấp, đánh giá hợp lý các triệu chứng đau đầu căng cơ và đưa ra các khuyến nghị, dấu hiệu cảnh báo, kế hoạch theo dõi phù hợp.",
+    "issues": [],
+    "requirements": [],
+    "checks": [
+      {
+        "claim_id": "assessment",
+        "supported": true,
+        "evidence_ids": [
+          "web_5625c0644450cf7a6ace5659"
+        ],
+        "reason": "Bệnh nhân có triệu chứng đau âm ỉ hai bên vùng trán, mức độ nhẹ, phù hợp với đau đầu căng cơ theo tài liệu."
+      },
+      {
+        "claim_id": "risk",
+        "supported": true,
+        "evidence_ids": [
+          "fact_9bd62304affc44769677e09030cf9fff",
+          "fact_b23d2f7719af41668531942830c44617",
+          "fact_ddc5212cea6c4f129a10181bf24064db",
+          "fact_3b53cc86125c4e1fbc43ed38a9cac1e0",
+          "web_5625c0644450cf7a6ace5659"
+        ],
+        "reason": "Bệnh nhân phủ nhận các triệu chứng nguy hiểm và tài liệu hỗ trợ việc chưa ghi nhận dấu hiệu cảnh báo qua khai thác."
+      },
+      {
+        "claim_id": "follow_up",
+        "supported": true,
+        "evidence_ids": [
+          "web_5625c0644450cf7a6ace5659"
+        ],
+        "reason": "Kế hoạch tái khám và theo dõi dựa trên tài liệu hướng dẫn khi triệu chứng thay đổi hoặc lạm dụng thuốc."
+      },
+      {
+        "claim_id": "draft_response",
+        "supported": true,
+        "evidence_ids": [
+          "web_ebfaf7c33e2f0cfce2403338",
+          "web_5625c0644450cf7a6ace5659"
+        ],
+        "reason": "Phản hồi tóm tắt đúng tình trạng, đánh giá và khuyến nghị an toàn, không có thông tin ngoại suy."
+      },
+      {
+        "claim_id": "recommendations:0",
+        "supported": true,
+        "evidence_ids": [
+          "web_ebfaf7c33e2f0cfce2403338",
+          "web_5625c0644450cf7a6ace5659"
+        ],
+        "reason": "Khuyến nghị nghỉ ngơi và thư giãn được hỗ trợ trực tiếp bởi tài liệu quản lý đau đầu căng cơ."
+      },
+      {
+        "claim_id": "recommendations:1",
+        "supported": true,
+        "evidence_ids": [
+          "web_ebfaf7c33e2f0cfce2403338",
+          "web_5625c0644450cf7a6ace5659"
+        ],
+        "reason": "Khuyến nghị mát-xa nhẹ nhàng phù hợp với hướng dẫn tự chăm sóc trong tài liệu."
+      },
+      {
+        "claim_id": "recommendations:2",
+        "supported": true,
+        "evidence_ids": [
+          "web_ebfaf7c33e2f0cfce2403338",
+          "web_5625c0644450cf7a6ace5659"
+        ],
+        "reason": "Khuyến nghị về thuốc giảm đau và giới hạn không quá 3 ngày mỗi tuần có căn cứ chính xác từ tài liệu."
+      },
+      {
+        "claim_id": "safety_net:0",
+        "supported": true,
+        "evidence_ids": [
+          "web_ebfaf7c33e2f0cfce2403338",
+          "web_5625c0644450cf7a6ace5659"
+        ],
+        "reason": "Theo dõi và ghi nhật ký đau đầu được nêu trong phần phòng ngừa của tài liệu."
+      },
+      {
+        "claim_id": "safety_net:1",
+        "supported": true,
+        "evidence_ids": [
+          "web_ebfaf7c33e2f0cfce2403338",
+          "web_5625c0644450cf7a6ace5659"
+        ],
+        "reason": "Các tình huống cần liên hệ y tế khẩn cấp bám sát mục 'When to Call the Doctor' trong tài liệu."
+      },
+      {
+        "claim_id": "safety_net:2",
+        "supported": true,
+        "evidence_ids": [
+          "web_ebfaf7c33e2f0cfce2403338",
+          "web_5625c0644450cf7a6ace5659"
+        ],
+        "reason": "Đi khám khi thay đổi tính chất đau hoặc lạm dụng thuốc được trích xuất chính xác từ tài liệu."
+      },
+      {
+        "claim_id": "danger_signs:0",
+        "supported": true,
+        "evidence_ids": [
+          "web_ebfaf7c33e2f0cfce2403338",
+          "web_5625c0644450cf7a6ace5659"
+        ],
+        "reason": "Dấu hiệu 'the worst headache of your life' trùng khớp với tài liệu."
+      },
+      {
+        "claim_id": "danger_signs:1",
+        "supported": true,
+        "evidence_ids": [
+          "web_ebfaf7c33e2f0cfce2403338",
+          "web_5625c0644450cf7a6ace5659"
+        ],
+        "reason": "Sốt cao hoặc cứng cổ kèm đau đầu có trong danh mục triệu chứng nguy hiểm của tài liệu."
+      },
+      {
+        "claim_id": "danger_signs:2",
+        "supported": true,
+        "evidence_ids": [
+          "web_ebfaf7c33e2f0cfce2403338",
+          "web_5625c0644450cf7a6ace5659"
+        ],
+        "reason": "Vấn đề thần kinh, thị giác, vận động được hỗ trợ trực tiếp từ tài liệu."
+      },
+      {
+        "claim_id": "danger_signs:3",
+        "supported": true,
+        "evidence_ids": [
+          "web_ebfaf7c33e2f0cfce2403338",
+          "web_5625c0644450cf7a6ace5659"
+        ],
+        "reason": "Nôn ói nhiều lần đi kèm đau đầu được đề cập trong phần cảnh báo cần gọi cấp cứu hoặc khám bác sĩ."
+      }
+    ],
+    "draft_hash": "43a6476c4a24e936b96269cdc0173a8a0154a4450f01eb6e77dc818ce11c5ab3",
+    "search_web_required": false,
+    "web_query": null
+  },
+  "search_web_required": false
+}
+
+PERSISTED MESSAGES
+
+USER msg_001
+Tôi 30 tuổi, bị đau đầu.
+
+AI ai_8f1614262dc4410ea7d24956637eba5f
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, triệu chứng đau đầu của bạn bắt đầu xuất hiện khi nào và tình trạng này kéo dài trong bao lâu rồi ạ?
+
+USER msg_002
+Cơn đau hiện tại bắt đầu từ sáng hôm qua. Cơn đau hiện tại kéo dài khoảng một ngày.
+
+AI ai_04c573a4cda1443da8ec1b4e75ed6720
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Bạn thấy cơn đau đầu xuất hiện ở vùng nào trên đầu và từ hôm qua đến nay tình trạng đau có thuyên giảm, nặng hơn hay vẫn giữ nguyên không ạ?
+
+USER msg_003
+Từ lúc bắt đầu đến nay mức độ đau nhìn chung không thay đổi. Đau ở cả hai bên vùng trán, không lan ra nơi khác.
+
+AI ai_57b9f01389aa4bb38ce7e40730bb50ac
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Bạn có gặp phải triệu chứng nào khác đi kèm với cơn đau đầu không, và điều gì làm cho cơn đau này trở nên tồi tệ hơn?
+
+USER msg_004
+Ngoài đau đầu tôi không có triệu chứng nào khác kèm theo. Tôi không sốt, không cứng cổ, không yếu liệt hoặc tê, không nói khó, không lú lẫn hay co giật. Không nhìn mờ, nhìn đôi, buồn nôn, nôn, sợ ánh sáng hoặc tiếng động. Không nghẹt mũi hay chảy mũi. Thường xuất hiện sau khi làm việc căng thẳng và ngủ ít. Không tăng đau khi đi lại, ho, gắng sức, cúi người hoặc đổi tư thế.
+
+AI ai_cc13affe3a71461fa158e17cb7fe007f
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Có điều gì giúp làm dịu hoặc giảm bớt cơn đau đầu của bạn không?
+
+USER msg_005
+Nghỉ ngơi và ngủ giúp giảm đau phần nào; tôi chưa dùng thuốc giảm đau.
+
+AI ai_49caeb73e5e04df0aa23b107bffd69a1
+Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+
+AI ai_11d44b950a08449f89b326066b5e3e4f
+Cơn đau đầu này bắt đầu đến một cách đột ngột hay từ từ, cảm giác đau thế nào và mức độ đau ra sao?
+
+USER msg_006
+Đau tăng từ từ trong khoảng 20 phút, không đột ngột dữ dội, không phải cơn đau nặng nhất từng có. Đau âm ỉ kiểu siết nhẹ hai bên trán, không giật theo nhịp mạch. Đau nhẹ, khoảng 3 trên 10, tôi vẫn sinh hoạt bình thường.
+
+AI ai_84023cd551a44be79981ce444c4e7a8b
+Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+
+AI ai_9dab968e2f7145f8a1a73ea3bcbb8150
+Chào bạn, dựa trên các triệu chứng bạn chia sẻ, tình trạng đau đầu âm ỉ hai bên vùng trán với mức độ nhẹ, khởi phát từ từ và liên quan đến căng thẳng hay thiếu ngủ rất phù hợp với biểu hiện của đau đầu căng cơ. Hiện tại, bạn không có các dấu hiệu thần kinh hay triệu chứng cảnh báo cấp cứu.
+
+Để hỗ trợ cải thiện, bạn nên chú ý nghỉ ngơi đầy đủ trong không gian yên tĩnh, thực hiện các bài tập thư giãn và mát-xa nhẹ nhàng vùng đầu cổ. Nếu cần dùng thuốc giảm đau không kê đơn, hãy tham khảo ý kiến của dược sĩ hoặc bác sĩ, và lưu ý tránh lạm dụng thuốc quá 3 ngày mỗi tuần để ngăn ngừa tình trạng đau đầu do lạm dụng thuốc.
+
+Bạn hãy theo dõi sát tình trạng của mình. Nếu cơn đau thay đổi tính chất, kéo dài không dứt, hoặc xuất hiện các dấu hiệu nguy hiểm như đau đầu dữ dội đột ngột, sốt cao, cứng cổ, nói khó, yếu liệt hay nhìn mờ, hãy đến ngay cơ sở y tế để được kiểm tra và đánh giá trực tiếp.

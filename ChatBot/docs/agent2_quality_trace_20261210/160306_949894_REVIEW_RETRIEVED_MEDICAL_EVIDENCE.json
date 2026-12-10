@@ -1,0 +1,171 @@
+{
+  "task": "REVIEW_RETRIEVED_MEDICAL_EVIDENCE",
+  "payload": {
+    "task": "REVIEW_RETRIEVED_MEDICAL_EVIDENCE",
+    "purpose": "USER_CONCLUSION",
+    "retrieval_source": "WEB",
+    "clinical_question": "đau đầu",
+    "patient_group": {
+      "age": 30,
+      "sex": null,
+      "pregnancy_status": null
+    },
+    "field_guidance": {
+      "present_illness.onset": "When it started. 'Bắt đầu một tuần trước' answers onset; do not ask sudden/gradual instead.",
+      "present_illness.duration": "Overall duration of the problem, e.g. 'bị trong một tuần'; never duration of each episode.",
+      "present_illness.episode_duration": "Length of each episode, e.g. 'mỗi lần vài phút'.",
+      "present_illness.frequency": "How often episodes occur, e.g. 'thỉnh thoảng', 'ba lần mỗi ngày'.",
+      "present_illness.course": "Change over time, e.g. 'không thay đổi', 'nặng dần'; not intermittent frequency.",
+      "present_illness.location": "Where the main symptom is felt; ask about radiation separately only when relevant.",
+      "present_illness.character": "What it feels like, e.g. pressing, tightening or pulsating; not pain intensity.",
+      "present_illness.severity": "Intensity and effect on normal activity, in the patient's words or their reported score.",
+      "clinical_data.other": "Additional named history items. Sudden/gradual onset is key onset_pattern here, never present_illness.onset. A reported symptom is not an examination finding.",
+      "present_illness.associated_symptoms": "Other symptoms occurring with the main complaint; accept an explicit denial as ABSENT.",
+      "present_illness.aggravating_factors": "What makes the symptom worse; accept an explicit denial as ABSENT.",
+      "present_illness.relieving_factors": "What makes the symptom better; accept an explicit denial as ABSENT."
+    },
+    "field_keys": {
+      "medical_history.conditions": [],
+      "medical_history.surgical_history": [],
+      "medical_history.current_medications": [
+        "thuốc giảm đau"
+      ],
+      "medical_history.allergies": [],
+      "medical_history.family_history": [],
+      "present_illness.associated_symptoms": [
+        "associated_symptoms",
+        "buồn nôn hay nôn",
+        "co giật",
+        "cứng cổ",
+        "lú lẫn",
+        "nghẹt mũi hay chảy mũi",
+        "nhìn mờ hay nhìn đôi",
+        "nói khó",
+        "sốt",
+        "sợ ánh sáng hay tiếng động",
+        "yếu liệt"
+      ],
+      "present_illness.aggravating_factors": [
+        "làm việc căng thẳng và ngủ ít",
+        "đi lại, ho, gắng sức hay thay đổi tư thế"
+      ],
+      "present_illness.relieving_factors": [
+        "nghỉ ngơi và ngủ"
+      ],
+      "clinical_data.vitals": [],
+      "clinical_data.lab_results": [],
+      "clinical_data.imaging": [],
+      "clinical_data.other": [
+        "onset_pattern"
+      ]
+    },
+    "documents": [
+      {
+        "chunk_id": "web_ebfaf7c33e2f0cfce2403338",
+        "text": "[Skip navigation](#start) ![](https://medlineplus.gov/uswds/img/us_flag_small.png) An official website of the United States government Here’s how you know ![](https://medlineplus.gov/uswds/img/icon-dot-gov.svg) **Official websites use .gov** A **.gov** website belongs to an official government organization in the United States. ![](https://medlineplus.gov/uswds/img/icon-https.svg) **Secure .gov websites use HTTPS** A **lock** ( ) or **https://** means you’ve safely connected to the .gov website. Share sensitive information only on official, secure websites. [![National Institutes of Health](https://medlineplus.gov/images/nihlogo.png)](//www.nih.gov/ \"National Institutes of Health\") [National Library of Medicine](https://www.nlm.nih.gov/) [![MedlinePlus Trusted Health Information for You](https://medlineplus.gov/images/m_logo.png \"MedlinePlus Trusted Health Information for You\")](https://medlineplus.gov) The navigation menu has been collapsed. * [Health Topics](https://medlineplus.gov/healthtopics.html) * [Drugs & Supplements](https://medlineplus.gov/druginformation.html) * [Genetics](https://medlineplus.gov/genetics/) * [Medical Tests](https://medlineplus.gov/lab-tests/) * [Medical Encyclopedia](https://medlineplus.gov/encyclopedia.html) * [About MedlinePlus](https://medlineplus.gov/about/) * [About MedlinePlus](https://medlineplus.gov/about/) * [What's New](https://medlineplus.gov/whatsnew/) * [Site Map](https://medlineplus.gov/sitemap.html) * [Customer Support](https://support.nlm.nih.gov/knowledgebase/category/?id=CAT-01231&category=medlineplus&from=//medlineplus.gov/ency/patientinstructions/000421.htm) * [Health Topics](https://medlineplus.gov/healthtopics.html) * [Drugs & Supplements](https://medlineplus.gov/druginformation.html) * [Genetics](https://medlineplus.gov/genetics/) * [Medical Tests](https://medlineplus.gov/lab-tests/) * [Medical Encyclopedia](https://medlineplus.gov/encyclopedia.html) [Español](../../spanish/ency/patientinstructions/000421.htm \"Español\") You Are Here: [Home](https://medlineplus.gov) → [Medical Encyclopedia](https://medlineplus.gov/encyclopedia.html) → Managing tension headaches at home URL of this page: //medlineplus.gov/ency/patientinstructions/000421.htm # Managing tension headaches at home A [tension headache](../article/000797.htm) causes pain or discomfort in your head, scalp, or neck. A tension headache is a common type of headache. It can occur at any age, but it is most common in teens and adults. A tension headache occurs when neck and scalp muscles become tense or contract. The muscle contractions can be a response to stress, depression, a head injury, or anxiety. ## When You Have a Tension Headache Hot or cold showers or baths may relieve a headache for some people. You may also want to rest in a quiet room with a cool cloth on your forehead. Gently massaging your head and neck muscles may provide relief. If your headaches are due to stress or anxiety, you may want to learn ways to relax. Over-the-counter pain medicine, such as aspirin, ibuprofen, naproxen, or acetaminophen, may relieve pain. If you are planning to take part in an activity that you know will trigger a headache, taking pain medicine beforehand may help. Avoid [smoking](../article/001992.htm) and [drinking alcohol](../patientinstructions/000523.htm). Follow your health care provider's instructions about how to take your medicines. Rebound headaches are headaches that keep coming back. They can occur from overuse of pain medicine. If you take pain medicine more than 3 days a week on a regular basis, you can develop rebound headaches. Be aware that aspirin, ibuprofen, and naproxen can irritate your stomach. If you take acetaminophen (Tylenol), do not take more than a total of 4,000 milligrams (mg) or 4 grams (g) of acetaminophen a day to avoid liver damage. Taking acetaminophen with alcohol (3 or more drinks a day) also increases the risk of liver damage. ## Preventing Tension Headaches Knowing your headache triggers can help you avoid situations that cause your headaches. A headache diary can help. When you get a headache, write down the following: * Day and time the pain began * What you ate and drank over the past 24 hours * How much you slept * What you were doing and where you were right before the pain started * How long the headache lasted and what made it stop Review your diary with your provider to identify triggers or a pattern to your headaches. This can help you and your provider create a treatment plan. Knowing your triggers can help you avoid them. Lifestyle changes that may help include: * Use a different pillow or change sleeping positions. * Practice good posture when reading, working, or doing other activities. * Exercise and stretch your back, neck, and shoulders often when typing, working on computers, or doing other close-up work. * Get more vigorous exercise. This is an exercise that gets your heart beating fast. (Check with your provider about what kind of exercise is best for you.) * Have your eyes checked. If you have glasses, use them. * Learn and practice [stress management](../article/001942.htm). Some people find relaxation exercises or meditation helpful. If your provider prescribes medicines to prevent headaches or help with stress, follow instructions exactly on how to take them. Tell your provider about any side effects. ## When to Call the Doctor Call 911 or the local emergency number if: * You are experiencing \"the worst headache of your life.\" * You have [speech](../article/003204.htm), [vision](../article/003029.htm), or movement problems or loss of balance, especially if you have not had these symptoms with a headache before. * You have a fever with your headache. * Your headache starts suddenly or is explosive in nature. Contact your provider if: * Your headache pattern or pain changes. * Treatments that once worked no longer help. * You have side effects from your medicine. * You are pregnant or could become pregnant. Some medicines should not be taken during pregnancy. * You need to take pain medicines more than 3 days a week. * Your headaches are more severe when lying down. ## Alternative Names Tension-type headache - self-care; Muscle contraction headache - self-care; Headache - benign - self-care; Headache - tension- self-care; Chronic headaches - tension - self-care; Rebound headaches - tension - self-care ## Images * ![Tension-type headache](//medlineplus.gov/ency/images/ency/tnails/19247t.jpg \"Tension-type headache\")[Tension-type headache](../imagepages/19247.htm) * ![Headache](//medlineplus.gov/ency/images/ency/tnails/17204t.jpg \"Headache\")[Headache](../imagepages/17204.htm) * ![CT scan of the brain](//medlineplus.gov/ency/images/ency/tnails/19237t.jpg \"CT scan of the brain\")[CT scan of the brain](../imagepages/19237.htm) * ![Migraine headache](//medlineplus.gov/ency/images/ency/tnails/18146t.jpg \"Migraine headache\")[Migraine headache](../imagepages/18146.htm) ## References Digre KB. Headaches and other head pain. In: Goldman L, Cooney KA, eds. *Goldman-Cecil Medicine*. 27th ed. Philadelphia, PA: Elsevier; 2024:chap 367. Garza I, Robertson CE, Smith JH, Whealy MA. Headache and other craniofacial pain. In: Jankovic J, Mazziotta JC, Pomeroy SL, Newman NJ, eds. *Bradley's and Daroff's Neurology in Clinical Practice*. 8th ed. Philadelphia, PA: Elsevier; 2022:chap 102. Waldman SD. Tension-type headache. In: Waldman SD, ed. *Atlas of Common Pain Syndromes*. 5th ed. Philadelphia, PA: Elsevier; 2024:chap 3. ## Review Date 10/27/2025 Updated by: Joseph V. Campellone, MD, Department of Neurology, Cooper Medical School at Rowan University, Camden, NJ. Review provided by VeriMed Healthcare Network. Also reviewed by David C. Dugdale, MD, Medical Director, Brenda Conaway, Editorial Director, and the A.D.A.M. Editorial team. ## Related MedlinePlus Health Topics [Browse the Encyclopedia](https://medlineplus.gov/encyclopedia.html)",
+        "source": "https://medlineplus.gov/ency/patientinstructions/000421.htm",
+        "pages": [],
+        "heading_path": [
+          "Managing tension headaches at home: MedlinePlus Medical Encyclopedia"
+        ]
+      },
+      {
+        "chunk_id": "web_53b18f94f238f2f1cde198f1",
+        "text": "A tension headache is the most common type of headache. It is pain or discomfort in the head, scalp, or neck, and is often associated with muscle tightness or tenderness in these areas. ## Causes Tension headaches occur when neck and scalp muscles become tense or contract. The muscle contractions can be a response to stress, depression, head injury, or anxiety. They may occur at any age, but are most common in adults and older teens. They are slightly more common in women and tend to run in families. ![Tension-type headache](https://medlineplus.gov/ency/images/ency/fullsize/19247.jpg \"Tension-type headache\") Any activity that causes the head to be held in one position for a long time without moving can cause a headache. Activities may include typing or other computer work, fine work with the hands, and using a microscope. Sleeping in a cold room or sleeping with the neck in an abnormal position may also trigger a tension headache. Other triggers of tension headaches include: - Physical or [emotional stress](https://www.medlineplus.gov/ency/article/000797.htm/001942.htm) - [Alcohol use](https://www.medlineplus.gov/ency/article/000797.htm/000944.htm) - Caffeine (too much or withdrawal) - Colds, the flu, or a [sinus infection](https://www.medlineplus.gov/ency/article/000797.htm/000647.htm) - Dental problems such as jaw clenching or teeth grinding - Eye strain - Excessive smoking - [Fatigue](https://www.medlineplus.gov/ency/article/000797.htm/003088.htm) or overexertion Tension headaches can occur when you also have a [migraine](https://www.medlineplus.gov/ency/article/000797.htm/000709.htm). Tension headaches are not associated with brain diseases. ## Exams and Tests If your headache is mild to moderate, without other symptoms, and responds to home treatment within a few hours, you may not need to seek medical attention or have further examination or testing. With a tension headache, there are usually no problems with the nervous system. But tender points (trigger points) in the muscles are often found in the neck and shoulder areas. ## Treatment The goal is to treat your headache symptoms right away and to prevent headaches by avoiding or changing your triggers. A key step in doing this involves learning to [manage your tension headaches at home](https://www.medlineplus.gov/ency/article/patientinstructions/000421.htm) by: - Keeping a headache diary to help you identify your headache triggers so that you and your health care provider can make changes in your lifestyle to reduce the number of headaches you get - Learning what to do to relieve a headache when it starts - Learning how to take your headache medicines the correct way Many people can treat their tension headaches with conservative therapy, such as relaxation or stress-management training, including: - Massage - Biofeedback - Cognitive behavioral feedback - Acupuncture - Ice or hot packs When needed, medicines that may relieve a tension headache include: - Over-the-counter (OTC) pain medicines, such as aspirin, ibuprofen, naproxen, or acetaminophen - [Narcotic pain relievers](https://www.medlineplus.gov/ency/article/000797.htm/007489.htm) are generally not recommended - Muscle relaxers - Tricyclic antidepressants or certain anti-seizure medicines to prevent recurrences Be aware that: - Taking pain medicines more than 3 days a week may lead to rebound headaches. These are headaches that keep coming back due to overuse of pain medicine. - Taking too much acetaminophen can damage your liver. - Too much ibuprofen, naproxen, or aspirin can irritate your stomach or damage your kidneys. If these medicines do not help, talk to your provider about prescription medicines. ## Outlook (Prognosis) Tension headaches often respond well to treatment. But if the headaches are long-term (chronic), they can interfere with life and work. ## When to Contact a Medical Professional Call 911 or the local emergency number if: - You are experiencing \"the worst headache of your life.\" - You have speech, vision, or movement problems or loss of balance, especially if you have not had these symptoms with a headache before. - The headache starts very suddenly. - The headache occurs with repeated vomiting. - You have a high fever or stiff neck with your headache. Schedule an appointment or contact your provider if: - Your headache patterns or pain change. - Treatments that once worked are no longer helpful. - You have side effects from medicines, including irregular heartbeat, pale or blue skin, extreme sleepiness, persistent cough, depression, fatigue, nausea, vomiting, diarrhea, constipation, stomach pain, cramps, dry mouth, or extreme thirst. - You are pregnant or could become pregnant. Some medicines should not be taken when pregnant. - You need to take pain medicines more than 3 days a week. - Your headaches are more severe when lying down. ## Prevention Learn and practice [stress management](https://www.medlineplus.gov/ency/article/000797.htm/001942.htm). Some people find relaxation exercises or meditation helpful. [Biofeedback](https://www.medlineplus.gov/ency/article/000797.htm/002241.htm) may help you improve the effect of doing relaxation exercises, and may be helpful for long-term (chronic) tension headache. Tips to prevent tension headaches: - Keep warm if the headache is associated with cold. - Use a different pillow or change sleeping positions. - Practice good posture when reading, working, or doing other activities. - Exercise the neck and shoulders frequently when working on computers or doing other close work. - Get plenty of sleep and rest. Massaging sore muscles may also help. ## Alternative Names Tension-type headache; Episodic tension-type headache; Muscle contraction headache; Headache - benign; Headache - tension; Chronic headaches - tension; Rebound headaches - tension ## Patient Instructions ## Images - ![Headache](//medlineplus.gov/ency/images/ency/tnails/17204t.jpg \"Headache\")[Headache](https://www.medlineplus.gov/ency/article/imagepages/17204.htm) - ![Tension-type headache](//medlineplus.gov/ency/images/ency/tnails/19247t.jpg \"Tension-type headache\")[Tension-type headache](https://www.medlineplus.gov/ency/article/imagepages/19247.htm) ## References Digre KB. Headaches and other head pain. In: Goldman L, Cooney K, eds. *Goldman-Cecil Medicine*. 27th ed. Philadelphia, PA: Elsevier; 2024:chap 367. Garza I, Robertson CE, Smith JH, Whealy MA. Headache and other craniofacial pain. In: Jankovic J, Mazziotta JC, Pomeroy SL, Newman NJ, eds. *Bradley and Daroff's Neurology in Clinical Practice*. 8th ed. Philadelphia, PA: Elsevier; 2022:chap 102. Waldman SD. Tension-type headache. In: Waldman SD, ed. *Atlas of Common Pain Syndromes*. 5th ed. Philadelphia, PA: Elsevier; 2024:chap 3. ## Review Date 10/27/2025 Updated by: Joseph V. Campellone, MD, Department of Neurology, Cooper Medical School at Rowan University, Camden, NJ. Review provided by VeriMed Healthcare Network. Also reviewed by David C. Dugdale, MD, Medical Director, Brenda Conaway, Editorial Director, and the A.D.A.M. Editorial team.",
+        "source": "https://www.medlineplus.gov/ency/article/000797.htm",
+        "pages": [],
+        "heading_path": [
+          "Tension headache: MedlinePlus Medical Encyclopedia"
+        ]
+      },
+      {
+        "chunk_id": "web_d3610381ef1f266888b2d03f",
+        "text": "# EFNS guideline on the treatment of tension-type headache - report of an EFNS task force. L Bendtsen, S Evers, M Linde, D D Mitsikostas, G Sandrini, J Schoenen, EFNS European journal of neurology · 2010-11-01 · 17(11):1318-25 · DOI: 10.1111/j.1468-1331.2010.03070.x · PMID: 20482606 Publication type: Journal Article, Review ## Background Tension-type headache (TTH) is the most prevalent headache type and is causing a high degree of disability. Treatment of frequent TTH is often difficult. ## Objectives To give evidence-based or expert recommendations for the different treatment procedures in TTH based on a literature search and the consensus of an expert panel. ## Methods All available medical reference systems were screened for the range of clinical studies on TTH. The findings in these studies were evaluated according to the recommendations of the EFNS resulting in level A, B or C recommendations and good practice points. ## Recommendations Non-drug management should always be considered although the scientific basis is limited. Information, reassurance and identification of trigger factors may be rewarding. Electromyography (EMG) biofeedback has a documented effect in TTH, whilst cognitive-behavioural therapy and relaxation training most likely are effective. Physical therapy and acupuncture may be valuable options for patients with frequent TTH, but there is no robust scientific evidence for efficacy. Simple analgesics and non-steroidal anti-inflammatory drugs are recommended for the treatment of episodic TTH. Combination analgesics containing caffeine are drugs of second choice. Triptans, muscle relaxants and opioids should not be used. It is crucial to avoid frequent and excessive use of analgesics to prevent the development of medication-overuse headache. The tricyclic antidepressant amitriptyline is drug of first choice for the prophylactic treatment of chronic TTH. Mirtazapine and venlafaxine are drugs of second choice. The efficacy of the prophylactic drugs is often limited, and treatment may be hampered by side effects. ## MeSH Terms - Acupuncture / methods - Analgesics / therapeutic use - Analgesics, Opioid / therapeutic use - Anti-Inflammatory Agents, Non-Steroidal / therapeutic use - Clinical Trials as Topic - Databases, Factual / statistics & numerical data - Evidence-Based Medicine / methods - Guidelines as Topic* - Humans - Meta-Analysis as Topic - Nerve Block / methods - Neuromuscular Agents / therapeutic use - Tension-Type Headache / diagnosis, epidemiology, therapy* - Tryptamines / therapeutic use",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/20482606",
+        "pages": [],
+        "heading_path": [
+          "EFNS guideline on the treatment of tension-type headache - report of an EFNS task force."
+        ]
+      }
+    ],
+    "repair": "Previous review invalid. Explain what the actual sources support in assessment_support and management_support, or leave those lists empty. For an evidence gap with no patient question, supply web_query in English for the missing diagnostic/management guidance. Include decision_criteria even for known answers; distinguish patient information gaps from missing care guidance. Never mark insufficient evidence READY. Keep fields concise."
+  },
+  "response": {
+    "action": "READY_FOR_REVIEW",
+    "search_web_required": false,
+    "web_query": null,
+    "evidence_type": "CLINICAL_GUIDELINE",
+    "supported_claims": [
+      "Tension-type headaches are the most common type of headache and present with head, scalp, or neck discomfort often related to muscle tightness.",
+      "Over-the-counter pain medications and non-drug therapies like relaxation and stress management help relieve episodic tension headaches.",
+      "Red flag symptoms such as sudden explosive onset, neurological deficits, fever, or stiff neck require urgent medical evaluation."
+    ],
+    "assessment_support": [
+      {
+        "chunk_id": "web_53b18f94f238f2f1cde198f1",
+        "statement": "Helps recognize clinical features, triggers, and dangerous red flags associated with tension headaches."
+      }
+    ],
+    "management_support": [
+      {
+        "chunk_id": "web_53b18f94f238f2f1cde198f1",
+        "statement": "Recommends conservative therapies, stress management, and appropriate use of simple analgesics while avoiding medication overuse."
+      }
+    ],
+    "decision_criteria": [
+      {
+        "key": "onset_pattern",
+        "target": "clinical_data.other",
+        "priority": "CRITICAL",
+        "reason": "Sudden or explosive onset is a key red flag for secondary headaches.",
+        "evidence_ids": [
+          "web_53b18f94f238f2f1cde198f1"
+        ]
+      },
+      {
+        "key": "sốt",
+        "target": "present_illness.associated_symptoms",
+        "priority": "CRITICAL",
+        "reason": "Fever with headache is a danger sign requiring emergency evaluation.",
+        "evidence_ids": [
+          "web_53b18f94f238f2f1cde198f1"
+        ]
+      },
+      {
+        "key": "cứng cổ",
+        "target": "present_illness.associated_symptoms",
+        "priority": "CRITICAL",
+        "reason": "Stiff neck alongside headache is an emergency warning sign.",
+        "evidence_ids": [
+          "web_53b18f94f238f2f1cde198f1"
+        ]
+      },
+      {
+        "key": "nhìn mờ hay nhìn đôi",
+        "target": "present_illness.associated_symptoms",
+        "priority": "CRITICAL",
+        "reason": "Vision problems accompanying headache indicate potential serious pathology.",
+        "evidence_ids": [
+          "web_53b18f94f238f2f1cde198f1"
+        ]
+      },
+      {
+        "key": "thuốc giảm đau",
+        "target": "medical_history.current_medications",
+        "priority": "HIGH",
+        "reason": "Overuse of analgesics can lead to rebound headaches.",
+        "evidence_ids": [
+          "web_53b18f94f238f2f1cde198f1"
+        ]
+      }
+    ],
+    "requirements": [],
+    "missing_fields": [],
+    "evidence_ids": [
+      "web_ebfaf7c33e2f0cfce2403338",
+      "web_53b18f94f238f2f1cde198f1",
+      "web_d3610381ef1f266888b2d03f"
+    ],
+    "reason": "Evaluated retrieved guidelines on tension headaches to support clinical assessment, red flag screening, and conservative management."
+  }
+}

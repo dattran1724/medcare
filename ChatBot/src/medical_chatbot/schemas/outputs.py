@@ -48,6 +48,7 @@ class FactProposal(Schema):
 
     @model_validator(mode="after")
     def validate_fact_value(self) -> Self:
+        self.key = self.field.canonical_key(self.key)
         if self.field.is_scalar:
             self.key = self.field.value.rsplit(".", 1)[-1]
         elif self.status == "ABSENT":

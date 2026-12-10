@@ -1,0 +1,39 @@
+{
+  "task": "PLAN_MISSING_MEDICAL_EVIDENCE_SEARCH",
+  "payload": {
+    "task": "PLAN_MISSING_MEDICAL_EVIDENCE_SEARCH",
+    "clinical_question": "đau đầu",
+    "patient_group": {
+      "age": 30,
+      "sex": "nam",
+      "pregnancy_status": null
+    },
+    "missing_evidence": [
+      "management"
+    ],
+    "source_review_reason": "Đã trích xuất đủ các tiêu chuẩn quyết định lâm sàng và tài liệu hỗ trợ đánh giá đau đầu từ các y văn.",
+    "patient_features": {
+      "onset": "sáng hôm qua",
+      "duration": "khoảng một ngày",
+      "episode_duration": null,
+      "frequency": null,
+      "course": "không thay đổi",
+      "location": "cả hai bên vùng trán",
+      "character": "âm ỉ kiểu siết nhẹ, không giật theo nhịp mạch",
+      "severity": "Đau nhẹ khoảng 3/10, tôi vẫn sinh hoạt bình thường",
+      "associated_symptoms": [],
+      "aggravating_factors": [
+        "làm việc căng thẳng và ngủ ít"
+      ],
+      "relieving_factors": [
+        "nghỉ ngơi và ngủ"
+      ]
+    },
+    "additional_history": [
+      "Cơn đau tăng từ từ trong khoảng 20 phút, không xuất hiện đột ngột dữ dội"
+    ]
+  },
+  "response": {
+    "search_query": "tension headache management and self care guidelines"
+  }
+}

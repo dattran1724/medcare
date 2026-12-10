@@ -35,8 +35,10 @@ def is_satisfied(state: ClinicalState, requirement: Requirement, facts: Sequence
         if isinstance(value, dict):
             return value.get(requirement.key) == match.value
         return value is not None and value == match.value
-    # Keep this fallback for older persisted sessions without matching fact metadata.
-    # It is not redundant: new field/key normalization does not rewrite old records.
-    return (requirement.source == "CORE"
-            and CORE_FIELDS.get(requirement.key) == requirement.target.value
-            and value is not None and not isinstance(value, (list, dict)))
+    # A general list question is answered by a known item. This does not answer
+    # a specific question such as fever just because cough is already recorded.
+    if isinstance(value, list) and requirement.key == requirement.target.value.rsplit(".", 1)[-1]:
+        return bool(value)
+    if isinstance(value, (list, dict)):
+        return False
+    return value is not None

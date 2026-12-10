@@ -18,8 +18,12 @@ documents = ["docling-slim[convert-core,format-pdf,models-local,feat-ocr-easyocr
 chunking = ["markdown-it-py>=3,<5", "nltk>=3.9,<4", "tiktoken>=0.9,<1"]
 embedding = ["sentence-transformers>=5,<6", "numpy>=1.26,<3"]
 
+[tool.setuptools]
+package-dir = {"" = "src", "rag" = "rag"}
+
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["src", "."]
+include = ["medical_chatbot*", "rag*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
