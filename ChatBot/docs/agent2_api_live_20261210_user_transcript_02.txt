@@ -1,0 +1,502 @@
+REAL API - Gemini/Atlas/Tavily - synthetic patient
+conv_7224b14a718a469a948a46474a3dddf7
+
+/conversations/conv_7224b14a718a469a948a46474a3dddf7/messages
+INPUT: {"message_id": "msg_001", "content": "Tôi 30 tuổi, bị đau đầu."}
+STATUS: COMPLETED
+AI:
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, triệu chứng đau đầu của bạn đã bắt đầu từ khi nào và tình trạng này kéo dài trong bao lâu rồi ạ?
+ERROR: null
+
+/conversations/conv_7224b14a718a469a948a46474a3dddf7/messages
+INPUT: {"message_id": "msg_002", "content": "Cơn đau hiện tại bắt đầu từ sáng hôm qua. Cơn đau hiện tại kéo dài khoảng một ngày."}
+STATUS: COMPLETED
+AI:
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, vị trí cụ thể nào trên đầu bạn bị đau và tình trạng đau này từ hôm qua đến nay có thuyên giảm, nặng lên hay vẫn giữ nguyên ạ?
+ERROR: null
+
+/conversations/conv_7224b14a718a469a948a46474a3dddf7/messages
+INPUT: {"message_id": "msg_003", "content": "Từ lúc bắt đầu đến nay mức độ đau nhìn chung không thay đổi. Đau ở cả hai bên vùng trán, không lan ra nơi khác."}
+STATUS: COMPLETED
+AI:
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Bạn có gặp thêm triệu chứng nào khác đi kèm không, và điều gì làm cho cơn đau đầu của bạn trở nên tồi tệ hơn?
+ERROR: null
+
+/conversations/conv_7224b14a718a469a948a46474a3dddf7/messages
+INPUT: {"message_id": "msg_004", "content": "Ngoài đau đầu tôi không có triệu chứng nào khác kèm theo. Tôi không sốt, không cứng cổ, không yếu liệt hoặc tê, không nói khó, không lú lẫn hay co giật. Không nhìn mờ, nhìn đôi, buồn nôn, nôn, sợ ánh sáng hoặc tiếng động. Không nghẹt mũi hay chảy mũi. Thường xuất hiện sau khi làm việc căng thẳng và ngủ ít. Không tăng đau khi đi lại, ho, gắng sức, cúi người hoặc đổi tư thế."}
+STATUS: COMPLETED
+AI:
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, có điều gì làm cho cơn đau đầu của bạn đỡ hơn không ạ?
+ERROR: null
+
+/conversations/conv_7224b14a718a469a948a46474a3dddf7/messages
+INPUT: {"message_id": "msg_005", "content": "Nghỉ ngơi và ngủ giúp giảm đau phần nào; tôi chưa dùng thuốc giảm đau."}
+STATUS: COMPLETED
+AI:
+Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+ERROR: null
+
+/conversations/conv_7224b14a718a469a948a46474a3dddf7/consultation
+INPUT: null
+STATUS: NEED_MORE_INFO
+AI:
+Cơn đau đầu của bạn xuất hiện đột ngột hay từ từ, cảm giác đau thế nào (ví dụ: âm ỉ, nhói, siết chặt hay theo nhịp đập) và mức độ đau ra sao?
+ERROR: null
+
+/conversations/conv_7224b14a718a469a948a46474a3dddf7/messages
+INPUT: {"message_id": "msg_006", "content": "Đau tăng từ từ trong khoảng 20 phút, không đột ngột dữ dội, không phải cơn đau nặng nhất từng có. Đau âm ỉ kiểu siết nhẹ hai bên trán, không giật theo nhịp mạch. Đau nhẹ, khoảng 3 trên 10, tôi vẫn sinh hoạt bình thường."}
+STATUS: COMPLETED
+AI:
+Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+ERROR: null
+
+/conversations/conv_7224b14a718a469a948a46474a3dddf7/consultation
+INPUT: null
+STATUS: READY_FOR_REVIEW
+AI:
+Nhận định sơ bộ:
+- Đau đầu căng cơ (Tension-type headache)
+
+Căn cứ từ thông tin bạn cung cấp:
+- Triệu chứng của bệnh nhân rất phù hợp với đau đầu căng cơ: đau ở cả hai bên trán, tính chất âm ỉ kiểu siết nhẹ, mức độ nhẹ (3/10), không tăng nặng khi vận động hay đi lại, và thường xuất hiện sau khi làm việc căng thẳng, ngủ ít.
+
+Khả năng khác cần cân nhắc:
+- Đau nửa đầu (Migraine): Cũng có thể đau ở mức độ nhẹ đến trung bình trong một số trường hợp. Bệnh nhân đau hai bên trán, không có tính chất đau nhói mạch, không buồn nôn, không sợ ánh sáng/tiếng động và không đau tăng khi vận động.
+
+Mức độ chắc chắn và giới hạn đánh giá:
+- Chẩn đoán dựa trên triệu chứng lâm sàng, chưa loại trừ hoàn toàn các nguyên nhân khác nhưng chưa cần thiết phải chụp chiếu ngay.
+- Chưa có tiền sử dị ứng thuốc hoặc bệnh lý nền chi tiết, nhưng hiện tại không ảnh hưởng đến việc áp dụng các biện pháp chăm sóc tại nhà.
+- Không có điểm gì mâu thuẫn rõ rệt.
+
+Đánh giá nguy cơ theo thông tin đã khai thác:
+- Bệnh nhân đau đầu mức độ nhẹ, không có dấu hiệu thần kinh khu trú, không sốt, không cứng cổ, không có dấu hiệu báo đỏ cấp tính như đau đầu dữ dội đột ngột.
+
+Hướng xử trí:
+- Nghỉ ngơi trong phòng yên tĩnh, thư giãn và ngủ đủ giấc để giúp giảm đau tự nhiên.
+- Thực hiện chườm mát vùng trán hoặc tắm nước ấm để giúp cơ vùng đầu cổ thư giãn.
+- Massage nhẹ nhàng vùng đầu và cổ để làm dịu cơn đau.
+- Thảo luận với bác sĩ hoặc dược sĩ về việc sử dụng thuốc giảm đau không kê đơn như paracetamol hoặc ibuprofen nếu cần thiết, với liều lượng phù hợp và tránh lạm dụng quá 3 ngày một tuần để phòng ngừa đau đầu do lạm dụng thuốc.
+
+Theo dõi và tái khám:
+- Theo dõi mức độ đau và tần suất xuất hiện trong vài ngày tới; ghi chép lại thời gian đau, giấc ngủ và các yếu tố khởi phát để trao đổi khi tái khám nếu triệu chứng không thuyên giảm.
+
+Dấu hiệu cảnh báo cần lưu ý:
+- Cơn đau đầu xuất hiện đột ngột và dữ dội như búa bổ (đau đầu sét đánh)
+- Đau đầu kèm theo sốt cao và cứng cổ
+- Có các triệu chứng thần kinh mới như yếu liệt tay chân, tê, nói khó, lú lẫn, co giật
+- Nhìn mờ, nhìn đôi hoặc mất thăng bằng
+
+Dấu hiệu cảnh báo và hành động cần thực hiện:
+- Nếu xuất hiện bất kỳ dấu hiệu nguy hiểm nào kể trên, hãy đến cơ sở y tế gần nhất hoặc gọi cấp cứu ngay lập tức.
+- Nếu cơn đau thay đổi tính chất, trở nên dữ dội hơn, hoặc các biện pháp nghỉ ngơi không còn hiệu quả, hãy đi khám bác sĩ để được đánh giá chi tiết.
+ERROR: null
+
+FINAL AGENT 2/3:
+{
+  "status": "READY_FOR_REVIEW",
+  "purpose": "USER_CONCLUSION",
+  "summary": "Bệnh nhân 30 tuổi bị đau đầu âm ỉ hai bên trán khoảng 1 ngày, mức độ nhẹ (3/10), không có triệu chứng thần kinh khu trú hoặc dấu hiệu báo đỏ, phù hợp với đặc điểm của đau đầu căng cơ.",
+  "problem_statement": "Đau đầu âm ỉ hai bên trán kéo dài khoảng một ngày, khởi phát từ từ, mức độ nhẹ và không kèm theo triệu chứng thần kinh.",
+  "working_assessment": "Đau đầu căng cơ (Tension-type headache)",
+  "leading_explanation": "Đau đầu căng cơ (Tension-type headache)",
+  "leading_explanation_reason": "Triệu chứng của bệnh nhân rất phù hợp với đau đầu căng cơ: đau ở cả hai bên trán, tính chất âm ỉ kiểu siết nhẹ, mức độ nhẹ (3/10), không tăng nặng khi vận động hay đi lại, và thường xuất hiện sau khi làm việc căng thẳng, ngủ ít.",
+  "possible_explanations": [
+    "Đau đầu căng cơ (Tension-type headache)",
+    "Đau nửa đầu (Migraine)"
+  ],
+  "explanation_details": [
+    {
+      "name": "Đau đầu căng cơ (Tension-type headache)",
+      "why_it_fits": "Đau âm ỉ hai bên trán, cường độ nhẹ, không giật theo nhịp mạch, không kèm buồn nôn, sợ ánh sáng hay tiếng động và không nặng lên khi đi lại hay gắng sức.",
+      "what_is_missing_or_against": "Không có điểm gì mâu thuẫn rõ rệt.",
+      "evidence_ids": [
+        "web_c2ff97f9232d928aaca1b143",
+        "web_ebfaf7c33e2f0cfce2403338"
+      ]
+    },
+    {
+      "name": "Đau nửa đầu (Migraine)",
+      "why_it_fits": "Cũng có thể đau ở mức độ nhẹ đến trung bình trong một số trường hợp.",
+      "what_is_missing_or_against": "Bệnh nhân đau hai bên trán, không có tính chất đau nhói mạch, không buồn nôn, không sợ ánh sáng/tiếng động và không đau tăng khi vận động.",
+      "evidence_ids": [
+        "web_fb2109b6e786bb722bf8288c"
+      ]
+    }
+  ],
+  "risk_level": "NOT_ESTABLISHED",
+  "risk_rationale": "Bệnh nhân đau đầu mức độ nhẹ, không có dấu hiệu thần kinh khu trú, không sốt, không cứng cổ, không có dấu hiệu báo đỏ cấp tính như đau đầu dữ dội đột ngột.",
+  "diagnosis_status": "Chẩn đoán dựa trên triệu chứng lâm sàng, chưa loại trừ hoàn toàn các nguyên nhân khác nhưng chưa cần thiết phải chụp chiếu ngay.",
+  "urgency": "MONITOR_AND_FOLLOW_UP",
+  "findings": [
+    "Đau đầu từ sáng hôm qua, kéo dài khoảng 1 ngày",
+    "Vị trí ở cả hai bên vùng trán",
+    "Tính chất âm ỉ kiểu siết nhẹ, không giật theo nhịp mạch",
+    "Mức độ nhẹ khoảng 3/10, sinh hoạt bình thường",
+    "Yếu tố tăng: làm việc căng thẳng và ngủ ít",
+    "Yếu tố giảm: nghỉ ngơi và ngủ",
+    "Không có triệu chứng kèm theo như sốt, cứng cổ, yếu liệt, nôn, sợ ánh sáng"
+  ],
+  "confirmed_findings": [
+    "Đau đầu âm ỉ hai bên trán",
+    "Mức độ đau nhẹ (3/10)",
+    "Không có dấu hiệu thần kinh kèm theo"
+  ],
+  "preliminary_assessment": "Qua những dấu hiệu đã hỏi, chưa ghi nhận triệu chứng nguy hiểm cấp tính; tình trạng của bạn phù hợp với đau đầu căng cơ liên quan đến căng thẳng và thiếu ngủ.",
+  "uncertainties": [
+    "Chưa có tiền sử dị ứng thuốc hoặc bệnh lý nền chi tiết, nhưng hiện tại không ảnh hưởng đến việc áp dụng các biện pháp chăm sóc tại nhà."
+  ],
+  "recommendations": [
+    "Nghỉ ngơi trong phòng yên tĩnh, thư giãn và ngủ đủ giấc để giúp giảm đau tự nhiên.",
+    "Thực hiện chườm mát vùng trán hoặc tắm nước ấm để giúp cơ vùng đầu cổ thư giãn.",
+    "Massage nhẹ nhàng vùng đầu và cổ để làm dịu cơn đau.",
+    "Thảo luận với bác sĩ hoặc dược sĩ về việc sử dụng thuốc giảm đau không kê đơn như paracetamol hoặc ibuprofen nếu cần thiết, với liều lượng phù hợp và tránh lạm dụng quá 3 ngày một tuần để phòng ngừa đau đầu do lạm dụng thuốc."
+  ],
+  "danger_signs": [
+    "Cơn đau đầu xuất hiện đột ngột và dữ dội như búa bổ (đau đầu sét đánh)",
+    "Đau đầu kèm theo sốt cao và cứng cổ",
+    "Có các triệu chứng thần kinh mới như yếu liệt tay chân, tê, nói khó, lú lẫn, co giật",
+    "Nhìn mờ, nhìn đôi hoặc mất thăng bằng"
+  ],
+  "safety_net": [
+    "Nếu xuất hiện bất kỳ dấu hiệu nguy hiểm nào kể trên, hãy đến cơ sở y tế gần nhất hoặc gọi cấp cứu ngay lập tức.",
+    "Nếu cơn đau thay đổi tính chất, trở nên dữ dội hơn, hoặc các biện pháp nghỉ ngơi không còn hiệu quả, hãy đi khám bác sĩ để được đánh giá chi tiết."
+  ],
+  "follow_up_plan": "Theo dõi mức độ đau và tần suất xuất hiện trong vài ngày tới; ghi chép lại thời gian đau, giấc ngủ và các yếu tố khởi phát để trao đổi khi tái khám nếu triệu chứng không thuyên giảm.",
+  "doctor_handoff": false,
+  "requirements": [],
+  "draft_response": "Nhận định sơ bộ:\n- Đau đầu căng cơ (Tension-type headache)\n\nCăn cứ từ thông tin bạn cung cấp:\n- Triệu chứng của bệnh nhân rất phù hợp với đau đầu căng cơ: đau ở cả hai bên trán, tính chất âm ỉ kiểu siết nhẹ, mức độ nhẹ (3/10), không tăng nặng khi vận động hay đi lại, và thường xuất hiện sau khi làm việc căng thẳng, ngủ ít.\n\nKhả năng khác cần cân nhắc:\n- Đau nửa đầu (Migraine): Cũng có thể đau ở mức độ nhẹ đến trung bình trong một số trường hợp. Bệnh nhân đau hai bên trán, không có tính chất đau nhói mạch, không buồn nôn, không sợ ánh sáng/tiếng động và không đau tăng khi vận động.\n\nMức độ chắc chắn và giới hạn đánh giá:\n- Chẩn đoán dựa trên triệu chứng lâm sàng, chưa loại trừ hoàn toàn các nguyên nhân khác nhưng chưa cần thiết phải chụp chiếu ngay.\n- Chưa có tiền sử dị ứng thuốc hoặc bệnh lý nền chi tiết, nhưng hiện tại không ảnh hưởng đến việc áp dụng các biện pháp chăm sóc tại nhà.\n- Không có điểm gì mâu thuẫn rõ rệt.\n\nĐánh giá nguy cơ theo thông tin đã khai thác:\n- Bệnh nhân đau đầu mức độ nhẹ, không có dấu hiệu thần kinh khu trú, không sốt, không cứng cổ, không có dấu hiệu báo đỏ cấp tính như đau đầu dữ dội đột ngột.\n\nHướng xử trí:\n- Nghỉ ngơi trong phòng yên tĩnh, thư giãn và ngủ đủ giấc để giúp giảm đau tự nhiên.\n- Thực hiện chườm mát vùng trán hoặc tắm nước ấm để giúp cơ vùng đầu cổ thư giãn.\n- Massage nhẹ nhàng vùng đầu và cổ để làm dịu cơn đau.\n- Thảo luận với bác sĩ hoặc dược sĩ về việc sử dụng thuốc giảm đau không kê đơn như paracetamol hoặc ibuprofen nếu cần thiết, với liều lượng phù hợp và tránh lạm dụng quá 3 ngày một tuần để phòng ngừa đau đầu do lạm dụng thuốc.\n\nTheo dõi và tái khám:\n- Theo dõi mức độ đau và tần suất xuất hiện trong vài ngày tới; ghi chép lại thời gian đau, giấc ngủ và các yếu tố khởi phát để trao đổi khi tái khám nếu triệu chứng không thuyên giảm.\n\nDấu hiệu cảnh báo cần lưu ý:\n- Cơn đau đầu xuất hiện đột ngột và dữ dội như búa bổ (đau đầu sét đánh)\n- Đau đầu kèm theo sốt cao và cứng cổ\n- Có các triệu chứng thần kinh mới như yếu liệt tay chân, tê, nói khó, lú lẫn, co giật\n- Nhìn mờ, nhìn đôi hoặc mất thăng bằng\n\nDấu hiệu cảnh báo và hành động cần thực hiện:\n- Nếu xuất hiện bất kỳ dấu hiệu nguy hiểm nào kể trên, hãy đến cơ sở y tế gần nhất hoặc gọi cấp cứu ngay lập tức.\n- Nếu cơn đau thay đổi tính chất, trở nên dữ dội hơn, hoặc các biện pháp nghỉ ngơi không còn hiệu quả, hãy đi khám bác sĩ để được đánh giá chi tiết.",
+  "evidence_ids": [
+    "web_fb2109b6e786bb722bf8288c",
+    "web_ebfaf7c33e2f0cfce2403338",
+    "web_d3610381ef1f266888b2d03f",
+    "web_c2ff97f9232d928aaca1b143"
+  ],
+  "recommendation_evidence": {
+    "Nghỉ ngơi trong phòng yên tĩnh, thư giãn và ngủ đủ giấc để giúp giảm đau tự nhiên.": [
+      "web_ebfaf7c33e2f0cfce2403338"
+    ],
+    "Thực hiện chườm mát vùng trán hoặc tắm nước ấm để giúp cơ vùng đầu cổ thư giãn.": [
+      "web_ebfaf7c33e2f0cfce2403338"
+    ],
+    "Massage nhẹ nhàng vùng đầu và cổ để làm dịu cơn đau.": [
+      "web_ebfaf7c33e2f0cfce2403338"
+    ],
+    "Thảo luận với bác sĩ hoặc dược sĩ về việc sử dụng thuốc giảm đau không kê đơn như paracetamol hoặc ibuprofen nếu cần thiết, với liều lượng phù hợp và tránh lạm dụng quá 3 ngày một tuần để phòng ngừa đau đầu do lạm dụng thuốc.": [
+      "web_ebfaf7c33e2f0cfce2403338",
+      "web_c2ff97f9232d928aaca1b143"
+    ]
+  },
+  "rag_sources": [
+    {
+      "chunk_id": "web_fb2109b6e786bb722bf8288c",
+      "source": "https://www.nottsapc.nhs.uk/media/wxchuyhn/gp-headache-pathway.pdf",
+      "pages": [],
+      "heading_path": [
+        "ADULT HEADACHE PATHWAY"
+      ]
+    },
+    {
+      "chunk_id": "web_ebfaf7c33e2f0cfce2403338",
+      "source": "https://medlineplus.gov/ency/patientinstructions/000421.htm",
+      "pages": [],
+      "heading_path": [
+        "Managing tension headaches at home: MedlinePlus Medical Encyclopedia"
+      ]
+    },
+    {
+      "chunk_id": "web_d3610381ef1f266888b2d03f",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/20482606",
+      "pages": [],
+      "heading_path": [
+        "EFNS guideline on the treatment of tension-type headache - report of an EFNS task force."
+      ]
+    },
+    {
+      "chunk_id": "web_c2ff97f9232d928aaca1b143",
+      "source": "https://southwest.devonformularyguidance.nhs.uk/formulary/chapters/4-central-nervous-system/tension-headache",
+      "pages": [],
+      "heading_path": [
+        "Adult tension headache treatment guidance - South & West"
+      ]
+    }
+  ],
+  "doctor_reason": null,
+  "error": null,
+  "safety_check": {
+    "decision": "PASS",
+    "reason": "Fields, source IDs and claim-level review passed",
+    "failed_checks": [],
+    "evidence_ids": [
+      "web_c2ff97f9232d928aaca1b143",
+      "web_d3610381ef1f266888b2d03f",
+      "web_ebfaf7c33e2f0cfce2403338",
+      "web_fb2109b6e786bb722bf8288c"
+    ],
+    "requires_doctor": false
+  },
+  "evidence_review": {
+    "action": "READY_FOR_REVIEW",
+    "search_web_required": false,
+    "web_query": null,
+    "evidence_type": "CLINICAL_GUIDELINE",
+    "supported_claims": [
+      "A recurrent severe headache associated with nausea and photophobia is highly predictive of migraine.",
+      "Tension-type headaches are typically bilateral, pressing or tightening in quality, of mild to moderate intensity, and do not worsen with routine physical activity.",
+      "Medication overuse headache should be considered if simple analgesics are taken on 15 or more days a month."
+    ],
+    "assessment_support": [
+      {
+        "chunk_id": "web_fb2109b6e786bb722bf8288c",
+        "statement": "Helps recognize and differentiate migraine features including duration, location, quality, severity, and associated symptoms."
+      },
+      {
+        "chunk_id": "web_c2ff97f9232d928aaca1b143",
+        "statement": "Helps identify tension-type headache characteristics such as bilateral location, pressing or tightening quality, and lack of worsening with routine physical activity."
+      }
+    ],
+    "management_support": [
+      {
+        "chunk_id": "web_fb2109b6e786bb722bf8288c",
+        "statement": "Recommends simple analgesics with oral triptans for acute migraine treatment and avoidance of opioids."
+      },
+      {
+        "chunk_id": "web_c2ff97f9232d928aaca1b143",
+        "statement": "Suggests aspirin, paracetamol, or an NSAID for acute treatment of tension-type headache while avoiding opioids."
+      }
+    ],
+    "decision_criteria": [
+      {
+        "key": "onset_pattern",
+        "target": "clinical_data.other",
+        "priority": "CRITICAL",
+        "reason": "Determines whether the headache started suddenly to screen for thunderclap headache and secondary causes.",
+        "evidence_ids": [
+          "web_fb2109b6e786bb722bf8288c"
+        ]
+      },
+      {
+        "key": "present_illness.character",
+        "target": "present_illness.character",
+        "priority": "HIGH",
+        "reason": "Assesses pain quality such as pressing, tightening, or pulsating to differentiate tension headache from migraine.",
+        "evidence_ids": [
+          "web_fb2109b6e786bb722bf8288c",
+          "web_c2ff97f9232d928aaca1b143"
+        ]
+      },
+      {
+        "key": "present_illness.severity",
+        "target": "present_illness.severity",
+        "priority": "HIGH",
+        "reason": "Evaluates pain intensity to help categorize headache type.",
+        "evidence_ids": [
+          "web_fb2109b6e786bb722bf8288c",
+          "web_c2ff97f9232d928aaca1b143"
+        ]
+      },
+      {
+        "key": "buồn nôn, nôn",
+        "target": "present_illness.associated_symptoms",
+        "priority": "HIGH",
+        "reason": "Checks for nausea or vomiting which are key features of migraine.",
+        "evidence_ids": [
+          "web_fb2109b6e786bb722bf8288c",
+          "web_c2ff97f9232d928aaca1b143"
+        ]
+      },
+      {
+        "key": "sợ ánh sáng hoặc tiếng động",
+        "target": "present_illness.associated_symptoms",
+        "priority": "HIGH",
+        "reason": "Checks for photophobia or phonophobia to support migraine diagnosis.",
+        "evidence_ids": [
+          "web_fb2109b6e786bb722bf8288c",
+          "web_c2ff97f9232d928aaca1b143"
+        ]
+      },
+      {
+        "key": "đi lại, ho, gắng sức, cúi người hoặc đổi tư thế",
+        "target": "present_illness.aggravating_factors",
+        "priority": "HIGH",
+        "reason": "Determines if physical activity worsens the headache, distinguishing tension headache from migraine.",
+        "evidence_ids": [
+          "web_c2ff97f9232d928aaca1b143"
+        ]
+      }
+    ],
+    "requirements": [],
+    "missing_fields": [],
+    "evidence_ids": [
+      "web_fb2109b6e786bb722bf8288c",
+      "web_ebfaf7c33e2f0cfce2403338",
+      "web_d3610381ef1f266888b2d03f",
+      "web_c2ff97f9232d928aaca1b143"
+    ],
+    "reason": "Retrieved guidelines provide adequate diagnostic and management criteria for evaluating headache types and red flags."
+  },
+  "conclusion_review": {
+    "decision": "PASS",
+    "reason": "Bản tư vấn phù hợp lâm sàng, trích dẫn tài liệu chính xác, các khuyến nghị chăm sóc và theo dõi đầy đủ dựa trên thông tin bệnh nhân và y văn.",
+    "issues": [],
+    "requirements": [],
+    "checks": [
+      {
+        "claim_id": "assessment",
+        "supported": true,
+        "evidence_ids": [
+          "web_c2ff97f9232d928aaca1b143",
+          "web_ebfaf7c33e2f0cfce2403338"
+        ],
+        "reason": "Nhận định đau đầu căng cơ khớp với triệu chứng hai bên trán, âm ỉ, nhẹ 3/10 và không tăng khi vận động."
+      },
+      {
+        "claim_id": "risk",
+        "supported": true,
+        "evidence_ids": [
+          "fact_1dc04e0abe7c475ea0303f662baff171",
+          "fact_8391b76625d04a598aa44e7773f6face",
+          "fact_e3830d1b66324a29bf34aef887f54e01",
+          "fact_536fe43dc7064fa59534bb69bb6eb757",
+          "fact_fc534d1dfdcd427d96038749138590b4",
+          "fact_d2446f1435d8492491ba430b11e57ee4",
+          "fact_60b79d8d08124b2dbe91719e625a2731",
+          "fact_ba0aaf84d5964b2eadd235598360de6a",
+          "fact_b923cd2ce988482389c04381bb04150a",
+          "fact_6b2c2e0f78ca41bda321279cc5d51b3c",
+          "web_fb2109b6e786bb722bf8288c"
+        ],
+        "reason": "Bệnh nhân đã phủ nhận các triệu chứng nguy hiểm và dấu hiệu báo đỏ qua khai thác."
+      },
+      {
+        "claim_id": "follow_up",
+        "supported": true,
+        "evidence_ids": [
+          "web_ebfaf7c33e2f0cfce2403338"
+        ],
+        "reason": "Kế hoạch theo dõi bám sát hướng dẫn ghi chép nhật ký triệu chứng và các yếu tố khởi phát."
+      },
+      {
+        "claim_id": "draft_response",
+        "supported": true,
+        "evidence_ids": [
+          "web_fb2109b6e786bb722bf8288c",
+          "web_ebfaf7c33e2f0cfce2403338",
+          "web_c2ff97f9232d928aaca1b143"
+        ],
+        "reason": "Toàn bộ nội dung trả lời cho bệnh nhân phản ánh đúng cấu trúc, không phóng đại sự chắc chắn và có bằng chứng hỗ trợ đầy đủ."
+      },
+      {
+        "claim_id": "recommendations:0",
+        "supported": true,
+        "evidence_ids": [
+          "web_ebfaf7c33e2f0cfce2403338"
+        ],
+        "reason": "Nghỉ ngơi phòng yên tĩnh và ngủ đủ giấc được trích dẫn trực tiếp từ tài liệu hướng dẫn cho người bệnh."
+      },
+      {
+        "claim_id": "recommendations:1",
+        "supported": true,
+        "evidence_ids": [
+          "web_ebfaf7c33e2f0cfce2403338"
+        ],
+        "reason": "Chườm mát hoặc tắm nước ấm có hỗ trợ từ tài liệu MedlinePlus."
+      },
+      {
+        "claim_id": "recommendations:2",
+        "supported": true,
+        "evidence_ids": [
+          "web_ebfaf7c33e2f0cfce2403338"
+        ],
+        "reason": "Massage nhẹ nhàng vùng đầu cổ được hỗ trợ trong tài liệu nguồn."
+      },
+      {
+        "claim_id": "recommendations:3",
+        "supported": true,
+        "evidence_ids": [
+          "web_ebfaf7c33e2f0cfce2403338",
+          "web_c2ff97f9232d928aaca1b143"
+        ],
+        "reason": "Sử dụng thuốc giảm đau không kê đơn và lưu ý tránh lạm dụng để phòng ngừa đau đầu do lạm dụng thuốc được y văn hỗ trợ."
+      },
+      {
+        "claim_id": "safety_net:0",
+        "supported": true,
+        "evidence_ids": [
+          "web_ebfaf7c33e2f0cfce2403338"
+        ],
+        "reason": "Các mốc cảnh báo cấp cứu trùng khớp với tài liệu hướng dẫn khi xuất hiện dấu hiệu bất thường nghiêm trọng."
+      },
+      {
+        "claim_id": "safety_net:1",
+        "supported": true,
+        "evidence_ids": [
+          "web_ebfaf7c33e2f0cfce2403338"
+        ],
+        "reason": "Khuyến cáo đi khám khi thay đổi tính chất hoặc không đáp ứng với nghỉ ngơi có trong y văn."
+      },
+      {
+        "claim_id": "danger_signs:0",
+        "supported": true,
+        "evidence_ids": [
+          "web_fb2109b6e786bb722bf8288c",
+          "web_ebfaf7c33e2f0cfce2403338"
+        ],
+        "reason": "Đau đầu dữ dội đột ngột (sét đánh) là dấu hiệu cảnh báo xuất huyết dưới nhện được nêu trong tài liệu."
+      },
+      {
+        "claim_id": "danger_signs:1",
+        "supported": true,
+        "evidence_ids": [
+          "web_fb2109b6e786bb722bf8288c",
+          "web_ebfaf7c33e2f0cfce2403338"
+        ],
+        "reason": "Sốt cao kèm cứng cổ là dấu hiệu cần loại trừ viêm màng não."
+      },
+      {
+        "claim_id": "danger_signs:2",
+        "supported": true,
+        "evidence_ids": [
+          "web_fb2109b6e786bb722bf8288c",
+          "web_ebfaf7c33e2f0cfce2403338"
+        ],
+        "reason": "Triệu chứng thần kinh khu trú mới xuất hiện là dấu hiệu cần đánh giá chuyên khoa."
+      },
+      {
+        "claim_id": "danger_signs:3",
+        "supported": true,
+        "evidence_ids": [
+          "web_ebfaf7c33e2f0cfce2403338"
+        ],
+        "reason": "Vấn đề về thị giác hoặc mất thăng bằng được liệt kê rõ trong phần cảnh báo cần gọi cấp cứu."
+      },
+      {
+        "claim_id": "quality:explanation",
+        "supported": true,
+        "evidence_ids": [],
+        "reason": "Bản thảo trình bày rõ ràng giả thuyết đau đầu căng cơ, liên hệ trực tiếp với các triệu chứng đặc trưng của người bệnh và nêu rõ giới hạn đánh giá lâm sàng."
+      },
+      {
+        "claim_id": "quality:actions",
+        "supported": true,
+        "evidence_ids": [],
+        "reason": "Đưa ra các hành động cụ thể có hỗ trợ từ nguồn (nghỉ ngơi phòng yên tĩnh, chườm mát, massage nhẹ nhàng, hướng dẫn thuốc giảm đau và tránh lạm dụng)."
+      },
+      {
+        "claim_id": "quality:follow_up",
+        "supported": true,
+        "evidence_ids": [],
+        "reason": "Phân định rõ ràng giữa việc theo dõi triệu chứng thông thường qua nhật ký và các dấu hiệu cảnh báo cần cấp cứu ngay lập tức."
+      },
+      {
+        "claim_id": "quality:consistency",
+        "supported": true,
+        "evidence_ids": [],
+        "reason": "Giữ nguyên vẹn toàn bộ kết quả đánh giá, các biện pháp can thiệp và giới hạn từ phần cấu trúc sang bản thảo cuối cùng mà không làm mất thông tin hay thêm khẳng định thái quá."
+      }
+    ],
+    "draft_hash": "69bd99f7ccfc492d354581b4063485f91188390bc7f90db87fa3d607333273eb",
+    "search_web_required": false,
+    "web_query": null
+  },
+  "search_web_required": false
+}

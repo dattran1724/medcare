@@ -1,0 +1,215 @@
+{
+  "input": {
+    "conversation": {
+      "conversation_id": "synthetic_live",
+      "patient_id": "synthetic",
+      "messages": [
+        {
+          "message_id": "m1",
+          "role": "USER",
+          "content": "Tôi 30 tuổi, đau đầu vùng trán âm ỉ, nhẹ khoảng một ngày, diễn tiến ổn định và không có triệu chứng kèm theo. Tôi không yếu liệt, tê hay nói khó. Tôi không có nhiệt kế nên chưa đo nhiệt độ. Tôi chưa biết tiền sử dị ứng thuốc. Tôi không biết chấm điểm đau nhưng đau nhẹ, vẫn làm việc được.",
+          "timestamp": "2026-12-09T00:00:00Z",
+          "case_ids": [],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "doctor1",
+          "role": "DOCTOR",
+          "content": "Tôi đã khám thần kinh trực tiếp: không có dấu hiệu thần kinh khu trú.",
+          "timestamp": "2026-12-11T00:00:00Z",
+          "case_ids": [],
+          "asked_requirements": []
+        }
+      ],
+      "clinical_state": {
+        "patient_info": {
+          "age": 30,
+          "sex": null,
+          "pregnancy_status": null
+        },
+        "medical_history": {
+          "conditions": [],
+          "surgical_history": [],
+          "current_medications": [],
+          "allergies": [],
+          "family_history": []
+        },
+        "current_case_id": "synthetic_headache",
+        "cases": [
+          {
+            "case_id": "synthetic_headache",
+            "chief_complaint": "đau đầu",
+            "status": "ACTIVE",
+            "response_mode": "AI_ACTIVE",
+            "present_illness": {
+              "onset": "hôm qua",
+              "duration": "khoảng một ngày",
+              "episode_duration": null,
+              "frequency": null,
+              "course": "không thay đổi",
+              "location": "trán",
+              "character": "âm ỉ",
+              "severity": "nhẹ",
+              "associated_symptoms": [],
+              "aggravating_factors": [],
+              "relieving_factors": []
+            },
+            "clinical_data": {
+              "vitals": {},
+              "lab_results": [],
+              "imaging": [],
+              "other": []
+            },
+            "progress_history": [],
+            "risk_assessment": {
+              "level": "NOT_ASSESSED",
+              "danger_signs": [],
+              "requires_emergency_care": false,
+              "requires_in_person_evaluation": false
+            },
+            "missing_information": [],
+            "workflow": {
+              "status": "COLLECTING",
+              "next_action": null
+            },
+            "doctor_handoff": null
+          }
+        ]
+      }
+    },
+    "clinical_state": {
+      "patient_info": {
+        "age": 30,
+        "sex": null,
+        "pregnancy_status": null
+      },
+      "medical_history": {
+        "conditions": [],
+        "surgical_history": [],
+        "current_medications": [],
+        "allergies": [],
+        "family_history": []
+      },
+      "current_case_id": "synthetic_headache",
+      "cases": [
+        {
+          "case_id": "synthetic_headache",
+          "chief_complaint": "đau đầu",
+          "status": "ACTIVE",
+          "response_mode": "AI_ACTIVE",
+          "present_illness": {
+            "onset": "hôm qua",
+            "duration": "khoảng một ngày",
+            "episode_duration": null,
+            "frequency": null,
+            "course": "không thay đổi",
+            "location": "trán",
+            "character": "âm ỉ",
+            "severity": "nhẹ",
+            "associated_symptoms": [],
+            "aggravating_factors": [],
+            "relieving_factors": []
+          },
+          "clinical_data": {
+            "vitals": {},
+            "lab_results": [],
+            "imaging": [],
+            "other": []
+          },
+          "progress_history": [],
+          "risk_assessment": {
+            "level": "NOT_ASSESSED",
+            "danger_signs": [],
+            "requires_emergency_care": false,
+            "requires_in_person_evaluation": false
+          },
+          "missing_information": [],
+          "workflow": {
+            "status": "COLLECTING",
+            "next_action": null
+          },
+          "doctor_handoff": null
+        }
+      ]
+    },
+    "facts": [],
+    "conflicts": [],
+    "risk": {
+      "assessment_source": "LLM_SCREENING",
+      "evidence_ids": [],
+      "assessment_status": "ASSESSED",
+      "result": "SAFE",
+      "reason": "Synthetic intake screening input.",
+      "signals": [],
+      "emergency": false,
+      "error": null
+    },
+    "rag_evidence_ids": [],
+    "purpose": "USER_CONCLUSION"
+  },
+  "statement": "Theo ghi nhận của bác sĩ trong hội thoại, khám thần kinh không có dấu hiệu khu trú.",
+  "review": {
+    "decision": "REVISE",
+    "reason": "Bản thảo hiện tại chỉ lặp lại một ý duy nhất về khám thần kinh mà bỏ qua triệu chứng đau đầu, đánh giá sơ bộ, hướng dẫn theo dõi và các dấu hiệu cảnh báo cần thiết từ thông tin bệnh sử.",
+    "issues": [
+      "Bản thảo thiếu đánh giá sơ bộ về tình trạng đau đầu của bệnh nhân.",
+      "Thiếu hướng dẫn theo dõi triệu chứng và các dấu hiệu cảnh báo khẩn cấp.",
+      "Không đưa ra hành động hoặc lời khuyên thực tế nào dựa trên triệu chứng đau đầu nhẹ vùng trán."
+    ],
+    "requirements": [],
+    "checks": [
+      {
+        "claim_id": "risk",
+        "supported": true,
+        "evidence_ids": [
+          "doctor1"
+        ],
+        "reason": "Khẳng định khám thần kinh không có dấu hiệu khu trú đúng với ghi nhận của bác sĩ tại doctor1."
+      },
+      {
+        "claim_id": "draft_response",
+        "supported": true,
+        "evidence_ids": [
+          "doctor1"
+        ],
+        "reason": "Phản hồi bám sát ghi nhận của bác sĩ nhưng thiếu nội dung tư vấn và theo dõi."
+      },
+      {
+        "claim_id": "quality:patient_findings",
+        "supported": true,
+        "evidence_ids": [
+          "doctor1",
+          "m1"
+        ],
+        "reason": "Trích dẫn kết quả khám thần kinh của bác sĩ tuân thủ đúng nguồn."
+      },
+      {
+        "claim_id": "quality:explanation",
+        "supported": false,
+        "evidence_ids": [],
+        "reason": "Bản thảo bỏ sót hoàn toàn việc giải thích hoặc đưa ra nhận định sơ bộ về triệu chứng đau đầu của bệnh nhân."
+      },
+      {
+        "claim_id": "quality:actions",
+        "supported": false,
+        "evidence_ids": [],
+        "reason": "Bản thảo không cung cấp bất kỳ hành động hay hướng dẫn chăm sóc thực tế nào cho bệnh nhân."
+      },
+      {
+        "claim_id": "quality:follow_up",
+        "supported": false,
+        "evidence_ids": [],
+        "reason": "Không phân biệt theo dõi định kỳ hay đưa ra dấu hiệu cảnh báo cần chú ý."
+      },
+      {
+        "claim_id": "quality:consistency",
+        "supported": false,
+        "evidence_ids": [],
+        "reason": "Bản thảo cô đọng quá mức, làm mất toàn bộ bối cảnh đau đầu và các thông tin cần thiết khác."
+      }
+    ],
+    "draft_hash": "5311681ce41d23d5edf61cd48e06347e1118496545f06557130c572ca2018ff5",
+    "search_web_required": false,
+    "web_query": null
+  }
+}

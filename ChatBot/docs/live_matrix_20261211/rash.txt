@@ -1,0 +1,131 @@
+CASE rash
+Conversation conv_c08f0d2dd689471cb9e3f507c814bf25
+
+/conversations
+HTTP 201
+STATUS: None
+
+/conversations/conv_c08f0d2dd689471cb9e3f507c814bf25/messages
+HTTP 200
+USER: Tôi 30 tuổi. Tôi ngứa và nổi mẩn ở hai cẳng tay. Bắt đầu hôm qua sau khi đổi nước giặt. Khoảng một ngày. Mẩn chưa lan thêm. Chỉ ở phần da hai cẳng tay. Không có triệu chứng khác; không khó thở, không phù môi hay lưỡi, không chóng mặt hoặc tổn thương miệng. Gãi và mặc áo vừa giặt làm ngứa tăng. Rửa nhẹ bằng nước giúp dễ chịu hơn.
+AI: Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+STATUS: COMPLETED
+
+/conversations/conv_c08f0d2dd689471cb9e3f507c814bf25/consultation
+HTTP 200
+AI: Các nốt mẩn đỏ trên da của bạn có dạng như thế nào, ví dụ như mẩn đỏ phẳng, có mụn nước nhỏ, hay da bị khô sần?
+STATUS: NEED_MORE_INFO
+
+/conversations/conv_c08f0d2dd689471cb9e3f507c814bf25/messages
+HTTP 200
+USER: Mẩn đỏ nhỏ, không có bọng nước, không chảy mủ, không đau rát nhiều. Chưa dùng thuốc mới, chưa đo nhiệt độ. Trước đây chưa từng có đợt tương tự.
+AI: Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+STATUS: COMPLETED
+
+/conversations/conv_c08f0d2dd689471cb9e3f507c814bf25/consultation
+HTTP 200
+ERROR: {"stage": "evidence_review", "code": "VALIDATION", "message": "Response failed source, case or answer consistency checks", "retryable": true}
+STATUS: FAILED
+
+/conversations/conv_c08f0d2dd689471cb9e3f507c814bf25/consultation
+HTTP 200
+AI: Các nốt mẩn ngứa này xuất hiện một cách đột ngột hay từ từ lên da bạn vậy?
+STATUS: NEED_MORE_INFO
+
+/conversations/conv_c08f0d2dd689471cb9e3f507c814bf25/messages
+HTTP 200
+USER: Tôi không biết thông tin này, chưa có kết quả đo hoặc khám để trả lời thêm.
+AI: Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+STATUS: COMPLETED
+
+/conversations/conv_c08f0d2dd689471cb9e3f507c814bf25/consultation
+HTTP 200
+AI: Cảm giác ngứa và mẩn đỏ này ảnh hưởng như thế nào đến giấc ngủ hoặc các sinh hoạt hằng ngày của bạn?
+STATUS: NEED_MORE_INFO
+
+/conversations/conv_c08f0d2dd689471cb9e3f507c814bf25/messages
+HTTP 200
+USER: Triệu chứng nhẹ, tôi vẫn sinh hoạt được; không biết chấm điểm.
+AI: Dạ, trước đó bạn có chia sẻ một thông tin khác, không biết là tình trạng này có thay đổi hay bạn muốn chỉnh sửa lại ý trước ạ?
+STATUS: COMPLETED
+
+/conversations/conv_c08f0d2dd689471cb9e3f507c814bf25/messages
+HTTP 200
+USER: Tôi không biết thông tin này, chưa có kết quả đo hoặc khám để trả lời thêm.
+ERROR: {"stage": "extraction", "code": "VALIDATION", "message": "Response failed source, case or answer consistency checks", "retryable": true}
+STATUS: FAILED
+
+/conversations/conv_c08f0d2dd689471cb9e3f507c814bf25/messages/msg_005/retry
+HTTP 200
+AI: Dạ, trước đó bạn có chia sẻ một thông tin khác, không biết là tình trạng này có thay đổi hay bạn muốn chỉnh sửa lại ý trước ạ?
+STATUS: COMPLETED
+
+/conversations/conv_c08f0d2dd689471cb9e3f507c814bf25/messages
+HTTP 200
+USER: Tôi không biết thông tin này, chưa có kết quả đo hoặc khám để trả lời thêm.
+ERROR: {"stage": "extraction", "code": "VALIDATION", "message": "Response failed source, case or answer consistency checks", "retryable": true}
+STATUS: FAILED
+
+/conversations/conv_c08f0d2dd689471cb9e3f507c814bf25/messages/msg_006/retry
+HTTP 200
+AI: Dạ, trước đó bạn có chia sẻ tình trạng ngứa nhẹ, không biết điều này có thay đổi gì không hay bạn muốn sửa lại ý trước ạ?
+STATUS: COMPLETED
+
+/conversations/conv_c08f0d2dd689471cb9e3f507c814bf25/messages
+HTTP 200
+USER: Tôi không biết thông tin này, chưa có kết quả đo hoặc khám để trả lời thêm.
+AI: Dạ, trước đó bạn có chia sẻ tình trạng ngứa nhẹ, không biết điều này có thay đổi gì không hay bạn muốn sửa lại ý trước ạ?
+STATUS: COMPLETED
+
+/conversations/conv_c08f0d2dd689471cb9e3f507c814bf25/messages
+HTTP 200
+USER: Tôi không biết thông tin này, chưa có kết quả đo hoặc khám để trả lời thêm.
+ERROR: {"stage": "extraction", "code": "VALIDATION", "message": "Response failed source, case or answer consistency checks", "retryable": true}
+STATUS: FAILED
+
+/conversations/conv_c08f0d2dd689471cb9e3f507c814bf25/messages/msg_008/retry
+HTTP 200
+ERROR: {"stage": "extraction", "code": "VALIDATION", "message": "Response failed source, case or answer consistency checks", "retryable": true}
+STATUS: FAILED
+
+/conversations/conv_c08f0d2dd689471cb9e3f507c814bf25/messages/msg_008/retry
+HTTP 200
+ERROR: {"stage": "extraction", "code": "VALIDATION", "message": "Response failed source, case or answer consistency checks", "retryable": true}
+STATUS: FAILED
+
+=== L?CH S? ??C L?I T? API ===
+USER msg_001: Tôi 30 tuổi. Tôi ngứa và nổi mẩn ở hai cẳng tay. Bắt đầu hôm qua sau khi đổi nước giặt. Khoảng một ngày. Mẩn chưa lan thêm. Chỉ ở phần da hai cẳng tay. Không có triệu chứng khác; không khó thở, không phù môi hay lưỡi, không chóng mặt hoặc tổn thương miệng. Gãi và mặc áo vừa giặt làm ngứa tăng. Rửa nhẹ bằng nước giúp dễ chịu hơn.
+
+AI ai_44ec72e66c8e40669ed7303d5be39c6d: Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+
+AI ai_e157368d746d45de8c71204e1375bffa: Các nốt mẩn đỏ trên da của bạn có dạng như thế nào, ví dụ như mẩn đỏ phẳng, có mụn nước nhỏ, hay da bị khô sần?
+
+USER msg_002: Mẩn đỏ nhỏ, không có bọng nước, không chảy mủ, không đau rát nhiều. Chưa dùng thuốc mới, chưa đo nhiệt độ. Trước đây chưa từng có đợt tương tự.
+
+AI ai_85df69d034f24dd28e5cde2be25caf60: Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+
+AI ai_15f9d0d0d3f24c6ea96ad7d23952c7ba: Các nốt mẩn ngứa này xuất hiện một cách đột ngột hay từ từ lên da bạn vậy?
+
+USER msg_003: Tôi không biết thông tin này, chưa có kết quả đo hoặc khám để trả lời thêm.
+
+AI ai_546dd5c0b7644b12993fbd4cd040af85: Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+
+AI ai_7e865e61ce0e4b72b10a6cb715b4b60e: Cảm giác ngứa và mẩn đỏ này ảnh hưởng như thế nào đến giấc ngủ hoặc các sinh hoạt hằng ngày của bạn?
+
+USER msg_004: Triệu chứng nhẹ, tôi vẫn sinh hoạt được; không biết chấm điểm.
+
+AI ai_d0276eb822f44fefbde50090349c6f09: Dạ, trước đó bạn có chia sẻ một thông tin khác, không biết là tình trạng này có thay đổi hay bạn muốn chỉnh sửa lại ý trước ạ?
+
+USER msg_005: Tôi không biết thông tin này, chưa có kết quả đo hoặc khám để trả lời thêm.
+
+AI ai_7dafe7cb921b4ab7845de3f54715481c: Dạ, trước đó bạn có chia sẻ một thông tin khác, không biết là tình trạng này có thay đổi hay bạn muốn chỉnh sửa lại ý trước ạ?
+
+USER msg_006: Tôi không biết thông tin này, chưa có kết quả đo hoặc khám để trả lời thêm.
+
+AI ai_a8f5f997c0884080acd896895ec3e60b: Dạ, trước đó bạn có chia sẻ tình trạng ngứa nhẹ, không biết điều này có thay đổi gì không hay bạn muốn sửa lại ý trước ạ?
+
+USER msg_007: Tôi không biết thông tin này, chưa có kết quả đo hoặc khám để trả lời thêm.
+
+AI ai_f3764f49d762482daf3fdb0f6cc3e0ca: Dạ, trước đó bạn có chia sẻ tình trạng ngứa nhẹ, không biết điều này có thay đổi gì không hay bạn muốn sửa lại ý trước ạ?
+
+USER msg_008: Tôi không biết thông tin này, chưa có kết quả đo hoặc khám để trả lời thêm.

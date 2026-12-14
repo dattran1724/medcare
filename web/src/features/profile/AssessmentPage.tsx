@@ -1,65 +1,165 @@
-import {
-  Activity,
-  ArrowUpRight,
-  HeartPulse,
-  MessageCircle,
-} from "lucide-react";
+import { useState, type FormEvent } from "react";
+import { Activity, MessageCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 import { PageHeading } from "../../components/ui";
+import { api } from "../../lib/api-client";
+
 export default function AssessmentPage() {
   return (
     <div className="container page">
       <PageHeading
         title="Đánh giá nguy cơ sức khỏe"
-        description="Một góc nhìn bổ sung để chủ động trao đổi về sức khỏe."
+        description="Trao đổi với chuyên gia về các yếu tố nguy cơ cá nhân."
       />
-      <div className="assessment-banner">
-        <HeartPulse size={45} strokeWidth={1.5} aria-hidden="true" />
-        <div>
-          <h2>Hiểu chỉ số. Theo dõi thay đổi.</h2>
-          <p>
-            Công cụ ML sẽ được tích hợp sau khi thống nhất dữ liệu đầu vào và
-            API suy luận.
-          </p>
-        </div>
-      </div>
-      <div className="services-grid">
-        {[
-          {
-            icon: Activity,
-            title: "Nguy cơ đái tháo đường",
-            text: "Dự kiến sử dụng model từ module ML của dự án.",
-          },
-          {
-            icon: HeartPulse,
-            title: "Nguy cơ tim mạch",
-            text: "Dự kiến cung cấp kết quả và giới hạn của model theo dữ liệu đầu vào.",
-          },
-        ].map(({ icon: Icon, title, text }) => (
-          <article className="panel service-card" key={title}>
-            <span className="specialty-icon teal">
-              <Icon size={30} aria-hidden="true" />
-            </span>
-            <h2>{title}</h2>
-            <p>{text}</p>
-            <span className="badge">Chưa kết nối API ML</span>
-            <p className="small muted">
-              Hiện chưa tính hoặc hiển thị điểm nguy cơ.
-            </p>
-          </article>
-        ))}
-      </div>
       <div className="panel inline-cta">
         <MessageCircle size={27} aria-hidden="true" />
         <div>
-          <h3>Bạn đang có điều muốn trao đổi?</h3>
-          <p>Có thể bắt đầu với trợ lý sức khỏe.</p>
+          <h2>Trao đổi về nguy cơ sức khỏe</h2>
+          <p>
+            Kết quả từ các mô hình nghiên cứu hiện chỉ dùng để đánh giá kỹ
+            thuật. Bạn có thể chuẩn bị thông tin và trao đổi trực tiếp với bác
+            sĩ.
+          </p>
         </div>
-        <Link className="button button-primary" to="/tu-van">
-          Mở tư vấn AI
-          <ArrowUpRight size={17} aria-hidden="true" />
+        <Link className="button button-primary" to="/dat-lich">
+          Đặt lịch khám
+        </Link>
+        <Link className="button button-outline" to="/tu-van">
+          Mở trợ lý sức khỏe
         </Link>
       </div>
     </div>
+  );
+}
+
+export function ResearchAssessmentPage() {
+  const [disease, setDisease] = useState("t2d");
+  const [tier, setTier] = useState("single");
+  const [fields, setFields] = useState<string[]>();
+  const [result, setResult] = useState<{ model: string; score: number }>();
+  const [input, setInput] = useState("");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const path = `/research/models/${disease}/${tier}`;
+
+  async function prepare() {
+    setBusy(true);
+    setError("");
+    setResult(undefined);
+    try {
+      setFields((await api<{ features: string[] }>(path)).features);
+    } catch (cause) {
+      setError((cause as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function predict(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError("");
+    setResult(undefined);
+    let features: unknown;
+    try {
+      features = JSON.parse(input);
+    } catch {
+      setError("Nhập một đối tượng JSON hợp lệ.");
+      return;
+    }
+    setBusy(true);
+    try {
+      setResult(
+        await api<{ model: string; score: number }>(path, { features }),
+      );
+    } catch (cause) {
+      setError((cause as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <>
+      <PageHeading
+        title="Kiểm thử mô hình ML"
+        description="Chạy mô hình trên một hàng dữ liệu nghiên cứu đã qua tiền xử lý. Chỉ nhập bộ đặc trưng đã loại bỏ thông tin định danh."
+      />
+      <form className="admin-panel profile-form" onSubmit={predict}>
+        <fieldset disabled={busy}>
+          <div className="form-grid">
+            <label>
+              Mục tiêu mô hình
+              <select
+                value={disease}
+                onChange={(event) => {
+                  setDisease(event.target.value);
+                  setFields(undefined);
+                  setResult(undefined);
+                }}
+              >
+                <option value="t2d">Đái tháo đường type 2</option>
+                <option value="cvd">Tim mạch</option>
+              </select>
+            </label>
+            <label>
+              Bộ đặc trưng
+              <select
+                value={tier}
+                onChange={(event) => {
+                  setTier(event.target.value);
+                  setFields(undefined);
+                  setResult(undefined);
+                }}
+              >
+                <option value="single">Một thời điểm</option>
+                <option value="longitudinal">
+                  Theo dõi qua các kỳ khảo sát
+                </option>
+              </select>
+            </label>
+          </div>
+          <label>
+            Đặc trưng đầu vào (JSON)
+            <textarea
+              rows={10}
+              value={input}
+              onChange={(event) => setInput(event.target.value)}
+              maxLength={24000}
+              required
+            />
+          </label>
+          <div className="button-row">
+            <button
+              type="button"
+              className="button button-outline"
+              onClick={() => void prepare()}
+            >
+              Xem trường đầu vào
+            </button>
+            <button className="button button-primary" type="submit">
+              <Activity size={17} aria-hidden="true" /> Chạy mô hình
+            </button>
+          </div>
+        </fieldset>
+        {busy && <p role="status">Đang chạy tác vụ ML…</p>}
+        {error && (
+          <p className="error-note" role="alert">
+            {error}
+          </p>
+        )}
+        {fields && (
+          <details open>
+            <summary>{fields.length} trường bắt buộc</summary>
+            <p className="health-text">{fields.join(", ")}</p>
+          </details>
+        )}
+        {result && (
+          <p role="status">
+            Mô hình {result.model} · Điểm đầu ra lớp 1:{" "}
+            {result.score.toFixed(4)}.
+          </p>
+        )}
+      </form>
+    </>
   );
 }

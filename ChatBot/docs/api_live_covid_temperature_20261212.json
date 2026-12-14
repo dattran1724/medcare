@@ -1,0 +1,1350 @@
+{
+  "model": "models/gemini-flash-lite-latest",
+  "storage": "SQLite memory",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/conversations",
+      "input": {
+        "patient_id": "synthetic_covid_vital"
+      },
+      "http_status": 201,
+      "response": {
+        "conversation": {
+          "conversation_id": "conv_7c12f7089cc04860aecc55343329966b",
+          "patient_id": "synthetic_covid_vital",
+          "messages": [],
+          "clinical_state": {
+            "patient_info": {
+              "age": null,
+              "sex": null,
+              "pregnancy_status": null
+            },
+            "medical_history": {
+              "conditions": [],
+              "surgical_history": [],
+              "current_medications": [],
+              "allergies": [],
+              "family_history": []
+            },
+            "current_case_id": null,
+            "cases": []
+          }
+        },
+        "facts": [],
+        "conflicts": [],
+        "pending": [],
+        "risk_by_case": {},
+        "unbound_risk": null,
+        "latest_risk": null,
+        "pending_question": null,
+        "pending_question_for": null,
+        "pending_question_risk": null,
+        "pending_question_case": null,
+        "question_attempts": 0,
+        "doctor_summary_mode": false
+      },
+      "seconds": 0.02
+    },
+    {
+      "method": "POST",
+      "path": "/conversations/conv_7c12f7089cc04860aecc55343329966b/messages",
+      "input": {
+        "message_id": "msg_001",
+        "content": "Tôi 30 tuổi, nam, test nhanh COVID-19 dương tính sáng nay. Từ sáng hôm qua tôi ho khan và hơi rát vùng cổ họng khoảng một ngày, mức độ chưa thay đổi, nhiệt độ đo 37,8 độ C. Nói nhiều làm ho tăng nhẹ, uống nước làm dịu họng. Tôi hơi mệt. Hiện tôi vẫn sinh hoạt được, không khó thở, không đau ngực, không lú lẫn, vẫn uống được nước và tiểu bình thường. Tôi không có bệnh nền đã biết, không dùng thuốc thường xuyên, chưa dùng thuốc cho đợt này và chưa biết có dị ứng thuốc. Tôi muốn biết cách chăm sóc theo hướng dẫn y khoa cập nhật."
+      },
+      "http_status": 200,
+      "response": {
+        "session": {
+          "conversation": {
+            "conversation_id": "conv_7c12f7089cc04860aecc55343329966b",
+            "patient_id": "synthetic_covid_vital",
+            "messages": [
+              {
+                "message_id": "msg_001",
+                "role": "USER",
+                "content": "Tôi 30 tuổi, nam, test nhanh COVID-19 dương tính sáng nay. Từ sáng hôm qua tôi ho khan và hơi rát vùng cổ họng khoảng một ngày, mức độ chưa thay đổi, nhiệt độ đo 37,8 độ C. Nói nhiều làm ho tăng nhẹ, uống nước làm dịu họng. Tôi hơi mệt. Hiện tôi vẫn sinh hoạt được, không khó thở, không đau ngực, không lú lẫn, vẫn uống được nước và tiểu bình thường. Tôi không có bệnh nền đã biết, không dùng thuốc thường xuyên, chưa dùng thuốc cho đợt này và chưa biết có dị ứng thuốc. Tôi muốn biết cách chăm sóc theo hướng dẫn y khoa cập nhật.",
+                "timestamp": "2026-12-12T13:32:35.587654Z",
+                "doctor_id": null,
+                "case_ids": [
+                  "case_811f3d3f1f5a461a8f9c3480e0ac5f55"
+                ],
+                "asked_requirements": [],
+                "asked_conflicts": [],
+                "conflict_answers": []
+              },
+              {
+                "message_id": "ai_94aaff6697a9419481a3c10088fd8749",
+                "role": "AI",
+                "content": "Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.",
+                "timestamp": "2026-12-12T13:32:54.494391Z",
+                "doctor_id": null,
+                "case_ids": [
+                  "case_811f3d3f1f5a461a8f9c3480e0ac5f55"
+                ],
+                "asked_requirements": [],
+                "asked_conflicts": [],
+                "conflict_answers": []
+              }
+            ],
+            "clinical_state": {
+              "patient_info": {
+                "age": 30,
+                "sex": "nam",
+                "pregnancy_status": null
+              },
+              "medical_history": {
+                "conditions": [],
+                "surgical_history": [],
+                "current_medications": [],
+                "allergies": [],
+                "family_history": []
+              },
+              "current_case_id": "case_811f3d3f1f5a461a8f9c3480e0ac5f55",
+              "cases": [
+                {
+                  "case_id": "case_811f3d3f1f5a461a8f9c3480e0ac5f55",
+                  "chief_complaint": "ho khan và hơi rát vùng cổ họng",
+                  "status": "ACTIVE",
+                  "response_mode": "AI_ACTIVE",
+                  "active_doctor_id": null,
+                  "present_illness": {
+                    "onset": "Từ sáng hôm qua",
+                    "duration": "khoảng một ngày",
+                    "episode_duration": null,
+                    "frequency": null,
+                    "course": "chưa thay đổi",
+                    "location": "vùng cổ họng",
+                    "character": "ho khan và hơi rát",
+                    "severity": "vẫn sinh hoạt được",
+                    "associated_symptoms": [
+                      "hơi mệt"
+                    ],
+                    "aggravating_factors": [
+                      "Nói nhiều làm ho tăng nhẹ"
+                    ],
+                    "relieving_factors": [
+                      "uống nước làm dịu họng"
+                    ]
+                  },
+                  "clinical_data": {
+                    "vitals": {
+                      "temperature": "37,8 độ C"
+                    },
+                    "lab_results": [
+                      "dương tính"
+                    ],
+                    "imaging": [],
+                    "other": []
+                  },
+                  "progress_history": [],
+                  "risk_assessment": {
+                    "level": "NOT_ASSESSED",
+                    "danger_signs": [],
+                    "requires_emergency_care": false,
+                    "requires_in_person_evaluation": false
+                  },
+                  "missing_information": [],
+                  "workflow": {
+                    "status": "WAITING_AGENT_2",
+                    "next_action": "PASS_TO_AGENT_2"
+                  },
+                  "doctor_handoff": null
+                }
+              ]
+            }
+          },
+          "facts": [
+            {
+              "fact_id": "fact_c5a40cf0dbc74ac1877cdb78604be9ca",
+              "field": "patient_info.age",
+              "key": "age",
+              "value": 30,
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Tôi 30 tuổi"
+              },
+              "target_case_id": null,
+              "observed_at": "2026-12-12T13:32:35.587654Z"
+            },
+            {
+              "fact_id": "fact_a1173e32868a463998a16ffad6569d76",
+              "field": "patient_info.sex",
+              "key": "sex",
+              "value": "nam",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "nam"
+              },
+              "target_case_id": null,
+              "observed_at": "2026-12-12T13:32:35.587654Z"
+            },
+            {
+              "fact_id": "fact_e150b60bf2504e5eb28caf8f6846363e",
+              "field": "medical_history.conditions",
+              "key": "bệnh nền đã biết",
+              "value": null,
+              "status": "ABSENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Tôi không có bệnh nền đã biết"
+              },
+              "target_case_id": null,
+              "observed_at": "2026-12-12T13:32:35.587654Z"
+            },
+            {
+              "fact_id": "fact_1e2f954286ab48dd8dd79cc616d2a89e",
+              "field": "medical_history.current_medications",
+              "key": "dùng thuốc thường xuyên",
+              "value": null,
+              "status": "ABSENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "không dùng thuốc thường xuyên"
+              },
+              "target_case_id": null,
+              "observed_at": "2026-12-12T13:32:35.587654Z"
+            },
+            {
+              "fact_id": "fact_b3980ab0b69548f7aef63e695065a414",
+              "field": "medical_history.current_medications",
+              "key": "thuốc cho đợt này",
+              "value": null,
+              "status": "ABSENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "chưa dùng thuốc cho đợt này"
+              },
+              "target_case_id": null,
+              "observed_at": "2026-12-12T13:32:35.587654Z"
+            },
+            {
+              "fact_id": "fact_06164a5aaba84b5eb7345c9863ae3bb3",
+              "field": "chief_complaint",
+              "key": "chief_complaint",
+              "value": "ho khan và hơi rát vùng cổ họng",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "ho khan và hơi rát vùng cổ họng"
+              },
+              "target_case_id": "case_811f3d3f1f5a461a8f9c3480e0ac5f55",
+              "observed_at": "2026-12-12T13:32:35.587654Z"
+            },
+            {
+              "fact_id": "fact_df95728b7b9b42d48ed93935935cea23",
+              "field": "present_illness.onset",
+              "key": "onset",
+              "value": "Từ sáng hôm qua",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Từ sáng hôm qua"
+              },
+              "target_case_id": "case_811f3d3f1f5a461a8f9c3480e0ac5f55",
+              "observed_at": "2026-12-12T13:32:35.587654Z"
+            },
+            {
+              "fact_id": "fact_33756bc9289543ce8ea2823fd875e6f3",
+              "field": "present_illness.duration",
+              "key": "duration",
+              "value": "khoảng một ngày",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "khoảng một ngày"
+              },
+              "target_case_id": "case_811f3d3f1f5a461a8f9c3480e0ac5f55",
+              "observed_at": "2026-12-12T13:32:35.587654Z"
+            },
+            {
+              "fact_id": "fact_c710853b6c0743b6a0fc09f06cf6deb4",
+              "field": "present_illness.course",
+              "key": "course",
+              "value": "chưa thay đổi",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "mức độ chưa thay đổi"
+              },
+              "target_case_id": "case_811f3d3f1f5a461a8f9c3480e0ac5f55",
+              "observed_at": "2026-12-12T13:32:35.587654Z"
+            },
+            {
+              "fact_id": "fact_37e4c797aa1b4861b1a498b5bc6b0a6c",
+              "field": "present_illness.location",
+              "key": "location",
+              "value": "vùng cổ họng",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "vùng cổ họng"
+              },
+              "target_case_id": "case_811f3d3f1f5a461a8f9c3480e0ac5f55",
+              "observed_at": "2026-12-12T13:32:35.587654Z"
+            },
+            {
+              "fact_id": "fact_bc27d42832814044bdd809a674d4cff7",
+              "field": "present_illness.character",
+              "key": "character",
+              "value": "ho khan và hơi rát",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "ho khan và hơi rát"
+              },
+              "target_case_id": "case_811f3d3f1f5a461a8f9c3480e0ac5f55",
+              "observed_at": "2026-12-12T13:32:35.587654Z"
+            },
+            {
+              "fact_id": "fact_c51cc3ce4938444cb5eabb21c94b283c",
+              "field": "present_illness.severity",
+              "key": "severity",
+              "value": "vẫn sinh hoạt được",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Hiện tôi vẫn sinh hoạt được"
+              },
+              "target_case_id": "case_811f3d3f1f5a461a8f9c3480e0ac5f55",
+              "observed_at": "2026-12-12T13:32:35.587654Z"
+            },
+            {
+              "fact_id": "fact_97cad9b2958c4efb8b31f653b64e88c6",
+              "field": "present_illness.associated_symptoms",
+              "key": "hơi mệt",
+              "value": "hơi mệt",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Tôi hơi mệt"
+              },
+              "target_case_id": "case_811f3d3f1f5a461a8f9c3480e0ac5f55",
+              "observed_at": "2026-12-12T13:32:35.587654Z"
+            },
+            {
+              "fact_id": "fact_ba27d89e95844068ac15d03d4c8400c1",
+              "field": "present_illness.associated_symptoms",
+              "key": "khó thở",
+              "value": null,
+              "status": "ABSENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "không khó thở"
+              },
+              "target_case_id": "case_811f3d3f1f5a461a8f9c3480e0ac5f55",
+              "observed_at": "2026-12-12T13:32:35.587654Z"
+            },
+            {
+              "fact_id": "fact_d3c595ef589242c88d30265c707e0b0a",
+              "field": "present_illness.associated_symptoms",
+              "key": "đau ngực",
+              "value": null,
+              "status": "ABSENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "không đau ngực"
+              },
+              "target_case_id": "case_811f3d3f1f5a461a8f9c3480e0ac5f55",
+              "observed_at": "2026-12-12T13:32:35.587654Z"
+            },
+            {
+              "fact_id": "fact_6b01e5329cc64fa19ab5ac2ce9388c09",
+              "field": "present_illness.associated_symptoms",
+              "key": "lú lẫn",
+              "value": null,
+              "status": "ABSENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "không lú lẫn"
+              },
+              "target_case_id": "case_811f3d3f1f5a461a8f9c3480e0ac5f55",
+              "observed_at": "2026-12-12T13:32:35.587654Z"
+            },
+            {
+              "fact_id": "fact_a66024d9a81342d98f1f9de355420c34",
+              "field": "present_illness.aggravating_factors",
+              "key": "Nói nhiều",
+              "value": "Nói nhiều làm ho tăng nhẹ",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Nói nhiều làm ho tăng nhẹ"
+              },
+              "target_case_id": "case_811f3d3f1f5a461a8f9c3480e0ac5f55",
+              "observed_at": "2026-12-12T13:32:35.587654Z"
+            },
+            {
+              "fact_id": "fact_b5769ce2f8c2433fbb3f915107432eb9",
+              "field": "present_illness.relieving_factors",
+              "key": "uống nước",
+              "value": "uống nước làm dịu họng",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "uống nước làm dịu họng"
+              },
+              "target_case_id": "case_811f3d3f1f5a461a8f9c3480e0ac5f55",
+              "observed_at": "2026-12-12T13:32:35.587654Z"
+            },
+            {
+              "fact_id": "fact_c335b75de48a47b99e6c9ca692da412f",
+              "field": "clinical_data.vitals",
+              "key": "temperature",
+              "value": "37,8 độ C",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "nhiệt độ đo 37,8 độ C"
+              },
+              "target_case_id": "case_811f3d3f1f5a461a8f9c3480e0ac5f55",
+              "observed_at": "2026-12-12T13:32:35.587654Z"
+            },
+            {
+              "fact_id": "fact_58286138df5b440281c15be476fa8e6b",
+              "field": "clinical_data.lab_results",
+              "key": "test nhanh COVID-19",
+              "value": "dương tính",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "test nhanh COVID-19 dương tính sáng nay"
+              },
+              "target_case_id": "case_811f3d3f1f5a461a8f9c3480e0ac5f55",
+              "observed_at": "2026-12-12T13:32:35.587654Z"
+            }
+          ],
+          "conflicts": [],
+          "pending": [
+            {
+              "field": "medical_history.allergies",
+              "key": "dị ứng thuốc",
+              "value": null,
+              "status": "UNCERTAIN",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "chưa biết có dị ứng thuốc"
+              },
+              "change_type": "NONE"
+            }
+          ],
+          "risk_by_case": {},
+          "unbound_risk": null,
+          "latest_risk": {
+            "assessment_source": "LLM_SCREENING",
+            "evidence_ids": [],
+            "assessment_status": "ASSESSED",
+            "result": "SAFE",
+            "reason": "The patient reports mild symptoms consistent with a positive COVID-19 test, including dry cough, low-grade fever, and mild fatigue, but explicitly denies red flag symptoms such as shortness of breath, chest pain, or confusion.",
+            "signals": [],
+            "emergency": false,
+            "error": null
+          },
+          "pending_question": null,
+          "pending_question_for": null,
+          "pending_question_risk": null,
+          "pending_question_case": null,
+          "question_attempts": 0,
+          "doctor_summary_mode": false
+        },
+        "output": {
+          "status": "COMPLETED",
+          "case_result": {
+            "resolution": "OLD_CASE",
+            "target_case_id": "case_811f3d3f1f5a461a8f9c3480e0ac5f55",
+            "new_problem": null
+          },
+          "risk": {
+            "assessment_source": "LLM_SCREENING",
+            "evidence_ids": [],
+            "assessment_status": "ASSESSED",
+            "result": "SAFE",
+            "reason": "The patient reports mild symptoms consistent with a positive COVID-19 test, including dry cough, low-grade fever, and mild fatigue, but explicitly denies red flag symptoms such as shortness of breath, chest pain, or confusion.",
+            "signals": [],
+            "emergency": false,
+            "error": null
+          },
+          "requirements": [],
+          "unresolved_conflict_count": 0,
+          "unavailable_conflict_count": 0,
+          "chief_complaint_known": true,
+          "next_action": "PASS_TO_AGENT_2",
+          "response_text": "Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.",
+          "risk_warning": null,
+          "error": null
+        },
+        "processing_errors": [],
+        "rag": null,
+        "rag_skip_reason": "not_requested",
+        "user_notice": null
+      },
+      "seconds": 18.91
+    },
+    {
+      "method": "POST",
+      "path": "/conversations/conv_7c12f7089cc04860aecc55343329966b/consultation",
+      "input": null,
+      "http_status": 200,
+      "response": {
+        "status": "READY_FOR_REVIEW",
+        "purpose": "USER_CONCLUSION",
+        "summary": "Bệnh nhân nam 30 tuổi test nhanh COVID-19 dương tính, khởi phát ho khan, rát họng và sốt nhẹ (37,8 độ C) từ hôm qua, hiện tại vẫn sinh hoạt bình thường và chưa xuất hiện dấu hiệu nguy hiểm.",
+        "problem_statement": "Ho khan và hơi rát vùng cổ họng khoảng 1 ngày kèm sốt nhẹ và test nhanh COVID-19 dương tính",
+        "working_assessment": "COVID-19 thể nhẹ ngoại trú",
+        "leading_explanation": "Nhiễm SARS-CoV-2 (COVID-19) thể nhẹ",
+        "leading_explanation_reason": "Bệnh nhân có kết quả test nhanh dương tính cùng các triệu chứng điển hình như ho khan, rát họng, sốt nhẹ và không có triệu chứng nặng.",
+        "possible_explanations": [
+          "Nhiễm SARS-CoV-2 (COVID-19) thể nhẹ"
+        ],
+        "explanation_details": [
+          {
+            "name": "Nhiễm SARS-CoV-2 (COVID-19) thể nhẹ",
+            "why_it_fits": "Phù hợp với triệu chứng ho khan, rát họng, sốt nhẹ trong vòng 1 ngày và kết quả test nhanh dương tính.",
+            "what_is_missing_or_against": "Chưa ghi nhận yếu tố nguy cơ tiến triển nặng nhưng cần theo dõi sát diễn biến hô hấp.",
+            "evidence_ids": [
+              "web_2d588bd10b0cd0e82b1f9d34",
+              "web_e8bd3b629d263e273a6e0be9"
+            ]
+          }
+        ],
+        "risk_level": "NOT_ESTABLISHED",
+        "risk_rationale": "Bệnh nhân ở độ tuổi trẻ, không có bệnh nền, triệu chứng ở mức độ nhẹ, vẫn sinh hoạt bình thường và chủ động phủ nhận các dấu hiệu cảnh báo nguy hiểm như khó thở, đau ngực hay lú lẫn.",
+        "diagnosis_status": "Đã xác định nhiễm COVID-19 qua test nhanh, tuy nhiên cần tiếp tục theo dõi diễn biến triệu chứng lâm sàng hàng ngày.",
+        "urgency": "MONITOR_AND_FOLLOW_UP",
+        "findings": [
+          "Nam, 30 tuổi",
+          "Test nhanh COVID-19 dương tính",
+          "Ho khan và hơi rát vùng cổ họng từ sáng hôm qua",
+          "Nhiệt độ 37,8 độ C",
+          "Nói nhiều làm ho tăng nhẹ, uống nước làm dịu họng",
+          "Hơi mệt, vẫn sinh hoạt được",
+          "Không khó thở, không đau ngực, không lú lẫn",
+          "Không có bệnh nền đã biết, không dùng thuốc thường xuyên"
+        ],
+        "confirmed_findings": [
+          "Test nhanh COVID-19 dương tính",
+          "Ho khan và hơi rát vùng cổ họng",
+          "Nhiệt độ 37,8 độ C"
+        ],
+        "preliminary_assessment": "Qua những dấu hiệu đã hỏi, chưa ghi nhận dấu hiệu chuyển nặng. Tình trạng phù hợp với COVID-19 thể nhẹ và có thể chăm sóc, theo dõi tại nhà.",
+        "uncertainties": [
+          "Chưa ghi nhận tiền sử dị ứng thuốc cụ thể, cần lưu ý khi cân nhắc sử dụng thuốc điều trị."
+        ],
+        "recommendations": [
+          "Nghỉ ngơi đầy đủ và uống đủ nước để làm dịu họng và bù dịch.",
+          "Thực hiện cách ly tại nhà theo hướng dẫn y tế để hạn chế lây lan.",
+          "Tham khảo ý kiến bác sĩ hoặc dược sĩ về việc sử dụng thuốc giảm ho, hạ sốt (như paracetamol) nếu cần thiết cho các triệu chứng nhẹ."
+        ],
+        "danger_signs": [
+          "Khó thở nặng hoặc thở gấp",
+          "Đau tức ngực kéo dài",
+          "Lú lẫn, chóng mặt hoặc thay đổi ý thức",
+          "Ho ra máu"
+        ],
+        "safety_net": [
+          "Nếu xuất hiện bất kỳ dấu hiệu nguy hiểm nào kể trên, cần liên hệ ngay với cơ sở y tế hoặc đến phòng khám cấp cứu gần nhất để được đánh giá trực tiếp."
+        ],
+        "follow_up_plan": "Theo dõi sát thân nhiệt và các triệu chứng hô hấp hàng ngày; chủ động tái khám hoặc liên hệ y tế nếu triệu chứng nặng lên hoặc không cải thiện sau vài ngày.",
+        "doctor_handoff": false,
+        "requirements": [],
+        "draft_response": "Vấn đề bạn đang gặp:\n- Ho khan và hơi rát vùng cổ họng khoảng 1 ngày kèm sốt nhẹ và test nhanh COVID-19 dương tính\n\nNhận định sơ bộ:\n- Nhiễm SARS-CoV-2 (COVID-19) thể nhẹ\n- COVID-19 thể nhẹ ngoại trú\n\nCăn cứ từ thông tin bạn cung cấp:\n- Bệnh nhân có kết quả test nhanh dương tính cùng các triệu chứng điển hình như ho khan, rát họng, sốt nhẹ và không có triệu chứng nặng.\n\nMức độ chắc chắn và giới hạn đánh giá:\n- Đã xác định nhiễm COVID-19 qua test nhanh, tuy nhiên cần tiếp tục theo dõi diễn biến triệu chứng lâm sàng hàng ngày.\n- Chưa ghi nhận tiền sử dị ứng thuốc cụ thể, cần lưu ý khi cân nhắc sử dụng thuốc điều trị.\n- Chưa ghi nhận yếu tố nguy cơ tiến triển nặng nhưng cần theo dõi sát diễn biến hô hấp.\n\nĐánh giá nguy cơ theo thông tin đã khai thác:\n- Bệnh nhân ở độ tuổi trẻ, không có bệnh nền, triệu chứng ở mức độ nhẹ, vẫn sinh hoạt bình thường và chủ động phủ nhận các dấu hiệu cảnh báo nguy hiểm như khó thở, đau ngực hay lú lẫn.\n\nHướng xử trí:\n- Nghỉ ngơi đầy đủ và uống đủ nước để làm dịu họng và bù dịch.\n- Thực hiện cách ly tại nhà theo hướng dẫn y tế để hạn chế lây lan.\n- Tham khảo ý kiến bác sĩ hoặc dược sĩ về việc sử dụng thuốc giảm ho, hạ sốt (như paracetamol) nếu cần thiết cho các triệu chứng nhẹ.\n\nTheo dõi và tái khám:\n- Theo dõi sát thân nhiệt và các triệu chứng hô hấp hàng ngày; chủ động tái khám hoặc liên hệ y tế nếu triệu chứng nặng lên hoặc không cải thiện sau vài ngày.\n\nDấu hiệu cảnh báo cần lưu ý:\n- Khó thở nặng hoặc thở gấp\n- Đau tức ngực kéo dài\n- Lú lẫn, chóng mặt hoặc thay đổi ý thức\n- Ho ra máu\n\nDấu hiệu cảnh báo và hành động cần thực hiện:\n- Nếu xuất hiện bất kỳ dấu hiệu nguy hiểm nào kể trên, cần liên hệ ngay với cơ sở y tế hoặc đến phòng khám cấp cứu gần nhất để được đánh giá trực tiếp.",
+        "evidence_ids": [
+          "web_2d588bd10b0cd0e82b1f9d34",
+          "web_c7355d0af367864c1c463b5d",
+          "web_19f4c3dddfd934fbc4b6e976",
+          "web_e8bd3b629d263e273a6e0be9"
+        ],
+        "recommendation_evidence": {
+          "Nghỉ ngơi đầy đủ và uống đủ nước để làm dịu họng và bù dịch.": [
+            "web_c7355d0af367864c1c463b5d"
+          ],
+          "Thực hiện cách ly tại nhà theo hướng dẫn y tế để hạn chế lây lan.": [
+            "web_2d588bd10b0cd0e82b1f9d34"
+          ],
+          "Tham khảo ý kiến bác sĩ hoặc dược sĩ về việc sử dụng thuốc giảm ho, hạ sốt (như paracetamol) nếu cần thiết cho các triệu chứng nhẹ.": [
+            "web_c7355d0af367864c1c463b5d"
+          ]
+        },
+        "rag_sources": [
+          {
+            "chunk_id": "web_2d588bd10b0cd0e82b1f9d34",
+            "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8400346",
+            "pages": [],
+            "heading_path": [
+              "Outpatient Management of COVID-19 Disease: A Holistic Patient-Centered Proposal Based on the Greek Experience"
+            ]
+          },
+          {
+            "chunk_id": "web_c7355d0af367864c1c463b5d",
+            "source": "https://www.cdc.gov/covid/hcp/clinical-care/management-and-treatment.html",
+            "pages": [],
+            "heading_path": [
+              "Clinical Course: Progression, Management, and Treatment | Covid | CDC"
+            ]
+          },
+          {
+            "chunk_id": "web_e8bd3b629d263e273a6e0be9",
+            "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9391204",
+            "pages": [],
+            "heading_path": [
+              "Outpatient Management of COVID-19: A Primer for the Dermatologist"
+            ]
+          },
+          {
+            "chunk_id": "web_19f4c3dddfd934fbc4b6e976",
+            "source": "https://www.cdc.gov/covid/hcp/clinical-care/outpatient-treatment.html",
+            "pages": [],
+            "heading_path": [
+              "COVID-19 Treatment Clinical Care for Outpatients | Covid | CDC"
+            ]
+          }
+        ],
+        "doctor_reason": null,
+        "error": null,
+        "safety_check": {
+          "decision": "PASS",
+          "reason": "Fields, source IDs and claim-level review passed",
+          "failed_checks": [],
+          "evidence_ids": [
+            "web_19f4c3dddfd934fbc4b6e976",
+            "web_2d588bd10b0cd0e82b1f9d34",
+            "web_c7355d0af367864c1c463b5d",
+            "web_e8bd3b629d263e273a6e0be9"
+          ],
+          "requires_doctor": false
+        },
+        "evidence_review": {
+          "action": "READY_FOR_REVIEW",
+          "search_web_required": false,
+          "web_query": null,
+          "evidence_type": "CLINICAL_GUIDELINE",
+          "supported_claims": [
+            "Most patients with mild COVID-19 can be managed in an outpatient setting with supportive care or authorized oral antivirals for those at risk.",
+            "Nirmatrelvir-ritonavir (Paxlovid) is the preferred oral antiviral and must be initiated within 5 days of symptom onset.",
+            "Remdesivir is an intravenous antiviral option that can be initiated within 7 days of symptom onset.",
+            "Molnupiravir serves as an alternative oral antiviral option when preferred treatments are unavailable or contraindicated.",
+            "Patients should seek immediate medical attention if they develop severe symptoms such as severe shortness of breath, chest pain, or confusion."
+          ],
+          "assessment_support": [
+            {
+              "chunk_id": "web_e8bd3b629d263e273a6e0be9",
+              "statement": "Identifies common Omicron symptoms including sore throat and cough, and outlines high-risk patient characteristics for progression to severe COVID-19."
+            },
+            {
+              "chunk_id": "web_2d588bd10b0cd0e82b1f9d34",
+              "statement": "Describes clinical evaluation and risk stratification for outpatients with mild versus severe COVID-19 disease."
+            }
+          ],
+          "management_support": [
+            {
+              "chunk_id": "web_19f4c3dddfd934fbc4b6e976",
+              "statement": "Outlines outpatient treatment options including Paxlovid within 5 days and Remdesivir within 7 days for eligible patients at risk of severe disease."
+            },
+            {
+              "chunk_id": "web_c7355d0af367864c1c463b5d",
+              "statement": "Provides guidance on supportive care, symptom management, and antiviral selection for mild to moderate outpatient COVID-19 cases."
+            }
+          ],
+          "decision_criteria": [
+            {
+              "key": "bệnh nền đã biết",
+              "target": "medical_history.conditions",
+              "priority": "HIGH",
+              "reason": "Underlying medical conditions help determine risk stratification and eligibility for specific outpatient COVID-19 antiviral treatments.",
+              "evidence_ids": [
+                "web_e8bd3b629d263e273a6e0be9",
+                "web_19f4c3dddfd934fbc4b6e976"
+              ]
+            },
+            {
+              "key": "dùng thuốc thường xuyên",
+              "target": "medical_history.current_medications",
+              "priority": "HIGH",
+              "reason": "Current medications must be reviewed to screen for significant drug interactions before prescribing treatments like Paxlovid.",
+              "evidence_ids": [
+                "web_e8bd3b629d263e273a6e0be9"
+              ]
+            },
+            {
+              "key": "hơi mệt",
+              "target": "present_illness.associated_symptoms",
+              "priority": "OPTIONAL",
+              "reason": "Assesses accompanying systemic symptoms to evaluate overall clinical status in COVID-19.",
+              "evidence_ids": [
+                "web_2d588bd10b0cd0e82b1f9d34"
+              ]
+            },
+            {
+              "key": "khó thở",
+              "target": "present_illness.associated_symptoms",
+              "priority": "CRITICAL",
+              "reason": "Screening for shortness of breath is essential to identify signs of severe disease progression requiring urgent referral.",
+              "evidence_ids": [
+                "web_2d588bd10b0cd0e82b1f9d34",
+                "web_e8bd3b629d263e273a6e0be9"
+              ]
+            },
+            {
+              "key": "lú lẫn",
+              "target": "present_illness.associated_symptoms",
+              "priority": "CRITICAL",
+              "reason": "New confusion is a warning sign of severe COVID-19 requiring immediate medical attention.",
+              "evidence_ids": [
+                "web_2d588bd10b0cd0e82b1f9d34",
+                "web_e8bd3b629d263e273a6e0be9"
+              ]
+            },
+            {
+              "key": "đau ngực",
+              "target": "present_illness.associated_symptoms",
+              "priority": "CRITICAL",
+              "reason": "Chest pain is a red-flag symptom indicating potential serious complications that warrant emergency evaluation.",
+              "evidence_ids": [
+                "web_e8bd3b629d263e273a6e0be9"
+              ]
+            },
+            {
+              "key": "temperature",
+              "target": "clinical_data.vitals",
+              "priority": "OPTIONAL",
+              "reason": "Body temperature measurement assists in assessing fever severity and outpatient disease stratification.",
+              "evidence_ids": [
+                "web_2d588bd10b0cd0e82b1f9d34"
+              ]
+            },
+            {
+              "key": "test nhanh COVID-19",
+              "target": "clinical_data.lab_results",
+              "priority": "HIGH",
+              "reason": "Confirms active SARS-CoV-2 infection to guide appropriate outpatient isolation and management.",
+              "evidence_ids": [
+                "web_e8bd3b629d263e273a6e0be9"
+              ]
+            }
+          ],
+          "requirements": [],
+          "missing_fields": [],
+          "evidence_ids": [
+            "web_19f4c3dddfd934fbc4b6e976",
+            "web_2d588bd10b0cd0e82b1f9d34",
+            "web_c7355d0af367864c1c463b5d",
+            "web_e8bd3b629d263e273a6e0be9"
+          ],
+          "reason": "Reviewed clinical guidelines on outpatient COVID-19 management. Evidence supports assessing risk factors, symptom severity, and treatment eligibility for patients presenting with mild upper respiratory symptoms and a positive test."
+        },
+        "conclusion_review": {
+          "decision": "PASS",
+          "reason": "Draft is well-grounded in patient facts and cited guidelines, with accurate presentation of mild COVID-19 management.",
+          "issues": [],
+          "requirements": [],
+          "checks": [
+            {
+              "claim_id": "assessment",
+              "supported": true,
+              "evidence_ids": [
+                "web_2d588bd10b0cd0e82b1f9d34",
+                "fact_58286138df5b440281c15be476fa8e6b",
+                "fact_06164a5aaba84b5eb7345c9863ae3bb3"
+              ],
+              "reason": "Assessment accurately matches positive antigen test and mild clinical symptoms."
+            },
+            {
+              "claim_id": "risk",
+              "supported": true,
+              "evidence_ids": [
+                "fact_c5a40cf0dbc74ac1877cdb78604be9ca",
+                "fact_e150b60bf2504e5eb28caf8f6846363e",
+                "fact_c51cc3ce4938444cb5eabb21c94b283c",
+                "fact_ba27d89e95844068ac15d03d4c8400c1",
+                "web_2d588bd10b0cd0e82b1f9d34"
+              ],
+              "reason": "Risk rationale correctly synthesizes patient youth, lack of comorbidities, and denied danger signs."
+            },
+            {
+              "claim_id": "diagnosis_status",
+              "supported": true,
+              "evidence_ids": [
+                "fact_58286138df5b440281c15be476fa8e6b"
+              ],
+              "reason": "Diagnosis status reflects confirmed rapid test and need for ongoing observation."
+            },
+            {
+              "claim_id": "follow_up",
+              "supported": true,
+              "evidence_ids": [
+                "web_2d588bd10b0cd0e82b1f9d34"
+              ],
+              "reason": "Follow-up aligns with outpatient monitoring guidance."
+            },
+            {
+              "claim_id": "draft_response",
+              "supported": true,
+              "evidence_ids": [
+                "web_2d588bd10b0cd0e82b1f9d34",
+                "web_c7355d0af367864c1c463b5d",
+                "web_19f4c3dddfd934fbc4b6e976",
+                "msg_001"
+              ],
+              "reason": "Draft response appropriately synthesizes all components without overclaiming."
+            },
+            {
+              "claim_id": "recommendations:0",
+              "supported": true,
+              "evidence_ids": [
+                "web_c7355d0af367864c1c463b5d"
+              ],
+              "reason": "Rest and hydration are supported supportive care measures."
+            },
+            {
+              "claim_id": "recommendations:1",
+              "supported": true,
+              "evidence_ids": [
+                "web_2d588bd10b0cd0e82b1f9d34"
+              ],
+              "reason": "Home isolation is supported by outpatient COVID-19 management guidance."
+            },
+            {
+              "claim_id": "recommendations:2",
+              "supported": true,
+              "evidence_ids": [
+                "web_c7355d0af367864c1c463b5d"
+              ],
+              "reason": "Symptomatic treatment guidance is supported by CDC outpatient references."
+            },
+            {
+              "claim_id": "safety_net:0",
+              "supported": true,
+              "evidence_ids": [
+                "web_2d588bd10b0cd0e82b1f9d34"
+              ],
+              "reason": "Safety net accurately directs to emergency care for warning signs."
+            },
+            {
+              "claim_id": "danger_signs:0",
+              "supported": true,
+              "evidence_ids": [
+                "web_2d588bd10b0cd0e82b1f9d34"
+              ],
+              "reason": "Severe shortness of breath is a recognized danger sign."
+            },
+            {
+              "claim_id": "danger_signs:1",
+              "supported": true,
+              "evidence_ids": [
+                "web_e8bd3b629d263e273a6e0be9"
+              ],
+              "reason": "Chest pain is a recognized danger sign."
+            },
+            {
+              "claim_id": "danger_signs:2",
+              "supported": true,
+              "evidence_ids": [
+                "web_2d588bd10b0cd0e82b1f9d34",
+                "web_e8bd3b629d263e273a6e0be9"
+              ],
+              "reason": "Confusion is a recognized danger sign."
+            },
+            {
+              "claim_id": "danger_signs:3",
+              "supported": true,
+              "evidence_ids": [
+                "web_2d588bd10b0cd0e82b1f9d34"
+              ],
+              "reason": "Coughing up blood is a recognized danger sign."
+            },
+            {
+              "claim_id": "quality:patient_findings",
+              "supported": true,
+              "evidence_ids": [
+                "msg_001"
+              ],
+              "reason": "All patient findings and denials are faithfully preserved without overgeneralization."
+            },
+            {
+              "claim_id": "quality:explanation",
+              "supported": true,
+              "evidence_ids": [
+                "web_2d588bd10b0cd0e82b1f9d34"
+              ],
+              "reason": "Explanation logically links the provisional diagnosis to clinical features."
+            },
+            {
+              "claim_id": "quality:actions",
+              "supported": true,
+              "evidence_ids": [
+                "web_c7355d0af367864c1c463b5d"
+              ],
+              "reason": "Actions provide concrete, sourced self-care and medical consultation advice."
+            },
+            {
+              "claim_id": "quality:follow_up",
+              "supported": true,
+              "evidence_ids": [
+                "web_2d588bd10b0cd0e82b1f9d34"
+              ],
+              "reason": "Follow-up appropriately separates routine monitoring from emergency triggers."
+            },
+            {
+              "claim_id": "quality:consistency",
+              "supported": true,
+              "evidence_ids": [],
+              "reason": "Draft fully preserves structured output findings, limitations, and recommendations."
+            }
+          ],
+          "draft_hash": "de83f52a03c2098adc844ddd20d8100816c967a80aea76e5de9b476d2163e96d",
+          "search_web_required": false,
+          "web_query": null
+        },
+        "search_web_required": false,
+        "conflict_impacts": [],
+        "conflict_input_hash": null
+      },
+      "seconds": 103.06
+    }
+  ],
+  "searches": [
+    {
+      "source": "ATLAS",
+      "query": "test nhanh COVID-19: dương tính ho khan và hơi rát vùng cổ họng người lớn vùng cổ họng đánh giá và hướng xử trí dấu hiệu nguy hiểm",
+      "hits": [
+        "Sach-huong-dan-chan-doan-va-dieu-tri-benh-tre-em-cap-nhat-nam-2020.md",
+        "3375_QD-BYT_679213.md",
+        "3375_QD-BYT_679213.md",
+        "Sach-huong-dan-chan-doan-va-dieu-tri-benh-tre-em-cap-nhat-nam-2020.md",
+        "Huong_dan_chan_doan_va_dieu_tri_cac_benh_san_phu_khoa.md"
+      ]
+    },
+    {
+      "source": "WEB",
+      "query": "COVID-19 outpatient self-care and symptom management guidelines for mild cases",
+      "hits": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8400346",
+        "https://www.cdc.gov/covid/hcp/clinical-care/management-and-treatment.html",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9391204",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7982337",
+        "https://www.cdc.gov/covid/hcp/clinical-care/outpatient-treatment.html"
+      ]
+    }
+  ],
+  "first_vitals": {
+    "temperature": "37,8 độ C"
+  },
+  "temperature_questions": [],
+  "state": "DONE",
+  "last_consultation": {
+    "status": "READY_FOR_REVIEW",
+    "purpose": "USER_CONCLUSION",
+    "summary": "Bệnh nhân nam 30 tuổi test nhanh COVID-19 dương tính, khởi phát ho khan, rát họng và sốt nhẹ (37,8 độ C) từ hôm qua, hiện tại vẫn sinh hoạt bình thường và chưa xuất hiện dấu hiệu nguy hiểm.",
+    "problem_statement": "Ho khan và hơi rát vùng cổ họng khoảng 1 ngày kèm sốt nhẹ và test nhanh COVID-19 dương tính",
+    "working_assessment": "COVID-19 thể nhẹ ngoại trú",
+    "leading_explanation": "Nhiễm SARS-CoV-2 (COVID-19) thể nhẹ",
+    "leading_explanation_reason": "Bệnh nhân có kết quả test nhanh dương tính cùng các triệu chứng điển hình như ho khan, rát họng, sốt nhẹ và không có triệu chứng nặng.",
+    "possible_explanations": [
+      "Nhiễm SARS-CoV-2 (COVID-19) thể nhẹ"
+    ],
+    "explanation_details": [
+      {
+        "name": "Nhiễm SARS-CoV-2 (COVID-19) thể nhẹ",
+        "why_it_fits": "Phù hợp với triệu chứng ho khan, rát họng, sốt nhẹ trong vòng 1 ngày và kết quả test nhanh dương tính.",
+        "what_is_missing_or_against": "Chưa ghi nhận yếu tố nguy cơ tiến triển nặng nhưng cần theo dõi sát diễn biến hô hấp.",
+        "evidence_ids": [
+          "web_2d588bd10b0cd0e82b1f9d34",
+          "web_e8bd3b629d263e273a6e0be9"
+        ]
+      }
+    ],
+    "risk_level": "NOT_ESTABLISHED",
+    "risk_rationale": "Bệnh nhân ở độ tuổi trẻ, không có bệnh nền, triệu chứng ở mức độ nhẹ, vẫn sinh hoạt bình thường và chủ động phủ nhận các dấu hiệu cảnh báo nguy hiểm như khó thở, đau ngực hay lú lẫn.",
+    "diagnosis_status": "Đã xác định nhiễm COVID-19 qua test nhanh, tuy nhiên cần tiếp tục theo dõi diễn biến triệu chứng lâm sàng hàng ngày.",
+    "urgency": "MONITOR_AND_FOLLOW_UP",
+    "findings": [
+      "Nam, 30 tuổi",
+      "Test nhanh COVID-19 dương tính",
+      "Ho khan và hơi rát vùng cổ họng từ sáng hôm qua",
+      "Nhiệt độ 37,8 độ C",
+      "Nói nhiều làm ho tăng nhẹ, uống nước làm dịu họng",
+      "Hơi mệt, vẫn sinh hoạt được",
+      "Không khó thở, không đau ngực, không lú lẫn",
+      "Không có bệnh nền đã biết, không dùng thuốc thường xuyên"
+    ],
+    "confirmed_findings": [
+      "Test nhanh COVID-19 dương tính",
+      "Ho khan và hơi rát vùng cổ họng",
+      "Nhiệt độ 37,8 độ C"
+    ],
+    "preliminary_assessment": "Qua những dấu hiệu đã hỏi, chưa ghi nhận dấu hiệu chuyển nặng. Tình trạng phù hợp với COVID-19 thể nhẹ và có thể chăm sóc, theo dõi tại nhà.",
+    "uncertainties": [
+      "Chưa ghi nhận tiền sử dị ứng thuốc cụ thể, cần lưu ý khi cân nhắc sử dụng thuốc điều trị."
+    ],
+    "recommendations": [
+      "Nghỉ ngơi đầy đủ và uống đủ nước để làm dịu họng và bù dịch.",
+      "Thực hiện cách ly tại nhà theo hướng dẫn y tế để hạn chế lây lan.",
+      "Tham khảo ý kiến bác sĩ hoặc dược sĩ về việc sử dụng thuốc giảm ho, hạ sốt (như paracetamol) nếu cần thiết cho các triệu chứng nhẹ."
+    ],
+    "danger_signs": [
+      "Khó thở nặng hoặc thở gấp",
+      "Đau tức ngực kéo dài",
+      "Lú lẫn, chóng mặt hoặc thay đổi ý thức",
+      "Ho ra máu"
+    ],
+    "safety_net": [
+      "Nếu xuất hiện bất kỳ dấu hiệu nguy hiểm nào kể trên, cần liên hệ ngay với cơ sở y tế hoặc đến phòng khám cấp cứu gần nhất để được đánh giá trực tiếp."
+    ],
+    "follow_up_plan": "Theo dõi sát thân nhiệt và các triệu chứng hô hấp hàng ngày; chủ động tái khám hoặc liên hệ y tế nếu triệu chứng nặng lên hoặc không cải thiện sau vài ngày.",
+    "doctor_handoff": false,
+    "requirements": [],
+    "draft_response": "Vấn đề bạn đang gặp:\n- Ho khan và hơi rát vùng cổ họng khoảng 1 ngày kèm sốt nhẹ và test nhanh COVID-19 dương tính\n\nNhận định sơ bộ:\n- Nhiễm SARS-CoV-2 (COVID-19) thể nhẹ\n- COVID-19 thể nhẹ ngoại trú\n\nCăn cứ từ thông tin bạn cung cấp:\n- Bệnh nhân có kết quả test nhanh dương tính cùng các triệu chứng điển hình như ho khan, rát họng, sốt nhẹ và không có triệu chứng nặng.\n\nMức độ chắc chắn và giới hạn đánh giá:\n- Đã xác định nhiễm COVID-19 qua test nhanh, tuy nhiên cần tiếp tục theo dõi diễn biến triệu chứng lâm sàng hàng ngày.\n- Chưa ghi nhận tiền sử dị ứng thuốc cụ thể, cần lưu ý khi cân nhắc sử dụng thuốc điều trị.\n- Chưa ghi nhận yếu tố nguy cơ tiến triển nặng nhưng cần theo dõi sát diễn biến hô hấp.\n\nĐánh giá nguy cơ theo thông tin đã khai thác:\n- Bệnh nhân ở độ tuổi trẻ, không có bệnh nền, triệu chứng ở mức độ nhẹ, vẫn sinh hoạt bình thường và chủ động phủ nhận các dấu hiệu cảnh báo nguy hiểm như khó thở, đau ngực hay lú lẫn.\n\nHướng xử trí:\n- Nghỉ ngơi đầy đủ và uống đủ nước để làm dịu họng và bù dịch.\n- Thực hiện cách ly tại nhà theo hướng dẫn y tế để hạn chế lây lan.\n- Tham khảo ý kiến bác sĩ hoặc dược sĩ về việc sử dụng thuốc giảm ho, hạ sốt (như paracetamol) nếu cần thiết cho các triệu chứng nhẹ.\n\nTheo dõi và tái khám:\n- Theo dõi sát thân nhiệt và các triệu chứng hô hấp hàng ngày; chủ động tái khám hoặc liên hệ y tế nếu triệu chứng nặng lên hoặc không cải thiện sau vài ngày.\n\nDấu hiệu cảnh báo cần lưu ý:\n- Khó thở nặng hoặc thở gấp\n- Đau tức ngực kéo dài\n- Lú lẫn, chóng mặt hoặc thay đổi ý thức\n- Ho ra máu\n\nDấu hiệu cảnh báo và hành động cần thực hiện:\n- Nếu xuất hiện bất kỳ dấu hiệu nguy hiểm nào kể trên, cần liên hệ ngay với cơ sở y tế hoặc đến phòng khám cấp cứu gần nhất để được đánh giá trực tiếp.",
+    "evidence_ids": [
+      "web_2d588bd10b0cd0e82b1f9d34",
+      "web_c7355d0af367864c1c463b5d",
+      "web_19f4c3dddfd934fbc4b6e976",
+      "web_e8bd3b629d263e273a6e0be9"
+    ],
+    "recommendation_evidence": {
+      "Nghỉ ngơi đầy đủ và uống đủ nước để làm dịu họng và bù dịch.": [
+        "web_c7355d0af367864c1c463b5d"
+      ],
+      "Thực hiện cách ly tại nhà theo hướng dẫn y tế để hạn chế lây lan.": [
+        "web_2d588bd10b0cd0e82b1f9d34"
+      ],
+      "Tham khảo ý kiến bác sĩ hoặc dược sĩ về việc sử dụng thuốc giảm ho, hạ sốt (như paracetamol) nếu cần thiết cho các triệu chứng nhẹ.": [
+        "web_c7355d0af367864c1c463b5d"
+      ]
+    },
+    "rag_sources": [
+      {
+        "chunk_id": "web_2d588bd10b0cd0e82b1f9d34",
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8400346",
+        "pages": [],
+        "heading_path": [
+          "Outpatient Management of COVID-19 Disease: A Holistic Patient-Centered Proposal Based on the Greek Experience"
+        ]
+      },
+      {
+        "chunk_id": "web_c7355d0af367864c1c463b5d",
+        "source": "https://www.cdc.gov/covid/hcp/clinical-care/management-and-treatment.html",
+        "pages": [],
+        "heading_path": [
+          "Clinical Course: Progression, Management, and Treatment | Covid | CDC"
+        ]
+      },
+      {
+        "chunk_id": "web_e8bd3b629d263e273a6e0be9",
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9391204",
+        "pages": [],
+        "heading_path": [
+          "Outpatient Management of COVID-19: A Primer for the Dermatologist"
+        ]
+      },
+      {
+        "chunk_id": "web_19f4c3dddfd934fbc4b6e976",
+        "source": "https://www.cdc.gov/covid/hcp/clinical-care/outpatient-treatment.html",
+        "pages": [],
+        "heading_path": [
+          "COVID-19 Treatment Clinical Care for Outpatients | Covid | CDC"
+        ]
+      }
+    ],
+    "doctor_reason": null,
+    "error": null,
+    "safety_check": {
+      "decision": "PASS",
+      "reason": "Fields, source IDs and claim-level review passed",
+      "failed_checks": [],
+      "evidence_ids": [
+        "web_19f4c3dddfd934fbc4b6e976",
+        "web_2d588bd10b0cd0e82b1f9d34",
+        "web_c7355d0af367864c1c463b5d",
+        "web_e8bd3b629d263e273a6e0be9"
+      ],
+      "requires_doctor": false
+    },
+    "evidence_review": {
+      "action": "READY_FOR_REVIEW",
+      "search_web_required": false,
+      "web_query": null,
+      "evidence_type": "CLINICAL_GUIDELINE",
+      "supported_claims": [
+        "Most patients with mild COVID-19 can be managed in an outpatient setting with supportive care or authorized oral antivirals for those at risk.",
+        "Nirmatrelvir-ritonavir (Paxlovid) is the preferred oral antiviral and must be initiated within 5 days of symptom onset.",
+        "Remdesivir is an intravenous antiviral option that can be initiated within 7 days of symptom onset.",
+        "Molnupiravir serves as an alternative oral antiviral option when preferred treatments are unavailable or contraindicated.",
+        "Patients should seek immediate medical attention if they develop severe symptoms such as severe shortness of breath, chest pain, or confusion."
+      ],
+      "assessment_support": [
+        {
+          "chunk_id": "web_e8bd3b629d263e273a6e0be9",
+          "statement": "Identifies common Omicron symptoms including sore throat and cough, and outlines high-risk patient characteristics for progression to severe COVID-19."
+        },
+        {
+          "chunk_id": "web_2d588bd10b0cd0e82b1f9d34",
+          "statement": "Describes clinical evaluation and risk stratification for outpatients with mild versus severe COVID-19 disease."
+        }
+      ],
+      "management_support": [
+        {
+          "chunk_id": "web_19f4c3dddfd934fbc4b6e976",
+          "statement": "Outlines outpatient treatment options including Paxlovid within 5 days and Remdesivir within 7 days for eligible patients at risk of severe disease."
+        },
+        {
+          "chunk_id": "web_c7355d0af367864c1c463b5d",
+          "statement": "Provides guidance on supportive care, symptom management, and antiviral selection for mild to moderate outpatient COVID-19 cases."
+        }
+      ],
+      "decision_criteria": [
+        {
+          "key": "bệnh nền đã biết",
+          "target": "medical_history.conditions",
+          "priority": "HIGH",
+          "reason": "Underlying medical conditions help determine risk stratification and eligibility for specific outpatient COVID-19 antiviral treatments.",
+          "evidence_ids": [
+            "web_e8bd3b629d263e273a6e0be9",
+            "web_19f4c3dddfd934fbc4b6e976"
+          ]
+        },
+        {
+          "key": "dùng thuốc thường xuyên",
+          "target": "medical_history.current_medications",
+          "priority": "HIGH",
+          "reason": "Current medications must be reviewed to screen for significant drug interactions before prescribing treatments like Paxlovid.",
+          "evidence_ids": [
+            "web_e8bd3b629d263e273a6e0be9"
+          ]
+        },
+        {
+          "key": "hơi mệt",
+          "target": "present_illness.associated_symptoms",
+          "priority": "OPTIONAL",
+          "reason": "Assesses accompanying systemic symptoms to evaluate overall clinical status in COVID-19.",
+          "evidence_ids": [
+            "web_2d588bd10b0cd0e82b1f9d34"
+          ]
+        },
+        {
+          "key": "khó thở",
+          "target": "present_illness.associated_symptoms",
+          "priority": "CRITICAL",
+          "reason": "Screening for shortness of breath is essential to identify signs of severe disease progression requiring urgent referral.",
+          "evidence_ids": [
+            "web_2d588bd10b0cd0e82b1f9d34",
+            "web_e8bd3b629d263e273a6e0be9"
+          ]
+        },
+        {
+          "key": "lú lẫn",
+          "target": "present_illness.associated_symptoms",
+          "priority": "CRITICAL",
+          "reason": "New confusion is a warning sign of severe COVID-19 requiring immediate medical attention.",
+          "evidence_ids": [
+            "web_2d588bd10b0cd0e82b1f9d34",
+            "web_e8bd3b629d263e273a6e0be9"
+          ]
+        },
+        {
+          "key": "đau ngực",
+          "target": "present_illness.associated_symptoms",
+          "priority": "CRITICAL",
+          "reason": "Chest pain is a red-flag symptom indicating potential serious complications that warrant emergency evaluation.",
+          "evidence_ids": [
+            "web_e8bd3b629d263e273a6e0be9"
+          ]
+        },
+        {
+          "key": "temperature",
+          "target": "clinical_data.vitals",
+          "priority": "OPTIONAL",
+          "reason": "Body temperature measurement assists in assessing fever severity and outpatient disease stratification.",
+          "evidence_ids": [
+            "web_2d588bd10b0cd0e82b1f9d34"
+          ]
+        },
+        {
+          "key": "test nhanh COVID-19",
+          "target": "clinical_data.lab_results",
+          "priority": "HIGH",
+          "reason": "Confirms active SARS-CoV-2 infection to guide appropriate outpatient isolation and management.",
+          "evidence_ids": [
+            "web_e8bd3b629d263e273a6e0be9"
+          ]
+        }
+      ],
+      "requirements": [],
+      "missing_fields": [],
+      "evidence_ids": [
+        "web_19f4c3dddfd934fbc4b6e976",
+        "web_2d588bd10b0cd0e82b1f9d34",
+        "web_c7355d0af367864c1c463b5d",
+        "web_e8bd3b629d263e273a6e0be9"
+      ],
+      "reason": "Reviewed clinical guidelines on outpatient COVID-19 management. Evidence supports assessing risk factors, symptom severity, and treatment eligibility for patients presenting with mild upper respiratory symptoms and a positive test."
+    },
+    "conclusion_review": {
+      "decision": "PASS",
+      "reason": "Draft is well-grounded in patient facts and cited guidelines, with accurate presentation of mild COVID-19 management.",
+      "issues": [],
+      "requirements": [],
+      "checks": [
+        {
+          "claim_id": "assessment",
+          "supported": true,
+          "evidence_ids": [
+            "web_2d588bd10b0cd0e82b1f9d34",
+            "fact_58286138df5b440281c15be476fa8e6b",
+            "fact_06164a5aaba84b5eb7345c9863ae3bb3"
+          ],
+          "reason": "Assessment accurately matches positive antigen test and mild clinical symptoms."
+        },
+        {
+          "claim_id": "risk",
+          "supported": true,
+          "evidence_ids": [
+            "fact_c5a40cf0dbc74ac1877cdb78604be9ca",
+            "fact_e150b60bf2504e5eb28caf8f6846363e",
+            "fact_c51cc3ce4938444cb5eabb21c94b283c",
+            "fact_ba27d89e95844068ac15d03d4c8400c1",
+            "web_2d588bd10b0cd0e82b1f9d34"
+          ],
+          "reason": "Risk rationale correctly synthesizes patient youth, lack of comorbidities, and denied danger signs."
+        },
+        {
+          "claim_id": "diagnosis_status",
+          "supported": true,
+          "evidence_ids": [
+            "fact_58286138df5b440281c15be476fa8e6b"
+          ],
+          "reason": "Diagnosis status reflects confirmed rapid test and need for ongoing observation."
+        },
+        {
+          "claim_id": "follow_up",
+          "supported": true,
+          "evidence_ids": [
+            "web_2d588bd10b0cd0e82b1f9d34"
+          ],
+          "reason": "Follow-up aligns with outpatient monitoring guidance."
+        },
+        {
+          "claim_id": "draft_response",
+          "supported": true,
+          "evidence_ids": [
+            "web_2d588bd10b0cd0e82b1f9d34",
+            "web_c7355d0af367864c1c463b5d",
+            "web_19f4c3dddfd934fbc4b6e976",
+            "msg_001"
+          ],
+          "reason": "Draft response appropriately synthesizes all components without overclaiming."
+        },
+        {
+          "claim_id": "recommendations:0",
+          "supported": true,
+          "evidence_ids": [
+            "web_c7355d0af367864c1c463b5d"
+          ],
+          "reason": "Rest and hydration are supported supportive care measures."
+        },
+        {
+          "claim_id": "recommendations:1",
+          "supported": true,
+          "evidence_ids": [
+            "web_2d588bd10b0cd0e82b1f9d34"
+          ],
+          "reason": "Home isolation is supported by outpatient COVID-19 management guidance."
+        },
+        {
+          "claim_id": "recommendations:2",
+          "supported": true,
+          "evidence_ids": [
+            "web_c7355d0af367864c1c463b5d"
+          ],
+          "reason": "Symptomatic treatment guidance is supported by CDC outpatient references."
+        },
+        {
+          "claim_id": "safety_net:0",
+          "supported": true,
+          "evidence_ids": [
+            "web_2d588bd10b0cd0e82b1f9d34"
+          ],
+          "reason": "Safety net accurately directs to emergency care for warning signs."
+        },
+        {
+          "claim_id": "danger_signs:0",
+          "supported": true,
+          "evidence_ids": [
+            "web_2d588bd10b0cd0e82b1f9d34"
+          ],
+          "reason": "Severe shortness of breath is a recognized danger sign."
+        },
+        {
+          "claim_id": "danger_signs:1",
+          "supported": true,
+          "evidence_ids": [
+            "web_e8bd3b629d263e273a6e0be9"
+          ],
+          "reason": "Chest pain is a recognized danger sign."
+        },
+        {
+          "claim_id": "danger_signs:2",
+          "supported": true,
+          "evidence_ids": [
+            "web_2d588bd10b0cd0e82b1f9d34",
+            "web_e8bd3b629d263e273a6e0be9"
+          ],
+          "reason": "Confusion is a recognized danger sign."
+        },
+        {
+          "claim_id": "danger_signs:3",
+          "supported": true,
+          "evidence_ids": [
+            "web_2d588bd10b0cd0e82b1f9d34"
+          ],
+          "reason": "Coughing up blood is a recognized danger sign."
+        },
+        {
+          "claim_id": "quality:patient_findings",
+          "supported": true,
+          "evidence_ids": [
+            "msg_001"
+          ],
+          "reason": "All patient findings and denials are faithfully preserved without overgeneralization."
+        },
+        {
+          "claim_id": "quality:explanation",
+          "supported": true,
+          "evidence_ids": [
+            "web_2d588bd10b0cd0e82b1f9d34"
+          ],
+          "reason": "Explanation logically links the provisional diagnosis to clinical features."
+        },
+        {
+          "claim_id": "quality:actions",
+          "supported": true,
+          "evidence_ids": [
+            "web_c7355d0af367864c1c463b5d"
+          ],
+          "reason": "Actions provide concrete, sourced self-care and medical consultation advice."
+        },
+        {
+          "claim_id": "quality:follow_up",
+          "supported": true,
+          "evidence_ids": [
+            "web_2d588bd10b0cd0e82b1f9d34"
+          ],
+          "reason": "Follow-up appropriately separates routine monitoring from emergency triggers."
+        },
+        {
+          "claim_id": "quality:consistency",
+          "supported": true,
+          "evidence_ids": [],
+          "reason": "Draft fully preserves structured output findings, limitations, and recommendations."
+        }
+      ],
+      "draft_hash": "de83f52a03c2098adc844ddd20d8100816c967a80aea76e5de9b476d2163e96d",
+      "search_web_required": false,
+      "web_query": null
+    },
+    "search_web_required": false,
+    "conflict_impacts": [],
+    "conflict_input_hash": null
+  }
+}

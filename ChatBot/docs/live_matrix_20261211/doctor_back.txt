@@ -1,0 +1,76 @@
+CASE doctor_back
+Conversation conv_20005551278c4292a8a6590601d01ce1
+
+/conversations
+HTTP 201
+STATUS: None
+
+/conversations/conv_20005551278c4292a8a6590601d01ce1/messages
+HTTP 200
+USER: Tôi 30 tuổi, đau lưng dưới từ hôm qua và muốn gặp bác sĩ.
+AI: Đã ghi nhận yêu cầu gặp bác sĩ của bạn; chưa có xác nhận bác sĩ tiếp nhận.
+STATUS: COMPLETED
+
+/conversations/conv_20005551278c4292a8a6590601d01ce1/messages
+HTTP 200
+USER: Đau nhẹ, không đổi, ở thắt lưng, không lan, không có triệu chứng kèm. Cúi làm đau tăng, nghỉ giúp giảm.
+AI: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Bạn bị đau lưng này tính đến nay là khoảng bao lâu rồi?
+STATUS: COMPLETED
+
+/conversations/conv_20005551278c4292a8a6590601d01ce1/messages
+HTTP 200
+USER: Trong lúc chờ bác sĩ tôi vẫn muốn trao đổi thêm với AI.
+AI: Bạn đã bị đau lưng này trong bao lâu rồi?
+STATUS: COMPLETED
+
+/conversations/conv_20005551278c4292a8a6590601d01ce1/consultation
+HTTP 200
+AI: Dạ, bạn bị tình trạng đau lưng này từ khoảng khi nào hoặc đã được mấy hôm rồi ạ?
+STATUS: NEED_MORE_INFO
+
+/conversations/conv_20005551278c4292a8a6590601d01ce1/messages
+HTTP 200
+USER: Khoảng một ngày rồi.
+AI: Mình đã ghi nhận thông tin bổ sung. Hội thoại vẫn đang chờ bác sĩ tiếp nhận.
+STATUS: COMPLETED
+
+/conversations/conv_20005551278c4292a8a6590601d01ce1/consultation
+HTTP 200
+AI: Cơn đau của bạn bắt đầu một cách đột ngột hay diễn ra từ từ ạ?
+STATUS: NEED_MORE_INFO
+
+/conversations/conv_20005551278c4292a8a6590601d01ce1/messages
+HTTP 200
+USER: Tôi không biết thông tin này.
+AI: Mình đã ghi nhận thông tin bổ sung. Hội thoại vẫn đang chờ bác sĩ tiếp nhận.
+STATUS: COMPLETED
+
+/conversations/conv_20005551278c4292a8a6590601d01ce1/consultation
+HTTP 200
+AI: Qua những dấu hiệu đã trao đổi, bạn bị đau lưng dưới mức độ nhẹ từ hôm qua, tăng khi cúi và giảm khi nghỉ, chưa ghi nhận triệu chứng kèm theo nguy hiểm. Tình trạng này thường gặp trong các vấn đề cơ xương khớp lành tính. Bạn nên tiếp tục nghỉ ngơi hợp lý, tránh các động tác làm đau tăng và có thể tham khảo ý kiến dược sĩ/bác sĩ về thuốc giảm đau phù hợp. Hãy theo dõi các dấu hiệu cảnh báo như yếu chân, tê vùng yên ngựa hoặc rối loạn tiểu tiện để đi khám cấp cứu kịp thời.
+STATUS: READY_FOR_REVIEW
+
+=== L?CH S? ??C L?I T? API ===
+USER msg_001: Tôi 30 tuổi, đau lưng dưới từ hôm qua và muốn gặp bác sĩ.
+
+AI ai_414d28909b70491a9c905777b8568ec7: Đã ghi nhận yêu cầu gặp bác sĩ của bạn; chưa có xác nhận bác sĩ tiếp nhận.
+
+USER msg_002: Đau nhẹ, không đổi, ở thắt lưng, không lan, không có triệu chứng kèm. Cúi làm đau tăng, nghỉ giúp giảm.
+
+AI ai_0932fe7640f54d2fbb48e3855a070137: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Bạn bị đau lưng này tính đến nay là khoảng bao lâu rồi?
+
+USER msg_003: Trong lúc chờ bác sĩ tôi vẫn muốn trao đổi thêm với AI.
+
+AI ai_3ab22b6cca0b4c978fd2cd4a7ce9f025: Bạn đã bị đau lưng này trong bao lâu rồi?
+
+AI ai_6f3a209073014ea9b84a714e94904b95: Dạ, bạn bị tình trạng đau lưng này từ khoảng khi nào hoặc đã được mấy hôm rồi ạ?
+
+USER msg_004: Khoảng một ngày rồi.
+
+AI ai_e3665572fcf243fb94ae0e07bfbc9406: Mình đã ghi nhận thông tin bổ sung. Hội thoại vẫn đang chờ bác sĩ tiếp nhận.
+
+AI ai_517119c9872443a186171c7799a8e616: Cơn đau của bạn bắt đầu một cách đột ngột hay diễn ra từ từ ạ?
+
+USER msg_005: Tôi không biết thông tin này.
+
+AI ai_5ebd8b2a8f834d2fb8484d3f63d3ce53: Mình đã ghi nhận thông tin bổ sung. Hội thoại vẫn đang chờ bác sĩ tiếp nhận.

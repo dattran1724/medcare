@@ -2,14 +2,17 @@ import type { ReactNode } from "react";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { Link } from "react-router-dom";
 
-export function Logo() {
+export function Logo({
+  to = "/",
+  label = "Medcare — Trang chủ",
+}: { to?: string; label?: string } = {}) {
   return (
-    <Link to="/" className="logo" aria-label="MedCare — Trang chủ">
+    <Link to={to} className="logo" aria-label={label}>
       <span className="logo-symbol">
         <Plus size={25} strokeWidth={3} aria-hidden="true" />
       </span>
       <span>
-        med<span className="logo-care">care</span>
+        Med<span className="logo-care">care</span>
         <small>Phòng khám đa khoa</small>
       </span>
     </Link>
@@ -59,9 +62,6 @@ export function SectionHeading({
       ) : null}
     </div>
   );
-}
-export function DemoNote({ children }: { children: ReactNode }) {
-  return <p className="demo-note">{children}</p>;
 }
 export function EmptyState({
   icon,

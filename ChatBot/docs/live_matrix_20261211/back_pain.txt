@@ -1,0 +1,113 @@
+CASE back_pain
+Conversation conv_5403b6325aad4dd787987f9d48e2ebd5
+
+/conversations
+HTTP 201
+STATUS: None
+
+/conversations/conv_5403b6325aad4dd787987f9d48e2ebd5/messages
+HTTP 200
+USER: Tôi 30 tuổi. Tôi đau lưng dưới. Bắt đầu sau khi bê đồ hôm qua. Khoảng một ngày. Chưa tăng thêm. Đau hai bên thắt lưng, không lan xuống chân. Không có triệu chứng khác, không yếu chân, không tê vùng bẹn, không bí tiểu hay mất kiểm soát đại tiểu tiện. Cúi và bê đồ làm đau tăng. Nghỉ giúp giảm.
+AI: Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+STATUS: COMPLETED
+
+/conversations/conv_5403b6325aad4dd787987f9d48e2ebd5/consultation
+HTTP 200
+AI: Cơn đau này xuất hiện đột ngột hay từ từ, và mức độ đau ảnh hưởng thế nào đến việc đi lại hoặc sinh hoạt hằng ngày của bạn?
+STATUS: NEED_MORE_INFO
+
+/conversations/conv_5403b6325aad4dd787987f9d48e2ebd5/messages
+HTTP 200
+USER: Không ngã hay tai nạn, không sốt theo cảm nhận, không sụt cân. Không dùng corticoid, chưa có ung thư hoặc loãng xương đã biết. Tôi vẫn đi lại được. Triệu chứng nhẹ, tôi vẫn sinh hoạt được; không biết chấm điểm.
+AI: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Cơn đau lưng của bạn khởi phát đột ngột ngay lúc bê đồ hay xuất hiện từ từ ạ?
+STATUS: COMPLETED
+
+/conversations/conv_5403b6325aad4dd787987f9d48e2ebd5/messages
+HTTP 200
+USER: Tôi không biết thông tin này, chưa có kết quả đo hoặc khám để trả lời thêm.
+AI: Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+STATUS: COMPLETED
+
+/conversations/conv_5403b6325aad4dd787987f9d48e2ebd5/consultation
+HTTP 200
+AI: Nhận định sơ bộ:
+- Đau cơ xương khớp không đặc hiệu
+- Đau cột sống thắt lưng cấp tính do nguyên nhân cơ xương khớp sau vận động gắng sức.
+
+Căn cứ từ thông tin bạn cung cấp:
+- Triệu chứng xuất hiện sau khi bê đồ, đau tăng khi cử động cúi và giảm khi nghỉ, không kèm theo các dấu hiệu thần kinh hoặc triệu chứng toàn thân.
+
+Khả năng khác cần cân nhắc:
+- Kích thích rễ thần kinh nhẹ: Đau vùng thắt lưng có thể liên quan đến căng cơ hoặc kích thích quanh rễ thần kinh do vận động. Không có đau lan xuống chân hay dấu hiệu thần kinh khu trú rõ rệt.
+
+Mức độ chắc chắn và giới hạn đánh giá:
+- Chưa xác định hoàn toàn qua hình ảnh học hoặc cận lâm sàng, nhưng dữ liệu hiện tại chưa cho thấy tổn thương nguy hiểm cấp tính.
+- Chưa thực hiện thăm khám cột sống trực tiếp hoặc chụp X-quang để đánh giá chi tiết cấu trúc cột sống thắt lưng.
+- Chưa có hình ảnh chẩn đoán hình ảnh cột sống để loại trừ hoàn toàn các tổn thương cấu trúc nhỏ.
+
+Đánh giá nguy cơ theo thông tin đã khai thác:
+- Người bệnh trẻ tuổi, đau mức độ nhẹ, không có dấu hiệu cảnh báo nguy hiểm như sốt, sụt cân, yếu chân hay rối loạn tiểu tiện qua khai thác.
+
+Hướng xử trí:
+- Nghỉ ngơi hợp lý và tránh các động tác cúi gập người hoặc bê vác vật nặng đột ngột để giảm áp lực lên vùng thắt lưng.
+- Trao đổi với dược sĩ hoặc bác sĩ về việc sử dụng các thuốc giảm đau thông thường (như paracetamol) nếu cần thiết và phù hợp với cơ địa cá nhân.
+
+Theo dõi và tái khám:
+- Theo dõi sát mức độ đau và khả năng vận động trong những ngày tới; đi khám chuyên khoa cơ xương khớp nếu cơn đau không thuyên giảm sau vài ngày hoặc có xu hướng lan xuống chân.
+
+Dấu hiệu cảnh báo cần lưu ý:
+- Yếu liệt chân ngày càng tăng hoặc khó khăn khi đi lại
+- Mất cảm giác hoặc tê bì vùng bẹn, vùng yên ngựa
+- Mất kiểm soát tiểu tiện hoặc đại tiện (bí tiểu, tiểu không tự chủ)
+
+Dấu hiệu cảnh báo và hành động cần thực hiện:
+- Nếu xuất hiện bất kỳ dấu hiệu nguy hiểm nào về thần kinh hoặc tiểu tiện kể trên, cần đến ngay cơ sở y tế gần nhất để được kiểm tra cấp cứu.
+STATUS: READY_FOR_REVIEW
+
+=== L?CH S? ??C L?I T? API ===
+USER msg_001: Tôi 30 tuổi. Tôi đau lưng dưới. Bắt đầu sau khi bê đồ hôm qua. Khoảng một ngày. Chưa tăng thêm. Đau hai bên thắt lưng, không lan xuống chân. Không có triệu chứng khác, không yếu chân, không tê vùng bẹn, không bí tiểu hay mất kiểm soát đại tiểu tiện. Cúi và bê đồ làm đau tăng. Nghỉ giúp giảm.
+
+AI ai_feac8b1985424131868129801d3b9352: Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+
+AI ai_105caf1dd9934c19a3d25b3adaa10371: Cơn đau này xuất hiện đột ngột hay từ từ, và mức độ đau ảnh hưởng thế nào đến việc đi lại hoặc sinh hoạt hằng ngày của bạn?
+
+USER msg_002: Không ngã hay tai nạn, không sốt theo cảm nhận, không sụt cân. Không dùng corticoid, chưa có ung thư hoặc loãng xương đã biết. Tôi vẫn đi lại được. Triệu chứng nhẹ, tôi vẫn sinh hoạt được; không biết chấm điểm.
+
+AI ai_32ef09c23d86485aa6a4ade87fce707e: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Cơn đau lưng của bạn khởi phát đột ngột ngay lúc bê đồ hay xuất hiện từ từ ạ?
+
+USER msg_003: Tôi không biết thông tin này, chưa có kết quả đo hoặc khám để trả lời thêm.
+
+AI ai_977347bdef6a4aa8bcf4fbe3e65f4dfb: Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+
+AI ai_a65c8088205245e8a427f01b191cb553: Nhận định sơ bộ:
+- Đau cơ xương khớp không đặc hiệu
+- Đau cột sống thắt lưng cấp tính do nguyên nhân cơ xương khớp sau vận động gắng sức.
+
+Căn cứ từ thông tin bạn cung cấp:
+- Triệu chứng xuất hiện sau khi bê đồ, đau tăng khi cử động cúi và giảm khi nghỉ, không kèm theo các dấu hiệu thần kinh hoặc triệu chứng toàn thân.
+
+Khả năng khác cần cân nhắc:
+- Kích thích rễ thần kinh nhẹ: Đau vùng thắt lưng có thể liên quan đến căng cơ hoặc kích thích quanh rễ thần kinh do vận động. Không có đau lan xuống chân hay dấu hiệu thần kinh khu trú rõ rệt.
+
+Mức độ chắc chắn và giới hạn đánh giá:
+- Chưa xác định hoàn toàn qua hình ảnh học hoặc cận lâm sàng, nhưng dữ liệu hiện tại chưa cho thấy tổn thương nguy hiểm cấp tính.
+- Chưa thực hiện thăm khám cột sống trực tiếp hoặc chụp X-quang để đánh giá chi tiết cấu trúc cột sống thắt lưng.
+- Chưa có hình ảnh chẩn đoán hình ảnh cột sống để loại trừ hoàn toàn các tổn thương cấu trúc nhỏ.
+
+Đánh giá nguy cơ theo thông tin đã khai thác:
+- Người bệnh trẻ tuổi, đau mức độ nhẹ, không có dấu hiệu cảnh báo nguy hiểm như sốt, sụt cân, yếu chân hay rối loạn tiểu tiện qua khai thác.
+
+Hướng xử trí:
+- Nghỉ ngơi hợp lý và tránh các động tác cúi gập người hoặc bê vác vật nặng đột ngột để giảm áp lực lên vùng thắt lưng.
+- Trao đổi với dược sĩ hoặc bác sĩ về việc sử dụng các thuốc giảm đau thông thường (như paracetamol) nếu cần thiết và phù hợp với cơ địa cá nhân.
+
+Theo dõi và tái khám:
+- Theo dõi sát mức độ đau và khả năng vận động trong những ngày tới; đi khám chuyên khoa cơ xương khớp nếu cơn đau không thuyên giảm sau vài ngày hoặc có xu hướng lan xuống chân.
+
+Dấu hiệu cảnh báo cần lưu ý:
+- Yếu liệt chân ngày càng tăng hoặc khó khăn khi đi lại
+- Mất cảm giác hoặc tê bì vùng bẹn, vùng yên ngựa
+- Mất kiểm soát tiểu tiện hoặc đại tiện (bí tiểu, tiểu không tự chủ)
+
+Dấu hiệu cảnh báo và hành động cần thực hiện:
+- Nếu xuất hiện bất kỳ dấu hiệu nguy hiểm nào về thần kinh hoặc tiểu tiện kể trên, cần đến ngay cơ sở y tế gần nhất để được kiểm tra cấp cứu.

@@ -20,6 +20,12 @@ from medical_chatbot.agents.intake.question_generator import gemini_generate
 
 logger = logging.getLogger(__name__)
 
+DEFAULT_TAVILY_DOMAINS = (
+    "moh.gov.vn,kcb.vn,who.int,cdc.gov,nhs.uk,nice.org.uk,"
+    "nih.gov,medlineplus.gov,health.gov.au,idsociety.org"
+)
+CDC_ARCHIVE_DOMAINS = ("archive.cdc.gov", "stacks.cdc.gov")
+
 
 class RetrievedChunk(Schema):
     chunk_id: NonEmpty
@@ -44,6 +50,7 @@ class SearchQuery(Schema):
 SEARCH_KEYWORDS_PROMPT = """Extract only the most important medical search keywords from the input.
 Return at most five short keywords or phrases as JSON. Keep the main symptom,
 relevant medical terms, danger signs, and patient group when explicitly present.
+Preserve a named test and its reported result when they are central to the topic.
 Remove greetings, emotions, repetition, dates, identifiers, and unrelated details.
 Do not diagnose, explain, ask questions, or invent terms. Return only:
 {\"keywords\": [\"...\"]}"""
@@ -89,14 +96,14 @@ class RagRequirement(Schema):
     evidence_ids: list[NonEmpty] = Field(min_length=1)
 
 
-def build_search_query(case, message, *, purpose="INTAKE", patient_group=None) -> str:
+def build_search_query(case, message, *, purpose="INTAKE", patient_group=None, lab_findings=()) -> str:
     """Build a compact clinical query instead of sending the whole conversation."""
     complaint = (case.chief_complaint or "").strip()
     text = " ".join(message.content.split())
     missing = ", ".join(r.key for r in case.missing_information[:4])
     if purpose == "CONSULTATION":
         location = (case.present_illness.location or "").strip()
-        parts = [complaint, patient_group, location, "dấu hiệu nguy hiểm"]
+        parts = [*lab_findings, complaint, patient_group, location, "đánh giá và hướng xử trí", "dấu hiệu nguy hiểm"]
     else:
         parts = ["clinical guideline", complaint, text]
     if purpose != "CONSULTATION" and missing:
@@ -134,20 +141,21 @@ def _is_intake_only_chunk(chunk: dict) -> bool:
 
 
 def _is_pediatric_chunk(chunk: dict) -> bool:
-    """Identify clearly pediatric documents without changing the RAG schema."""
-    text = " ".join([
-        str(chunk.get("source", "")),
-        " ".join(str(item) for item in chunk.get("heading_path", [])),
-        str(chunk.get("text", "")),
-    ]).casefold()
-    normalized = "".join(
-        char for char in unicodedata.normalize("NFKD", text)
-        if not unicodedata.combining(char)
-    )
-    return any(marker in normalized for marker in (
-        "benh tre em", "tre em", "nhi khoa", "so sinh", "thop phong",
-        "cham soc suc khoe tre em", "pediatric", "paediatric", "children",
-    ))
+    """Identify pediatric scope from the source or headings, even in slugged filenames."""
+    pediatric = r"\b(?:tre em|nhi khoa|so sinh|thop phong|pa?ediatrics?|children)\b"
+    adult = r"\b(?:nguoi lon|truong thanh|adults?)\b"
+    for name in [chunk.get("source", ""), *chunk.get("heading_path", [])]:
+        folded = unicodedata.normalize("NFKD", str(name).casefold())
+        words = re.sub(r"[\W_]+", " ", "".join(c for c in folded if not unicodedata.combining(c)))
+        if re.search(pediatric, words) and not re.search(adult, words):
+            return True
+    return False
+
+
+def _eligible_chunks(chunks: list[dict], *, adult: bool, consultation: bool) -> list[dict]:
+    return [chunk for chunk in chunks
+            if (not adult or not _is_pediatric_chunk(chunk))
+            and (not consultation or not _is_intake_only_chunk(chunk))]
 
 
 def _adult_patient(conversation) -> bool:
@@ -217,14 +225,16 @@ def atlas_search(query: str) -> list[dict]:
 def tavily_search(query: str, *, top_k: int = 5) -> list[dict]:
     """Controlled Tavily fallback using an allowlisted domain set."""
     api_key = os.getenv("TAVILY_API_KEY", "").strip()
-    allowed = {d.strip().lower().lstrip("www.") for d in os.getenv(
-        "TAVILY_SEARCH_DOMAINS", "moh.gov.vn,who.int,cdc.gov,nhs.uk").split(",") if d.strip()}
-    if not api_key or not allowed:
+    allowed = {d.strip().lower().removeprefix("www.") for d in os.getenv(
+        "TAVILY_SEARCH_DOMAINS", DEFAULT_TAVILY_DOMAINS).split(",") if d.strip()}
+    allowed.difference_update(("", *CDC_ARCHIVE_DOMAINS))
+    if not api_key or not allowed or top_k < 1:
         return []
     payload = json.dumps({"query": query, "search_depth": "advanced",
                           "max_results": min(top_k, 5), "include_answer": False,
                           "include_raw_content": "markdown", "include_domains": sorted(allowed),
-                          "include_domains_mode": "restrict"}).encode("utf-8")
+                          "include_domains_mode": "restrict",
+                          "exclude_domains": CDC_ARCHIVE_DOMAINS}).encode("utf-8")
     request = Request("https://api.tavily.com/search", data=payload, method="POST",
                       headers={"Authorization": f"Bearer {api_key}",
                                "Content-Type": "application/json",
@@ -239,11 +249,16 @@ def tavily_search(query: str, *, top_k: int = 5) -> list[dict]:
     seen_urls = set()
     for item in items:
         url = item.get("url", "")
-        host = urlsplit(url).hostname or ""
-        host = host.lower().lstrip("www.")
-        if not any(host == domain or host.endswith("." + domain) for domain in allowed):
+        try:
+            parsed = urlsplit(url)
+        except ValueError:
             continue
-        parsed = urlsplit(url)
+        host = (parsed.hostname or "").removeprefix("www.")
+        if any(host == domain or host.endswith("." + domain) for domain in CDC_ARCHIVE_DOMAINS):
+            continue
+        if parsed.scheme not in {"http", "https"} or not any(
+                host == domain or host.endswith("." + domain) for domain in allowed):
+            continue
         canonical_url = f"{host}{parsed.path.rstrip('/')}".lower()
         if canonical_url in seen_urls:
             continue
@@ -273,58 +288,37 @@ class IntakeRag:
         self.query_fn = query_fn
 
     def assess(self, conversation, message, case_id, *, purpose="INTAKE",
-               force_web=False, query_override=None) -> RagResult:
+               force_web=False, query_override=None, lab_findings=()) -> RagResult:
         stage = "case_lookup"
         try:
             case = next(c for c in conversation.clinical_state.cases if c.case_id == case_id)
             query = build_search_query(case, message, purpose=purpose,
-                                       patient_group=_patient_group(conversation))
+                                       patient_group=_patient_group(conversation), lab_findings=lab_findings)
             if purpose == "CONSULTATION" and force_web and query_override:
                 query = query_override
-            stage = "tavily_search" if force_web else "atlas_search"
-            retrieval_source = "WEB" if force_web else "ATLAS"
-            if force_web:
-                if not self.allow_web_search:
-                    return self._failure("UNAVAILABLE", "Web search is disabled")
-                raw_chunks = (self.web_search_fn(query)
-                              if purpose == "CONSULTATION" and query_override
-                              else self._web_search(query))
-            else:
+            adult = _adult_patient(conversation)
+            consultation = purpose == "CONSULTATION"
+            retrieval_source = "ATLAS"
+            raw_chunks = []
+            if not force_web:
+                stage = "atlas_search"
                 try:
-                    raw_chunks = self.search_fn(query)
+                    atlas_chunks = self.search_fn(query)
                 except Exception as error:
                     logger.warning("Atlas RAG search failed type=%s detail=%s",
                                    type(error).__name__, str(error))
                     if not self.allow_web_search:
                         raise
-                    stage = "tavily_search"
-                    retrieval_source = "WEB"
-                    raw_chunks = self._web_search(query)
-            if not raw_chunks and self.allow_web_search and not force_web:
-                logger.warning("Atlas RAG returned no chunks; using Web Search fallback")
+                else:
+                    raw_chunks = _eligible_chunks(atlas_chunks, adult=adult, consultation=consultation)
+            if not raw_chunks and self.allow_web_search:
                 stage = "tavily_search"
                 retrieval_source = "WEB"
-                raw_chunks = self._web_search(query)
-            if _adult_patient(conversation) and raw_chunks:
-                adult_chunks = [item for item in raw_chunks if not _is_pediatric_chunk(item)]
-                if adult_chunks:
-                    raw_chunks = adult_chunks
-                elif self.allow_web_search and not force_web:
-                    logger.warning("Atlas returned only pediatric chunks for an adult case; using Web Search fallback")
-                    stage = "tavily_search"
-                    retrieval_source = "WEB"
-                    raw_chunks = self._web_search(query)
-            if purpose == "CONSULTATION" and not force_web and raw_chunks:
-                clinical_chunks = [item for item in raw_chunks
-                                   if not _is_intake_only_chunk(item)]
-                if clinical_chunks:
-                    raw_chunks = clinical_chunks
-                elif self.allow_web_search:
-                    logger.warning(
-                        "Atlas returned intake-only chunks for consultation; using Web Search fallback")
-                    stage = "tavily_search"
-                    retrieval_source = "WEB"
-                    raw_chunks = self._web_search(query)
+                web_chunks = (self.web_search_fn(query) if consultation and force_web and query_override
+                              else self._web_search(query))
+                raw_chunks = _eligible_chunks(web_chunks, adult=adult, consultation=consultation)
+            elif force_web:
+                return self._failure("UNAVAILABLE", "Web search is disabled")
             stage = "retrieved_chunk_validation"
             chunks = [RetrievedChunk.model_validate({
                 key: result[key] for key in ("chunk_id", "text", "source", "pages", "heading_path")
@@ -338,8 +332,7 @@ class IntakeRag:
 
             history = conversation.messages + [message]
             payload = {
-                "task": ("CONSULTATION_EVIDENCE_SUPPORT" if purpose == "CONSULTATION"
-                         else "INTAKE_QUESTION_SUPPORT"),
+                "task": "INTAKE_QUESTION_SUPPORT",
                 "case": case.model_dump(mode="json"),
                 "messages": [m.model_dump(mode="json") for m in history[-10:]],
                 "documents": [chunk.model_dump(mode="json") for chunk in chunks],

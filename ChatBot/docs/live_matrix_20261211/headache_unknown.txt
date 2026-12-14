@@ -1,0 +1,89 @@
+CASE headache_unknown
+Conversation conv_a796cf9c63014eabab442fcace1c7de6
+
+/conversations
+HTTP 201
+STATUS: None
+
+/conversations/conv_a796cf9c63014eabab442fcace1c7de6/messages
+HTTP 200
+USER: Tôi 30 tuổi, bị đau đầu.
+AI: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Tình trạng đau đầu của bạn bắt đầu từ khi nào và đã kéo dài tổng cộng trong bao lâu rồi?
+STATUS: COMPLETED
+
+/conversations/conv_a796cf9c63014eabab442fcace1c7de6/messages
+HTTP 200
+USER: Cơn đau hiện tại bắt đầu từ sáng hôm qua. Cơn đau hiện tại kéo dài khoảng một ngày.
+AI: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Bạn thấy cơn đau đầu xuất hiện ở vị trí nào và từ lúc bắt đầu đến giờ tình trạng có nặng hơn, đỡ hơn hay giữ nguyên?
+STATUS: COMPLETED
+
+/conversations/conv_a796cf9c63014eabab442fcace1c7de6/messages
+HTTP 200
+USER: Từ lúc bắt đầu đến nay mức độ đau nhìn chung không thay đổi. Đau ở cả hai bên vùng trán, không lan ra nơi khác.
+AI: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Ngoài đau đầu, bạn có gặp thêm triệu chứng nào khác không và điều gì làm cơn đau của bạn tăng lên?
+STATUS: COMPLETED
+
+/conversations/conv_a796cf9c63014eabab442fcace1c7de6/messages
+HTTP 200
+USER: Ngoài đau đầu tôi không có triệu chứng nào khác kèm theo. Tôi không sốt, không cứng cổ, không yếu liệt hoặc tê, không nói khó, không lú lẫn hay co giật. Không nhìn mờ, nhìn đôi, buồn nôn, nôn, sợ ánh sáng hoặc tiếng động. Không nghẹt mũi hay chảy mũi. Thường xuất hiện sau khi làm việc căng thẳng và ngủ ít. Không tăng đau khi đi lại, ho, gắng sức, cúi người hoặc đổi tư thế.
+AI: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Điều gì làm cho cơn đau đầu của bạn đỡ hơn?
+STATUS: COMPLETED
+
+/conversations/conv_a796cf9c63014eabab442fcace1c7de6/messages
+HTTP 200
+USER: Nghỉ ngơi và ngủ giúp giảm đau phần nào; tôi chưa dùng thuốc giảm đau.
+AI: Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+STATUS: COMPLETED
+
+/conversations/conv_a796cf9c63014eabab442fcace1c7de6/consultation
+HTTP 200
+AI: Cơn đau đầu này xuất hiện đột ngột hay từ từ, cảm giác đau thế nào (như âm ỉ, nhói, siết chặt) và mức độ đau ảnh hưởng ra sao đến các hoạt động hằng ngày của bạn?
+STATUS: NEED_MORE_INFO
+
+/conversations/conv_a796cf9c63014eabab442fcace1c7de6/messages
+HTTP 200
+USER: Đau tăng từ từ, không đột ngột dữ dội. Đau âm ỉ kiểu siết nhẹ hai bên trán, không giật theo nhịp mạch. Tôi không biết chấm điểm, nhưng đau nhẹ và vẫn làm việc được.
+AI: Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+STATUS: COMPLETED
+
+/conversations/conv_a796cf9c63014eabab442fcace1c7de6/consultation
+HTTP 200
+ERROR: {"stage": "conclusion_review", "code": "PROVIDER", "message": "Gemini request failed (timeout or connection/provider error)", "retryable": true}
+STATUS: FAILED
+
+/conversations/conv_a796cf9c63014eabab442fcace1c7de6/consultation
+HTTP 200
+ERROR: {"stage": "conclusion_review", "code": "VALIDATION", "message": "Response rule failed: conclusion_review_metadata_invalid: Claim draft_response cites unavailable evidence IDs", "retryable": true}
+STATUS: FAILED
+
+/conversations/conv_a796cf9c63014eabab442fcace1c7de6/consultation
+HTTP 200
+ERROR: {"stage": "conclusion_review", "code": "VALIDATION", "message": "Response failed source, case or answer consistency checks", "retryable": true}
+STATUS: FAILED
+
+=== L?CH S? ??C L?I T? API ===
+USER msg_001: Tôi 30 tuổi, bị đau đầu.
+
+AI ai_6524e8129a71488380150c4456494eac: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Tình trạng đau đầu của bạn bắt đầu từ khi nào và đã kéo dài tổng cộng trong bao lâu rồi?
+
+USER msg_002: Cơn đau hiện tại bắt đầu từ sáng hôm qua. Cơn đau hiện tại kéo dài khoảng một ngày.
+
+AI ai_16baea2590f848b9a87f376826f238c8: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Bạn thấy cơn đau đầu xuất hiện ở vị trí nào và từ lúc bắt đầu đến giờ tình trạng có nặng hơn, đỡ hơn hay giữ nguyên?
+
+USER msg_003: Từ lúc bắt đầu đến nay mức độ đau nhìn chung không thay đổi. Đau ở cả hai bên vùng trán, không lan ra nơi khác.
+
+AI ai_af95d0141ae042c8a6e424a6d3481b43: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Ngoài đau đầu, bạn có gặp thêm triệu chứng nào khác không và điều gì làm cơn đau của bạn tăng lên?
+
+USER msg_004: Ngoài đau đầu tôi không có triệu chứng nào khác kèm theo. Tôi không sốt, không cứng cổ, không yếu liệt hoặc tê, không nói khó, không lú lẫn hay co giật. Không nhìn mờ, nhìn đôi, buồn nôn, nôn, sợ ánh sáng hoặc tiếng động. Không nghẹt mũi hay chảy mũi. Thường xuất hiện sau khi làm việc căng thẳng và ngủ ít. Không tăng đau khi đi lại, ho, gắng sức, cúi người hoặc đổi tư thế.
+
+AI ai_b70523e430314172ab7d3179ac925436: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Điều gì làm cho cơn đau đầu của bạn đỡ hơn?
+
+USER msg_005: Nghỉ ngơi và ngủ giúp giảm đau phần nào; tôi chưa dùng thuốc giảm đau.
+
+AI ai_6d6ed7633dda484e8f63a2f1897a6fec: Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+
+AI ai_5cfc70a010204d4ebc8fd89df3abfa86: Cơn đau đầu này xuất hiện đột ngột hay từ từ, cảm giác đau thế nào (như âm ỉ, nhói, siết chặt) và mức độ đau ảnh hưởng ra sao đến các hoạt động hằng ngày của bạn?
+
+USER msg_006: Đau tăng từ từ, không đột ngột dữ dội. Đau âm ỉ kiểu siết nhẹ hai bên trán, không giật theo nhịp mạch. Tôi không biết chấm điểm, nhưng đau nhẹ và vẫn làm việc được.
+
+AI ai_1b170154bd004f5dbe3da7ee69d52e70: Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.

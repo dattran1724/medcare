@@ -1,0 +1,98 @@
+GHI NHẬN KIỂM THỬ THẬT — 2026-12-12
+
+THIẾT LẬP
+- HTTP tới Uvicorn thật tại localhost:8769; provider Gemini, model cấu hình models/gemini-flash-lite-latest.
+- Atlas và Tavily thật. Không thay agent, provider, hàm tìm kiếm hoặc dữ liệu clinical state.
+- Bệnh nhân và nội dung bác sĩ là hồ sơ giả lập. Tài khoản bác sĩ kiểm thử được cấp riêng và dọn sau khi chạy.
+- Giãn tối thiểu 20 giây giữa các lần gọi model; có nhiều hội thoại chạy đồng thời.
+  Thời gian HTTP trong báo cáo bao gồm thời gian giãn và chờ model, không phải benchmark riêng RAG.
+- JSON từng kịch bản giữ mọi HTTP input/output. transcripts.txt trích phản hồi thật theo từng lượt.
+
+CA ĐAU ĐẦU — headache.json
+- 6 tin người dùng: Agent 1 thu thập rồi chuyển Agent 2.
+- Agent 2 lần đầu NEED_MORE_INFO, lấy căn cứ từ Atlas để hỏi onset_pattern/character/severity.
+- Sau bổ sung, có 3 lần gọi đánh giá tiếp theo, đều FAILED:
+  1. consultation_draft / PROVIDER / Gemini HTTP 503.
+  2. conclusion_review / VALIDATION / conclusion_review_metadata_invalid:
+     assessment dùng ID không có trong nguồn hiện tại; diagnosis_status, follow_up,
+     safety_net và danger_signs có các mục thiếu supporting evidence IDs.
+  3. conclusion_review / PROVIDER / Gemini HTTP 503.
+- Web đã chạy thật, có nguồn MedlinePlus và NHS. Đây không phải lỗi RAG không được gọi.
+- Chưa có kết luận USER_CONCLUSION được công bố hoặc Agent 3 PASS trong ca này.
+  Không coi HTTP 200 hoặc DOCTOR_SUMMARY/READY_FOR_REVIEW là kết luận cho người dùng.
+
+SEMANTIC CONFLICT QUÁ NHẠY — cần xem lại sau kiểm thử
+- doctor_request.json, msg_008: câu “tình trạng hiện chưa thay đổi sau khi bác sĩ trao đổi”
+  bị hỏi mâu thuẫn với giá trị cũ “nhìn chung không thay đổi”. Hai câu có thể cùng nghĩa.
+- danger.json, msg_002: “cách đây khoảng mười phút” bị hỏi mâu thuẫn với “vừa bị”.
+  Đây có thể là bổ sung chi tiết thời điểm, không phải thông tin trái ngược.
+- Các trường hợp này khác với conflict thật “trán” / “gáy”; conflict thật đã được hỏi
+  và sửa đúng, có lịch sử CORRECTION, trong conflict_correction.json.
+
+CA SỬA VỊ TRÍ ĐÃ CÓ KẾT LUẬN — conflict_correction.json
+- Đã tiếp tục trả lời các câu hỏi còn thiếu, Agent 2 NEED_MORE_INFO rồi READY_FOR_REVIEW;
+  Agent 3 PASS. Nguồn Web thực tế: PubMed/EFNS và NHS.
+- leading_explanation và working_assessment cùng là “Đau đầu căng cơ”.
+- problem_statement có vùng gáy, thời gian một ngày, mức độ nhẹ, tăng với stress/thiếu ngủ;
+  nhưng câu trả lời được render không nêu đầy đủ phần mô tả vấn đề này.
+- Hướng dẫn có “áp dụng các biện pháp thư giãn” nhưng chưa chỉ rõ cách áp dụng;
+  quality:actions vẫn được model đánh giá supported=true.
+- confirmed_findings/risk_rationale có câu “không có ... dấu hiệu cảnh báo nguy hiểm”
+  thay vì giới hạn rõ ở các biểu hiện người dùng đã phủ nhận; cần kiểm tra độ chặt
+  của quality:patient_findings. PASS của model review không tự chứng minh câu chữ đạt toàn bộ rubric.
+
+SAU RETURN_TO_AI KHI CHƯA CLEAR_DANGER
+- danger.json, msg_003 vẫn giữ đúng cảnh báo nguy hiểm, nhưng nói “Hội thoại vẫn đang
+  chờ bác sĩ tiếp nhận” sau khi bác sĩ vừa xác nhận RETURN_TO_AI.
+- Cần đối chiếu trạng thái WAITING_DOCTOR và vòng đời thông báo với bản bàn giao đã xác nhận;
+  không nhầm nguy hiểm còn hiệu lực với việc bác sĩ chưa từng tiếp nhận.
+
+HỎI LẠI AGGRAVATING_FACTORS — cần phân biệt giới hạn dữ liệu thử với lỗi sản phẩm
+- doctor_request.json: hồ sơ tự động lặp câu “Thường xuất hiện sau khi làm việc căng thẳng và ngủ ít.
+  Không tăng đau khi đi lại, ho, gắng sức, cúi người hoặc đổi tư thế.”
+- Model ghi nhận phủ định các hoạt động được nêu, nhưng chưa ghi nhận stress/thiếu ngủ là
+  yếu tố làm cơn đau tăng. AI tiếp tục hỏi còn yếu tố nào khác hay không.
+- Driver dừng phần thu thập sau giới hạn lặp; vẫn kiểm tra đầy đủ tiếp nhận và bàn giao.
+  Cần trả lời rõ quan hệ “làm đau tăng” để phân biệt hỏi làm rõ hợp lý với hỏi lặp.
+- Một assertion của driver ban đầu đòi SAFE khi chỉ yêu cầu bác sĩ đã được sửa: NOT_ASSESSED
+  cũng hợp lệ. Raw HTTP response được giữ nguyên; test_assertion_corrections ghi rõ sửa kỳ vọng.
+
+CA COVID — covid_web.json
+- Người dùng báo test nhanh COVID-19 dương tính, hỏi chăm sóc theo hướng dẫn cập nhật.
+- Fact được lưu có key “test nhanh COVID-19”, value “dương tính sáng nay”; clinical_state.lab_results
+  chỉ có “dương tính sáng nay”, mất tên xét nghiệm nếu đọc state mà không đọc facts.
+- Web thực sự được gọi nhưng nguồn được chọn tập trung vào viêm họng/kháng sinh
+  (PubMed: Principles of appropriate antibiotic use for acute pharyngitis in adults;
+  PMC: Recommendations for Management of Acute Pharyngitis in Adults), chưa đúng trọng tâm COVID.
+- build_search_query trong src/medical_chatbot/rag.py, nhánh CONSULTATION, chỉ ghép
+  chief_complaint + nhóm bệnh nhân + vị trí + “dấu hiệu nguy hiểm”; không dùng xét nghiệm
+  dương tính đã báo hoặc yêu cầu chăm sóc COVID ban đầu.
+- _review_evidence trong evaluator.py dùng clinical_question=chief_complaint và catalogue key
+  mà không có kết quả xét nghiệm. Vì vậy không thể quy nguyên nhân chỉ cho Tavily tìm kém.
+- Agent 2 kết thúc FAILED tại conclusion_review. Review REVISE vì ID bằng chứng không
+  hợp lệ/thiếu; có mục khuyến nghị bị reviewer yêu cầu cite patient fact ID trong khi
+  hợp đồng code yêu cầu medical chunk ID cho khuyến nghị — cần thống nhất cách ràng buộc nguồn.
+
+FALSE CONFLICT VỀ SEVERITY — conflict_unknown.json
+- Khi trả lời onset_pattern, câu “không phải cơn đau nặng nhất từng có” bị dùng làm
+  giá trị severity mới, mâu thuẫn với “nhẹ” đã ghi. Đây không phải khẳng định rằng đau đã tăng.
+- Đã tiếp tục bằng câu xác nhận giữ nguyên mức độ nhẹ để kiểm tra đến Agent 2;
+  không sửa hoặc xóa conflict trực tiếp trong database.
+
+CÁC LƯỢT CHẠY TIẾP CUỐI CÙNG
+- conflict_unknown.json: sau khi giữ severity cũ, Agent 2 review thất bại HTTP 503;
+  thử consultation lại bị VALIDATION vì diagnosis_status dùng evidence ID không có
+  trong nguồn hiện tại. Chưa có kết luận cuối hoặc Agent 3 PASS cho ca này.
+- offtopic_unknown.json: sau khi tiếp tục bổ sung tới Agent 2, review bị VALIDATION
+  vì assessment và danger_signs dùng evidence ID không có trong nguồn hiện tại.
+  Nhánh trích xuất câu trả lời lệch câu hỏi đã hoạt động, nhưng toàn flow chưa đạt.
+- danger.json, msg_005: tin nhắn trung tính sau khi nguy hiểm tái xuất hiện vẫn giữ
+  risk DANGEROUS/emergency=true và cảnh báo trong response_text.
+- Tổng cuối: 10 hội thoại, 177 HTTP request; 12 USER_CONCLUSION consultation gồm
+  4 NEED_MORE_INFO, 1 READY_FOR_REVIEW + Agent 3 PASS, 7 FAILED. Không tính các
+  DOCTOR_SUMMARY vào kết luận cho người dùng. Kết luận chốt ở RESULTS.txt.
+
+GIỚI HẠN
+- Đây là kiểm thử vận hành bằng mô hình thật, không chứng nhận độ chính xác y khoa.
+- Báo cáo tổng hợp cuối cần đối chiếu summary.json; một số kịch bản có bước chạy tiếp
+  sau kiểm tra ban đầu, và lỗi phát sinh không được xóa khỏi lịch sử HTTP.

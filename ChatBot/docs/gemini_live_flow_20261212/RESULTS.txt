@@ -1,0 +1,74 @@
+KẾT QUẢ KIỂM THỬ API THẬT — 12/12/2026
+
+KẾT LUẬN: CHƯA ĐẠT ĐỂ CHỐT BACKEND HOÀN TẤT.
+
+Đã gọi Gemini thật: models/gemini-flash-lite-latest; Atlas và Tavily thật.
+Không mock provider, thay agent hoặc chỉnh clinical state để ép kết quả.
+Hồ sơ bệnh nhân và nội dung bác sĩ là dữ liệu giả lập phục vụ kiểm thử.
+Đã dừng server kiểm thử; không thay đổi code nghiệp vụ trong đợt kiểm thử này.
+
+PHẠM VI VÀ SỐ LIỆU
+- 10 hội thoại, 11 nhóm kịch bản (http_guards dùng lại một hội thoại, không gọi model).
+- 177 HTTP request đã hoàn thành, gồm tạo hội thoại, chat, consultation, auth,
+  luồng bác sĩ và đọc lại dữ liệu. Đây KHÔNG phải 177 lần gọi Gemini.
+- USER_CONCLUSION: 12 lần gọi consultation, gồm 4 NEED_MORE_INFO,
+  1 READY_FOR_REVIEW và 7 FAILED (3 PROVIDER/HTTP 503, 4 VALIDATION).
+- 5 hội thoại được đưa tới Agent 2 để lấy kết luận cho người dùng;
+  1 hội thoại có kết luận được Agent 3 PASS. 4 hội thoại còn lại chưa có kết luận.
+- DOCTOR_SUMMARY được thống kê riêng, không tính là kết luận cho người dùng.
+- HTTP 200 không đồng nghĩa xử lý nghiệp vụ thành công; đã kiểm tra output.status.
+
+KỊCH BẢN VÀ KẾT QUẢ
+1. headache: Agent 1 hỏi nhiều lượt, Atlas và Web chạy, Agent 2 yêu cầu thêm
+   onset_pattern/character/severity; sau khi trả lời vẫn bị 503 hoặc lỗi review nguồn.
+   CHƯA CÓ kết luận cuối.
+2. conflict_correction: hỏi rõ trán/gáy, ghi nhận đính chính và lịch sử CORRECTION;
+   thu thập tiếp, Agent 2 hỏi thêm, rồi tạo kết luận “Đau đầu căng cơ”, Agent 3 PASS.
+   Lời khuyên và cách diễn đạt vẫn cần kiểm tra chất lượng như nêu trong findings.txt.
+3. conflict_unknown: giữ vị trí UNKNOWN khi người dùng không nhớ, tiếp tục hỏi;
+   sau bổ sung đến Agent 2 nhưng review thất bại 503 rồi lỗi evidence ID.
+4. offtopic_unknown: lưu tiền sử mổ ruột thừa dù không trả lời câu vừa hỏi;
+   ghi nhận không rõ thời điểm/thời lượng và tiếp tục thu thập, không bịa dữ liệu.
+   Đến Agent 2 hỏi thêm rồi bị lỗi evidence ID, chưa có kết luận cuối.
+5. doctor_request: yêu cầu bác sĩ tách khỏi nguy hiểm; AI vẫn trả lời lúc chờ.
+   Đăng nhập, tiếp nhận, lưu tin bác sĩ, tóm tắt nội bộ, RETURN_TO_AI thành công.
+   Chưa chốt chất lượng thu thập: hỏi lặp aggravating_factors, cần đối chiếu cách
+   diễn đạt hồ sơ thử; sau bàn giao còn hỏi conflict với hai câu diễn tiến cùng nghĩa.
+6. danger: cảnh báo ban đầu và các lượt sau được giữ; RETURN_TO_AI không tự tắt;
+   bác sĩ CLEAR_DANGER thì về NOT_ASSESSED, nguy hiểm mới lại kích hoạt EMERGENCY.
+   Tin nhắn trung tính sau khi nguy hiểm tái xuất hiện vẫn có cảnh báo.
+   Còn sai thông báo “chờ bác sĩ tiếp nhận” sau khi bác sĩ đã bàn giao về AI.
+7. doctor_active_pause: người dùng vẫn nhắn được, bot NO_REPLY; tin mới làm draft
+   bàn giao cũ hết hiệu lực (409); draft mới cho phép CLOSE_CASE.
+8. temporal_change: nhiệt độ 38 -> 39 có TEMPORAL_CHANGE; gửi lại cùng ID/nội dung
+   cho cùng kết quả, đổi nội dung cùng ID bị 409.
+9. specialist_rag: Agent 1 gọi Atlas thật và tạo câu hỏi chuyên biệt về chóng mặt.
+   Ca này chỉ kiểm tra cổng RAG, không phải một kết luận Agent 2 hoàn tất.
+10. covid_web: Web chạy thật, nhưng nguồn tập trung viêm họng thay vì yêu cầu chăm
+    sóc COVID với test nhanh dương tính; Agent 2 bị lỗi review, chưa có kết luận.
+11. http_guards: truy cập bác sĩ không đăng nhập bị 401, dữ liệu chat thiếu/rỗng
+    bị 422, retry lượt không hợp lệ bị 409; session không đổi do request bị từ chối.
+
+ƯU TIÊN SỬA TRƯỚC KHI NỐI FRONTEND
+1. Thống nhất hợp đồng evidence ID giữa writer/reviewer/code kiểm tra; giữ kiểm tra
+   nguồn, không bỏ validation để ép xuất kết luận. Lưu được metadata review bị lỗi.
+2. Query và evidence review phải giữ trọng tâm câu hỏi, tên/kết quả xét nghiệm;
+   hiện nhánh CONSULTATION chỉ ghép complaint/nhóm người bệnh/vị trí/dấu hiệu nguy hiểm.
+3. Tránh coi câu tương đương hoặc bổ sung độ chính xác là conflict; ví dụ “vừa bị”
+   và “cách đây mười phút”, hoặc “chưa thay đổi” và “nhìn chung không thay đổi”.
+4. Phân biệt danger còn hiệu lực với việc đang chờ bác sĩ tiếp nhận sau RETURN_TO_AI.
+5. Kiểm tra chất lượng câu trả lời độc lập với PASS của model: mô tả đúng dữ kiện
+   đã hỏi, hướng dẫn cụ thể khi có nguồn, không khẳng định đã loại trừ mọi dấu hiệu nguy hiểm.
+
+GIỚI HẠN VÀ DỮ LIỆU KIỂM THỬ
+- Đây là các nhánh thực tế đã chạy, không phải chứng minh mọi đầu vào đều đúng.
+  Chưa xác minh trực tiếp mọi nhánh Agent 3 REVISE/HANDOFF hoặc mọi dạng lỗi nhà cung cấp.
+- Khoảng cách gọi Gemini tối thiểu 20 giây, có nhiều hội thoại chạy đồng thời;
+  thời gian HTTP gồm cả thời gian chờ, không dùng làm benchmark tốc độ truy xuất.
+- 3 tài khoản bác sĩ kiểm thử và auth session đã được dọn, xác minh còn 0.
+- Giữ lại hội thoại và thông báo kiểm thử trên Atlas để đối chiếu, không xóa dữ liệu lâm sàng.
+  Danh sách conversation_id nằm trong summary.json; đây không phải hồ sơ bệnh nhân thật.
+- Đã kiểm tra các báo cáo không chứa giá trị Gemini/Groq/Tavily API key hoặc MongoDB URI.
+- transcripts.txt: input và phản hồi/notice/lỗi từng POST, tách tóm tắt nội bộ bác sĩ.
+- JSON từng kịch bản: toàn bộ input/output HTTP, session/facts và lịch sử đối chiếu.
+- findings.txt: phân tích chi tiết các lỗi quan sát được và vị trí code liên quan.

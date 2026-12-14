@@ -1,4 +1,5 @@
-"""Agent 1 Atlas RAG integration tests using synthetic search results."""
+"""RAG tests using synthetic search results."""
+from io import BytesIO
 import json
 
 import pytest
@@ -135,8 +136,8 @@ def test_adult_consultation_filters_pediatric_chunks():
     conversation, message = context(age=30)
     adult = chunk() | {"chunk_id": "adult", "source": "adult-guide.md"}
     pediatric = chunk() | {
-        "chunk_id": "child", "source": "Sach-huong-dan-benh-tre-em.md",
-        "heading_path": ["Nhi khoa"],
+        "chunk_id": "child", "source": "Sach-huong-dan-chan-doan-va-dieu-tri-benh-tre-em-cap-nhat-nam-2020.md",
+        "heading_path": ["3. CHẨN ĐOÁN", "3.2. Biểu hiện lâm sàng"],
     }
     captured = {}
     def generate(payload):
@@ -158,12 +159,62 @@ def test_adult_consultation_filters_pediatric_chunks():
 
 def test_pediatric_marker_detection_is_conservative():
     assert _is_pediatric_chunk({"source": "pediatric-guide.md", "heading_path": [], "text": ""})
-    assert not _is_pediatric_chunk({"source": "adult-guide.md", "heading_path": [], "text": "Adult headache"})
+    assert not _is_pediatric_chunk({
+        "source": "guideline.md", "heading_path": ["Management in adults and children"],
+        "text": "There are separate instructions for children and adults.",
+    })
+    assert not _is_pediatric_chunk({
+        "source": "adult-guide.md", "heading_path": ["Adult headache"],
+        "text": "This section does not apply to children.",
+    })
+
+
+@pytest.mark.parametrize("allow_web", [True, False])
+def test_adult_consultation_never_reuses_pediatric_sources_on_fallback(allow_web):
+    conversation, message = context(age=30)
+    pediatric = chunk() | {"source": "Sach-huong-dan-benh-tre-em.md"}
+    calls = []
+    result = IntakeRag(search_fn=lambda _: [pediatric],
+                      web_search_fn=lambda query: calls.append(query) or [pediatric],
+                      allow_web_search=allow_web).assess(
+                          conversation, message, "case1", purpose="CONSULTATION")
+    assert len(calls) == int(allow_web)
+    assert result.status == "UNAVAILABLE" and not result.sources
 
 
 def test_tavily_requires_explicit_configuration(monkeypatch):
     monkeypatch.delenv("TAVILY_API_KEY", raising=False)
     assert tavily_search("headache") == []
+
+
+@pytest.mark.parametrize("domains", [None, "www.who.int,KCB.VN"])
+def test_tavily_restricts_request_and_checks_the_result_host(monkeypatch, domains):
+    monkeypatch.setenv("TAVILY_API_KEY", "synthetic")
+    if domains is None:
+        monkeypatch.delenv("TAVILY_SEARCH_DOMAINS", raising=False)
+    else:
+        monkeypatch.setenv("TAVILY_SEARCH_DOMAINS", domains)
+
+    def respond(request, **_kwargs):
+        sent = json.loads(request.data)
+        allowed = set(sent["include_domains"])
+        assert sent["include_domains_mode"] == "restrict"
+        assert {"archive.cdc.gov", "stacks.cdc.gov"} <= set(sent["exclude_domains"])
+        assert {"who.int", "kcb.vn"} <= allowed and "ho.int" not in allowed
+        if domains is None:
+            assert {"health.gov.au", "idsociety.org", "nice.org.uk", "medlineplus.gov"} <= allowed
+        else:
+            assert allowed == {"who.int", "kcb.vn"}
+        urls = ["https://ho.int/unapproved", "https://who.int.example.org/fake",
+                "https://stacks.cdc.gov/view/cdc/118364",
+                "https://archive.cdc.gov/www_cdc_gov/outpatient-treatment-overview.html",
+                "https://www.who.int/guide", "https://icd10.kcb.vn/guide"]
+        return BytesIO(json.dumps({"results": [{"url": url, "content": TEXT} for url in urls]}).encode())
+
+    monkeypatch.setattr("medical_chatbot.rag.urlopen", respond)
+    assert [result["source"] for result in tavily_search("clinical guidance")] == [
+        "https://www.who.int/guide", "https://icd10.kcb.vn/guide",
+    ]
 
 
 def test_search_query_uses_case_context_without_full_history():

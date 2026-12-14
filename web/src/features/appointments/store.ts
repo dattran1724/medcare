@@ -1,45 +1,60 @@
-import { readSession, writeSession } from "../../lib/storage";
+import { api } from "../../lib/api-client";
 
+export const statusLabels = {
+  PENDING: "Chờ xác nhận",
+  CONFIRMED: "Đã xác nhận",
+  CANCELLED: "Đã hủy",
+};
+export type Status = keyof typeof statusLabels;
 export type Appointment = {
   id: string;
   name: string;
   phone: string;
-  specialty: string;
-  doctor: string;
+  specialty_name: string;
+  doctor_name: string;
   date: string;
   time: string;
   reason: string;
-  status: "PENDING" | "CONFIRMED" | "CANCELLED";
+  status: Status;
+  is_demo?: boolean;
 };
-export const getAppointments = () =>
-  readSession<Appointment[]>("appointments", []);
-export function saveAppointments(appointments: Appointment[]) {
-  writeSession("appointments", appointments);
-}
-export function localDate(date = new Date()) {
-  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
-}
-export const slots = [
-  "08:00",
-  "08:30",
-  "09:00",
-  "09:30",
-  "10:00",
-  "10:30",
-  "14:00",
-  "14:30",
-  "15:00",
-  "15:30",
-];
-export function canBook(date: string, time: string) {
-  const value = new Date(`${date}T${time || "23:59"}:00`);
-  const end = new Date();
-  end.setDate(end.getDate() + 30);
-  end.setHours(23, 59, 59);
-  return (
-    Number.isFinite(value.getTime()) &&
-    value > new Date() &&
-    value <= end &&
-    value.getDay() !== 0
-  );
-}
+export type Page = { items: Appointment[]; total: number };
+export const appointmentsApi = {
+  list: (status: string, offset: number, signal: AbortSignal) => {
+    const query = new URLSearchParams({ offset: String(offset), limit: "20" });
+    if (status) query.set("status", status);
+    return api<Page>("/appointments?" + query, undefined, signal);
+  },
+  availability: (
+    date: string,
+    specialty: string,
+    doctor: string,
+    signal: AbortSignal,
+  ) => {
+    const query = new URLSearchParams({ date, specialty });
+    if (doctor) query.set("doctor", doctor);
+    return api<{ times: string[] }>(
+      "/appointments/availability?" + query,
+      undefined,
+      signal,
+    );
+  },
+  book: (body: {
+    request_id: string;
+    date: string;
+    time: string;
+    specialty: string;
+    doctor: string | null;
+    name: string;
+    phone: string;
+    reason: string;
+    demo?: boolean;
+  }) => api<Appointment>("/appointments", body),
+  change: (id: string, action: "confirm" | "cancel") =>
+    api<Appointment>(`/appointments/${encodeURIComponent(id)}/${action}`, {}),
+};
+const clinicDate = new Intl.DateTimeFormat("sv-SE", {
+  dateStyle: "short",
+  timeZone: "Asia/Ho_Chi_Minh",
+});
+export const localDate = (date = new Date()) => clinicDate.format(date);

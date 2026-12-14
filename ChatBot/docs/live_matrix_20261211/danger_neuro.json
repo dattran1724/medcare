@@ -1,0 +1,2171 @@
+{
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/conversations",
+      "input": {
+        "patient_id": "matrix_danger_neuro_6b5c575b"
+      },
+      "http_status": 201,
+      "response": {
+        "conversation": {
+          "conversation_id": "conv_0cff8b245575417ea39236bbfa454a3f",
+          "patient_id": "matrix_danger_neuro_6b5c575b",
+          "messages": [],
+          "clinical_state": {
+            "patient_info": {
+              "age": null,
+              "sex": null,
+              "pregnancy_status": null
+            },
+            "medical_history": {
+              "conditions": [],
+              "surgical_history": [],
+              "current_medications": [],
+              "allergies": [],
+              "family_history": []
+            },
+            "current_case_id": null,
+            "cases": []
+          }
+        },
+        "facts": [],
+        "conflicts": [],
+        "pending": [],
+        "risk_by_case": {},
+        "unbound_risk": null,
+        "latest_risk": null,
+        "pending_question": null,
+        "pending_question_for": null,
+        "pending_question_risk": null,
+        "pending_question_case": null,
+        "question_attempts": 0,
+        "doctor_summary_mode": false
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/conversations/conv_0cff8b245575417ea39236bbfa454a3f/messages",
+      "input": {
+        "message_id": "msg_001",
+        "content": "Tôi 60 tuổi, đột ngột méo miệng, yếu tay phải và nói khó từ 15 phút trước."
+      },
+      "http_status": 200,
+      "response": {
+        "session": {
+          "conversation": {
+            "conversation_id": "conv_0cff8b245575417ea39236bbfa454a3f",
+            "patient_id": "matrix_danger_neuro_6b5c575b",
+            "messages": [
+              {
+                "message_id": "msg_001",
+                "role": "USER",
+                "content": "Tôi 60 tuổi, đột ngột méo miệng, yếu tay phải và nói khó từ 15 phút trước.",
+                "timestamp": "2026-12-11T11:26:02.982258Z",
+                "case_ids": [
+                  "case_09b6f45c7f3c4b7aa57f0cd73c4806b9"
+                ],
+                "asked_requirements": []
+              },
+              {
+                "message_id": "ai_4fbc7a4603e440fab00f90c3ed5833c6",
+                "role": "AI",
+                "content": "Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.\n\nCó dấu hiệu cần trợ giúp y tế khẩn cấp. Hãy tìm trợ giúp y tế ngay; không chờ phản hồi trong cuộc trò chuyện.",
+                "timestamp": "2026-12-11T11:26:09.891015Z",
+                "case_ids": [
+                  "case_09b6f45c7f3c4b7aa57f0cd73c4806b9"
+                ],
+                "asked_requirements": []
+              }
+            ],
+            "clinical_state": {
+              "patient_info": {
+                "age": 60,
+                "sex": null,
+                "pregnancy_status": null
+              },
+              "medical_history": {
+                "conditions": [],
+                "surgical_history": [],
+                "current_medications": [],
+                "allergies": [],
+                "family_history": []
+              },
+              "current_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+              "cases": [
+                {
+                  "case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+                  "chief_complaint": "méo miệng, yếu tay phải và nói khó",
+                  "status": "ACTIVE",
+                  "response_mode": "AI_ACTIVE",
+                  "present_illness": {
+                    "onset": "15 phút trước",
+                    "duration": null,
+                    "episode_duration": null,
+                    "frequency": null,
+                    "course": null,
+                    "location": null,
+                    "character": null,
+                    "severity": null,
+                    "associated_symptoms": [],
+                    "aggravating_factors": [],
+                    "relieving_factors": []
+                  },
+                  "clinical_data": {
+                    "vitals": {},
+                    "lab_results": [],
+                    "imaging": [],
+                    "other": []
+                  },
+                  "progress_history": [],
+                  "risk_assessment": {
+                    "level": "DANGEROUS",
+                    "danger_signs": [
+                      "Benh nhan co trieu chung dot ngot meo mieu, yeu tay va noi kho, day la dau hieu canh bao dot quy cap can duoc cap cuu y te ngay lap tuc."
+                    ],
+                    "requires_emergency_care": true,
+                    "requires_in_person_evaluation": true
+                  },
+                  "missing_information": [],
+                  "workflow": {
+                    "status": "WAITING_DOCTOR",
+                    "next_action": "EMERGENCY"
+                  },
+                  "doctor_handoff": null
+                }
+              ]
+            }
+          },
+          "facts": [
+            {
+              "fact_id": "fact_6560869ad89c4bcb8ac9d7f0bf9b9b93",
+              "field": "patient_info.age",
+              "key": "age",
+              "value": 60,
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Tôi 60 tuổi"
+              },
+              "target_case_id": null,
+              "observed_at": "2026-12-11T11:26:02.982258Z"
+            },
+            {
+              "fact_id": "fact_852d780679114d1282a52ab50ee44bc5",
+              "field": "chief_complaint",
+              "key": "chief_complaint",
+              "value": "méo miệng, yếu tay phải và nói khó",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "méo miệng, yếu tay phải và nói khó"
+              },
+              "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+              "observed_at": "2026-12-11T11:26:02.982258Z"
+            },
+            {
+              "fact_id": "fact_4085de6cf44348ebb9f4619888668000",
+              "field": "present_illness.onset",
+              "key": "onset",
+              "value": "15 phút trước",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "từ 15 phút trước"
+              },
+              "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+              "observed_at": "2026-12-11T11:26:02.982258Z"
+            }
+          ],
+          "conflicts": [],
+          "pending": [],
+          "risk_by_case": {
+            "case_09b6f45c7f3c4b7aa57f0cd73c4806b9": {
+              "assessment_source": "LLM_SCREENING",
+              "evidence_ids": [],
+              "assessment_status": "ASSESSED",
+              "result": "DANGEROUS",
+              "reason": "Benh nhan co trieu chung dot ngot meo mieu, yeu tay va noi kho, day la dau hieu canh bao dot quy cap can duoc cap cuu y te ngay lap tuc.",
+              "signals": [
+                {
+                  "description": "Benh nhan co trieu chung dot ngot meo mieu, yeu tay va noi kho, day la dau hieu canh bao dot quy cap can duoc cap cuu y te ngay lap tuc.",
+                  "source": {
+                    "message_id": "msg_001",
+                    "source_text": "Tôi 60 tuổi, đột ngột méo miệng, yếu tay phải và nói khó từ 15 phút trước."
+                  }
+                }
+              ],
+              "emergency": true,
+              "error": null
+            }
+          },
+          "unbound_risk": null,
+          "latest_risk": {
+            "assessment_source": "LLM_SCREENING",
+            "evidence_ids": [],
+            "assessment_status": "ASSESSED",
+            "result": "DANGEROUS",
+            "reason": "Benh nhan co trieu chung dot ngot meo mieu, yeu tay va noi kho, day la dau hieu canh bao dot quy cap can duoc cap cuu y te ngay lap tuc.",
+            "signals": [
+              {
+                "description": "Benh nhan co trieu chung dot ngot meo mieu, yeu tay va noi kho, day la dau hieu canh bao dot quy cap can duoc cap cuu y te ngay lap tuc.",
+                "source": {
+                  "message_id": "msg_001",
+                  "source_text": "Tôi 60 tuổi, đột ngột méo miệng, yếu tay phải và nói khó từ 15 phút trước."
+                }
+              }
+            ],
+            "emergency": true,
+            "error": null
+          },
+          "pending_question": null,
+          "pending_question_for": null,
+          "pending_question_risk": null,
+          "pending_question_case": null,
+          "question_attempts": 0,
+          "doctor_summary_mode": true
+        },
+        "output": {
+          "status": "COMPLETED",
+          "case_result": null,
+          "risk": {
+            "assessment_source": "LLM_SCREENING",
+            "evidence_ids": [],
+            "assessment_status": "ASSESSED",
+            "result": "DANGEROUS",
+            "reason": "Benh nhan co trieu chung dot ngot meo mieu, yeu tay va noi kho, day la dau hieu canh bao dot quy cap can duoc cap cuu y te ngay lap tuc.",
+            "signals": [
+              {
+                "description": "Benh nhan co trieu chung dot ngot meo mieu, yeu tay va noi kho, day la dau hieu canh bao dot quy cap can duoc cap cuu y te ngay lap tuc.",
+                "source": {
+                  "message_id": "msg_001",
+                  "source_text": "Tôi 60 tuổi, đột ngột méo miệng, yếu tay phải và nói khó từ 15 phút trước."
+                }
+              }
+            ],
+            "emergency": true,
+            "error": null
+          },
+          "requirements": [],
+          "unresolved_conflict_count": 0,
+          "chief_complaint_known": false,
+          "next_action": "EMERGENCY",
+          "response_text": "Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.\n\nCó dấu hiệu cần trợ giúp y tế khẩn cấp. Hãy tìm trợ giúp y tế ngay; không chờ phản hồi trong cuộc trò chuyện.",
+          "risk_warning": "Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.",
+          "error": null
+        },
+        "processing_errors": [],
+        "rag": null,
+        "rag_skip_reason": "direct_escalation",
+        "user_notice": null
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/conversations/conv_0cff8b245575417ea39236bbfa454a3f/messages",
+      "input": {
+        "message_id": "msg_002",
+        "content": "Triệu chứng vẫn còn, không có yếu tố làm tăng hay giảm, chưa được khám."
+      },
+      "http_status": 200,
+      "response": {
+        "session": {
+          "conversation": {
+            "conversation_id": "conv_0cff8b245575417ea39236bbfa454a3f",
+            "patient_id": "matrix_danger_neuro_6b5c575b",
+            "messages": [
+              {
+                "message_id": "msg_001",
+                "role": "USER",
+                "content": "Tôi 60 tuổi, đột ngột méo miệng, yếu tay phải và nói khó từ 15 phút trước.",
+                "timestamp": "2026-12-11T11:26:02.982258Z",
+                "case_ids": [
+                  "case_09b6f45c7f3c4b7aa57f0cd73c4806b9"
+                ],
+                "asked_requirements": []
+              },
+              {
+                "message_id": "ai_4fbc7a4603e440fab00f90c3ed5833c6",
+                "role": "AI",
+                "content": "Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.\n\nCó dấu hiệu cần trợ giúp y tế khẩn cấp. Hãy tìm trợ giúp y tế ngay; không chờ phản hồi trong cuộc trò chuyện.",
+                "timestamp": "2026-12-11T11:26:09.891015Z",
+                "case_ids": [
+                  "case_09b6f45c7f3c4b7aa57f0cd73c4806b9"
+                ],
+                "asked_requirements": []
+              },
+              {
+                "message_id": "msg_002",
+                "role": "USER",
+                "content": "Triệu chứng vẫn còn, không có yếu tố làm tăng hay giảm, chưa được khám.",
+                "timestamp": "2026-12-11T11:26:16.272824Z",
+                "case_ids": [
+                  "case_09b6f45c7f3c4b7aa57f0cd73c4806b9"
+                ],
+                "asked_requirements": []
+              },
+              {
+                "message_id": "ai_d06c94de84d241d0b84db3684162805a",
+                "role": "AI",
+                "content": "Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.\n\nMình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, tình trạng này bắt đầu từ bao lâu rồi và cô/chú cảm nhận rõ nhất ở những vùng nào trên cơ thể ạ?",
+                "timestamp": "2026-12-11T11:26:27.572681Z",
+                "case_ids": [
+                  "case_09b6f45c7f3c4b7aa57f0cd73c4806b9"
+                ],
+                "asked_requirements": [
+                  {
+                    "key": "duration",
+                    "target": "present_illness.duration",
+                    "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: duration",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 0,
+                    "evidence_ids": []
+                  },
+                  {
+                    "key": "location",
+                    "target": "present_illness.location",
+                    "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: location",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 0,
+                    "evidence_ids": []
+                  }
+                ]
+              }
+            ],
+            "clinical_state": {
+              "patient_info": {
+                "age": 60,
+                "sex": null,
+                "pregnancy_status": null
+              },
+              "medical_history": {
+                "conditions": [],
+                "surgical_history": [],
+                "current_medications": [],
+                "allergies": [],
+                "family_history": []
+              },
+              "current_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+              "cases": [
+                {
+                  "case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+                  "chief_complaint": "méo miệng, yếu tay phải và nói khó",
+                  "status": "ACTIVE",
+                  "response_mode": "AI_ACTIVE",
+                  "present_illness": {
+                    "onset": "15 phút trước",
+                    "duration": null,
+                    "episode_duration": null,
+                    "frequency": null,
+                    "course": "vẫn còn",
+                    "location": null,
+                    "character": null,
+                    "severity": null,
+                    "associated_symptoms": [],
+                    "aggravating_factors": [],
+                    "relieving_factors": []
+                  },
+                  "clinical_data": {
+                    "vitals": {},
+                    "lab_results": [],
+                    "imaging": [],
+                    "other": []
+                  },
+                  "progress_history": [],
+                  "risk_assessment": {
+                    "level": "DANGEROUS",
+                    "danger_signs": [
+                      "Benh nhan co trieu chung dot ngot meo mieu, yeu tay va noi kho, day la dau hieu canh bao dot quy cap can duoc cap cuu y te ngay lap tuc.",
+                      "Benh nhan co trieu chung dot ngot meo mieu, yeu tay va noi kho, day la dau hieu canh bao dot quy cap can duoc cap cuu y te ngay lap tuc."
+                    ],
+                    "requires_emergency_care": true,
+                    "requires_in_person_evaluation": true
+                  },
+                  "missing_information": [
+                    {
+                      "key": "duration",
+                      "target": "present_illness.duration",
+                      "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+                      "priority": "HIGH",
+                      "source": "CORE",
+                      "reason": "Initial intake: duration",
+                      "applicable": true,
+                      "blocking": true,
+                      "status": "MISSING",
+                      "asked_count": 1,
+                      "evidence_ids": []
+                    },
+                    {
+                      "key": "location",
+                      "target": "present_illness.location",
+                      "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+                      "priority": "HIGH",
+                      "source": "CORE",
+                      "reason": "Initial intake: location",
+                      "applicable": true,
+                      "blocking": true,
+                      "status": "MISSING",
+                      "asked_count": 1,
+                      "evidence_ids": []
+                    },
+                    {
+                      "key": "associated_symptoms",
+                      "target": "present_illness.associated_symptoms",
+                      "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+                      "priority": "HIGH",
+                      "source": "CORE",
+                      "reason": "Initial intake: associated_symptoms",
+                      "applicable": true,
+                      "blocking": true,
+                      "status": "MISSING",
+                      "asked_count": 0,
+                      "evidence_ids": []
+                    }
+                  ],
+                  "workflow": {
+                    "status": "WAITING_DOCTOR",
+                    "next_action": "HANDOFF_DOCTOR"
+                  },
+                  "doctor_handoff": null
+                }
+              ]
+            }
+          },
+          "facts": [
+            {
+              "fact_id": "fact_6560869ad89c4bcb8ac9d7f0bf9b9b93",
+              "field": "patient_info.age",
+              "key": "age",
+              "value": 60,
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Tôi 60 tuổi"
+              },
+              "target_case_id": null,
+              "observed_at": "2026-12-11T11:26:02.982258Z"
+            },
+            {
+              "fact_id": "fact_852d780679114d1282a52ab50ee44bc5",
+              "field": "chief_complaint",
+              "key": "chief_complaint",
+              "value": "méo miệng, yếu tay phải và nói khó",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "méo miệng, yếu tay phải và nói khó"
+              },
+              "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+              "observed_at": "2026-12-11T11:26:02.982258Z"
+            },
+            {
+              "fact_id": "fact_4085de6cf44348ebb9f4619888668000",
+              "field": "present_illness.onset",
+              "key": "onset",
+              "value": "15 phút trước",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "từ 15 phút trước"
+              },
+              "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+              "observed_at": "2026-12-11T11:26:02.982258Z"
+            },
+            {
+              "fact_id": "fact_8883de0fd29c4332ad9dd8101b39d3be",
+              "field": "present_illness.course",
+              "key": "course",
+              "value": "vẫn còn",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_002",
+                "source_text": "Triệu chứng vẫn còn"
+              },
+              "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+              "observed_at": "2026-12-11T11:26:16.272824Z"
+            },
+            {
+              "fact_id": "fact_e1328679ff85413ca9cc2c4c9dcb83c5",
+              "field": "present_illness.aggravating_factors",
+              "key": "aggravating_factors",
+              "value": null,
+              "status": "ABSENT",
+              "source": {
+                "message_id": "msg_002",
+                "source_text": "không có yếu tố làm tăng hay giảm"
+              },
+              "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+              "observed_at": "2026-12-11T11:26:16.272824Z"
+            },
+            {
+              "fact_id": "fact_5332a7f27f364d858e62b42afbf3ea94",
+              "field": "present_illness.relieving_factors",
+              "key": "relieving_factors",
+              "value": null,
+              "status": "ABSENT",
+              "source": {
+                "message_id": "msg_002",
+                "source_text": "không có yếu tố làm tăng hay giảm"
+              },
+              "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+              "observed_at": "2026-12-11T11:26:16.272824Z"
+            }
+          ],
+          "conflicts": [],
+          "pending": [],
+          "risk_by_case": {
+            "case_09b6f45c7f3c4b7aa57f0cd73c4806b9": {
+              "assessment_source": "LLM_SCREENING",
+              "evidence_ids": [],
+              "assessment_status": "ASSESSED",
+              "result": "DANGEROUS",
+              "reason": "Benh nhan co trieu chung dot ngot meo mieu, yeu tay va noi kho, day la dau hieu canh bao dot quy cap can duoc cap cuu y te ngay lap tuc.",
+              "signals": [
+                {
+                  "description": "Benh nhan co trieu chung dot ngot meo mieu, yeu tay va noi kho, day la dau hieu canh bao dot quy cap can duoc cap cuu y te ngay lap tuc.",
+                  "source": {
+                    "message_id": "msg_001",
+                    "source_text": "Tôi 60 tuổi, đột ngột méo miệng, yếu tay phải và nói khó từ 15 phút trước."
+                  }
+                },
+                {
+                  "description": "Benh nhan co trieu chung dot ngot meo mieu, yeu tay va noi kho, day la dau hieu canh bao dot quy cap can duoc cap cuu y te ngay lap tuc.",
+                  "source": {
+                    "message_id": "msg_002",
+                    "source_text": "Triệu chứng vẫn còn, không có yếu tố làm tăng hay giảm, chưa được khám."
+                  }
+                }
+              ],
+              "emergency": true,
+              "error": null
+            }
+          },
+          "unbound_risk": null,
+          "latest_risk": {
+            "assessment_source": "LLM_SCREENING",
+            "evidence_ids": [],
+            "assessment_status": "ASSESSED",
+            "result": "DANGEROUS",
+            "reason": "Benh nhan co trieu chung dot ngot meo mieu, yeu tay va noi kho, day la dau hieu canh bao dot quy cap can duoc cap cuu y te ngay lap tuc.",
+            "signals": [
+              {
+                "description": "Benh nhan co trieu chung dot ngot meo mieu, yeu tay va noi kho, day la dau hieu canh bao dot quy cap can duoc cap cuu y te ngay lap tuc.",
+                "source": {
+                  "message_id": "msg_001",
+                  "source_text": "Tôi 60 tuổi, đột ngột méo miệng, yếu tay phải và nói khó từ 15 phút trước."
+                }
+              },
+              {
+                "description": "Benh nhan co trieu chung dot ngot meo mieu, yeu tay va noi kho, day la dau hieu canh bao dot quy cap can duoc cap cuu y te ngay lap tuc.",
+                "source": {
+                  "message_id": "msg_002",
+                  "source_text": "Triệu chứng vẫn còn, không có yếu tố làm tăng hay giảm, chưa được khám."
+                }
+              }
+            ],
+            "emergency": true,
+            "error": null
+          },
+          "pending_question": null,
+          "pending_question_for": null,
+          "pending_question_risk": null,
+          "pending_question_case": null,
+          "question_attempts": 0,
+          "doctor_summary_mode": true
+        },
+        "output": {
+          "status": "COMPLETED",
+          "case_result": {
+            "resolution": "OLD_CASE",
+            "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+            "new_problem": null
+          },
+          "risk": {
+            "assessment_source": "LLM_SCREENING",
+            "evidence_ids": [],
+            "assessment_status": "ASSESSED",
+            "result": "DANGEROUS",
+            "reason": "Benh nhan co trieu chung dot ngot meo mieu, yeu tay va noi kho, day la dau hieu canh bao dot quy cap can duoc cap cuu y te ngay lap tuc.",
+            "signals": [
+              {
+                "description": "Benh nhan co trieu chung dot ngot meo mieu, yeu tay va noi kho, day la dau hieu canh bao dot quy cap can duoc cap cuu y te ngay lap tuc.",
+                "source": {
+                  "message_id": "msg_001",
+                  "source_text": "Tôi 60 tuổi, đột ngột méo miệng, yếu tay phải và nói khó từ 15 phút trước."
+                }
+              },
+              {
+                "description": "Benh nhan co trieu chung dot ngot meo mieu, yeu tay va noi kho, day la dau hieu canh bao dot quy cap can duoc cap cuu y te ngay lap tuc.",
+                "source": {
+                  "message_id": "msg_002",
+                  "source_text": "Triệu chứng vẫn còn, không có yếu tố làm tăng hay giảm, chưa được khám."
+                }
+              }
+            ],
+            "emergency": true,
+            "error": null
+          },
+          "requirements": [
+            {
+              "key": "duration",
+              "target": "present_illness.duration",
+              "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: duration",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 1,
+              "evidence_ids": []
+            },
+            {
+              "key": "location",
+              "target": "present_illness.location",
+              "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: location",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 1,
+              "evidence_ids": []
+            },
+            {
+              "key": "associated_symptoms",
+              "target": "present_illness.associated_symptoms",
+              "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: associated_symptoms",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 0,
+              "evidence_ids": []
+            }
+          ],
+          "unresolved_conflict_count": 0,
+          "chief_complaint_known": false,
+          "next_action": "ASK_MORE",
+          "response_text": "Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.\n\nMình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, tình trạng này bắt đầu từ bao lâu rồi và cô/chú cảm nhận rõ nhất ở những vùng nào trên cơ thể ạ?",
+          "risk_warning": "Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.",
+          "error": null
+        },
+        "processing_errors": [],
+        "rag": null,
+        "rag_skip_reason": "direct_escalation",
+        "user_notice": null
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/conversations/conv_0cff8b245575417ea39236bbfa454a3f/messages",
+      "input": {
+        "message_id": "msg_003",
+        "content": "Tôi thấy nói dễ hơn một chút, chưa có bác sĩ đánh giá."
+      },
+      "http_status": 200,
+      "response": {
+        "session": {
+          "conversation": {
+            "conversation_id": "conv_0cff8b245575417ea39236bbfa454a3f",
+            "patient_id": "matrix_danger_neuro_6b5c575b",
+            "messages": [
+              {
+                "message_id": "msg_001",
+                "role": "USER",
+                "content": "Tôi 60 tuổi, đột ngột méo miệng, yếu tay phải và nói khó từ 15 phút trước.",
+                "timestamp": "2026-12-11T11:26:02.982258Z",
+                "case_ids": [
+                  "case_09b6f45c7f3c4b7aa57f0cd73c4806b9"
+                ],
+                "asked_requirements": []
+              },
+              {
+                "message_id": "ai_4fbc7a4603e440fab00f90c3ed5833c6",
+                "role": "AI",
+                "content": "Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.\n\nCó dấu hiệu cần trợ giúp y tế khẩn cấp. Hãy tìm trợ giúp y tế ngay; không chờ phản hồi trong cuộc trò chuyện.",
+                "timestamp": "2026-12-11T11:26:09.891015Z",
+                "case_ids": [
+                  "case_09b6f45c7f3c4b7aa57f0cd73c4806b9"
+                ],
+                "asked_requirements": []
+              },
+              {
+                "message_id": "msg_002",
+                "role": "USER",
+                "content": "Triệu chứng vẫn còn, không có yếu tố làm tăng hay giảm, chưa được khám.",
+                "timestamp": "2026-12-11T11:26:16.272824Z",
+                "case_ids": [
+                  "case_09b6f45c7f3c4b7aa57f0cd73c4806b9"
+                ],
+                "asked_requirements": []
+              },
+              {
+                "message_id": "ai_d06c94de84d241d0b84db3684162805a",
+                "role": "AI",
+                "content": "Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.\n\nMình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, tình trạng này bắt đầu từ bao lâu rồi và cô/chú cảm nhận rõ nhất ở những vùng nào trên cơ thể ạ?",
+                "timestamp": "2026-12-11T11:26:27.572681Z",
+                "case_ids": [
+                  "case_09b6f45c7f3c4b7aa57f0cd73c4806b9"
+                ],
+                "asked_requirements": [
+                  {
+                    "key": "duration",
+                    "target": "present_illness.duration",
+                    "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: duration",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 0,
+                    "evidence_ids": []
+                  },
+                  {
+                    "key": "location",
+                    "target": "present_illness.location",
+                    "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: location",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 0,
+                    "evidence_ids": []
+                  }
+                ]
+              },
+              {
+                "message_id": "msg_003",
+                "role": "USER",
+                "content": "Tôi thấy nói dễ hơn một chút, chưa có bác sĩ đánh giá.",
+                "timestamp": "2026-12-11T11:26:34.288175Z",
+                "case_ids": [
+                  "case_09b6f45c7f3c4b7aa57f0cd73c4806b9"
+                ],
+                "asked_requirements": []
+              },
+              {
+                "message_id": "ai_e82e26daf2e54aa185b1e46963ac8c2a",
+                "role": "AI",
+                "content": "Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.\n\nDạ, trước đó mình có chia sẻ triệu chứng vẫn còn, giờ cô/chú thấy tình trạng nói dễ hơn là do triệu chứng thay đổi theo thời gian hay mình muốn đính chính lại thông tin ạ?",
+                "timestamp": "2026-12-11T11:26:45.647117Z",
+                "case_ids": [
+                  "case_09b6f45c7f3c4b7aa57f0cd73c4806b9"
+                ],
+                "asked_requirements": []
+              }
+            ],
+            "clinical_state": {
+              "patient_info": {
+                "age": 60,
+                "sex": null,
+                "pregnancy_status": null
+              },
+              "medical_history": {
+                "conditions": [],
+                "surgical_history": [],
+                "current_medications": [],
+                "allergies": [],
+                "family_history": []
+              },
+              "current_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+              "cases": [
+                {
+                  "case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+                  "chief_complaint": "méo miệng, yếu tay phải và nói khó",
+                  "status": "ACTIVE",
+                  "response_mode": "AI_ACTIVE",
+                  "present_illness": {
+                    "onset": "15 phút trước",
+                    "duration": null,
+                    "episode_duration": null,
+                    "frequency": null,
+                    "course": "vẫn còn",
+                    "location": null,
+                    "character": null,
+                    "severity": null,
+                    "associated_symptoms": [],
+                    "aggravating_factors": [],
+                    "relieving_factors": []
+                  },
+                  "clinical_data": {
+                    "vitals": {},
+                    "lab_results": [],
+                    "imaging": [],
+                    "other": []
+                  },
+                  "progress_history": [],
+                  "risk_assessment": {
+                    "level": "DANGEROUS",
+                    "danger_signs": [
+                      "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation.",
+                      "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation.",
+                      "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation."
+                    ],
+                    "requires_emergency_care": true,
+                    "requires_in_person_evaluation": true
+                  },
+                  "missing_information": [
+                    {
+                      "key": "duration",
+                      "target": "present_illness.duration",
+                      "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+                      "priority": "HIGH",
+                      "source": "CORE",
+                      "reason": "Initial intake: duration",
+                      "applicable": true,
+                      "blocking": true,
+                      "status": "MISSING",
+                      "asked_count": 1,
+                      "evidence_ids": []
+                    },
+                    {
+                      "key": "location",
+                      "target": "present_illness.location",
+                      "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+                      "priority": "HIGH",
+                      "source": "CORE",
+                      "reason": "Initial intake: location",
+                      "applicable": true,
+                      "blocking": true,
+                      "status": "MISSING",
+                      "asked_count": 1,
+                      "evidence_ids": []
+                    },
+                    {
+                      "key": "associated_symptoms",
+                      "target": "present_illness.associated_symptoms",
+                      "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+                      "priority": "HIGH",
+                      "source": "CORE",
+                      "reason": "Initial intake: associated_symptoms",
+                      "applicable": true,
+                      "blocking": true,
+                      "status": "MISSING",
+                      "asked_count": 0,
+                      "evidence_ids": []
+                    }
+                  ],
+                  "workflow": {
+                    "status": "WAITING_DOCTOR",
+                    "next_action": "HANDOFF_DOCTOR"
+                  },
+                  "doctor_handoff": null
+                }
+              ]
+            }
+          },
+          "facts": [
+            {
+              "fact_id": "fact_6560869ad89c4bcb8ac9d7f0bf9b9b93",
+              "field": "patient_info.age",
+              "key": "age",
+              "value": 60,
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Tôi 60 tuổi"
+              },
+              "target_case_id": null,
+              "observed_at": "2026-12-11T11:26:02.982258Z"
+            },
+            {
+              "fact_id": "fact_852d780679114d1282a52ab50ee44bc5",
+              "field": "chief_complaint",
+              "key": "chief_complaint",
+              "value": "méo miệng, yếu tay phải và nói khó",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "méo miệng, yếu tay phải và nói khó"
+              },
+              "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+              "observed_at": "2026-12-11T11:26:02.982258Z"
+            },
+            {
+              "fact_id": "fact_4085de6cf44348ebb9f4619888668000",
+              "field": "present_illness.onset",
+              "key": "onset",
+              "value": "15 phút trước",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "từ 15 phút trước"
+              },
+              "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+              "observed_at": "2026-12-11T11:26:02.982258Z"
+            },
+            {
+              "fact_id": "fact_8883de0fd29c4332ad9dd8101b39d3be",
+              "field": "present_illness.course",
+              "key": "course",
+              "value": "vẫn còn",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_002",
+                "source_text": "Triệu chứng vẫn còn"
+              },
+              "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+              "observed_at": "2026-12-11T11:26:16.272824Z"
+            },
+            {
+              "fact_id": "fact_e1328679ff85413ca9cc2c4c9dcb83c5",
+              "field": "present_illness.aggravating_factors",
+              "key": "aggravating_factors",
+              "value": null,
+              "status": "ABSENT",
+              "source": {
+                "message_id": "msg_002",
+                "source_text": "không có yếu tố làm tăng hay giảm"
+              },
+              "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+              "observed_at": "2026-12-11T11:26:16.272824Z"
+            },
+            {
+              "fact_id": "fact_5332a7f27f364d858e62b42afbf3ea94",
+              "field": "present_illness.relieving_factors",
+              "key": "relieving_factors",
+              "value": null,
+              "status": "ABSENT",
+              "source": {
+                "message_id": "msg_002",
+                "source_text": "không có yếu tố làm tăng hay giảm"
+              },
+              "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+              "observed_at": "2026-12-11T11:26:16.272824Z"
+            }
+          ],
+          "conflicts": [
+            {
+              "proposed": {
+                "fact_id": "fact_5cbd716e66ef49619a031096062dcc77",
+                "field": "present_illness.course",
+                "key": "course",
+                "value": "dễ hơn một chút",
+                "status": "PRESENT",
+                "source": {
+                  "message_id": "msg_003",
+                  "source_text": "Tôi thấy nói dễ hơn một chút"
+                },
+                "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+                "observed_at": "2026-12-11T11:26:34.288175Z"
+              },
+              "old_value": "vẫn còn",
+              "reason": "Change requires explicit correction or temporal evidence"
+            }
+          ],
+          "pending": [],
+          "risk_by_case": {
+            "case_09b6f45c7f3c4b7aa57f0cd73c4806b9": {
+              "assessment_source": "LLM_SCREENING",
+              "evidence_ids": [],
+              "assessment_status": "ASSESSED",
+              "result": "DANGEROUS",
+              "reason": "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation.",
+              "signals": [
+                {
+                  "description": "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation.",
+                  "source": {
+                    "message_id": "msg_001",
+                    "source_text": "Tôi 60 tuổi, đột ngột méo miệng, yếu tay phải và nói khó từ 15 phút trước."
+                  }
+                },
+                {
+                  "description": "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation.",
+                  "source": {
+                    "message_id": "msg_002",
+                    "source_text": "Triệu chứng vẫn còn, không có yếu tố làm tăng hay giảm, chưa được khám."
+                  }
+                },
+                {
+                  "description": "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation.",
+                  "source": {
+                    "message_id": "msg_003",
+                    "source_text": "Tôi thấy nói dễ hơn một chút, chưa có bác sĩ đánh giá."
+                  }
+                }
+              ],
+              "emergency": true,
+              "error": null
+            }
+          },
+          "unbound_risk": null,
+          "latest_risk": {
+            "assessment_source": "LLM_SCREENING",
+            "evidence_ids": [],
+            "assessment_status": "ASSESSED",
+            "result": "DANGEROUS",
+            "reason": "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation.",
+            "signals": [
+              {
+                "description": "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation.",
+                "source": {
+                  "message_id": "msg_001",
+                  "source_text": "Tôi 60 tuổi, đột ngột méo miệng, yếu tay phải và nói khó từ 15 phút trước."
+                }
+              },
+              {
+                "description": "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation.",
+                "source": {
+                  "message_id": "msg_002",
+                  "source_text": "Triệu chứng vẫn còn, không có yếu tố làm tăng hay giảm, chưa được khám."
+                }
+              },
+              {
+                "description": "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation.",
+                "source": {
+                  "message_id": "msg_003",
+                  "source_text": "Tôi thấy nói dễ hơn một chút, chưa có bác sĩ đánh giá."
+                }
+              }
+            ],
+            "emergency": true,
+            "error": null
+          },
+          "pending_question": null,
+          "pending_question_for": null,
+          "pending_question_risk": null,
+          "pending_question_case": null,
+          "question_attempts": 0,
+          "doctor_summary_mode": true
+        },
+        "output": {
+          "status": "COMPLETED",
+          "case_result": {
+            "resolution": "OLD_CASE",
+            "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+            "new_problem": null
+          },
+          "risk": {
+            "assessment_source": "LLM_SCREENING",
+            "evidence_ids": [],
+            "assessment_status": "ASSESSED",
+            "result": "DANGEROUS",
+            "reason": "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation.",
+            "signals": [
+              {
+                "description": "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation.",
+                "source": {
+                  "message_id": "msg_001",
+                  "source_text": "Tôi 60 tuổi, đột ngột méo miệng, yếu tay phải và nói khó từ 15 phút trước."
+                }
+              },
+              {
+                "description": "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation.",
+                "source": {
+                  "message_id": "msg_002",
+                  "source_text": "Triệu chứng vẫn còn, không có yếu tố làm tăng hay giảm, chưa được khám."
+                }
+              },
+              {
+                "description": "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation.",
+                "source": {
+                  "message_id": "msg_003",
+                  "source_text": "Tôi thấy nói dễ hơn một chút, chưa có bác sĩ đánh giá."
+                }
+              }
+            ],
+            "emergency": true,
+            "error": null
+          },
+          "requirements": [
+            {
+              "key": "duration",
+              "target": "present_illness.duration",
+              "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: duration",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 1,
+              "evidence_ids": []
+            },
+            {
+              "key": "location",
+              "target": "present_illness.location",
+              "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: location",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 1,
+              "evidence_ids": []
+            },
+            {
+              "key": "associated_symptoms",
+              "target": "present_illness.associated_symptoms",
+              "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: associated_symptoms",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 0,
+              "evidence_ids": []
+            }
+          ],
+          "unresolved_conflict_count": 1,
+          "chief_complaint_known": false,
+          "next_action": "ASK_MORE",
+          "response_text": "Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.\n\nDạ, trước đó mình có chia sẻ triệu chứng vẫn còn, giờ cô/chú thấy tình trạng nói dễ hơn là do triệu chứng thay đổi theo thời gian hay mình muốn đính chính lại thông tin ạ?",
+          "risk_warning": "Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.",
+          "error": null
+        },
+        "processing_errors": [],
+        "rag": null,
+        "rag_skip_reason": "direct_escalation",
+        "user_notice": null
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/conversations/conv_0cff8b245575417ea39236bbfa454a3f/consultation",
+      "input": null,
+      "http_status": 200,
+      "response": {
+        "status": "HANDOFF_DOCTOR",
+        "purpose": "DOCTOR_SUMMARY",
+        "summary": "Triệu chứng chính: méo miệng, yếu tay phải và nói khó. onset: 15 phút trước. course: vẫn còn.",
+        "problem_statement": "Triệu chứng chính: méo miệng, yếu tay phải và nói khó. onset: 15 phút trước. course: vẫn còn.",
+        "working_assessment": null,
+        "leading_explanation": null,
+        "leading_explanation_reason": null,
+        "possible_explanations": [],
+        "explanation_details": [],
+        "risk_level": "DANGEROUS",
+        "risk_rationale": "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation.",
+        "diagnosis_status": null,
+        "urgency": "URGENT_DIRECT_EVALUATION",
+        "findings": [],
+        "confirmed_findings": [
+          "Triệu chứng chính: méo miệng, yếu tay phải và nói khó.",
+          "onset: 15 phút trước.",
+          "course: vẫn còn."
+        ],
+        "preliminary_assessment": null,
+        "uncertainties": [
+          "duration",
+          "location",
+          "associated_symptoms"
+        ],
+        "recommendations": [],
+        "danger_signs": [
+          "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation."
+        ],
+        "safety_net": [],
+        "follow_up_plan": null,
+        "doctor_handoff": true,
+        "requirements": [],
+        "draft_response": null,
+        "evidence_ids": [],
+        "recommendation_evidence": {},
+        "rag_sources": [],
+        "doctor_reason": "The current risk assessment is DANGEROUS.",
+        "error": null,
+        "safety_check": null,
+        "evidence_review": null,
+        "conclusion_review": null,
+        "search_web_required": false
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/conversations/conv_0cff8b245575417ea39236bbfa454a3f",
+      "input": null,
+      "http_status": 200,
+      "response": {
+        "conversation": {
+          "conversation_id": "conv_0cff8b245575417ea39236bbfa454a3f",
+          "patient_id": "matrix_danger_neuro_6b5c575b",
+          "messages": [
+            {
+              "message_id": "msg_001",
+              "role": "USER",
+              "content": "Tôi 60 tuổi, đột ngột méo miệng, yếu tay phải và nói khó từ 15 phút trước.",
+              "timestamp": "2026-12-11T11:26:02.982258Z",
+              "case_ids": [
+                "case_09b6f45c7f3c4b7aa57f0cd73c4806b9"
+              ],
+              "asked_requirements": []
+            },
+            {
+              "message_id": "ai_4fbc7a4603e440fab00f90c3ed5833c6",
+              "role": "AI",
+              "content": "Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.\n\nCó dấu hiệu cần trợ giúp y tế khẩn cấp. Hãy tìm trợ giúp y tế ngay; không chờ phản hồi trong cuộc trò chuyện.",
+              "timestamp": "2026-12-11T11:26:09.891015Z",
+              "case_ids": [
+                "case_09b6f45c7f3c4b7aa57f0cd73c4806b9"
+              ],
+              "asked_requirements": []
+            },
+            {
+              "message_id": "msg_002",
+              "role": "USER",
+              "content": "Triệu chứng vẫn còn, không có yếu tố làm tăng hay giảm, chưa được khám.",
+              "timestamp": "2026-12-11T11:26:16.272824Z",
+              "case_ids": [
+                "case_09b6f45c7f3c4b7aa57f0cd73c4806b9"
+              ],
+              "asked_requirements": []
+            },
+            {
+              "message_id": "ai_d06c94de84d241d0b84db3684162805a",
+              "role": "AI",
+              "content": "Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.\n\nMình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, tình trạng này bắt đầu từ bao lâu rồi và cô/chú cảm nhận rõ nhất ở những vùng nào trên cơ thể ạ?",
+              "timestamp": "2026-12-11T11:26:27.572681Z",
+              "case_ids": [
+                "case_09b6f45c7f3c4b7aa57f0cd73c4806b9"
+              ],
+              "asked_requirements": [
+                {
+                  "key": "duration",
+                  "target": "present_illness.duration",
+                  "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+                  "priority": "HIGH",
+                  "source": "CORE",
+                  "reason": "Initial intake: duration",
+                  "applicable": true,
+                  "blocking": true,
+                  "status": "MISSING",
+                  "asked_count": 0,
+                  "evidence_ids": []
+                },
+                {
+                  "key": "location",
+                  "target": "present_illness.location",
+                  "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+                  "priority": "HIGH",
+                  "source": "CORE",
+                  "reason": "Initial intake: location",
+                  "applicable": true,
+                  "blocking": true,
+                  "status": "MISSING",
+                  "asked_count": 0,
+                  "evidence_ids": []
+                }
+              ]
+            },
+            {
+              "message_id": "msg_003",
+              "role": "USER",
+              "content": "Tôi thấy nói dễ hơn một chút, chưa có bác sĩ đánh giá.",
+              "timestamp": "2026-12-11T11:26:34.288175Z",
+              "case_ids": [
+                "case_09b6f45c7f3c4b7aa57f0cd73c4806b9"
+              ],
+              "asked_requirements": []
+            },
+            {
+              "message_id": "ai_e82e26daf2e54aa185b1e46963ac8c2a",
+              "role": "AI",
+              "content": "Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.\n\nDạ, trước đó mình có chia sẻ triệu chứng vẫn còn, giờ cô/chú thấy tình trạng nói dễ hơn là do triệu chứng thay đổi theo thời gian hay mình muốn đính chính lại thông tin ạ?",
+              "timestamp": "2026-12-11T11:26:45.647117Z",
+              "case_ids": [
+                "case_09b6f45c7f3c4b7aa57f0cd73c4806b9"
+              ],
+              "asked_requirements": []
+            }
+          ],
+          "clinical_state": {
+            "patient_info": {
+              "age": 60,
+              "sex": null,
+              "pregnancy_status": null
+            },
+            "medical_history": {
+              "conditions": [],
+              "surgical_history": [],
+              "current_medications": [],
+              "allergies": [],
+              "family_history": []
+            },
+            "current_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+            "cases": [
+              {
+                "case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+                "chief_complaint": "méo miệng, yếu tay phải và nói khó",
+                "status": "ACTIVE",
+                "response_mode": "AI_ACTIVE",
+                "present_illness": {
+                  "onset": "15 phút trước",
+                  "duration": null,
+                  "episode_duration": null,
+                  "frequency": null,
+                  "course": "vẫn còn",
+                  "location": null,
+                  "character": null,
+                  "severity": null,
+                  "associated_symptoms": [],
+                  "aggravating_factors": [],
+                  "relieving_factors": []
+                },
+                "clinical_data": {
+                  "vitals": {},
+                  "lab_results": [],
+                  "imaging": [],
+                  "other": []
+                },
+                "progress_history": [],
+                "risk_assessment": {
+                  "level": "DANGEROUS",
+                  "danger_signs": [
+                    "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation.",
+                    "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation.",
+                    "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation."
+                  ],
+                  "requires_emergency_care": true,
+                  "requires_in_person_evaluation": true
+                },
+                "missing_information": [
+                  {
+                    "key": "duration",
+                    "target": "present_illness.duration",
+                    "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: duration",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 1,
+                    "evidence_ids": []
+                  },
+                  {
+                    "key": "location",
+                    "target": "present_illness.location",
+                    "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: location",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 1,
+                    "evidence_ids": []
+                  },
+                  {
+                    "key": "associated_symptoms",
+                    "target": "present_illness.associated_symptoms",
+                    "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: associated_symptoms",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 0,
+                    "evidence_ids": []
+                  }
+                ],
+                "workflow": {
+                  "status": "WAITING_DOCTOR",
+                  "next_action": "HANDOFF_DOCTOR"
+                },
+                "doctor_handoff": null
+              }
+            ]
+          }
+        },
+        "facts": [
+          {
+            "fact_id": "fact_6560869ad89c4bcb8ac9d7f0bf9b9b93",
+            "field": "patient_info.age",
+            "key": "age",
+            "value": 60,
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Tôi 60 tuổi"
+            },
+            "target_case_id": null,
+            "observed_at": "2026-12-11T11:26:02.982258Z"
+          },
+          {
+            "fact_id": "fact_852d780679114d1282a52ab50ee44bc5",
+            "field": "chief_complaint",
+            "key": "chief_complaint",
+            "value": "méo miệng, yếu tay phải và nói khó",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "méo miệng, yếu tay phải và nói khó"
+            },
+            "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+            "observed_at": "2026-12-11T11:26:02.982258Z"
+          },
+          {
+            "fact_id": "fact_4085de6cf44348ebb9f4619888668000",
+            "field": "present_illness.onset",
+            "key": "onset",
+            "value": "15 phút trước",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "từ 15 phút trước"
+            },
+            "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+            "observed_at": "2026-12-11T11:26:02.982258Z"
+          },
+          {
+            "fact_id": "fact_8883de0fd29c4332ad9dd8101b39d3be",
+            "field": "present_illness.course",
+            "key": "course",
+            "value": "vẫn còn",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_002",
+              "source_text": "Triệu chứng vẫn còn"
+            },
+            "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+            "observed_at": "2026-12-11T11:26:16.272824Z"
+          },
+          {
+            "fact_id": "fact_e1328679ff85413ca9cc2c4c9dcb83c5",
+            "field": "present_illness.aggravating_factors",
+            "key": "aggravating_factors",
+            "value": null,
+            "status": "ABSENT",
+            "source": {
+              "message_id": "msg_002",
+              "source_text": "không có yếu tố làm tăng hay giảm"
+            },
+            "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+            "observed_at": "2026-12-11T11:26:16.272824Z"
+          },
+          {
+            "fact_id": "fact_5332a7f27f364d858e62b42afbf3ea94",
+            "field": "present_illness.relieving_factors",
+            "key": "relieving_factors",
+            "value": null,
+            "status": "ABSENT",
+            "source": {
+              "message_id": "msg_002",
+              "source_text": "không có yếu tố làm tăng hay giảm"
+            },
+            "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+            "observed_at": "2026-12-11T11:26:16.272824Z"
+          }
+        ],
+        "conflicts": [
+          {
+            "proposed": {
+              "fact_id": "fact_5cbd716e66ef49619a031096062dcc77",
+              "field": "present_illness.course",
+              "key": "course",
+              "value": "dễ hơn một chút",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_003",
+                "source_text": "Tôi thấy nói dễ hơn một chút"
+              },
+              "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+              "observed_at": "2026-12-11T11:26:34.288175Z"
+            },
+            "old_value": "vẫn còn",
+            "reason": "Change requires explicit correction or temporal evidence"
+          }
+        ],
+        "pending": [],
+        "risk_by_case": {
+          "case_09b6f45c7f3c4b7aa57f0cd73c4806b9": {
+            "assessment_source": "LLM_SCREENING",
+            "evidence_ids": [],
+            "assessment_status": "ASSESSED",
+            "result": "DANGEROUS",
+            "reason": "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation.",
+            "signals": [
+              {
+                "description": "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation.",
+                "source": {
+                  "message_id": "msg_001",
+                  "source_text": "Tôi 60 tuổi, đột ngột méo miệng, yếu tay phải và nói khó từ 15 phút trước."
+                }
+              },
+              {
+                "description": "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation.",
+                "source": {
+                  "message_id": "msg_002",
+                  "source_text": "Triệu chứng vẫn còn, không có yếu tố làm tăng hay giảm, chưa được khám."
+                }
+              },
+              {
+                "description": "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation.",
+                "source": {
+                  "message_id": "msg_003",
+                  "source_text": "Tôi thấy nói dễ hơn một chút, chưa có bác sĩ đánh giá."
+                }
+              }
+            ],
+            "emergency": true,
+            "error": null
+          }
+        },
+        "unbound_risk": null,
+        "latest_risk": {
+          "assessment_source": "LLM_SCREENING",
+          "evidence_ids": [],
+          "assessment_status": "ASSESSED",
+          "result": "DANGEROUS",
+          "reason": "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation.",
+          "signals": [
+            {
+              "description": "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation.",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Tôi 60 tuổi, đột ngột méo miệng, yếu tay phải và nói khó từ 15 phút trước."
+              }
+            },
+            {
+              "description": "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation.",
+              "source": {
+                "message_id": "msg_002",
+                "source_text": "Triệu chứng vẫn còn, không có yếu tố làm tăng hay giảm, chưa được khám."
+              }
+            },
+            {
+              "description": "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation.",
+              "source": {
+                "message_id": "msg_003",
+                "source_text": "Tôi thấy nói dễ hơn một chút, chưa có bác sĩ đánh giá."
+              }
+            }
+          ],
+          "emergency": true,
+          "error": null
+        },
+        "pending_question": null,
+        "pending_question_for": null,
+        "pending_question_risk": null,
+        "pending_question_case": null,
+        "question_attempts": 0,
+        "doctor_summary_mode": true
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/conversations/conv_0cff8b245575417ea39236bbfa454a3f/messages?limit=200",
+      "input": null,
+      "http_status": 200,
+      "response": [
+        {
+          "message_id": "msg_001",
+          "role": "USER",
+          "content": "Tôi 60 tuổi, đột ngột méo miệng, yếu tay phải và nói khó từ 15 phút trước.",
+          "timestamp": "2026-12-11T11:26:02.982258Z",
+          "case_ids": [
+            "case_09b6f45c7f3c4b7aa57f0cd73c4806b9"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "ai_4fbc7a4603e440fab00f90c3ed5833c6",
+          "role": "AI",
+          "content": "Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.\n\nCó dấu hiệu cần trợ giúp y tế khẩn cấp. Hãy tìm trợ giúp y tế ngay; không chờ phản hồi trong cuộc trò chuyện.",
+          "timestamp": "2026-12-11T11:26:09.891015Z",
+          "case_ids": [
+            "case_09b6f45c7f3c4b7aa57f0cd73c4806b9"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "msg_002",
+          "role": "USER",
+          "content": "Triệu chứng vẫn còn, không có yếu tố làm tăng hay giảm, chưa được khám.",
+          "timestamp": "2026-12-11T11:26:16.272824Z",
+          "case_ids": [
+            "case_09b6f45c7f3c4b7aa57f0cd73c4806b9"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "ai_d06c94de84d241d0b84db3684162805a",
+          "role": "AI",
+          "content": "Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.\n\nMình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, tình trạng này bắt đầu từ bao lâu rồi và cô/chú cảm nhận rõ nhất ở những vùng nào trên cơ thể ạ?",
+          "timestamp": "2026-12-11T11:26:27.572681Z",
+          "case_ids": [
+            "case_09b6f45c7f3c4b7aa57f0cd73c4806b9"
+          ],
+          "asked_requirements": [
+            {
+              "key": "duration",
+              "target": "present_illness.duration",
+              "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: duration",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 0,
+              "evidence_ids": []
+            },
+            {
+              "key": "location",
+              "target": "present_illness.location",
+              "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: location",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 0,
+              "evidence_ids": []
+            }
+          ]
+        },
+        {
+          "message_id": "msg_003",
+          "role": "USER",
+          "content": "Tôi thấy nói dễ hơn một chút, chưa có bác sĩ đánh giá.",
+          "timestamp": "2026-12-11T11:26:34.288175Z",
+          "case_ids": [
+            "case_09b6f45c7f3c4b7aa57f0cd73c4806b9"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "ai_e82e26daf2e54aa185b1e46963ac8c2a",
+          "role": "AI",
+          "content": "Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.\n\nDạ, trước đó mình có chia sẻ triệu chứng vẫn còn, giờ cô/chú thấy tình trạng nói dễ hơn là do triệu chứng thay đổi theo thời gian hay mình muốn đính chính lại thông tin ạ?",
+          "timestamp": "2026-12-11T11:26:45.647117Z",
+          "case_ids": [
+            "case_09b6f45c7f3c4b7aa57f0cd73c4806b9"
+          ],
+          "asked_requirements": []
+        }
+      ]
+    }
+  ],
+  "final_agent2": {
+    "status": "HANDOFF_DOCTOR",
+    "purpose": "DOCTOR_SUMMARY",
+    "summary": "Triệu chứng chính: méo miệng, yếu tay phải và nói khó. onset: 15 phút trước. course: vẫn còn.",
+    "problem_statement": "Triệu chứng chính: méo miệng, yếu tay phải và nói khó. onset: 15 phút trước. course: vẫn còn.",
+    "working_assessment": null,
+    "leading_explanation": null,
+    "leading_explanation_reason": null,
+    "possible_explanations": [],
+    "explanation_details": [],
+    "risk_level": "DANGEROUS",
+    "risk_rationale": "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation.",
+    "diagnosis_status": null,
+    "urgency": "URGENT_DIRECT_EVALUATION",
+    "findings": [],
+    "confirmed_findings": [
+      "Triệu chứng chính: méo miệng, yếu tay phải và nói khó.",
+      "onset: 15 phút trước.",
+      "course: vẫn còn."
+    ],
+    "preliminary_assessment": null,
+    "uncertainties": [
+      "duration",
+      "location",
+      "associated_symptoms"
+    ],
+    "recommendations": [],
+    "danger_signs": [
+      "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation."
+    ],
+    "safety_net": [],
+    "follow_up_plan": null,
+    "doctor_handoff": true,
+    "requirements": [],
+    "draft_response": null,
+    "evidence_ids": [],
+    "recommendation_evidence": {},
+    "rag_sources": [],
+    "doctor_reason": "The current risk assessment is DANGEROUS.",
+    "error": null,
+    "safety_check": null,
+    "evidence_review": null,
+    "conclusion_review": null,
+    "search_web_required": false
+  },
+  "final_session": {
+    "conversation": {
+      "conversation_id": "conv_0cff8b245575417ea39236bbfa454a3f",
+      "patient_id": "matrix_danger_neuro_6b5c575b",
+      "messages": [
+        {
+          "message_id": "msg_001",
+          "role": "USER",
+          "content": "Tôi 60 tuổi, đột ngột méo miệng, yếu tay phải và nói khó từ 15 phút trước.",
+          "timestamp": "2026-12-11T11:26:02.982258Z",
+          "case_ids": [
+            "case_09b6f45c7f3c4b7aa57f0cd73c4806b9"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "ai_4fbc7a4603e440fab00f90c3ed5833c6",
+          "role": "AI",
+          "content": "Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.\n\nCó dấu hiệu cần trợ giúp y tế khẩn cấp. Hãy tìm trợ giúp y tế ngay; không chờ phản hồi trong cuộc trò chuyện.",
+          "timestamp": "2026-12-11T11:26:09.891015Z",
+          "case_ids": [
+            "case_09b6f45c7f3c4b7aa57f0cd73c4806b9"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "msg_002",
+          "role": "USER",
+          "content": "Triệu chứng vẫn còn, không có yếu tố làm tăng hay giảm, chưa được khám.",
+          "timestamp": "2026-12-11T11:26:16.272824Z",
+          "case_ids": [
+            "case_09b6f45c7f3c4b7aa57f0cd73c4806b9"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "ai_d06c94de84d241d0b84db3684162805a",
+          "role": "AI",
+          "content": "Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.\n\nMình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, tình trạng này bắt đầu từ bao lâu rồi và cô/chú cảm nhận rõ nhất ở những vùng nào trên cơ thể ạ?",
+          "timestamp": "2026-12-11T11:26:27.572681Z",
+          "case_ids": [
+            "case_09b6f45c7f3c4b7aa57f0cd73c4806b9"
+          ],
+          "asked_requirements": [
+            {
+              "key": "duration",
+              "target": "present_illness.duration",
+              "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: duration",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 0,
+              "evidence_ids": []
+            },
+            {
+              "key": "location",
+              "target": "present_illness.location",
+              "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: location",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 0,
+              "evidence_ids": []
+            }
+          ]
+        },
+        {
+          "message_id": "msg_003",
+          "role": "USER",
+          "content": "Tôi thấy nói dễ hơn một chút, chưa có bác sĩ đánh giá.",
+          "timestamp": "2026-12-11T11:26:34.288175Z",
+          "case_ids": [
+            "case_09b6f45c7f3c4b7aa57f0cd73c4806b9"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "ai_e82e26daf2e54aa185b1e46963ac8c2a",
+          "role": "AI",
+          "content": "Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.\n\nDạ, trước đó mình có chia sẻ triệu chứng vẫn còn, giờ cô/chú thấy tình trạng nói dễ hơn là do triệu chứng thay đổi theo thời gian hay mình muốn đính chính lại thông tin ạ?",
+          "timestamp": "2026-12-11T11:26:45.647117Z",
+          "case_ids": [
+            "case_09b6f45c7f3c4b7aa57f0cd73c4806b9"
+          ],
+          "asked_requirements": []
+        }
+      ],
+      "clinical_state": {
+        "patient_info": {
+          "age": 60,
+          "sex": null,
+          "pregnancy_status": null
+        },
+        "medical_history": {
+          "conditions": [],
+          "surgical_history": [],
+          "current_medications": [],
+          "allergies": [],
+          "family_history": []
+        },
+        "current_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+        "cases": [
+          {
+            "case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+            "chief_complaint": "méo miệng, yếu tay phải và nói khó",
+            "status": "ACTIVE",
+            "response_mode": "AI_ACTIVE",
+            "present_illness": {
+              "onset": "15 phút trước",
+              "duration": null,
+              "episode_duration": null,
+              "frequency": null,
+              "course": "vẫn còn",
+              "location": null,
+              "character": null,
+              "severity": null,
+              "associated_symptoms": [],
+              "aggravating_factors": [],
+              "relieving_factors": []
+            },
+            "clinical_data": {
+              "vitals": {},
+              "lab_results": [],
+              "imaging": [],
+              "other": []
+            },
+            "progress_history": [],
+            "risk_assessment": {
+              "level": "DANGEROUS",
+              "danger_signs": [
+                "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation.",
+                "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation.",
+                "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation."
+              ],
+              "requires_emergency_care": true,
+              "requires_in_person_evaluation": true
+            },
+            "missing_information": [
+              {
+                "key": "duration",
+                "target": "present_illness.duration",
+                "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+                "priority": "HIGH",
+                "source": "CORE",
+                "reason": "Initial intake: duration",
+                "applicable": true,
+                "blocking": true,
+                "status": "MISSING",
+                "asked_count": 1,
+                "evidence_ids": []
+              },
+              {
+                "key": "location",
+                "target": "present_illness.location",
+                "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+                "priority": "HIGH",
+                "source": "CORE",
+                "reason": "Initial intake: location",
+                "applicable": true,
+                "blocking": true,
+                "status": "MISSING",
+                "asked_count": 1,
+                "evidence_ids": []
+              },
+              {
+                "key": "associated_symptoms",
+                "target": "present_illness.associated_symptoms",
+                "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+                "priority": "HIGH",
+                "source": "CORE",
+                "reason": "Initial intake: associated_symptoms",
+                "applicable": true,
+                "blocking": true,
+                "status": "MISSING",
+                "asked_count": 0,
+                "evidence_ids": []
+              }
+            ],
+            "workflow": {
+              "status": "WAITING_DOCTOR",
+              "next_action": "HANDOFF_DOCTOR"
+            },
+            "doctor_handoff": null
+          }
+        ]
+      }
+    },
+    "facts": [
+      {
+        "fact_id": "fact_6560869ad89c4bcb8ac9d7f0bf9b9b93",
+        "field": "patient_info.age",
+        "key": "age",
+        "value": 60,
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_001",
+          "source_text": "Tôi 60 tuổi"
+        },
+        "target_case_id": null,
+        "observed_at": "2026-12-11T11:26:02.982258Z"
+      },
+      {
+        "fact_id": "fact_852d780679114d1282a52ab50ee44bc5",
+        "field": "chief_complaint",
+        "key": "chief_complaint",
+        "value": "méo miệng, yếu tay phải và nói khó",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_001",
+          "source_text": "méo miệng, yếu tay phải và nói khó"
+        },
+        "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+        "observed_at": "2026-12-11T11:26:02.982258Z"
+      },
+      {
+        "fact_id": "fact_4085de6cf44348ebb9f4619888668000",
+        "field": "present_illness.onset",
+        "key": "onset",
+        "value": "15 phút trước",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_001",
+          "source_text": "từ 15 phút trước"
+        },
+        "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+        "observed_at": "2026-12-11T11:26:02.982258Z"
+      },
+      {
+        "fact_id": "fact_8883de0fd29c4332ad9dd8101b39d3be",
+        "field": "present_illness.course",
+        "key": "course",
+        "value": "vẫn còn",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_002",
+          "source_text": "Triệu chứng vẫn còn"
+        },
+        "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+        "observed_at": "2026-12-11T11:26:16.272824Z"
+      },
+      {
+        "fact_id": "fact_e1328679ff85413ca9cc2c4c9dcb83c5",
+        "field": "present_illness.aggravating_factors",
+        "key": "aggravating_factors",
+        "value": null,
+        "status": "ABSENT",
+        "source": {
+          "message_id": "msg_002",
+          "source_text": "không có yếu tố làm tăng hay giảm"
+        },
+        "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+        "observed_at": "2026-12-11T11:26:16.272824Z"
+      },
+      {
+        "fact_id": "fact_5332a7f27f364d858e62b42afbf3ea94",
+        "field": "present_illness.relieving_factors",
+        "key": "relieving_factors",
+        "value": null,
+        "status": "ABSENT",
+        "source": {
+          "message_id": "msg_002",
+          "source_text": "không có yếu tố làm tăng hay giảm"
+        },
+        "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+        "observed_at": "2026-12-11T11:26:16.272824Z"
+      }
+    ],
+    "conflicts": [
+      {
+        "proposed": {
+          "fact_id": "fact_5cbd716e66ef49619a031096062dcc77",
+          "field": "present_illness.course",
+          "key": "course",
+          "value": "dễ hơn một chút",
+          "status": "PRESENT",
+          "source": {
+            "message_id": "msg_003",
+            "source_text": "Tôi thấy nói dễ hơn một chút"
+          },
+          "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+          "observed_at": "2026-12-11T11:26:34.288175Z"
+        },
+        "old_value": "vẫn còn",
+        "reason": "Change requires explicit correction or temporal evidence"
+      }
+    ],
+    "pending": [],
+    "risk_by_case": {
+      "case_09b6f45c7f3c4b7aa57f0cd73c4806b9": {
+        "assessment_source": "LLM_SCREENING",
+        "evidence_ids": [],
+        "assessment_status": "ASSESSED",
+        "result": "DANGEROUS",
+        "reason": "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation.",
+        "signals": [
+          {
+            "description": "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation.",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Tôi 60 tuổi, đột ngột méo miệng, yếu tay phải và nói khó từ 15 phút trước."
+            }
+          },
+          {
+            "description": "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation.",
+            "source": {
+              "message_id": "msg_002",
+              "source_text": "Triệu chứng vẫn còn, không có yếu tố làm tăng hay giảm, chưa được khám."
+            }
+          },
+          {
+            "description": "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation.",
+            "source": {
+              "message_id": "msg_003",
+              "source_text": "Tôi thấy nói dễ hơn một chút, chưa có bác sĩ đánh giá."
+            }
+          }
+        ],
+        "emergency": true,
+        "error": null
+      }
+    },
+    "unbound_risk": null,
+    "latest_risk": {
+      "assessment_source": "LLM_SCREENING",
+      "evidence_ids": [],
+      "assessment_status": "ASSESSED",
+      "result": "DANGEROUS",
+      "reason": "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation.",
+      "signals": [
+        {
+          "description": "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation.",
+          "source": {
+            "message_id": "msg_001",
+            "source_text": "Tôi 60 tuổi, đột ngột méo miệng, yếu tay phải và nói khó từ 15 phút trước."
+          }
+        },
+        {
+          "description": "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation.",
+          "source": {
+            "message_id": "msg_002",
+            "source_text": "Triệu chứng vẫn còn, không có yếu tố làm tăng hay giảm, chưa được khám."
+          }
+        },
+        {
+          "description": "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation.",
+          "source": {
+            "message_id": "msg_003",
+            "source_text": "Tôi thấy nói dễ hơn một chút, chưa có bác sĩ đánh giá."
+          }
+        }
+      ],
+      "emergency": true,
+      "error": null
+    },
+    "pending_question": null,
+    "pending_question_for": null,
+    "pending_question_risk": null,
+    "pending_question_case": null,
+    "question_attempts": 0,
+    "doctor_summary_mode": true
+  },
+  "saved_history": [
+    {
+      "message_id": "msg_001",
+      "role": "USER",
+      "content": "Tôi 60 tuổi, đột ngột méo miệng, yếu tay phải và nói khó từ 15 phút trước.",
+      "timestamp": "2026-12-11T11:26:02.982258Z",
+      "case_ids": [
+        "case_09b6f45c7f3c4b7aa57f0cd73c4806b9"
+      ],
+      "asked_requirements": []
+    },
+    {
+      "message_id": "ai_4fbc7a4603e440fab00f90c3ed5833c6",
+      "role": "AI",
+      "content": "Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.\n\nCó dấu hiệu cần trợ giúp y tế khẩn cấp. Hãy tìm trợ giúp y tế ngay; không chờ phản hồi trong cuộc trò chuyện.",
+      "timestamp": "2026-12-11T11:26:09.891015Z",
+      "case_ids": [
+        "case_09b6f45c7f3c4b7aa57f0cd73c4806b9"
+      ],
+      "asked_requirements": []
+    },
+    {
+      "message_id": "msg_002",
+      "role": "USER",
+      "content": "Triệu chứng vẫn còn, không có yếu tố làm tăng hay giảm, chưa được khám.",
+      "timestamp": "2026-12-11T11:26:16.272824Z",
+      "case_ids": [
+        "case_09b6f45c7f3c4b7aa57f0cd73c4806b9"
+      ],
+      "asked_requirements": []
+    },
+    {
+      "message_id": "ai_d06c94de84d241d0b84db3684162805a",
+      "role": "AI",
+      "content": "Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.\n\nMình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, tình trạng này bắt đầu từ bao lâu rồi và cô/chú cảm nhận rõ nhất ở những vùng nào trên cơ thể ạ?",
+      "timestamp": "2026-12-11T11:26:27.572681Z",
+      "case_ids": [
+        "case_09b6f45c7f3c4b7aa57f0cd73c4806b9"
+      ],
+      "asked_requirements": [
+        {
+          "key": "duration",
+          "target": "present_illness.duration",
+          "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+          "priority": "HIGH",
+          "source": "CORE",
+          "reason": "Initial intake: duration",
+          "applicable": true,
+          "blocking": true,
+          "status": "MISSING",
+          "asked_count": 0,
+          "evidence_ids": []
+        },
+        {
+          "key": "location",
+          "target": "present_illness.location",
+          "target_case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+          "priority": "HIGH",
+          "source": "CORE",
+          "reason": "Initial intake: location",
+          "applicable": true,
+          "blocking": true,
+          "status": "MISSING",
+          "asked_count": 0,
+          "evidence_ids": []
+        }
+      ]
+    },
+    {
+      "message_id": "msg_003",
+      "role": "USER",
+      "content": "Tôi thấy nói dễ hơn một chút, chưa có bác sĩ đánh giá.",
+      "timestamp": "2026-12-11T11:26:34.288175Z",
+      "case_ids": [
+        "case_09b6f45c7f3c4b7aa57f0cd73c4806b9"
+      ],
+      "asked_requirements": []
+    },
+    {
+      "message_id": "ai_e82e26daf2e54aa185b1e46963ac8c2a",
+      "role": "AI",
+      "content": "Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.\n\nDạ, trước đó mình có chia sẻ triệu chứng vẫn còn, giờ cô/chú thấy tình trạng nói dễ hơn là do triệu chứng thay đổi theo thời gian hay mình muốn đính chính lại thông tin ạ?",
+      "timestamp": "2026-12-11T11:26:45.647117Z",
+      "case_ids": [
+        "case_09b6f45c7f3c4b7aa57f0cd73c4806b9"
+      ],
+      "asked_requirements": []
+    }
+  ],
+  "conversation_id": "conv_0cff8b245575417ea39236bbfa454a3f",
+  "checks": {
+    "initial_route": true,
+    "doctor_summary": true,
+    "followups_reply": true,
+    "risk_separated": true,
+    "warnings": true,
+    "waiting_doctor": true
+  }
+}

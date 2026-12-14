@@ -1,0 +1,16 @@
+doctor_back_existing
+REAL HTTP / GEMINI / ATLAS
+
+/conversations/conv_20005551278c4292a8a6590601d01ce1/consultation
+INPUT: null
+HTTP: 200
+AI: Triệu chứng chính: đau lưng dưới. onset: hôm qua. duration: Khoảng một ngày rồi.. course: không đổi. location: ở thắt lưng, không lan. severity: Đau nhẹ. aggravating_factors: Cúi làm đau tăng. relieving_factors: nghỉ giúp giảm. patient_info.age: 30. Người dùng phủ nhận present_illness.associated_symptoms/associated_symptoms (tin msg_002).
+
+Đánh giá nguy cơ (LLM_SCREENING): ASSESSED; SAFE. The patient simply stated they do not know the answer to the AI's question regarding the onset pattern of their lower back pain, with no red flags or emergency symptoms present.
+
+onset_pattern: UNKNOWN
+STATUS: READY_FOR_REVIEW; NEXT: None
+ERROR: null
+
+RESULT: PASS
+CHECKS: {"http_ok": true, "factual_summary": true, "purpose": true, "no_agent3": true, "no_retrieval": true, "no_advice": true, "history_unchanged": true, "facts_unchanged": true, "conflicts_unchanged": true, "risk_unchanged": true, "waiting_preserved": true}

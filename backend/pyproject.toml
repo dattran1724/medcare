@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "medcare-backend"
+version = "0.1.0"
+description = "FastAPI backend for MedCare"
+requires-python = ">=3.11"
+dependencies = [
+    "medcare-medical-chatbot>=0.1.0,<0.2",
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.30,<1",
+    "pymongo>=4.10,<5",
+    "python-dotenv>=1,<2",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

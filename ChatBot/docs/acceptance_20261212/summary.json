@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-12",
+  "automated": {
+    "passed": 572,
+    "skipped": 15,
+    "counts_by_module": {
+      "tests.unit.test_auth": 14,
+      "tests.unit.test_chunking": 25,
+      "tests.unit.test_consultation": 91,
+      "tests.unit.test_document_extraction": 46,
+      "tests.unit.test_document_layout": 6,
+      "tests.unit.test_embedding": 17,
+      "tests.unit.test_full_flow": 17,
+      "tests.unit.test_intake_flow": 61,
+      "tests.unit.test_rag": 28,
+      "tests.unit.test_rag_search": 24,
+      "tests.unit.test_rag_upload": 22,
+      "tests.unit.test_safety": 33,
+      "tests.unit.test_schemas": 50,
+      "tests.unit.test_state_merger": 138
+    }
+  },
+  "real_atlas_integration_passed": 6,
+  "actual_agent_api_with_synthetic_providers": [
+    {
+      "mode": "atlas",
+      "final_status": "READY_FOR_REVIEW",
+      "safety_decision": "PASS",
+      "retrievals": [
+        "ATLAS",
+        "ATLAS"
+      ]
+    },
+    {
+      "mode": "web",
+      "final_status": "READY_FOR_REVIEW",
+      "safety_decision": "PASS",
+      "retrievals": [
+        "ATLAS",
+        "WEB",
+        "ATLAS",
+        "WEB"
+      ]
+    },
+    {
+      "mode": "invalid_review",
+      "final_status": "FAILED",
+      "safety_decision": null,
+      "retrievals": [
+        "ATLAS",
+        "ATLAS"
+      ]
+    }
+  ],
+  "provider_probe": {
+    "scope": "Single real Gemini availability/quota probe, not a clinical test",
+    "model": "models/gemini-flash-lite-latest",
+    "status": "UNAVAILABLE",
+    "http_status": 429,
+    "error_type": "ClientError",
+    "quota_details": [
+      {
+        "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",
+        "quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier",
+        "quotaDimensions": {
+          "location": "global",
+          "model": "gemini-3.5-flash-lite"
+        },
+        "quotaValue": "500"
+      },
+      {
+        "retryDelay": "49102s"
+      }
+    ],
+    "recorded_at_utc": "2026-12-11T18:21:37.422480+00:00"
+  },
+  "real_atlas_retrieval": {
+    "completed_queries": 1,
+    "second_query": "Not completed when probe was stopped",
+    "first_result_after_process_start_seconds": 313.93
+  },
+  "real_tavily": {
+    "count": 5,
+    "readable": true,
+    "elapsed_seconds": 3.42
+  },
+  "verdict": "Sign off tested technical routing/persistence scope; real-model clinical dialogue and isolated RAG latency remain open."
+}

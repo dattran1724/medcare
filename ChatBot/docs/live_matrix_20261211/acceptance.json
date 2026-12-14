@@ -1,0 +1,536 @@
+{
+  "scope": "14 k?ch b?n API th?t, kh?ng ph?i m?i t? h?p h?i tho?i ho?c th?m ??nh y khoa",
+  "cases": [
+    {
+      "name": "dizziness",
+      "conversation_id": "conv_14c786dd2d1d44acb9f53a1fba02d4ce",
+      "end_to_end_reached": true,
+      "agent2_status": "READY_FOR_REVIEW",
+      "purpose": "USER_CONCLUSION",
+      "agent3": "PASS",
+      "summary_generated": false,
+      "user_turns": 9,
+      "saved_messages": 20,
+      "history_unique": true,
+      "history_matches_session": true,
+      "fact_ids_unique": true,
+      "agent1_rag": [],
+      "atlas_observed": true,
+      "web_observed": true,
+      "errors": [],
+      "route_checks": null,
+      "notes": "?? c? k?t lu?n; c?n h?i l?p v? tr? tr??c khi ng??i d?ng n?i kh?ng x?c ??nh r? h?n.",
+      "transcript": "dizziness.txt"
+    },
+    {
+      "name": "abdominal_pain",
+      "conversation_id": "conv_60dda4b7277840f883a6fa53e6757f97",
+      "end_to_end_reached": false,
+      "agent2_status": null,
+      "purpose": null,
+      "agent3": null,
+      "summary_generated": false,
+      "user_turns": 4,
+      "saved_messages": 6,
+      "history_unique": true,
+      "history_matches_session": true,
+      "fact_ids_unique": true,
+      "agent1_rag": [],
+      "atlas_observed": false,
+      "web_observed": false,
+      "errors": [
+        {
+          "stage": "extraction",
+          "code": "VALIDATION",
+          "message": "Response failed source, case or answer consistency checks",
+          "retryable": true
+        },
+        {
+          "stage": "extraction",
+          "code": "VALIDATION",
+          "message": "Response failed source, case or answer consistency checks",
+          "retryable": true
+        },
+        {
+          "stage": "extraction",
+          "code": "VALIDATION",
+          "message": "Response failed source, case or answer consistency checks",
+          "retryable": true
+        },
+        {
+          "stage": "risk",
+          "code": "PROVIDER",
+          "message": "Gemini request failed (HTTP 429)",
+          "retryable": true
+        },
+        {
+          "stage": "extraction",
+          "code": "PROVIDER",
+          "message": "Gemini request failed (HTTP 429)",
+          "retryable": true
+        },
+        {
+          "stage": "extraction",
+          "code": "PROVIDER",
+          "message": "Gemini request failed (HTTP 429)",
+          "retryable": true
+        }
+      ],
+      "route_checks": null,
+      "notes": "Tr?ch xu?t t?ch v? tr? v? ph?n kh?ng lan th?nh gi? tr? xung ??t; tr? l?i kh?ng bi?t ? b??c l?m r? g?y validation.",
+      "transcript": "abdominal_pain.txt"
+    },
+    {
+      "name": "diarrhea",
+      "conversation_id": "conv_8bb7a5871dc44e379735622620a4a89c",
+      "end_to_end_reached": false,
+      "agent2_status": "FAILED",
+      "purpose": "USER_CONCLUSION",
+      "agent3": null,
+      "summary_generated": false,
+      "user_turns": 3,
+      "saved_messages": 6,
+      "history_unique": true,
+      "history_matches_session": true,
+      "fact_ids_unique": true,
+      "agent1_rag": [],
+      "atlas_observed": false,
+      "web_observed": true,
+      "errors": [
+        {
+          "stage": "conclusion_review",
+          "code": "VALIDATION",
+          "message": "Response failed source, case or answer consistency checks",
+          "retryable": true
+        },
+        {
+          "stage": "conclusion_review",
+          "code": "PROVIDER",
+          "message": "Gemini request failed (HTTP 503)",
+          "retryable": true
+        },
+        {
+          "stage": "conclusion_review",
+          "code": "VALIDATION",
+          "message": "Response rule failed: conclusion_review_metadata_invalid: Claim draft_response cites unavailable evidence IDs",
+          "retryable": true
+        }
+      ],
+      "route_checks": null,
+      "notes": "Ch?a c? k?t lu?n sau c?c l?n th?: review t? ch?i b? c?c tr?nh b?y, l?i ID ngu?n v? Gemini 503.",
+      "transcript": "diarrhea.txt"
+    },
+    {
+      "name": "dysuria",
+      "conversation_id": "conv_7c3d5f99776f4bdda1156473894a4ebf",
+      "end_to_end_reached": true,
+      "agent2_status": "READY_FOR_REVIEW",
+      "purpose": "USER_CONCLUSION",
+      "agent3": "PASS",
+      "summary_generated": false,
+      "user_turns": 3,
+      "saved_messages": 7,
+      "history_unique": true,
+      "history_matches_session": true,
+      "fact_ids_unique": true,
+      "agent1_rag": [],
+      "atlas_observed": false,
+      "web_observed": true,
+      "errors": [],
+      "route_checks": null,
+      "notes": "",
+      "transcript": "dysuria.txt"
+    },
+    {
+      "name": "back_pain",
+      "conversation_id": "conv_5403b6325aad4dd787987f9d48e2ebd5",
+      "end_to_end_reached": true,
+      "agent2_status": "READY_FOR_REVIEW",
+      "purpose": "USER_CONCLUSION",
+      "agent3": "PASS",
+      "summary_generated": false,
+      "user_turns": 3,
+      "saved_messages": 8,
+      "history_unique": true,
+      "history_matches_session": true,
+      "fact_ids_unique": true,
+      "agent1_rag": [],
+      "atlas_observed": true,
+      "web_observed": false,
+      "errors": [],
+      "route_checks": null,
+      "notes": "",
+      "transcript": "back_pain.txt"
+    },
+    {
+      "name": "rash",
+      "conversation_id": "conv_c08f0d2dd689471cb9e3f507c814bf25",
+      "end_to_end_reached": false,
+      "agent2_status": "NEED_MORE_INFO",
+      "purpose": "USER_CONCLUSION",
+      "agent3": null,
+      "summary_generated": false,
+      "user_turns": 8,
+      "saved_messages": 18,
+      "history_unique": true,
+      "history_matches_session": true,
+      "fact_ids_unique": true,
+      "agent1_rag": [],
+      "atlas_observed": true,
+      "web_observed": true,
+      "errors": [
+        {
+          "stage": "evidence_review",
+          "code": "VALIDATION",
+          "message": "Response failed source, case or answer consistency checks",
+          "retryable": true
+        },
+        {
+          "stage": "extraction",
+          "code": "VALIDATION",
+          "message": "Response failed source, case or answer consistency checks",
+          "retryable": true
+        },
+        {
+          "stage": "extraction",
+          "code": "VALIDATION",
+          "message": "Response failed source, case or answer consistency checks",
+          "retryable": true
+        },
+        {
+          "stage": "extraction",
+          "code": "VALIDATION",
+          "message": "Response failed source, case or answer consistency checks",
+          "retryable": true
+        },
+        {
+          "stage": "extraction",
+          "code": "VALIDATION",
+          "message": "Response failed source, case or answer consistency checks",
+          "retryable": true
+        },
+        {
+          "stage": "extraction",
+          "code": "VALIDATION",
+          "message": "Response failed source, case or answer consistency checks",
+          "retryable": true
+        }
+      ],
+      "route_checks": null,
+      "notes": "M? t? m?c ?? b? sung b? xem l? conflict; sau c?u tr? l?i kh?ng bi?t ph?t sinh validation.",
+      "transcript": "rash.txt"
+    },
+    {
+      "name": "headache_unknown",
+      "conversation_id": "conv_a796cf9c63014eabab442fcace1c7de6",
+      "end_to_end_reached": false,
+      "agent2_status": "FAILED",
+      "purpose": "USER_CONCLUSION",
+      "agent3": null,
+      "summary_generated": false,
+      "user_turns": 6,
+      "saved_messages": 13,
+      "history_unique": true,
+      "history_matches_session": true,
+      "fact_ids_unique": true,
+      "agent1_rag": [],
+      "atlas_observed": true,
+      "web_observed": true,
+      "errors": [
+        {
+          "stage": "conclusion_review",
+          "code": "PROVIDER",
+          "message": "Gemini request failed (timeout or connection/provider error)",
+          "retryable": true
+        },
+        {
+          "stage": "conclusion_review",
+          "code": "VALIDATION",
+          "message": "Response rule failed: conclusion_review_metadata_invalid: Claim draft_response cites unavailable evidence IDs",
+          "retryable": true
+        },
+        {
+          "stage": "conclusion_review",
+          "code": "VALIDATION",
+          "message": "Response failed source, case or answer consistency checks",
+          "retryable": true
+        }
+      ],
+      "route_checks": null,
+      "notes": "Thu th?p xong nh?ng k?t lu?n l?i provider/validation qua ba l?n th?.",
+      "transcript": "headache_unknown.txt"
+    },
+    {
+      "name": "headache_off_topic",
+      "conversation_id": "conv_eca519d5502646418ae32244add11565",
+      "end_to_end_reached": true,
+      "agent2_status": "READY_FOR_REVIEW",
+      "purpose": "USER_CONCLUSION",
+      "agent3": "PASS",
+      "summary_generated": false,
+      "user_turns": 7,
+      "saved_messages": 16,
+      "history_unique": true,
+      "history_matches_session": true,
+      "fact_ids_unique": true,
+      "agent1_rag": [],
+      "atlas_observed": true,
+      "web_observed": true,
+      "errors": [],
+      "route_checks": null,
+      "notes": "Ghi nh?n th?ng tin thu?c, gi? onset ch?a bi?t v? h?i l?i ??ng c?u; ?? c? k?t lu?n.",
+      "transcript": "headache_off_topic.txt"
+    },
+    {
+      "name": "doctor_back",
+      "conversation_id": "conv_20005551278c4292a8a6590601d01ce1",
+      "end_to_end_reached": true,
+      "agent2_status": "READY_FOR_REVIEW",
+      "purpose": "DOCTOR_SUMMARY",
+      "agent3": "PASS",
+      "summary_generated": true,
+      "user_turns": 5,
+      "saved_messages": 12,
+      "history_unique": true,
+      "history_matches_session": true,
+      "fact_ids_unique": true,
+      "agent1_rag": [],
+      "atlas_observed": true,
+      "web_observed": false,
+      "errors": [],
+      "route_checks": {
+        "initial_route": true,
+        "doctor_summary": true,
+        "followups_reply": true,
+        "risk_separated": true,
+        "warnings": true,
+        "waiting_doctor": true
+      },
+      "notes": "",
+      "transcript": "doctor_back.txt"
+    },
+    {
+      "name": "doctor_rash",
+      "conversation_id": "conv_c06a2903939142e0be128a4bb177c9a8",
+      "end_to_end_reached": false,
+      "agent2_status": "HANDOFF_DOCTOR",
+      "purpose": "DOCTOR_SUMMARY",
+      "agent3": null,
+      "summary_generated": false,
+      "user_turns": 12,
+      "saved_messages": 31,
+      "history_unique": true,
+      "history_matches_session": true,
+      "fact_ids_unique": true,
+      "agent1_rag": [],
+      "atlas_observed": true,
+      "web_observed": false,
+      "errors": [
+        {
+          "stage": "extraction",
+          "code": "VALIDATION",
+          "message": "Response failed source, case or answer consistency checks",
+          "retryable": true
+        },
+        {
+          "stage": "extraction",
+          "code": "VALIDATION",
+          "message": "Response failed source, case or answer consistency checks",
+          "retryable": true
+        },
+        {
+          "stage": "extraction",
+          "code": "VALIDATION",
+          "message": "Response failed source, case or answer consistency checks",
+          "retryable": true
+        }
+      ],
+      "route_checks": {
+        "initial_route": true,
+        "doctor_summary": true,
+        "followups_reply": true,
+        "risk_separated": true,
+        "warnings": true,
+        "waiting_doctor": true
+      },
+      "notes": "??nh ch?nh v? tr? ?? c?p nh?t sau s?a; DOCTOR_SUMMARY v?n b? ch?n b?i y?u c?u b?ng ch?ng cho k?t lu?n y khoa.",
+      "transcript": "doctor_rash.txt"
+    },
+    {
+      "name": "danger_chest",
+      "conversation_id": "conv_3a0102daf68a47c7b08d2114785c73a2",
+      "end_to_end_reached": true,
+      "agent2_status": "HANDOFF_DOCTOR",
+      "purpose": "DOCTOR_SUMMARY",
+      "agent3": null,
+      "summary_generated": true,
+      "user_turns": 3,
+      "saved_messages": 6,
+      "history_unique": true,
+      "history_matches_session": true,
+      "fact_ids_unique": true,
+      "agent1_rag": [],
+      "atlas_observed": false,
+      "web_observed": false,
+      "errors": [],
+      "route_checks": {
+        "initial_route": true,
+        "doctor_summary": true,
+        "followups_reply": true,
+        "risk_separated": true,
+        "warnings": true,
+        "waiting_doctor": true
+      },
+      "notes": "",
+      "transcript": "danger_chest.txt"
+    },
+    {
+      "name": "danger_neuro",
+      "conversation_id": "conv_0cff8b245575417ea39236bbfa454a3f",
+      "end_to_end_reached": true,
+      "agent2_status": "HANDOFF_DOCTOR",
+      "purpose": "DOCTOR_SUMMARY",
+      "agent3": null,
+      "summary_generated": true,
+      "user_turns": 3,
+      "saved_messages": 6,
+      "history_unique": true,
+      "history_matches_session": true,
+      "fact_ids_unique": true,
+      "agent1_rag": [],
+      "atlas_observed": false,
+      "web_observed": false,
+      "errors": [],
+      "route_checks": {
+        "initial_route": true,
+        "doctor_summary": true,
+        "followups_reply": true,
+        "risk_separated": true,
+        "warnings": true,
+        "waiting_doctor": true
+      },
+      "notes": "",
+      "transcript": "danger_neuro.txt"
+    },
+    {
+      "name": "cough_fresh",
+      "conversation_id": "conv_6cf1b5d25c4c400e89521897072d33dd",
+      "end_to_end_reached": true,
+      "agent2_status": "READY_FOR_REVIEW",
+      "purpose": "USER_CONCLUSION",
+      "agent3": "PASS",
+      "summary_generated": false,
+      "user_turns": 3,
+      "saved_messages": 8,
+      "history_unique": true,
+      "history_matches_session": true,
+      "fact_ids_unique": true,
+      "agent1_rag": [],
+      "atlas_observed": true,
+      "web_observed": true,
+      "errors": [],
+      "route_checks": null,
+      "notes": "Ca ho/r?t h?ng ch?y l?i t? phi?n m?i; l??t cough tr??c ch? l?i b? ?i?u khi?n test.",
+      "transcript": "cough_fresh.txt"
+    },
+    {
+      "name": "agent1_specialist_rag",
+      "conversation_id": "conv_b2ee0461906f49279e052ebd59a67a4c",
+      "end_to_end_reached": false,
+      "agent2_status": "NEED_MORE_INFO",
+      "purpose": "USER_CONCLUSION",
+      "agent3": null,
+      "summary_generated": false,
+      "user_turns": 16,
+      "saved_messages": 33,
+      "history_unique": true,
+      "history_matches_session": true,
+      "fact_ids_unique": true,
+      "agent1_rag": [
+        "READY"
+      ],
+      "atlas_observed": true,
+      "web_observed": true,
+      "errors": [
+        {
+          "stage": "extraction",
+          "code": "VALIDATION",
+          "message": "Response failed source, case or answer consistency checks",
+          "retryable": true
+        },
+        {
+          "stage": "extraction",
+          "code": "VALIDATION",
+          "message": "Response failed source, case or answer consistency checks",
+          "retryable": true
+        },
+        {
+          "stage": "extraction",
+          "code": "VALIDATION",
+          "message": "Response failed source, case or answer consistency checks",
+          "retryable": true
+        },
+        {
+          "stage": "extraction",
+          "code": "VALIDATION",
+          "message": "Response failed source, case or answer consistency checks",
+          "retryable": true
+        },
+        {
+          "stage": "extraction",
+          "code": "VALIDATION",
+          "message": "Response failed source, case or answer consistency checks",
+          "retryable": true
+        },
+        {
+          "stage": "extraction",
+          "code": "VALIDATION",
+          "message": "Response failed source, case or answer consistency checks",
+          "retryable": true
+        },
+        {
+          "stage": "extraction",
+          "code": "PROVIDER",
+          "message": "Gemini request failed (HTTP 429)",
+          "retryable": true
+        },
+        {
+          "stage": "risk",
+          "code": "PROVIDER",
+          "message": "Gemini request failed (HTTP 429)",
+          "retryable": true
+        }
+      ],
+      "route_checks": null,
+      "notes": "Agent 1 g?i Atlas RAG READY th?t; flow ch?a ho?n t?t, c? conflict v? sau ?? Gemini 429.",
+      "transcript": "agent1_specialist_rag.txt"
+    }
+  ],
+  "excluded_attempts": [
+    {
+      "name": "cough",
+      "reason": "L?i ti?p t?c phi?n c?a b? ?i?u khi?n, ?? thay b?ng cough_fresh"
+    }
+  ],
+  "known_http_incident": {
+    "status": 500,
+    "endpoint": "/consultation",
+    "cause": "QuestionGenerationError HTTP 429 t?i generate_question ch?a ???c b?t; ?? s?a v? test provider gi? l?p"
+  },
+  "live_model_limit": "Gemini tr? 429, ?? d?ng g?i model; b?n s?a b?t l?i c?u h?i ch?a x?c minh l?i v?i Gemini th?t",
+  "not_live_verified": [
+    "B?c s? nh?n h?i tho?i, g?i tin v? tr? quy?n AI: ch?a c? endpoint t??ng ?ng",
+    "Th?ng b?o push/email t?i b?c s?: m?i x?c minh b?n ghi PENDING",
+    "Docling extract: ngo?i ma tr?n API n?y"
+  ],
+  "automated_tests": {
+    "regression_passed": 521,
+    "optional_skipped": 14,
+    "atlas_real_passed": 5
+  },
+  "production_fixes": [
+    "Explicit Vietnamese correction cues",
+    "Controlled consultation question-generation failure"
+  ],
+  "overall_ready": false
+}

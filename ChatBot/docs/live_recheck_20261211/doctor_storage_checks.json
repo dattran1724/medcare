@@ -1,0 +1,312 @@
+{
+  "notifications": [
+    {
+      "conversation_id": "conv_0cff8b245575417ea39236bbfa454a3f",
+      "value": {
+        "conversation_id": "conv_0cff8b245575417ea39236bbfa454a3f",
+        "case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+        "message_id": "msg_001",
+        "patient_id": "matrix_danger_neuro_6b5c575b",
+        "reason": "DANGER",
+        "status": "PENDING",
+        "created_at": "2026-12-11T11:26:09.937780+00:00"
+      }
+    },
+    {
+      "conversation_id": "conv_20005551278c4292a8a6590601d01ce1",
+      "value": {
+        "conversation_id": "conv_20005551278c4292a8a6590601d01ce1",
+        "case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+        "message_id": "msg_001",
+        "patient_id": "matrix_doctor_back_e1d2bcd7",
+        "reason": "USER_REQUEST",
+        "status": "PENDING",
+        "created_at": "2026-12-11T11:22:58.848365+00:00"
+      }
+    },
+    {
+      "conversation_id": "conv_3a0102daf68a47c7b08d2114785c73a2",
+      "value": {
+        "conversation_id": "conv_3a0102daf68a47c7b08d2114785c73a2",
+        "case_id": "case_45c788ff31354fe68fff085ccc1570b8",
+        "message_id": "msg_001",
+        "patient_id": "matrix_danger_chest_9571dbf6",
+        "reason": "DANGER",
+        "status": "PENDING",
+        "created_at": "2026-12-11T11:25:10.796489+00:00"
+      }
+    },
+    {
+      "conversation_id": "conv_c06a2903939142e0be128a4bb177c9a8",
+      "value": {
+        "conversation_id": "conv_c06a2903939142e0be128a4bb177c9a8",
+        "case_id": "case_c91986ec5dbb44b28015174149642b76",
+        "message_id": "msg_001",
+        "patient_id": "matrix_doctor_rash_a2a9dae8",
+        "reason": "USER_REQUEST",
+        "status": "PENDING",
+        "created_at": "2026-12-11T11:24:03.142030+00:00"
+      }
+    }
+  ],
+  "summaries": [
+    {
+      "conversation_id": "conv_0cff8b245575417ea39236bbfa454a3f",
+      "value": {
+        "status": "HANDOFF_DOCTOR",
+        "purpose": "DOCTOR_SUMMARY",
+        "summary": "Triệu chứng chính: méo miệng, yếu tay phải và nói khó. onset: 15 phút trước. course: vẫn còn. patient_info.age: 60. Người dùng phủ nhận present_illness.aggravating_factors/aggravating_factors (tin msg_002). Người dùng phủ nhận present_illness.relieving_factors/relieving_factors (tin msg_002).",
+        "problem_statement": "Triệu chứng chính: méo miệng, yếu tay phải và nói khó. onset: 15 phút trước. course: vẫn còn. patient_info.age: 60. Người dùng phủ nhận present_illness.aggravating_factors/aggravating_factors (tin msg_002). Người dùng phủ nhận present_illness.relieving_factors/relieving_factors (tin msg_002).",
+        "working_assessment": null,
+        "leading_explanation": null,
+        "leading_explanation_reason": null,
+        "possible_explanations": [],
+        "explanation_details": [],
+        "risk_level": "DANGEROUS",
+        "risk_rationale": "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation.",
+        "diagnosis_status": null,
+        "urgency": "URGENT_DIRECT_EVALUATION",
+        "findings": [],
+        "confirmed_findings": [
+          "Triệu chứng chính: méo miệng, yếu tay phải và nói khó.",
+          "onset: 15 phút trước.",
+          "course: vẫn còn.",
+          "patient_info.age: 60.",
+          "Người dùng phủ nhận present_illness.aggravating_factors/aggravating_factors (tin msg_002).",
+          "Người dùng phủ nhận present_illness.relieving_factors/relieving_factors (tin msg_002)."
+        ],
+        "preliminary_assessment": null,
+        "uncertainties": [
+          "duration: MISSING",
+          "location: MISSING",
+          "associated_symptoms: MISSING",
+          "Mâu thuẫn present_illness.course: đã lưu 'vẫn còn'; đề xuất 'dễ hơn một chút' (tin msg_003), chưa xác nhận."
+        ],
+        "recommendations": [],
+        "danger_signs": [
+          "The patient previously reported acute symptoms of sudden facial droop, right arm weakness, and difficulty speaking starting 15 minutes ago, which strongly indicates a potential acute stroke requiring emergency medical evaluation."
+        ],
+        "safety_net": [],
+        "follow_up_plan": null,
+        "doctor_handoff": true,
+        "requirements": [],
+        "draft_response": null,
+        "evidence_ids": [],
+        "recommendation_evidence": {},
+        "rag_sources": [],
+        "doctor_reason": "The current risk assessment is DANGEROUS.",
+        "error": null,
+        "safety_check": null,
+        "evidence_review": null,
+        "conclusion_review": null,
+        "search_web_required": false
+      }
+    },
+    {
+      "conversation_id": "conv_20005551278c4292a8a6590601d01ce1",
+      "value": {
+        "status": "READY_FOR_REVIEW",
+        "purpose": "DOCTOR_SUMMARY",
+        "summary": "Triệu chứng chính: đau lưng dưới. onset: hôm qua. duration: Khoảng một ngày rồi.. course: không đổi. location: ở thắt lưng, không lan. severity: Đau nhẹ. aggravating_factors: Cúi làm đau tăng. relieving_factors: nghỉ giúp giảm. patient_info.age: 30. Người dùng phủ nhận present_illness.associated_symptoms/associated_symptoms (tin msg_002).\n\nĐánh giá nguy cơ (LLM_SCREENING): ASSESSED; SAFE. The patient simply stated they do not know the answer to the AI's question regarding the onset pattern of their lower back pain, with no red flags or emergency symptoms present.\n\nonset_pattern: UNKNOWN",
+        "problem_statement": null,
+        "working_assessment": null,
+        "leading_explanation": null,
+        "leading_explanation_reason": null,
+        "possible_explanations": [],
+        "explanation_details": [],
+        "risk_level": "SAFE",
+        "risk_rationale": "Đánh giá nguy cơ (LLM_SCREENING): ASSESSED; SAFE. The patient simply stated they do not know the answer to the AI's question regarding the onset pattern of their lower back pain, with no red flags or emergency symptoms present.",
+        "diagnosis_status": null,
+        "urgency": null,
+        "findings": [],
+        "confirmed_findings": [
+          "Triệu chứng chính: đau lưng dưới.",
+          "onset: hôm qua.",
+          "duration: Khoảng một ngày rồi..",
+          "course: không đổi.",
+          "location: ở thắt lưng, không lan.",
+          "severity: Đau nhẹ.",
+          "aggravating_factors: Cúi làm đau tăng.",
+          "relieving_factors: nghỉ giúp giảm.",
+          "patient_info.age: 30.",
+          "Người dùng phủ nhận present_illness.associated_symptoms/associated_symptoms (tin msg_002)."
+        ],
+        "preliminary_assessment": null,
+        "uncertainties": [
+          "onset_pattern: UNKNOWN"
+        ],
+        "recommendations": [],
+        "danger_signs": [],
+        "safety_net": [],
+        "follow_up_plan": null,
+        "doctor_handoff": true,
+        "requirements": [],
+        "draft_response": "Triệu chứng chính: đau lưng dưới. onset: hôm qua. duration: Khoảng một ngày rồi.. course: không đổi. location: ở thắt lưng, không lan. severity: Đau nhẹ. aggravating_factors: Cúi làm đau tăng. relieving_factors: nghỉ giúp giảm. patient_info.age: 30. Người dùng phủ nhận present_illness.associated_symptoms/associated_symptoms (tin msg_002).\n\nĐánh giá nguy cơ (LLM_SCREENING): ASSESSED; SAFE. The patient simply stated they do not know the answer to the AI's question regarding the onset pattern of their lower back pain, with no red flags or emergency symptoms present.\n\nonset_pattern: UNKNOWN",
+        "evidence_ids": [
+          "fact_026dc5819efc49d0a0c1853d2150292c",
+          "fact_0fe9e3b5ce03472db291a4c067d01c4d",
+          "fact_1b260e11f1a84ea69fd04d62f7501f5a",
+          "fact_2f37815a6d4b48219b1c9c35e27ade37",
+          "fact_345e96d273ec4813bc4c074657f3b678",
+          "fact_3ea270e9906a49528b61d7004fbc4cba",
+          "fact_4089db68fec942bd98cc6ad016022fc0",
+          "fact_82c2df9af3eb469980f4219d81ef06aa",
+          "fact_d0245ea77d8c4fd19d5dde8e378e2794",
+          "fact_d7b60be67fb74314a2a47addee13825c",
+          "msg_001",
+          "msg_002",
+          "msg_003",
+          "msg_004",
+          "msg_005"
+        ],
+        "recommendation_evidence": {},
+        "rag_sources": [],
+        "doctor_reason": "Bản tóm tắt dữ liệu để bác sĩ kiểm tra, chưa phải kết luận tư vấn.",
+        "error": null,
+        "safety_check": null,
+        "evidence_review": null,
+        "conclusion_review": null,
+        "search_web_required": false
+      }
+    },
+    {
+      "conversation_id": "conv_3a0102daf68a47c7b08d2114785c73a2",
+      "value": {
+        "status": "HANDOFF_DOCTOR",
+        "purpose": "DOCTOR_SUMMARY",
+        "summary": "Triệu chứng chính: đau ngực. onset: đột ngột. course: vẫn còn. location: ở giữa ngực, lan tay trái. severity: dữ dội. associated_symptoms: khó thở, vã mồ hôi. patient_info.age: 55. Người dùng phủ nhận present_illness.relieving_factors/nghỉ (tin msg_002).",
+        "problem_statement": "Triệu chứng chính: đau ngực. onset: đột ngột. course: vẫn còn. location: ở giữa ngực, lan tay trái. severity: dữ dội. associated_symptoms: khó thở, vã mồ hôi. patient_info.age: 55. Người dùng phủ nhận present_illness.relieving_factors/nghỉ (tin msg_002).",
+        "working_assessment": null,
+        "leading_explanation": null,
+        "leading_explanation_reason": null,
+        "possible_explanations": [],
+        "explanation_details": [],
+        "risk_level": "DANGEROUS",
+        "risk_rationale": "Patient reports severe chest pain radiating to the left arm with associated shortness of breath and sweating, indicating an ongoing cardiac emergency.",
+        "diagnosis_status": null,
+        "urgency": "URGENT_DIRECT_EVALUATION",
+        "findings": [],
+        "confirmed_findings": [
+          "Triệu chứng chính: đau ngực.",
+          "onset: đột ngột.",
+          "course: vẫn còn.",
+          "location: ở giữa ngực, lan tay trái.",
+          "severity: dữ dội.",
+          "associated_symptoms: khó thở, vã mồ hôi.",
+          "patient_info.age: 55.",
+          "Người dùng phủ nhận present_illness.relieving_factors/nghỉ (tin msg_002)."
+        ],
+        "preliminary_assessment": null,
+        "uncertainties": [
+          "Mâu thuẫn present_illness.onset: đã lưu 'đột ngột'; đề xuất 'khoảng 20 phút trước' (tin msg_002), chưa xác nhận.",
+          "Mâu thuẫn present_illness.course: đã lưu 'vẫn còn'; đề xuất 'đỡ hơn một chút' (tin msg_003), chưa xác nhận."
+        ],
+        "recommendations": [],
+        "danger_signs": [
+          "Patient reports severe chest pain radiating to the left arm with associated shortness of breath and sweating, indicating an ongoing cardiac emergency."
+        ],
+        "safety_net": [],
+        "follow_up_plan": null,
+        "doctor_handoff": true,
+        "requirements": [],
+        "draft_response": null,
+        "evidence_ids": [],
+        "recommendation_evidence": {},
+        "rag_sources": [],
+        "doctor_reason": "The current risk assessment is DANGEROUS.",
+        "error": null,
+        "safety_check": null,
+        "evidence_review": null,
+        "conclusion_review": null,
+        "search_web_required": false
+      }
+    },
+    {
+      "conversation_id": "conv_c06a2903939142e0be128a4bb177c9a8",
+      "value": {
+        "status": "READY_FOR_REVIEW",
+        "purpose": "DOCTOR_SUMMARY",
+        "summary": "Triệu chứng chính: ngứa da tay một ngày. onset: hôm qua. duration: một ngày. course: đỡ ngứa hơn một chút so với lúc đầu. location: da hai cẳng tay. character: Ngứa nhẹ. severity: nhẹ. aggravating_factors: gãi làm ngứa tăng. relieving_factors: rửa nhẹ giúp dịu. patient_info.age: 30. Người dùng phủ nhận present_illness.associated_symptoms/khó thở (tin msg_001). Người dùng phủ nhận present_illness.associated_symptoms/sưng môi (tin msg_001). Người dùng phủ nhận present_illness.associated_symptoms/associated_symptoms (tin msg_002). Diễn biến đã lưu: {\"field\":\"present_illness.course\",\"key\":\"course\",\"old_value\":\"không thay đổi\",\"new_value\":\"đỡ ngứa hơn một chút so với lúc đầu\",\"time\":\"2026-12-11T11:29:37.971036Z\",\"type\":\"TEMPORAL_CHANGE\"} Diễn biến đã lưu: {\"field\":\"present_illness.location\",\"key\":\"location\",\"old_value\":\"da tay\",\"new_value\":\"da hai cẳng tay\",\"time\":\"2026-12-11T11:46:31.286800Z\",\"type\":\"CORRECTION\"}\n\nĐánh giá nguy cơ (LLM_SCREENING): ASSESSED; SAFE. Patient provides duration and timeline details without any reported danger signs or emergency indicators.",
+        "problem_statement": null,
+        "working_assessment": null,
+        "leading_explanation": null,
+        "leading_explanation_reason": null,
+        "possible_explanations": [],
+        "explanation_details": [],
+        "risk_level": "SAFE",
+        "risk_rationale": "Đánh giá nguy cơ (LLM_SCREENING): ASSESSED; SAFE. Patient provides duration and timeline details without any reported danger signs or emergency indicators.",
+        "diagnosis_status": null,
+        "urgency": null,
+        "findings": [],
+        "confirmed_findings": [
+          "Triệu chứng chính: ngứa da tay một ngày.",
+          "onset: hôm qua.",
+          "duration: một ngày.",
+          "course: đỡ ngứa hơn một chút so với lúc đầu.",
+          "location: da hai cẳng tay.",
+          "character: Ngứa nhẹ.",
+          "severity: nhẹ.",
+          "aggravating_factors: gãi làm ngứa tăng.",
+          "relieving_factors: rửa nhẹ giúp dịu.",
+          "patient_info.age: 30.",
+          "Người dùng phủ nhận present_illness.associated_symptoms/khó thở (tin msg_001).",
+          "Người dùng phủ nhận present_illness.associated_symptoms/sưng môi (tin msg_001).",
+          "Người dùng phủ nhận present_illness.associated_symptoms/associated_symptoms (tin msg_002).",
+          "Diễn biến đã lưu: {\"field\":\"present_illness.course\",\"key\":\"course\",\"old_value\":\"không thay đổi\",\"new_value\":\"đỡ ngứa hơn một chút so với lúc đầu\",\"time\":\"2026-12-11T11:29:37.971036Z\",\"type\":\"TEMPORAL_CHANGE\"}",
+          "Diễn biến đã lưu: {\"field\":\"present_illness.location\",\"key\":\"location\",\"old_value\":\"da tay\",\"new_value\":\"da hai cẳng tay\",\"time\":\"2026-12-11T11:46:31.286800Z\",\"type\":\"CORRECTION\"}"
+        ],
+        "preliminary_assessment": null,
+        "uncertainties": [],
+        "recommendations": [],
+        "danger_signs": [],
+        "safety_net": [],
+        "follow_up_plan": null,
+        "doctor_handoff": true,
+        "requirements": [],
+        "draft_response": "Triệu chứng chính: ngứa da tay một ngày. onset: hôm qua. duration: một ngày. course: đỡ ngứa hơn một chút so với lúc đầu. location: da hai cẳng tay. character: Ngứa nhẹ. severity: nhẹ. aggravating_factors: gãi làm ngứa tăng. relieving_factors: rửa nhẹ giúp dịu. patient_info.age: 30. Người dùng phủ nhận present_illness.associated_symptoms/khó thở (tin msg_001). Người dùng phủ nhận present_illness.associated_symptoms/sưng môi (tin msg_001). Người dùng phủ nhận present_illness.associated_symptoms/associated_symptoms (tin msg_002). Diễn biến đã lưu: {\"field\":\"present_illness.course\",\"key\":\"course\",\"old_value\":\"không thay đổi\",\"new_value\":\"đỡ ngứa hơn một chút so với lúc đầu\",\"time\":\"2026-12-11T11:29:37.971036Z\",\"type\":\"TEMPORAL_CHANGE\"} Diễn biến đã lưu: {\"field\":\"present_illness.location\",\"key\":\"location\",\"old_value\":\"da tay\",\"new_value\":\"da hai cẳng tay\",\"time\":\"2026-12-11T11:46:31.286800Z\",\"type\":\"CORRECTION\"}\n\nĐánh giá nguy cơ (LLM_SCREENING): ASSESSED; SAFE. Patient provides duration and timeline details without any reported danger signs or emergency indicators.",
+        "evidence_ids": [
+          "fact_22843190c0724265a7f2d85c7b18b194",
+          "fact_2cf79ea865f442c2acb08f8e6ec1da92",
+          "fact_2fe6cb0cc0344e998da28c0d4972a4ed",
+          "fact_3e2004c716b3436eb0d1b13f1d293297",
+          "fact_4f3e2d6b151e403db40e1945532d4e0e",
+          "fact_676e4a7032d048f8a72b1704489a995c",
+          "fact_743ea58238a84bed932b03a506cae4e9",
+          "fact_80216bd1fa5543e983b94040bba78f48",
+          "fact_9395cfdad5df44dd89addb3bc75378d1",
+          "fact_9f6c8459c96846af93c543a98595364a",
+          "fact_a50dac9bb6044c77bd9b0659bfd77e2e",
+          "fact_b519ca8e74294708818628c9210a5aea",
+          "fact_d1542f5516354e1ea5e6625dc796fe04",
+          "fact_db0406e8d3df485eaafd269a95e57ff5",
+          "fact_e04e0237746843c79d883a3312b08f5d",
+          "fact_e8404354820a4c719e991a37032b90da",
+          "fact_ef0e5226df6e4ee793af490bfec2919b",
+          "fact_f3c8c5ba14974e568dfc402c39617abd",
+          "fact_f59e5fde71204642b4c2fc37f0dd0cab",
+          "fact_fab89db2f7e44760adf498624bc54a10",
+          "msg_001",
+          "msg_002",
+          "msg_003",
+          "msg_004",
+          "msg_005",
+          "msg_006",
+          "msg_007",
+          "msg_008",
+          "msg_009",
+          "msg_010",
+          "msg_011",
+          "msg_012"
+        ],
+        "recommendation_evidence": {},
+        "rag_sources": [],
+        "doctor_reason": "Bản tóm tắt dữ liệu để bác sĩ kiểm tra, chưa phải kết luận tư vấn.",
+        "error": null,
+        "safety_check": null,
+        "evidence_review": null,
+        "conclusion_review": null,
+        "search_web_required": false
+      }
+    }
+  ]
+}

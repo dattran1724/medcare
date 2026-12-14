@@ -1,0 +1,40 @@
+headache
+REAL HTTP / GEMINI / ATLAS
+
+/conversations
+INPUT: {"patient_id": "codex_live_vi_850702806dd0"}
+HTTP: 201
+AI: None
+STATUS: None; NEXT: None
+ERROR: null
+
+/conversations/conv_79154e9e51544fb19c5e26b71a408154/messages
+INPUT: {"message_id": "msg_001", "content": "Tôi 30 tuổi, bị đau đầu."}
+HTTP: 200
+AI: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Tình trạng đau đầu của bạn bắt đầu từ khi nào và bạn đã bị tình trạng này tổng cộng trong bao lâu rồi?
+STATUS: COMPLETED; NEXT: ASK_MORE
+ERROR: null
+
+/conversations/conv_79154e9e51544fb19c5e26b71a408154/messages
+INPUT: {"message_id": "msg_002", "content": "Cơn đau hiện tại bắt đầu từ sáng hôm qua. Cơn đau hiện tại kéo dài khoảng một ngày."}
+HTTP: 200
+AI: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Bạn thấy cơn đau đầu xuất hiện ở vùng nào và tình trạng đau từ lúc bắt đầu đến giờ có thay đổi gì không (như đỡ hơn, nặng lên hay giữ nguyên)?
+STATUS: COMPLETED; NEXT: ASK_MORE
+ERROR: null
+
+/conversations/conv_79154e9e51544fb19c5e26b71a408154/messages
+INPUT: {"message_id": "msg_003", "content": "Từ lúc bắt đầu đến nay mức độ đau nhìn chung không thay đổi. Đau ở cả hai bên vùng trán, không lan ra nơi khác."}
+HTTP: 200
+AI: Chưa xử lý xong tin nhắn. Bạn có thể thử lại trước khi gửi tin nhắn mới.
+STATUS: FAILED; NEXT: None
+ERROR: {"stage": "question", "code": "PROVIDER", "message": "Gemini request failed (HTTP 429)", "retryable": true}
+
+/conversations/conv_79154e9e51544fb19c5e26b71a408154/messages/msg_003/retry
+INPUT: {"retry_id": "recheck_after_pause"}
+HTTP: 200
+AI: Chưa tạo được câu hỏi. Bạn có thể thử lại.
+STATUS: FAILED; NEXT: None
+ERROR: {"stage": "question", "code": "PROVIDER", "message": "Gemini request failed (HTTP 429)", "retryable": true}
+
+RESULT: PROVIDER_QUOTA
+CHECKS: null

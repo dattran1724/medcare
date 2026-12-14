@@ -1,93 +1,143 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import {
-  CalendarCheck2,
-  CalendarDays,
-  Check,
-  Clock3,
-  ShieldCheck,
-} from "lucide-react";
-import { DemoNote, PageHeading } from "../../components/ui";
-import { doctors, specialties } from "../clinic/data";
-import { dateLabel, money } from "../../lib/api-client";
-import { readSession } from "../../lib/storage";
-import {
-  canBook,
-  getAppointments,
-  localDate,
-  saveAppointments,
-  slots,
-  type Appointment,
-} from "./store";
+import { CalendarCheck2, CalendarDays, Clock3 } from "lucide-react";
+import { PageHeading } from "../../components/ui";
+import { useClinicCatalog } from "../clinic/catalog";
+import { api, ApiError, dateLabel, money } from "../../lib/api-client";
+import { useAuth } from "../auth/AuthProvider";
+import { appointmentsApi, localDate, type Appointment } from "./store";
+
+function nextDemoDate(days: number[]) {
+  const now = Date.now();
+  for (let offset = 1; offset <= 7; offset++) {
+    const date = localDate(new Date(now + offset * 86400000));
+    const weekday = (new Date(`${date}T12:00:00+07:00`).getUTCDay() + 6) % 7;
+    if (days.includes(weekday)) return date;
+  }
+  return "";
+}
 
 export default function BookingPage() {
+  const { user } = useAuth();
   const [params] = useSearchParams();
-  const selectedDoctor = doctors.find(
-    (item) => item.id === params.get("doctor"),
+  const {
+    bookableDoctors,
+    specialties,
+    loading,
+    error: catalogError,
+  } = useClinicCatalog();
+  const [selection, setSelection] = useState({
+    doctor: params.get("doctor") || "",
+    specialty: params.get("specialty") || "",
+  });
+  const openServices = specialties.filter((item) =>
+    bookableDoctors.some((doctor) => doctor.specialty === item.id),
   );
-  const [specialty, setSpecialty] = useState(
-    selectedDoctor?.specialty || params.get("specialty") || "general",
+  const doctor = bookableDoctors.find((item) => item.id === selection.doctor);
+  const chosenService = openServices.find(
+    (item) => item.id === (doctor?.specialty || selection.specialty),
   );
-  const [doctor, setDoctor] = useState(selectedDoctor?.id || "");
-  const [date, setDate] = useState("");
+  const service = chosenService ?? openServices[0];
+  const specialty = service?.id || "";
+  const visitTopic =
+    specialty === params.get("specialty")
+      ? service?.details?.topics?.find(
+          (item) => item.id === params.get("topic"),
+        )
+      : undefined;
+  const [editedReason, setReason] = useState<string>();
+  const unavailableSelection =
+    (selection.doctor && !doctor) || (selection.specialty && !chosenService);
+  const demoDoctor = bookableDoctors.find(
+    (item) => item.specialty === specialty && item.is_demo_booking,
+  );
+  const demo = Boolean(demoDoctor);
+  const [chosenDate, setDate] = useState<string>();
+  const date =
+    chosenDate ?? (demoDoctor ? nextDemoDate(demoDoctor.demo_days ?? []) : "");
   const [time, setTime] = useState("");
+  const [slots, setSlots] = useState<string[]>();
+  const [availabilityError, setAvailabilityError] = useState("");
+  const [revision, setRevision] = useState(0);
   const [error, setError] = useState("");
-  const [booked, setBooked] = useState<Appointment | null>(null);
-  const profile = readSession<{ name?: string; phone?: string }>("profile", {});
-  const service =
-    specialties.find((item) => item.id === specialty) || specialties[0];
-  const doctorName = doctors.find((item) => item.id === doctor)?.name;
-  const end = new Date();
-  end.setDate(end.getDate() + 30);
-  function submit(event: FormEvent<HTMLFormElement>) {
+  const [saving, setSaving] = useState(false);
+  const [booked, setBooked] = useState<Appointment>();
+  const [profile, setProfile] = useState<{ name: string; phone: string }>();
+  const lastRequest = useRef<{ payload: string; id: string } | null>(null);
+
+  useEffect(() => {
+    if (demo) return;
+    const controller = new AbortController();
+    api<{ name: string; phone: string }>(
+      "/health-profile",
+      undefined,
+      controller.signal,
+    )
+      .then((value) => {
+        if (!controller.signal.aborted) setProfile(value);
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, [demo]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setSlots(undefined);
+    setTime("");
+    setAvailabilityError("");
+    if (!date || !specialty) return;
+    appointmentsApi
+      .availability(date, specialty, doctor?.id || "", controller.signal)
+      .then((value) => {
+        if (!controller.signal.aborted) setSlots(value.times);
+      })
+      .catch((cause: Error) => {
+        if (!controller.signal.aborted) setAvailabilityError(cause.message);
+      });
+    return () => controller.abort();
+  }, [date, specialty, doctor?.id, revision]);
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (saving || !slots?.includes(time)) return;
     setError("");
     const values = new FormData(event.currentTarget);
-    const name = String(values.get("name") || "").trim();
-    const phone = String(values.get("phone") || "").trim();
-    if (!name || !/^(\+84|0)[\d\s]{8,12}$/.test(phone)) {
+    const body = {
+      date,
+      time,
+      specialty,
+      doctor: doctor?.id || null,
+      name: demo
+        ? "Người khám thử nghiệm"
+        : String(values.get("name") || "").trim(),
+      phone: demo ? "0900000000" : String(values.get("phone") || "").trim(),
+      reason: demo ? "" : String(values.get("reason") || "").trim(),
+      ...(demo ? { demo: true } : {}),
+    };
+    if (!body.name || !/^(\+84|0)[0-9 ]{8,12}$/.test(body.phone)) {
       setError("Nhập họ tên và số điện thoại Việt Nam hợp lệ.");
       return;
     }
-    if (!canBook(date, time) || !slots.includes(time)) {
-      setError(
-        "Chọn ngày trong 30 ngày tới (Thứ 2 – Thứ 7) và một khung giờ còn hiệu lực.",
-      );
-      return;
-    }
-    const current = getAppointments();
-    if (
-      current.some(
-        (item) =>
-          item.date === date &&
-          item.time === time &&
-          item.doctor === doctor &&
-          item.status !== "CANCELLED",
-      )
-    ) {
-      setError(
-        "Khung giờ này đã được đặt trong phiên demo. Hãy chọn giờ khác.",
-      );
-      return;
-    }
-    const appointment: Appointment = {
-      id: crypto.randomUUID(),
-      name,
-      phone,
-      specialty,
-      doctor,
-      date,
-      time,
-      reason: String(values.get("reason") || "").trim(),
-      status: "PENDING",
-    };
+    const payload = JSON.stringify(body);
+    if (lastRequest.current?.payload !== payload)
+      lastRequest.current = { payload, id: crypto.randomUUID() };
+    setSaving(true);
     try {
-      saveAppointments([...current, appointment]);
-      setBooked(appointment);
+      setBooked(
+        await appointmentsApi.book({
+          ...body,
+          request_id: lastRequest.current.id,
+        }),
+      );
     } catch (cause) {
       setError((cause as Error).message);
+      if (cause instanceof ApiError && cause.status === 409)
+        setRevision((value) => value + 1);
+    } finally {
+      setSaving(false);
     }
   }
+
   if (booked)
     return (
       <div className="container page">
@@ -95,31 +145,28 @@ export default function BookingPage() {
           <span className="success-icon">
             <CalendarCheck2 size={36} aria-hidden="true" />
           </span>
-          <h1>Đã lưu lịch hẹn demo</h1>
+          <h1>
+            {booked.is_demo
+              ? "Đã tạo lịch thử nghiệm"
+              : "Đã gửi yêu cầu đặt lịch"}
+          </h1>
           <p>
-            Yêu cầu của {booked.name} đang chờ xác nhận trong phiên minh họa.
+            {booked.is_demo
+              ? "Bạn có thể xem trạng thái trong Lịch hẹn của tôi. Đây là lịch mô phỏng của đồ án."
+              : "Phòng khám sẽ xác nhận lịch. Bạn có thể kiểm tra trạng thái trong mục Lịch hẹn của tôi."}
           </p>
           <div className="confirmation-details">
-            <strong>{service.name}</strong>
+            <strong>{booked.specialty_name}</strong>
             <span>
               {dateLabel(booked.date)} · {booked.time}
             </span>
             <span>
-              {doctorName ? `BS. ${doctorName}` : "Phòng khám phân công bác sĩ"}
+              {booked.is_demo ? "Hồ sơ minh họa" : "BS."} {booked.doctor_name}
             </span>
           </div>
-          <DemoNote>
-            Lịch này chỉ lưu trong tab trình duyệt. Chưa gửi đến phòng khám hoặc
-            MongoDB.
-          </DemoNote>
-          <div className="button-row">
-            <Link className="button button-primary" to="/lich-hen">
-              Xem lịch hẹn của tôi
-            </Link>
-            <Link className="button button-outline" to="/">
-              Về trang chủ
-            </Link>
-          </div>
+          <Link className="button button-primary" to="/lich-hen">
+            Xem lịch hẹn của tôi
+          </Link>
         </div>
       </div>
     );
@@ -127,177 +174,185 @@ export default function BookingPage() {
     <div className="container page">
       <PageHeading
         title="Đặt lịch khám"
-        description="Chọn thời gian phù hợp. MedCare đồng hành cùng bạn từ bước đầu tiên."
+        description="Chọn chuyên khoa và khung giờ còn trống."
       />
-      <div className="booking-layout">
-        <form className="panel booking-form" onSubmit={submit}>
-          <div className="form-section">
-            <h2>
-              <span>1</span> Chọn dịch vụ & thời gian
-            </h2>
-            <div className="form-grid">
-              <label>
-                Chuyên khoa
-                <select
-                  name="specialty"
-                  value={specialty}
-                  onChange={(event) => {
-                    setSpecialty(event.target.value);
-                    setDoctor("");
-                    setTime("");
-                  }}
-                >
-                  {specialties.map((item) => (
-                    <option key={item.id} value={item.id}>
-                      {item.name}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label>
-                Bác sĩ
-                <select
-                  name="doctor"
-                  value={doctor}
-                  onChange={(event) => setDoctor(event.target.value)}
-                >
-                  <option value="">Phòng khám phân công</option>
-                  {doctors
-                    .filter((item) => item.specialty === specialty)
-                    .map((item) => (
+      {loading && <p role="status">Đang tải chuyên khoa…</p>}
+      {catalogError && <p role="alert">{catalogError}</p>}
+      {!loading && !catalogError && !openServices.length && (
+        <div className="panel profile-summary">
+          <h2>Chưa có khung giờ được công bố</h2>
+          <p role="status">
+            Lịch khám sẽ hiện tại đây khi phòng khám công bố lịch làm việc của
+            bác sĩ.
+          </p>
+          <Link className="text-link" to="/chuyen-khoa">
+            Xem các chuyên khoa
+          </Link>
+        </div>
+      )}
+      {openServices.length > 0 && (
+        <div className="booking-layout">
+          <form className="panel profile-form" onSubmit={submit}>
+            <fieldset disabled={saving}>
+              <legend>Thông tin lịch khám</legend>
+              {visitTopic && (
+                <p>
+                  Nội dung đã chọn: <strong>{visitTopic.title}</strong>
+                </p>
+              )}
+              {demo && (
+                <p className="booking-demo-note">
+                  Lịch thử nghiệm của đồ án. Hệ thống dùng thông tin người khám
+                  mẫu cho yêu cầu này.
+                </p>
+              )}
+              {unavailableSelection && (
+                <p role="status">
+                  Lựa chọn từ liên kết hiện chưa nhận đặt lịch. Bạn có thể chọn
+                  chuyên khoa hoặc bác sĩ khác bên dưới.
+                </p>
+              )}
+              <div className="form-grid">
+                <label>
+                  Chuyên khoa
+                  <select
+                    value={specialty}
+                    onChange={(event) =>
+                      setSelection({
+                        specialty: event.target.value,
+                        doctor: "",
+                      })
+                    }
+                  >
+                    {openServices.map((item) => (
                       <option key={item.id} value={item.id}>
-                        BS. {item.name}
+                        {item.name}
                       </option>
                     ))}
-                </select>
-              </label>
-            </div>
-            <label>
-              Ngày khám
-              <input
-                name="date"
-                type="date"
-                required
-                min={localDate()}
-                max={localDate(end)}
-                value={date}
-                onChange={(event) => {
-                  setDate(event.target.value);
-                  setTime("");
-                }}
-              />
-            </label>
-            <fieldset className="slot-fieldset">
-              <legend>Khung giờ</legend>
-              <div className="slots">
-                {slots.map((slot) => (
-                  <label
-                    key={slot}
-                    className={`slot ${time === slot ? "selected" : ""} ${!date || !canBook(date, slot) ? "disabled" : ""}`}
+                  </select>
+                </label>
+                <label>
+                  Bác sĩ
+                  <select
+                    value={doctor?.id || ""}
+                    onChange={(event) =>
+                      setSelection({ specialty, doctor: event.target.value })
+                    }
                   >
+                    <option value="">Phòng khám phân công</option>
+                    {bookableDoctors
+                      .filter((item) => item.specialty === specialty)
+                      .map((item) => (
+                        <option key={item.id} value={item.id}>
+                          {item.name}
+                          {item.is_demo_booking ? " (minh họa)" : ""}
+                        </option>
+                      ))}
+                  </select>
+                </label>
+                <label>
+                  Ngày khám
+                  <input
+                    type="date"
+                    value={date}
+                    onChange={(event) => setDate(event.target.value)}
+                    min={localDate()}
+                    max={localDate(new Date(Date.now() + 30 * 86400000))}
+                    required
+                  />
+                </label>
+              </div>
+              {date && !slots && !availabilityError && (
+                <p role="status">Đang tải khung giờ…</p>
+              )}
+              {availabilityError && <p role="alert">{availabilityError}</p>}
+              {slots?.length === 0 && (
+                <p role="status">Ngày này không còn khung giờ phù hợp.</p>
+              )}
+              {slots && slots.length > 0 && (
+                <div className="button-row" aria-label="Khung giờ còn trống">
+                  {slots.map((slot) => (
+                    <button
+                      className={`button ${time === slot ? "button-primary" : "button-outline"}`}
+                      type="button"
+                      key={slot}
+                      aria-pressed={time === slot}
+                      onClick={() => setTime(slot)}
+                    >
+                      {slot}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </fieldset>
+            {!demo && (
+              <fieldset disabled={saving}>
+                <legend>Thông tin người khám</legend>
+                <div className="form-grid">
+                  <label>
+                    Họ và tên{" "}
                     <input
-                      type="radio"
-                      name="time"
-                      value={slot}
-                      checked={time === slot}
-                      disabled={!date || !canBook(date, slot)}
-                      onChange={() => setTime(slot)}
+                      name="name"
+                      defaultValue={profile?.name || user?.name}
+                      autoComplete="name"
+                      maxLength={100}
                       required
                     />
-                    <Clock3 size={14} aria-hidden="true" />
-                    {slot}
                   </label>
-                ))}
-              </div>
-            </fieldset>
-          </div>
-          <div className="form-section">
-            <h2>
-              <span>2</span> Thông tin người khám
-            </h2>
-            <div className="form-grid">
-              <label>
-                Họ và tên
-                <input
-                  name="name"
-                  autoComplete="name"
-                  required
-                  maxLength={100}
-                  defaultValue={profile.name}
-                  placeholder="Nguyễn Văn An…"
-                />
-              </label>
-              <label>
-                Số điện thoại
-                <input
-                  name="phone"
-                  autoComplete="tel"
-                  type="tel"
-                  required
-                  maxLength={15}
-                  defaultValue={profile.phone}
-                  placeholder="0901 234 567…"
-                />
-              </label>
-            </div>
-            <label>
-              Lý do khám
-              <textarea
-                name="reason"
-                rows={3}
-                maxLength={1000}
-                placeholder="Chia sẻ ngắn gọn vấn đề bạn muốn trao đổi…"
-              />
-            </label>
-          </div>
-          <div role="alert">
-            {error ? <p className="error-note">{error}</p> : null}
-          </div>
-          <button className="button button-primary" type="submit">
-            <CalendarDays size={18} aria-hidden="true" /> Lưu yêu cầu đặt lịch
-          </button>
-          <DemoNote>
-            Chế độ demo: chưa có API đặt lịch và xác thực tài khoản.
-          </DemoNote>
-        </form>
-        <aside className="booking-aside">
-          <div className="panel booking-summary">
-            <span className="feature-label">Lịch hẹn của bạn</span>
-            <h2>{service.name}</h2>
+                  <label>
+                    Số điện thoại{" "}
+                    <input
+                      name="phone"
+                      type="tel"
+                      defaultValue={profile?.phone}
+                      autoComplete="tel"
+                      maxLength={15}
+                      required
+                    />
+                  </label>
+                </div>
+                <label>
+                  Lý do khám{" "}
+                  <textarea
+                    name="reason"
+                    rows={3}
+                    maxLength={1000}
+                    value={editedReason ?? visitTopic?.title ?? ""}
+                    onChange={(event) => setReason(event.target.value)}
+                  />
+                </label>
+              </fieldset>
+            )}
+            {error && (
+              <p role="alert" className="error-note">
+                {error}
+              </p>
+            )}
+            <button
+              className="button button-primary"
+              type="submit"
+              disabled={saving || !time}
+            >
+              <CalendarDays size={17} aria-hidden="true" />{" "}
+              {saving
+                ? "Đang gửi…"
+                : demo
+                  ? "Tạo lịch thử nghiệm"
+                  : "Gửi yêu cầu đặt lịch"}
+            </button>
+          </form>
+          <aside className="panel profile-summary">
+            <h2>{service?.name || "Lịch khám"}</h2>
+            {!demo && service?.price != null && (
+              <p>Giá công bố: {money(service.price)}</p>
+            )}
             <p>
-              {doctorName ? `BS. ${doctorName}` : "Phòng khám phân công bác sĩ"}
+              <Clock3 size={16} aria-hidden="true" /> Khung giờ theo giờ Việt
+              Nam.
             </p>
-            <div className="summary-row">
-              <CalendarDays size={18} aria-hidden="true" />
-              <span>{date ? dateLabel(date) : "Chưa chọn ngày"}</span>
-            </div>
-            <div className="summary-row">
-              <Clock3 size={18} aria-hidden="true" />
-              <span>{time || "Chưa chọn khung giờ"}</span>
-            </div>
-            <div className="price-row">
-              <span>Phí khám tham khảo</span>
-              <strong>{money(service.price)}</strong>
-            </div>
-            <small>Giá minh họa. Chưa thu phí hoặc thanh toán.</small>
-          </div>
-          <div className="booking-help">
-            <ShieldCheck size={24} aria-hidden="true" />
-            <h3>Trước khi đến khám</h3>
-            <p>
-              <Check size={15} aria-hidden="true" /> Mang theo kết quả khám
-              trước đây
-            </p>
-            <p>
-              <Check size={15} aria-hidden="true" /> Chuẩn bị danh sách thuốc
-              đang dùng
-            </p>
-            <Link to="/cam-nang/prepare" className="text-link">
-              Xem hướng dẫn chuẩn bị
-            </Link>
-          </div>
-        </aside>
-      </div>
+          </aside>
+        </div>
+      )}
     </div>
   );
 }

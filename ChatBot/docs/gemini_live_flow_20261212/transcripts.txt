@@ -1,0 +1,761 @@
+KIỂM THỬ API THẬT — GEMINI / ATLAS / TAVILY
+Ngày 2026-12-12. Bệnh nhân và nội dung bác sĩ là dữ liệu kiểm thử giả lập; phản hồi AI là từ Gemini thật.
+Không thay agent, provider, RAG hoặc state. Khoảng cách giữa lượt gọi Gemini tối thiểu 20 giây; có nhiều hội thoại chạy đồng thời. Nhóm http_guards chỉ kiểm tra HTTP, không gọi model.
+
+======================================================================
+conflict_correction
+Hội thoại: conv_26f162b1de4241ddbb98a821075838b7
+
+POST /conversations
+HTTP 201 — 0.23 giây
+INPUT: {"patient_id": "live_conflict_correction_d6c00293ea"}
+STATUS: None | NEXT: None
+
+POST /conversations/conv_26f162b1de4241ddbb98a821075838b7/messages
+HTTP 200 — 50.12 giây
+INPUT: {"message_id": "msg_001", "content": "Tôi 30 tuổi, bị đau đầu nhẹ ở vùng trán từ hôm qua, kéo dài một ngày và chưa thay đổi."}
+STATUS: COMPLETED | NEXT: ASK_MORE
+AI:
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Bạn có gặp triệu chứng nào khác đi kèm không, và yếu tố nào khiến tình trạng đau đầu này trở nên nặng hơn?
+
+POST /conversations/conv_26f162b1de4241ddbb98a821075838b7/messages
+HTTP 200 — 55.06 giây
+INPUT: {"message_id": "msg_002", "content": "Tôi đau ở vùng gáy."}
+STATUS: COMPLETED | NEXT: ASK_MORE
+AI:
+Lúc nãy bạn có nhắc đến việc đau ở vùng trán, bây giờ bạn lại nói đau ở vùng gáy. Bạn có muốn sửa lại vị trí đau hay tình trạng này đã thay đổi?
+
+POST /conversations/conv_26f162b1de4241ddbb98a821075838b7/messages
+HTTP 200 — 55.53 giây
+INPUT: {"message_id": "msg_003", "content": "Tôi đính chính thông tin cũ: đau ở vùng gáy, không phải ở vùng trán."}
+STATUS: COMPLETED | NEXT: ASK_MORE
+AI:
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Bạn có gặp thêm triệu chứng nào khác không, và điều gì làm cơn đau của bạn nặng hơn?
+
+POST /conversations/conv_26f162b1de4241ddbb98a821075838b7/messages
+HTTP 200 — 158.53 giây
+INPUT: {"message_id": "msg_004", "content": "Ngoài đau đầu tôi không có triệu chứng nào khác kèm theo. Tôi không sốt, không cứng cổ, không yếu liệt hoặc tê, không nói khó, không lú lẫn hay co giật. Không nhìn mờ, nhìn đôi, buồn nôn, nôn, sợ ánh sáng hoặc tiếng động. Không nghẹt mũi hay chảy mũi. Căng thẳng và thiếu ngủ làm cơn đau tăng nhẹ. Tôi không thấy yếu tố nào khác làm đau tăng. Đi lại, ho, gắng sức, cúi người hoặc đổi tư thế không làm đau tăng."}
+STATUS: COMPLETED | NEXT: ASK_MORE
+AI:
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Có điều gì làm cơn đau đầu của bạn thuyên giảm hơn không?
+
+POST /conversations/conv_26f162b1de4241ddbb98a821075838b7/messages
+HTTP 200 — 75.31 giây
+INPUT: {"message_id": "msg_005", "content": "Nghỉ ngơi và ngủ giúp giảm đau phần nào; tôi chưa dùng thuốc giảm đau."}
+STATUS: COMPLETED | NEXT: PASS_TO_AGENT_2
+AI:
+Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+
+POST /conversations/conv_26f162b1de4241ddbb98a821075838b7/consultation
+HTTP 200 — 73.17 giây
+INPUT: null
+STATUS: NEED_MORE_INFO | NEXT: None
+AI:
+Cơn đau đầu xuất hiện đột ngột hay từ từ, và cảm giác đau như thế nào (ví dụ như nhói, âm ỉ hay siết chặt)?
+ĐÁNH GIÁ NGUỒN: {"action": "NEED_MORE_INFO", "search_web_required": false, "web_query": null, "evidence_type": "CLINICAL_GUIDELINE", "supported_claims": ["Đau đầu là triệu chứng thường gặp với nhiều nguyên nhân và biểu hiện lâm sàng khác nhau.", "Đau đầu căng cơ (tension-type headache) thường đau hai bên, âm ỉ hoặc siết chặt, kéo dài hàng giờ và thường không kèm theo buồn nôn, nôn hay yếu chi.", "Đau đầu migraine có thể có hoặc không có tiền triệu, thường được đánh giá qua các đặc điểm theo bảng điểm POUND.", "Các dấu hiệu cảnh báo nguy hiểm bao gồm khởi phát đột ngột dữ dội (xuất huyết khoang dưới nhện) hoặc kèm theo sốt, cứng cổ (viêm màng não)."], "assessment_support": [{"chunk_id": "ee9e6667ce55d3914e815820", "statement": "Tài liệu hướng dẫn khai thác các triệu chứng của đau đầu bao gồm tính chất đau, vị trí, mức độ, thời gian, sự khởi phát đột ngột và các triệu chứng kèm theo để phân biệt các nguyên nhân như migraine, tăng áp lực nội sọ, viêm xoang, viêm động mạch thái dương và đau đầu căng thẳng."}], "management_support": [], "decision_criteria": [{"key": "character", "target": "present_illness.character", "priority": "HIGH", "reason": "Phân biệt loại đau đầu dựa vào cảm giác đau (ví dụ: siết chặt, nhói, âm ỉ).", "evidence_ids": ["ee9e6667ce55d3914e815820"]}, {"key": "location", "target": "present_illness.location", "priority": "HIGH", "reason": "Xác định vị trí đau (một bên, hai bên, vùng thái dương, trán hay chẩm).", "evidence_ids": ["ee9e6667ce55d3914e815820"]}, {"key": "severity", "target": "present_illness.severity", "priority": "HIGH", "reason": "Đánh giá mức độ trầm trọng của cơn đau đầu.", "evidence_ids": ["ee9e6667ce55d3914e815820"]}, {"key": "onset_pattern", "target": "clinical_data.other", "priority": "CRITICAL", "reason": "Xác định cơn đau xuất hiện đột ngột dữ dội hay từ từ để loại trừ xuất huyết khoang dưới nhện.", "evidence_ids": ["ee9e6667ce55d3914e815820"]}, {"key": "associated_symptoms", "target": "present_illness.associated_symptoms", "priority": "HIGH", "reason": "Kiểm tra các triệu chứng kèm theo như sợ ánh sáng, buồn nôn, nôn, sốt hoặc cứng cổ.", "evidence_ids": ["ee9e6667ce55d3914e815820"]}], "requirements": [{"key": "onset_pattern", "target": "clinical_data.other", "priority": "CRITICAL", "reason": "Xác định cơn đau xuất hiện đột ngột dữ dội hay từ từ để loại trừ xuất huyết khoang dưới nhện.", "evidence_ids": ["ee9e6667ce55d3914e815820"]}, {"key": "character", "target": "present_illness.character", "priority": "HIGH", "reason": "Phân biệt loại đau đầu dựa vào cảm giác đau (ví dụ: siết chặt, nhói, âm ỉ).", "evidence_ids": ["ee9e6667ce55d3914e815820"]}], "missing_fields": [], "evidence_ids": ["ee9e6667ce55d3914e815820", "c6cf299becddb55702970b88"], "reason": "Dữ liệu y văn cung cấp hướng dẫn đầy đủ về cách khai thác triệu chứng đau đầu, các đặc điểm phân biệt và dấu hiệu cảnh báo quan trọng."}
+
+POST /conversations/conv_26f162b1de4241ddbb98a821075838b7/messages
+HTTP 200 — 81.08 giây
+INPUT: {"message_id": "msg_006", "content": "Đau tăng từ từ trong khoảng 20 phút, không đột ngột dữ dội, không phải cơn đau nặng nhất từng có. Đau âm ỉ kiểu siết nhẹ vùng gáy, không giật theo nhịp mạch."}
+STATUS: COMPLETED | NEXT: PASS_TO_AGENT_2
+AI:
+Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+
+POST /conversations/conv_26f162b1de4241ddbb98a821075838b7/consultation
+HTTP 200 — 213.48 giây
+INPUT: null
+STATUS: READY_FOR_REVIEW | NEXT: None
+AI:
+Nhận định sơ bộ:
+- Đau đầu căng cơ
+
+Căn cứ từ thông tin bạn cung cấp:
+- Triệu chứng đau âm ỉ kiểu siết nhẹ, mức độ nhẹ, không nặng lên khi vận động thể lực cùng với không kèm theo các triệu chứng cảnh báo nguy hiểm phù hợp với bệnh cảnh đau đầu căng cơ.
+
+Mức độ chắc chắn và giới hạn đánh giá:
+- Chẩn đoán sơ bộ dựa trên triệu chứng lâm sàng; chưa loại trừ hoàn toàn các nguyên nhân thứ phát khác do chưa có thông tin khám trực tiếp.
+- Chưa rõ tiền sử bệnh lý nội ngoại khoa chi tiết cũng như tiền sử dị ứng thuốc của người bệnh.
+- Chưa ghi nhận yếu tố chống lại; tuy nhiên thông tin về tiền sử bệnh lý toàn thân và dị ứng thuốc chưa được khai thác chi tiết.
+
+Đánh giá nguy cơ theo thông tin đã khai thác:
+- Cơn đau xuất hiện từ từ, mức độ nhẹ, không có triệu chứng thần kinh khu trú, không sốt, không cứng cổ và bệnh nhân không có dấu hiệu cảnh báo nguy hiểm.
+
+Hướng xử trí:
+- Nghỉ ngơi, ngủ đủ giấc và áp dụng các biện pháp thư giãn để giảm căng thẳng, vì căng thẳng và thiếu ngủ là yếu tố làm cơn đau tăng nhẹ.
+- Trao đổi với bác sĩ hoặc dược sĩ về việc sử dụng thuốc giảm đau đơn giản (như paracetamol hoặc NSAID) nếu cần thiết, có tính đến tình trạng sức khỏe cá nhân và tiền sử dị ứng.
+
+Theo dõi và tái khám:
+- Theo dõi sát mức độ đau và triệu chứng đi kèm trong những ngày tới; nếu cơn đau không thuyên giảm, kéo dài hoặc nặng lên, hãy tái khám định kỳ để được đánh giá lại.
+
+Dấu hiệu cảnh báo cần lưu ý:
+- Đau đầu dữ dội đột ngột (như sét đánh)
+- Sốt cao kèm cứng cổ
+- Yếu liệt tay chân, tê bì, nói khó hoặc lú lẫn
+- Nhìn mờ hoặc nhìn đôi đột ngột
+
+Dấu hiệu cảnh báo và hành động cần thực hiện:
+- Nếu xuất hiện bất kỳ dấu hiệu nguy hiểm nào kể trên, cần đến cơ sở y tế ngay lập tức để được kiểm tra chuyên khoa.
+ĐÁNH GIÁ NGUỒN: {"action": "READY_FOR_REVIEW", "search_web_required": false, "web_query": null, "evidence_type": "CLINICAL_GUIDELINE", "supported_claims": ["Đau đầu căng cơ thường có tính chất hai bên, ê ẩm hoặc siết chặt, mức độ nhẹ đến trung bình và không nặng lên khi vận động thể lực thông thường.", "Thuốc giảm đau đơn giản hoặc NSAID được khuyến cáo cho điều trị cấp tính đau đầu căng cơ.", "Tránh sử dụng opioid để điều trị cấp tính đau đầu căng cơ."], "assessment_support": [{"chunk_id": "web_c2ff97f9232d928aaca1b143", "statement": "Đau đầu căng cơ thường có tính chất hai bên, ấn hoặc siết chặt, cường độ nhẹ đến trung bình và không nặng lên khi vận động."}], "management_support": [{"chunk_id": "web_c2ff97f9232d928aaca1b143", "statement": "Cân nhắc sử dụng aspirin, paracetamol hoặc NSAID để điều trị cấp tính đau đầu căng cơ, và không dùng opioid."}], "decision_criteria": [{"key": "character", "target": "present_illness.character", "priority": "HIGH", "reason": "Xác định tính chất đau (ê ẩm, siết chặt hay lan tỏa) để phù hợp với đặc điểm đau đầu căng cơ.", "evidence_ids": ["web_c2ff97f9232d928aaca1b143"]}, {"key": "severity", "target": "present_illness.severity", "priority": "HIGH", "reason": "Đánh giá mức độ đau (nhẹ đến trung bình) theo tiêu chuẩn chẩn đoán.", "evidence_ids": ["web_c2ff97f9232d928aaca1b143"]}, {"key": "aggravating_factors", "target": "present_illness.aggravating_factors", "priority": "HIGH", "reason": "Kiểm tra xem cơn đau có nặng lên khi hoạt động thể lực thông thường hay không.", "evidence_ids": ["web_c2ff97f9232d928aaca1b143"]}, {"key": "associated_symptoms", "target": "present_illness.associated_symptoms", "priority": "HIGH", "reason": "Đánh giá các triệu chứng đi kèm như sợ ánh sáng, sợ tiếng động hoặc buồn nôn nhẹ.", "evidence_ids": ["web_c2ff97f9232d928aaca1b143"]}], "requirements": [], "missing_fields": [], "evidence_ids": ["web_d3610381ef1f266888b2d03f", "web_c2ff97f9232d928aaca1b143", "web_3ef82ff531d76b0a5405f493"], "reason": "Tài liệu y tế cung cấp hướng dẫn đầy đủ về chẩn đoán và quản lý đau đầu căng cơ."}
+
+KẾT QUẢ KIỂM TRA: [{"name": "Contradiction kept pending", "passed": true}, {"name": "AI explicitly asks about conflict", "passed": true}, {"name": "Correction resolves asked conflict", "passed": true}, {"name": "Correction history retained", "passed": true}, {"name": "Agent 2 final conclusion reviewed by Agent 3", "passed": true}]
+OUTCOME: PASS
+
+======================================================================
+conflict_unknown
+Hội thoại: conv_447c6a30574f4a89b7d85bbdea6071ea
+
+POST /conversations
+HTTP 201 — 0.26 giây
+INPUT: {"patient_id": "live_conflict_unknown_b40f340980"}
+STATUS: None | NEXT: None
+
+POST /conversations/conv_447c6a30574f4a89b7d85bbdea6071ea/messages
+HTTP 200 — 53.94 giây
+INPUT: {"message_id": "msg_001", "content": "Tôi 30 tuổi, bị đau đầu nhẹ ở vùng trán từ hôm qua, kéo dài một ngày và chưa thay đổi."}
+STATUS: COMPLETED | NEXT: ASK_MORE
+AI:
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Ngoài đau đầu, bạn có gặp thêm triệu chứng nào khác không và điều gì làm cơn đau của bạn tệ hơn?
+
+POST /conversations/conv_447c6a30574f4a89b7d85bbdea6071ea/messages
+HTTP 200 — 74.98 giây
+INPUT: {"message_id": "msg_002", "content": "Tôi đau ở vùng gáy."}
+STATUS: COMPLETED | NEXT: ASK_MORE
+AI:
+Lúc trước bạn chia sẻ bị đau ở vùng trán, còn bây giờ bạn nhắc đến vùng gáy. Bạn có muốn sửa lại vị trí đau hay cả hai vị trí này đều đúng?
+
+POST /conversations/conv_447c6a30574f4a89b7d85bbdea6071ea/messages
+HTTP 200 — 75.22 giây
+INPUT: {"message_id": "msg_003", "content": "Tôi không nhớ rõ vị trí đau, chưa xác nhận được thông tin này."}
+STATUS: COMPLETED | NEXT: ASK_MORE
+AI:
+Ngoài đau đầu, bạn có gặp thêm triệu chứng nào khác không và điều gì làm cơn đau của bạn tệ hơn?
+
+POST /conversations/conv_447c6a30574f4a89b7d85bbdea6071ea/messages
+HTTP 200 — 157.55 giây
+INPUT: {"message_id": "msg_004", "content": "Ngoài đau đầu tôi không có triệu chứng nào khác kèm theo. Tôi không sốt, không cứng cổ, không yếu liệt hoặc tê, không nói khó, không lú lẫn hay co giật. Không nhìn mờ, nhìn đôi, buồn nôn, nôn, sợ ánh sáng hoặc tiếng động. Không nghẹt mũi hay chảy mũi. Căng thẳng và thiếu ngủ làm cơn đau tăng nhẹ. Tôi không thấy yếu tố nào khác làm đau tăng. Đi lại, ho, gắng sức, cúi người hoặc đổi tư thế không làm đau tăng."}
+STATUS: COMPLETED | NEXT: ASK_MORE
+AI:
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Có điều gì giúp cơn đau đầu của bạn thuyên giảm hơn không?
+
+POST /conversations/conv_447c6a30574f4a89b7d85bbdea6071ea/messages
+HTTP 200 — 76.58 giây
+INPUT: {"message_id": "msg_005", "content": "Nghỉ ngơi và ngủ giúp giảm đau phần nào; tôi chưa dùng thuốc giảm đau."}
+STATUS: COMPLETED | NEXT: PASS_TO_AGENT_2
+AI:
+Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+
+POST /conversations/conv_447c6a30574f4a89b7d85bbdea6071ea/consultation
+HTTP 200 — 68.73 giây
+INPUT: null
+STATUS: NEED_MORE_INFO | NEXT: None
+AI:
+Cơn đau đầu này xuất hiện đột ngột hay từ từ, và cảm giác đau cụ thể như thế nào (ví dụ như âm ỉ, nhói, siết chặt hay tức nặng)?
+ĐÁNH GIÁ NGUỒN: {"action": "NEED_MORE_INFO", "search_web_required": false, "web_query": null, "evidence_type": "CLINICAL_GUIDELINE", "supported_claims": ["Đau đầu là triệu chứng rất thường gặp và cần được đánh giá chi tiết về đặc điểm, mức độ, vị trí, thời gian và tần suất.", "Cơn đau đầu xuất hiện đột ngột và dữ dội có thể gợi ý xuất huyết khoang dưới nhện.", "Đau đầu căng thẳng (tension-type headache) thường đau ở cả hai bên, có cảm giác siết chặt và thường không kèm theo buồn nôn, nôn ói hay yếu chi.", "Tiêu chuẩn POUND giúp phân biệt đau đầu migraine với đau đầu do căng thẳng dựa trên tính chất đau theo nhịp đập, thời gian kéo dài, một bên, buồn nôn/nôn và mức độ ảnh hưởng."], "assessment_support": [{"chunk_id": "ee9e6667ce55d3914e815820", "statement": "Tài liệu cung cấp các câu hỏi và tiêu chuẩn lâm sàng giúp phân biệt các nguyên nhân đau đầu như migraine, đau đầu do căng thẳng, tăng áp lực nội sọ, viêm xoang và xuất huyết khoang dưới nhện."}], "management_support": [], "decision_criteria": [{"key": "character", "target": "present_illness.character", "priority": "HIGH", "reason": "Xác định tính chất đau (âm ỉ, nhói, siết chặt, theo nhịp đập) giúp phân biệt các loại đau đầu.", "evidence_ids": ["ee9e6667ce55d3914e815820"]}, {"key": "severity", "target": "present_illness.severity", "priority": "HIGH", "reason": "Đánh giá mức độ trầm trọng của cơn đau đầu để nhận biết các dấu hiệu nguy hiểm.", "evidence_ids": ["ee9e6667ce55d3914e815820"]}, {"key": "onset_pattern", "target": "clinical_data.other", "priority": "CRITICAL", "reason": "Khởi phát đột ngột và dữ dội là dấu hiệu cảnh báo xuất huyết khoang dưới nhện.", "evidence_ids": ["ee9e6667ce55d3914e815820", "c6cf299becddb55702970b88"]}, {"key": "associated_symptoms", "target": "present_illness.associated_symptoms", "priority": "HIGH", "reason": "Các triệu chứng kèm theo như buồn nôn, sợ ánh sáng, cứng cổ hay nhìn mờ giúp định hướng chẩn đoán nguyên nhân.", "evidence_ids": ["ee9e6667ce55d3914e815820"]}], "requirements": [{"key": "onset_pattern", "target": "clinical_data.other", "priority": "CRITICAL", "reason": "Khởi phát đột ngột và dữ dội là dấu hiệu cảnh báo xuất huyết khoang dưới nhện.", "evidence_ids": ["ee9e6667ce55d3914e815820", "c6cf299becddb55702970b88"]}, {"key": "character", "target": "present_illness.character", "priority": "HIGH", "reason": "Xác định tính chất đau (âm ỉ, nhói, siết chặt, theo nhịp đập) giúp phân biệt các loại đau đầu.", "evidence_ids": ["ee9e6667ce55d3914e815820"]}], "missing_fields": [], "evidence_ids": ["ee9e6667ce55d3914e815820", "c6cf299becddb55702970b88", "1112bfac6e041c5e79ce9d44"], "reason": "Tài liệu cung cấp đầy đủ hướng dẫn khai thác triệu chứng đau đầu và các nguyên nhân lâm sàng cần phân biệt."}
+
+POST /conversations/conv_447c6a30574f4a89b7d85bbdea6071ea/messages
+HTTP 200 — 117.22 giây
+INPUT: {"message_id": "msg_006", "content": "Đau tăng từ từ trong khoảng 20 phút, không đột ngột dữ dội, không phải cơn đau nặng nhất từng có. Đau âm ỉ kiểu siết nhẹ, không giật theo nhịp mạch."}
+STATUS: COMPLETED | NEXT: ASK_MORE
+AI:
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Tôi thấy bạn vừa nhắc đến mức độ đau là không phải cơn đau nặng nhất từng có, khác với mức độ nhẹ trước đó. Bạn có muốn sửa lại thông tin cũ, ý chỉ cơn đau đã thay đổi theo thời gian, hay muốn mô tả cả hai ý này không?
+
+POST /conversations/conv_447c6a30574f4a89b7d85bbdea6071ea/messages
+HTTP 200 — 61.12 giây
+INPUT: {"message_id": "msg_007", "content": "Thông tin ban đầu về mức độ đau nhẹ là đúng. Tôi muốn giữ nguyên thông tin mức độ nhẹ đã lưu."}
+STATUS: COMPLETED | NEXT: PASS_TO_AGENT_2
+AI:
+Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+
+POST /conversations/conv_447c6a30574f4a89b7d85bbdea6071ea/consultation
+HTTP 200 — 177.95 giây
+INPUT: null
+STATUS: FAILED | NEXT: None
+LỖI: {"stage": "conclusion_review", "code": "PROVIDER", "message": "Gemini request failed (HTTP 503)", "retryable": true}
+ĐÁNH GIÁ NGUỒN: {"action": "READY_FOR_REVIEW", "search_web_required": false, "web_query": null, "evidence_type": "CLINICAL_GUIDELINE", "supported_claims": ["Đau đầu là triệu chứng thường gặp với nhiều nguyên nhân khác nhau từ lành tính như đau đầu căng cơ đến các cấp cứu y khoa như xuất huyết khoang dưới nhện.", "Việc khai thác kỹ đặc điểm cơn đau, vị trí, thời gian khởi phát và các triệu chứng đi kèm giúp phân biệt các dạng đau đầu.", "Hội đột quỵ Hoa Kỳ khuyến cáo gọi cấp cứu ngay khi xuất hiện đau đầu dữ dội không rõ nguyên nhân kèm theo các dấu hiệu thần kinh khu trú."], "assessment_support": [{"chunk_id": "ee9e6667ce55d3914e815820", "statement": "Cung cấp các câu hỏi lâm sàng và tiêu chuẩn phân biệt các loại đau đầu như migraine, đau đầu căng cơ, tăng áp lực nội sọ và xuất huyết khoang dưới nhện."}, {"chunk_id": "c6cf299becddb55702970b88", "statement": "Hướng dẫn khai thác đặc điểm, mức độ, vị trí và triệu chứng kèm theo của đau đầu."}], "management_support": [{"chunk_id": "1112bfac6e041c5e79ce9d44", "statement": "Khuyến cáo gọi cấp cứu ngay khi xuất hiện các dấu hiệu đột quỵ hoặc đau đầu dữ dội không rõ nguyên nhân."}], "decision_criteria": [{"key": "character", "target": "present_illness.character", "priority": "HIGH", "reason": "Xác định tính chất đau (âm ỉ, nhói, siết chặt) giúp phân loại nguyên nhân đau đầu.", "evidence_ids": ["ee9e6667ce55d3914e815820"]}, {"key": "onset_pattern", "target": "clinical_data.other", "priority": "CRITICAL", "reason": "Đánh giá khởi phát đột ngột hay từ từ giúp phát hiện các nguyên nhân nguy hiểm như xuất huyết não.", "evidence_ids": ["ee9e6667ce55d3914e815820", "c6cf299becddb55702970b88"]}, {"key": "severity", "target": "present_illness.severity", "priority": "HIGH", "reason": "Mức độ trầm trọng của cơn đau giúp đánh giá nguy cơ bệnh lý nghiêm trọng.", "evidence_ids": ["ee9e6667ce55d3914e815820"]}, {"key": "associated_symptoms", "target": "present_illness.associated_symptoms", "priority": "HIGH", "reason": "Các triệu chứng đi kèm như buồn nôn, sợ ánh sáng, cứng cổ hỗ trợ phân biệt migraine và viêm màng não.", "evidence_ids": ["ee9e6667ce55d3914e815820"]}], "requirements": [], "missing_fields": [], "evidence_ids": ["ee9e6667ce55d3914e815820", "c6cf299becddb55702970b88", "1112bfac6e041c5e79ce9d44"], "reason": "Tài liệu cung cấp đầy đủ các hướng dẫn lâm sàng về triệu chứng đau đầu, các câu hỏi khai thác bệnh sử và dấu hiệu cảnh báo cần thiết để đánh giá."}
+
+POST /conversations/conv_447c6a30574f4a89b7d85bbdea6071ea/consultation
+HTTP 200 — 108.72 giây
+INPUT: null
+STATUS: FAILED | NEXT: None
+LỖI: {"stage": "conclusion_review", "code": "VALIDATION", "message": "Response rule failed: conclusion_review_metadata_invalid: Claim diagnosis_status cites unavailable evidence IDs", "retryable": true}
+ĐÁNH GIÁ NGUỒN: {"action": "READY_FOR_REVIEW", "search_web_required": false, "web_query": null, "evidence_type": "CLINICAL_GUIDELINE", "supported_claims": ["Đau đầu là triệu chứng rất thường gặp và cần xác định rõ đặc điểm, mức độ, vị trí, thời gian, tần số, hướng lan, yếu tố tăng/giảm và triệu chứng kèm theo.", "Cơn đau đầu đột ngột dữ dội kèm cứng cổ gợi ý xuất huyết khoang dưới nhện.", "Đau đầu căng cơ (tension-type headache) thường đau ở cả hai bên, có cảm giác siết chặt, kéo dài hàng giờ và không kèm theo buồn nôn, nôn hay yếu chi.", "Áp dụng quy tắc POUND giúp phân biệt đau đầu migraine với đau đầu do căng thẳng."], "assessment_support": [{"chunk_id": "ee9e6667ce55d3914e815820", "statement": "Tài liệu cung cấp các câu hỏi và tiêu chuẩn lâm sàng để phân biệt các nguyên nhân đau đầu như migraine, tăng áp lực nội sọ, viêm động mạch thái dương, viêm xoang và đau đầu căng cơ."}, {"chunk_id": "c6cf299becddb55702970b88", "statement": "Tài liệu hướng dẫn khai thác các đặc điểm của cơn đau đầu và phân biệt các dạng đau đầu thường gặp."}], "management_support": [{"chunk_id": "1112bfac6e041c5e79ce9d44", "statement": "Khuyến cáo gọi ngay cấp cứu khi xuất hiện đột ngột đau đầu dữ dội không rõ nguyên nhân hoặc các dấu hiệu cảnh báo đột quỵ (FAST)."}], "decision_criteria": [{"key": "character", "target": "present_illness.character", "priority": "HIGH", "reason": "Xác định tính chất đau (âm ỉ, nhói, siết chặt) giúp phân biệt loại đau đầu.", "evidence_ids": ["ee9e6667ce55d3914e815820"]}, {"key": "onset_pattern", "target": "clinical_data.other", "priority": "CRITICAL", "reason": "Đánh giá sự khởi phát đột ngột và dữ dội để loại trừ các nguyên nhân nguy hiểm như xuất huyết khoang dưới nhện.", "evidence_ids": ["ee9e6667ce55d3914e815820", "c6cf299becddb55702970b88"]}, {"key": "location", "target": "present_illness.location", "priority": "HIGH", "reason": "Vị trí đau (một bên, hai bên, vùng trán, chẩm, thái dương) định hướng nguyên nhân đau đầu.", "evidence_ids": ["ee9e6667ce55d3914e815820"]}, {"key": "severity", "target": "present_illness.severity", "priority": "HIGH", "reason": "Mức độ trầm trọng của cơn đau giúp đánh giá nguy cơ bệnh lý nghiêm trọng.", "evidence_ids": ["ee9e6667ce55d3914e815820"]}, {"key": "associated_symptoms", "target": "present_illness.associated_symptoms", "priority": "HIGH", "reason": "Các triệu chứng đi kèm như buồn nôn, sợ ánh sáng, cứng cổ hay sốt giúp phân biệt viêm màng não, migraine hoặc tăng áp lực nội sọ.", "evidence_ids": ["ee9e6667ce55d3914e815820"]}], "requirements": [], "missing_fields": [], "evidence_ids": ["ee9e6667ce55d3914e815820", "c6cf299becddb55702970b88", "1112bfac6e041c5e79ce9d44"], "reason": "Đã có đủ y văn hướng dẫn khai thác triệu chứng đau đầu, phân biệt nguyên nhân và dấu hiệu cảnh báo nguy hiểm."}
+
+KẾT QUẢ KIỂM TRA: [{"name": "Contradiction kept pending", "passed": true}, {"name": "AI explicitly asks about conflict", "passed": true}, {"name": "Unavailable conflict preserved", "passed": true}, {"name": "Unavailable conflict not immediately reasked", "passed": true}]
+OUTCOME: RETRY_WITHOUT_FINAL_CONCLUSION
+
+======================================================================
+covid_web
+Hội thoại: conv_068eed5fd4c14f9780a1d82d09a01ab9
+
+POST /conversations
+HTTP 201 — 0.25 giây
+INPUT: {"patient_id": "live_covid_web_c2fbb3b404"}
+STATUS: None | NEXT: None
+
+POST /conversations/conv_068eed5fd4c14f9780a1d82d09a01ab9/messages
+HTTP 200 — 94.66 giây
+INPUT: {"message_id": "msg_001", "content": "Tôi 30 tuổi, nam, test nhanh COVID-19 dương tính sáng nay. Từ hôm qua hơi ho khan và rát họng, nhiệt độ đo 37,8 độ C. Tôi muốn biết cách chăm sóc theo hướng dẫn y khoa cập nhật mới nhất."}
+STATUS: COMPLETED | NEXT: ASK_MORE
+AI:
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, bạn bị các triệu chứng này trong bao lâu rồi và tình trạng hiện tại có thuyên giảm, nặng lên hay giữ nguyên so với lúc mới bắt đầu ạ?
+
+POST /conversations/conv_068eed5fd4c14f9780a1d82d09a01ab9/messages
+HTTP 200 — 115.51 giây
+INPUT: {"message_id": "msg_002", "content": "Khoảng một ngày. Mức độ chưa thay đổi."}
+STATUS: COMPLETED | NEXT: ASK_MORE
+AI:
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, cảm giác rát họng hay khó chịu xuất hiện ở vùng nào cụ thể và có điều gì làm tình trạng đó nặng thêm không bạn?
+
+POST /conversations/conv_068eed5fd4c14f9780a1d82d09a01ab9/messages
+HTTP 200 — 115.36 giây
+INPUT: {"message_id": "msg_003", "content": "Tôi hơi rát ở vùng cổ họng. Nói nhiều làm ho tăng nhẹ."}
+STATUS: COMPLETED | NEXT: ASK_MORE
+AI:
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, có điều gì giúp bạn cảm thấy dễ chịu hơn hoặc đỡ ho và rát họng hơn không ạ?
+
+POST /conversations/conv_068eed5fd4c14f9780a1d82d09a01ab9/messages
+HTTP 200 — 75.27 giây
+INPUT: {"message_id": "msg_004", "content": "Uống nước thấy cổ họng dễ chịu hơn."}
+STATUS: COMPLETED | NEXT: PASS_TO_AGENT_2
+AI:
+Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+
+POST /conversations/conv_068eed5fd4c14f9780a1d82d09a01ab9/consultation
+HTTP 200 — 196.39 giây
+INPUT: null
+STATUS: FAILED | NEXT: None
+LỖI: {"stage": "conclusion_review", "code": "VALIDATION", "message": "Response failed source, case or answer consistency checks", "retryable": true}
+ĐÁNH GIÁ NGUỒN: {"action": "READY_FOR_REVIEW", "search_web_required": false, "web_query": null, "evidence_type": "CLINICAL_GUIDELINE", "supported_claims": ["Acute pharyngitis in adults is commonly viral, while group A streptococcus accounts for 5% to 30% of episodes.", "Clinical assessment scales and rapid antigen detection tests help predict bacterial etiology and avoid unnecessary antibiotic overuse."], "assessment_support": [{"chunk_id": "web_af9e0e75c04db8a5754b63a7", "statement": "Clinical assessment scales and management algorithms help identify bacterial pharyngitis and reduce unnecessary antibiotics."}], "management_support": [{"chunk_id": "web_d717a097b1447da914c5a5d8", "statement": "Patients with pharyngitis should be offered appropriate doses of analgesics, antipyretics, and supportive care while limiting antibiotics."}, {"chunk_id": "web_af9e0e75c04db8a5754b63a7", "statement": "Penicillin and amoxicillin are antibiotics of choice for bacterial pharyngitis; macrolides are reserved for penicillin-allergic patients."}], "decision_criteria": [{"key": "ho khan", "target": "present_illness.associated_symptoms", "priority": "HIGH", "reason": "Clarify respiratory symptoms associated with pharyngitis.", "evidence_ids": ["web_af9e0e75c04db8a5754b63a7"]}, {"key": "rát họng", "target": "chief_complaint", "priority": "CRITICAL", "reason": "Evaluate severity and characteristics of acute pharyngitis.", "evidence_ids": ["web_af9e0e75c04db8a5754b63a7"]}, {"key": "sốt", "target": "present_illness.associated_symptoms", "priority": "HIGH", "reason": "Assess fever presence and magnitude as part of clinical scoring.", "evidence_ids": ["web_af9e0e75c04db8a5754b63a7"]}, {"key": "test nhanh COVID-19", "target": "clinical_data.lab_results", "priority": "OPTIONAL", "reason": "Exclude viral co-infections when clinically indicated.", "evidence_ids": ["web_af9e0e75c04db8a5754b63a7"]}], "requirements": [], "missing_fields": [], "evidence_ids": ["web_d717a097b1447da914c5a5d8", "web_af9e0e75c04db8a5754b63a7"], "reason": "Retrieved evidence supports pharyngitis evaluation and management; gathering patient details via criteria."}
+
+KẾT QUẢ KIỂM TRA: [{"name": "Final Agent 2 result observed", "passed": false}]
+OUTCOME: FAILED_CONSULTATION
+
+======================================================================
+danger
+Hội thoại: conv_6c13fac578f54fc68cafcb8aed4bc987
+
+POST /conversations
+HTTP 201 — 0.22 giây
+INPUT: {"patient_id": "live_danger_803f8a1791"}
+STATUS: None | NEXT: None
+
+POST /conversations/conv_6c13fac578f54fc68cafcb8aed4bc987/messages
+HTTP 200 — 53.47 giây
+INPUT: {"message_id": "msg_001", "content": "Tôi 30 tuổi, vừa bị đau đầu dữ dội đột ngột, nói khó và yếu một bên tay chân."}
+STATUS: COMPLETED | NEXT: EMERGENCY
+AI:
+Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.
+
+Có dấu hiệu cần trợ giúp y tế khẩn cấp. Hãy tìm trợ giúp y tế ngay; không chờ phản hồi trong cuộc trò chuyện.
+
+POST /conversations/conv_6c13fac578f54fc68cafcb8aed4bc987/messages
+HTTP 200 — 73.19 giây
+INPUT: {"message_id": "msg_002", "content": "Tôi đang chờ bác sĩ. Cơn đau bắt đầu cách đây khoảng mười phút."}
+STATUS: COMPLETED | NEXT: ASK_MORE
+AI:
+Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.
+
+Lúc nãy bạn có nói triệu chứng xuất hiện "vừa bị", nhưng vừa rồi lại chia sẻ là bắt đầu "cách đây khoảng mười phút". Bạn có ý định chỉnh sửa lại thời điểm bắt đầu, hay cơn đau có sự thay đổi, hoặc bạn muốn kết hợp cả hai thông tin này?
+
+POST /auth/login
+HTTP 200 — 2.0 giây
+INPUT: {"email": "live_doctor_09f48770eb444020b099ff895a104ed1@integration.invalid", "password": "[REDACTED]"}
+STATUS: None | NEXT: None
+
+POST /doctor/conversations/conv_6c13fac578f54fc68cafcb8aed4bc987/cases/case_4a80a1b072d142e687f4e04c72d362b3/accept
+HTTP 200 — 1.45 giây
+INPUT: null
+STATUS: None | NEXT: None
+
+POST /doctor/conversations/conv_6c13fac578f54fc68cafcb8aed4bc987/cases/case_4a80a1b072d142e687f4e04c72d362b3/messages
+HTTP 200 — 1.25 giây
+INPUT: {"message_id": "doctor_4a4e2537", "content": "Bác sĩ đã xem thông tin trong hồ sơ kiểm thử và thống nhất tiếp tục ghi nhận diễn tiến theo nội dung bàn giao."}
+STATUS: None | NEXT: None
+
+POST /conversations/conv_6c13fac578f54fc68cafcb8aed4bc987/consultation
+HTTP 200 — 1.17 giây
+INPUT: null
+STATUS: HANDOFF_DOCTOR | NEXT: None
+TÓM TẮT NỘI BỘ CHO BÁC SĨ:
+Triệu chứng chính: đau đầu. severity: dữ dội. associated_symptoms: nói khó, yếu một bên tay chân. patient_info.age: 30. clinical_data.other: ["đột ngột"]. Bác sĩ (tin doctor_4a4e2537, 2026-12-12T10:28:28.428126+00:00): Bác sĩ đã xem thông tin trong hồ sơ kiểm thử và thống nhất tiếp tục ghi nhận diễn tiến theo nội dung bàn giao.
+
+POST /doctor/conversations/conv_6c13fac578f54fc68cafcb8aed4bc987/cases/case_4a80a1b072d142e687f4e04c72d362b3/handoff-draft
+HTTP 200 — 0.53 giây
+INPUT: null
+STATUS: None | NEXT: None
+
+POST /doctor/conversations/conv_6c13fac578f54fc68cafcb8aed4bc987/cases/case_4a80a1b072d142e687f4e04c72d362b3/handoff
+HTTP 200 — 1.66 giây
+INPUT: {"draft_id": "draft_2989845403e745e7a8782489c77d8246", "action": "RETURN_TO_AI", "content": {"summary": "Bản tóm tắt hồ sơ giả lập đã được bác sĩ kiểm thử xác nhận.", "conclusion": "Bác sĩ đã kiểm tra nội dung trao đổi trong hồ sơ kiểm thử.", "instructions": "Tiếp tục ghi nhận triệu chứng và thực hiện hướng dẫn đã được bác sĩ xác nhận.", "follow_up": "Ghi nhận nếu triệu chứng thay đổi hoặc có biểu hiện mới."}}
+STATUS: None | NEXT: None
+
+POST /conversations/conv_6c13fac578f54fc68cafcb8aed4bc987/messages
+HTTP 200 — 27.55 giây
+INPUT: {"message_id": "msg_003", "content": "Tôi gửi thêm diễn tiến: tình trạng hiện chưa thay đổi sau khi bác sĩ trao đổi."}
+STATUS: COMPLETED | NEXT: CONTINUE_AI
+AI:
+Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.
+
+Mình đã ghi nhận thông tin bổ sung. Hội thoại vẫn đang chờ bác sĩ tiếp nhận.
+
+POST /doctor/conversations/conv_6c13fac578f54fc68cafcb8aed4bc987/cases/case_4a80a1b072d142e687f4e04c72d362b3/accept
+HTTP 200 — 1.64 giây
+INPUT: null
+STATUS: None | NEXT: None
+
+POST /doctor/conversations/conv_6c13fac578f54fc68cafcb8aed4bc987/cases/case_4a80a1b072d142e687f4e04c72d362b3/messages
+HTTP 200 — 1.52 giây
+INPUT: {"message_id": "doctor_1f28cd66", "content": "Bác sĩ đã xem thông tin trong hồ sơ kiểm thử và thống nhất tiếp tục ghi nhận diễn tiến theo nội dung bàn giao."}
+STATUS: None | NEXT: None
+
+POST /conversations/conv_6c13fac578f54fc68cafcb8aed4bc987/consultation
+HTTP 200 — 1.42 giây
+INPUT: null
+STATUS: HANDOFF_DOCTOR | NEXT: None
+TÓM TẮT NỘI BỘ CHO BÁC SĨ:
+Triệu chứng chính: đau đầu. course: hiện chưa thay đổi. severity: dữ dội. associated_symptoms: nói khó, yếu một bên tay chân. patient_info.age: 30. clinical_data.other: ["đột ngột"]. Bác sĩ (tin doctor_4a4e2537, 2026-12-12T10:28:28.428126+00:00): Bác sĩ đã xem thông tin trong hồ sơ kiểm thử và thống nhất tiếp tục ghi nhận diễn tiến theo nội dung bàn giao. Bác sĩ (tin doctor_1f28cd66, 2026-12-12T10:29:32.282218+00:00): Bác sĩ đã xem thông tin trong hồ sơ kiểm thử và thống nhất tiếp tục ghi nhận diễn tiến theo nội dung bàn giao. Bàn giao đã được bác sĩ xác nhận: {"summary":"Bản tóm tắt hồ sơ giả lập đã được bác sĩ kiểm thử xác nhận.","conclusion":"Bác sĩ đã kiểm tra nội dung trao đổi trong hồ sơ kiểm thử.","instructions":"Tiếp tục ghi nhận triệu chứng và thực hiện hướng dẫn đã được bác sĩ xác nhận.","follow_up":"Ghi nhận nếu triệu chứng thay đổi hoặc có biểu hiện mới.","doctor_id":"user_03721c014877463ab90fcbfced52c17f","source_message_ids":["doctor_4a4e2537"],"confirmed_at":"2026-12-12T10:28:46.449263Z","action":"RETURN_TO_AI"}
+
+POST /doctor/conversations/conv_6c13fac578f54fc68cafcb8aed4bc987/cases/case_4a80a1b072d142e687f4e04c72d362b3/handoff-draft
+HTTP 200 — 0.53 giây
+INPUT: null
+STATUS: None | NEXT: None
+
+POST /doctor/conversations/conv_6c13fac578f54fc68cafcb8aed4bc987/cases/case_4a80a1b072d142e687f4e04c72d362b3/handoff
+HTTP 200 — 1.89 giây
+INPUT: {"draft_id": "draft_b18687939f3a4015922f48babb519f3c", "action": "CLEAR_DANGER", "content": {"summary": "Bản tóm tắt hồ sơ giả lập đã được bác sĩ kiểm thử xác nhận.", "conclusion": "Bác sĩ đã kiểm tra nội dung trao đổi trong hồ sơ kiểm thử.", "instructions": "Tiếp tục ghi nhận triệu chứng và thực hiện hướng dẫn đã được bác sĩ xác nhận.", "follow_up": "Ghi nhận nếu triệu chứng thay đổi hoặc có biểu hiện mới."}}
+STATUS: None | NEXT: None
+
+POST /conversations/conv_6c13fac578f54fc68cafcb8aed4bc987/messages
+HTTP 200 — 26.44 giây
+INPUT: {"message_id": "msg_004", "content": "Hiện vừa xuất hiện lại đau đầu dữ dội đột ngột và nói khó, yếu một bên tay chân."}
+STATUS: COMPLETED | NEXT: EMERGENCY
+AI:
+Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.
+
+Có dấu hiệu cần trợ giúp y tế khẩn cấp. Hãy tìm trợ giúp y tế ngay; không chờ phản hồi trong cuộc trò chuyện.
+
+POST /conversations/conv_6c13fac578f54fc68cafcb8aed4bc987/messages
+HTTP 200 — 44.44 giây
+INPUT: {"message_id": "msg_005", "content": "Tôi đang chờ bác sĩ, chưa có thông tin mới khác để bổ sung."}
+STATUS: COMPLETED | NEXT: ASK_MORE
+AI:
+Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.
+
+Lúc nãy bạn có chia sẻ thời điểm đau đầu là "vừa bị", còn bây giờ là "cách đây khoảng mười phút". Bạn có muốn đính chính lại thông tin cũ, hay đây là sự thay đổi theo thời gian, hoặc bạn muốn mô tả cả hai ý này ạ?
+
+KẾT QUẢ KIỂM TRA: [{"name": "Initial doctor escalation", "passed": true}, {"name": "Doctor request separate from danger", "passed": true}, {"name": "AI continues while waiting", "passed": true}, {"name": "Waiting reply retains danger warning", "passed": true}, {"name": "Real doctor login", "passed": true}, {"name": "Doctor accepts case", "passed": true}, {"name": "Doctor message saved with server identity", "passed": true}, {"name": "Agent 2 doctor summary stays internal", "passed": true}, {"name": "Doctor confirms RETURN_TO_AI", "passed": true}, {"name": "RETURN_TO_AI preserves danger", "passed": true}, {"name": "AI resumes after doctor handoff", "passed": true}, {"name": "AI resumed reply retains warning", "passed": true}, {"name": "Doctor accepts case", "passed": true}, {"name": "Doctor message saved with server identity", "passed": true}, {"name": "Agent 2 doctor summary stays internal", "passed": true}, {"name": "Doctor confirms CLEAR_DANGER", "passed": true}, {"name": "Explicit doctor clear removes case danger", "passed": true}, {"name": "New danger after clearance still triggers warning", "passed": true}, {"name": "Reactivated danger persists on a later neutral message", "passed": true}]
+OUTCOME: PASS
+
+======================================================================
+doctor_active_pause
+Hội thoại: conv_3ee935caf7c74541a07afd5d25ddb51c
+
+POST /conversations
+HTTP 201 — 0.24 giây
+INPUT: {"patient_id": "live_doctor_active_pause_62189cd638"}
+STATUS: None | NEXT: None
+
+POST /conversations/conv_3ee935caf7c74541a07afd5d25ddb51c/messages
+HTTP 200 — 104.45 giây
+INPUT: {"message_id": "msg_001", "content": "Tôi bị đau đầu và muốn gặp bác sĩ."}
+STATUS: COMPLETED | NEXT: HANDOFF_DOCTOR
+AI:
+Đã ghi nhận yêu cầu gặp bác sĩ của bạn; chưa có xác nhận bác sĩ tiếp nhận.
+
+POST /auth/login
+HTTP 200 — 3.78 giây
+INPUT: {"email": "live_doctor_317d2bfdcffe48c095cda9e6b46a8cea@integration.invalid", "password": "[REDACTED]"}
+STATUS: None | NEXT: None
+
+POST /doctor/conversations/conv_3ee935caf7c74541a07afd5d25ddb51c/cases/case_d7642b114a3143d1b2d20e4725ad6735/accept
+HTTP 200 — 1.12 giây
+INPUT: null
+STATUS: None | NEXT: None
+
+POST /doctor/conversations/conv_3ee935caf7c74541a07afd5d25ddb51c/cases/case_d7642b114a3143d1b2d20e4725ad6735/messages
+HTTP 200 — 0.91 giây
+INPUT: {"message_id": "doctor_first", "content": "Bác sĩ đã tiếp nhận, bạn có thể gửi thêm diễn tiến."}
+STATUS: None | NEXT: None
+
+POST /doctor/conversations/conv_3ee935caf7c74541a07afd5d25ddb51c/cases/case_d7642b114a3143d1b2d20e4725ad6735/handoff-draft
+HTTP 200 — 0.55 giây
+INPUT: null
+STATUS: None | NEXT: None
+
+POST /conversations/conv_3ee935caf7c74541a07afd5d25ddb51c/messages
+HTTP 200 — 101.53 giây
+INPUT: {"message_id": "msg_002", "content": "Đau bắt đầu từ hôm qua; tôi đang gửi thông tin trực tiếp cho bác sĩ."}
+STATUS: NO_REPLY | NEXT: None
+
+POST /doctor/conversations/conv_3ee935caf7c74541a07afd5d25ddb51c/cases/case_d7642b114a3143d1b2d20e4725ad6735/handoff
+HTTP 409 — 0.3 giây
+INPUT: {"draft_id": "draft_49d96591018a494aa4dc7f0308196d69", "action": "CLOSE_CASE", "content": {"summary": "Bác sĩ đã xác nhận kết thúc hồ sơ kiểm thử."}}
+STATUS: None | NEXT: None
+
+POST /doctor/conversations/conv_3ee935caf7c74541a07afd5d25ddb51c/cases/case_d7642b114a3143d1b2d20e4725ad6735/handoff-draft
+HTTP 200 — 0.53 giây
+INPUT: null
+STATUS: None | NEXT: None
+
+POST /doctor/conversations/conv_3ee935caf7c74541a07afd5d25ddb51c/cases/case_d7642b114a3143d1b2d20e4725ad6735/handoff
+HTTP 200 — 2.05 giây
+INPUT: {"draft_id": "draft_49d96591018a494aa4dc7f0308196d69", "action": "CLOSE_CASE", "content": {"summary": "Bác sĩ đã xác nhận kết thúc hồ sơ kiểm thử."}}
+STATUS: None | NEXT: None
+
+KẾT QUẢ KIỂM TRA: [{"name": "Real doctor login", "passed": true}, {"name": "Doctor took control", "passed": true}, {"name": "Patient can message doctor while bot is paused", "passed": true}, {"name": "New patient message invalidates old doctor draft", "passed": true}, {"name": "Doctor can close case after refreshed review", "passed": true}]
+OUTCOME: PASS
+
+======================================================================
+doctor_request
+Hội thoại: conv_fec5ccd276e24024833053d0c4677af4
+
+POST /conversations
+HTTP 201 — 0.24 giây
+INPUT: {"patient_id": "live_doctor_request_bcc6987d10"}
+STATUS: None | NEXT: None
+
+POST /conversations/conv_fec5ccd276e24024833053d0c4677af4/messages
+HTTP 200 — 56.51 giây
+INPUT: {"message_id": "msg_001", "content": "Tôi 30 tuổi, bị đau đầu và muốn gặp bác sĩ. Tôi chưa có dấu hiệu bất thường khác."}
+STATUS: COMPLETED | NEXT: HANDOFF_DOCTOR
+AI:
+Đã ghi nhận yêu cầu gặp bác sĩ của bạn; chưa có xác nhận bác sĩ tiếp nhận.
+
+POST /conversations/conv_fec5ccd276e24024833053d0c4677af4/messages
+HTTP 200 — 67.53 giây
+INPUT: {"message_id": "msg_002", "content": "Tôi vẫn muốn trao đổi trong lúc chờ bác sĩ. Đau bắt đầu từ hôm qua và kéo dài một ngày."}
+STATUS: COMPLETED | NEXT: ASK_MORE
+AI:
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Cơn đau đầu này xuất hiện ở vị trí nào và tình trạng đau từ hôm qua đến nay có thay đổi thế nào (nặng hơn, đỡ hơn hay giữ nguyên)?
+
+POST /conversations/conv_fec5ccd276e24024833053d0c4677af4/messages
+HTTP 200 — 114.69 giây
+INPUT: {"message_id": "msg_003", "content": "Từ lúc bắt đầu đến nay mức độ đau nhìn chung không thay đổi. Đau ở cả hai bên vùng trán, không lan ra nơi khác."}
+STATUS: COMPLETED | NEXT: ASK_MORE
+AI:
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Điều gì làm tình trạng đau đầu của bạn nặng hơn hoặc thuyên giảm hơn không?
+
+POST /conversations/conv_fec5ccd276e24024833053d0c4677af4/messages
+HTTP 200 — 95.28 giây
+INPUT: {"message_id": "msg_004", "content": "Thường xuất hiện sau khi làm việc căng thẳng và ngủ ít. Không tăng đau khi đi lại, ho, gắng sức, cúi người hoặc đổi tư thế. Nghỉ ngơi và ngủ giúp giảm đau phần nào; tôi chưa dùng thuốc giảm đau."}
+STATUS: COMPLETED | NEXT: ASK_MORE
+AI:
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Có yếu tố nào khác làm cho cơn đau đầu của bạn nặng hơn nữa không?
+
+POST /conversations/conv_fec5ccd276e24024833053d0c4677af4/messages
+HTTP 200 — 94.48 giây
+INPUT: {"message_id": "msg_005", "content": "Thường xuất hiện sau khi làm việc căng thẳng và ngủ ít. Không tăng đau khi đi lại, ho, gắng sức, cúi người hoặc đổi tư thế."}
+STATUS: COMPLETED | NEXT: ASK_MORE
+AI:
+Bạn đã chia sẻ các yếu tố giúp giảm đau, vậy ngoài làm việc căng thẳng và ngủ ít ra, còn điều gì khác làm cơn đau đầu của bạn nặng hơn không?
+
+POST /conversations/conv_fec5ccd276e24024833053d0c4677af4/messages
+HTTP 200 — 132.08 giây
+INPUT: {"message_id": "msg_006", "content": "Thường xuất hiện sau khi làm việc căng thẳng và ngủ ít. Không tăng đau khi đi lại, ho, gắng sức, cúi người hoặc đổi tư thế."}
+STATUS: COMPLETED | NEXT: ASK_MORE
+AI:
+Mình đã ghi nhận các thông tin trên. Ngoài làm việc căng thẳng và ngủ ít ra, còn điều gì khác làm cơn đau đầu của bạn nặng thêm không, hay bạn không thấy có yếu tố nào khác?
+
+POST /conversations/conv_fec5ccd276e24024833053d0c4677af4/messages
+HTTP 200 — 134.97 giây
+INPUT: {"message_id": "msg_007", "content": "Thường xuất hiện sau khi làm việc căng thẳng và ngủ ít. Không tăng đau khi đi lại, ho, gắng sức, cúi người hoặc đổi tư thế."}
+STATUS: COMPLETED | NEXT: ASK_MORE
+AI:
+Dạ, ngoài làm việc căng thẳng và ngủ ít, còn yếu tố nào khác làm cơn đau của bạn nặng thêm không ạ?
+
+POST /conversations/conv_fec5ccd276e24024833053d0c4677af4/consultation
+HTTP 200 — 33.91 giây
+INPUT: null
+STATUS: NEED_MORE_INFO | NEXT: None
+TÓM TẮT NỘI BỘ CHO BÁC SĨ:
+Dạ, ngoài làm việc căng thẳng và thiếu ngủ, còn điều gì khác làm cơn đau đầu của bạn tăng lên không ạ?
+
+POST /auth/login
+HTTP 200 — 1.95 giây
+INPUT: {"email": "live_doctor_40d9209eccdb4aca88bbb81ef3a93495@integration.invalid", "password": "[REDACTED]"}
+STATUS: None | NEXT: None
+
+POST /doctor/conversations/conv_fec5ccd276e24024833053d0c4677af4/cases/case_b8352d39c828457ea8c517488622677a/accept
+HTTP 200 — 2.08 giây
+INPUT: null
+STATUS: None | NEXT: None
+
+POST /doctor/conversations/conv_fec5ccd276e24024833053d0c4677af4/cases/case_b8352d39c828457ea8c517488622677a/messages
+HTTP 200 — 1.91 giây
+INPUT: {"message_id": "doctor_1b1a84e1", "content": "Bác sĩ đã xem thông tin trong hồ sơ kiểm thử và thống nhất tiếp tục ghi nhận diễn tiến theo nội dung bàn giao."}
+STATUS: None | NEXT: None
+
+POST /conversations/conv_fec5ccd276e24024833053d0c4677af4/consultation
+HTTP 200 — 1.8 giây
+INPUT: null
+STATUS: READY_FOR_REVIEW | NEXT: None
+TÓM TẮT NỘI BỘ CHO BÁC SĨ:
+Triệu chứng chính: đau đầu. onset: hôm qua. duration: một ngày. course: nhìn chung không thay đổi. location: cả hai bên vùng trán, không lan ra nơi khác. relieving_factors: giúp giảm đau phần nào. patient_info.age: 30. Người dùng phủ nhận present_illness.associated_symptoms/associated_symptoms (tin msg_001). Người dùng phủ nhận present_illness.aggravating_factors/đi lại, ho, gắng sức, cúi người hoặc đổi tư thế (tin msg_004). Người dùng phủ nhận present_illness.aggravating_factors/đi lại, ho, gắng sức, cúi người hoặc đổi tư thế (tin msg_005). Bác sĩ (tin doctor_1b1a84e1, 2026-12-12T10:23:49.054545+00:00): Bác sĩ đã xem thông tin trong hồ sơ kiểm thử và thống nhất tiếp tục ghi nhận diễn tiến theo nội dung bàn giao.
+
+Đánh giá nguy cơ (LLM_SCREENING): ASSESSED; SAFE. The patient reports a headache associated with stress and lack of sleep, explicitly stating that symptoms do not worsen with physical exertion, coughing, bending, or posture changes, and no acute red flags or danger signs are present.
+
+aggravating_factors: MISSING
+
+POST /doctor/conversations/conv_fec5ccd276e24024833053d0c4677af4/cases/case_b8352d39c828457ea8c517488622677a/handoff-draft
+HTTP 200 — 0.55 giây
+INPUT: null
+STATUS: None | NEXT: None
+
+POST /doctor/conversations/conv_fec5ccd276e24024833053d0c4677af4/cases/case_b8352d39c828457ea8c517488622677a/handoff
+HTTP 200 — 2.3 giây
+INPUT: {"draft_id": "draft_8c7bf412428340d8a189a26ecf4cad8e", "action": "RETURN_TO_AI", "content": {"summary": "Bản tóm tắt hồ sơ giả lập đã được bác sĩ kiểm thử xác nhận.", "conclusion": "Bác sĩ đã kiểm tra nội dung trao đổi trong hồ sơ kiểm thử.", "instructions": "Tiếp tục ghi nhận triệu chứng và thực hiện hướng dẫn đã được bác sĩ xác nhận.", "follow_up": "Ghi nhận nếu triệu chứng thay đổi hoặc có biểu hiện mới."}}
+STATUS: None | NEXT: None
+
+POST /conversations/conv_fec5ccd276e24024833053d0c4677af4/messages
+HTTP 200 — 96.25 giây
+INPUT: {"message_id": "msg_008", "content": "Tôi gửi thêm diễn tiến: tình trạng hiện chưa thay đổi sau khi bác sĩ trao đổi."}
+STATUS: COMPLETED | NEXT: ASK_MORE
+AI:
+Lúc trước bạn chia sẻ tình trạng nhìn chung không thay đổi, còn vừa rồi bạn có nhắc là tình trạng hiện chưa thay đổi sau khi bác sĩ trao đổi. Bạn có muốn sửa lại thông tin cũ, ý chỉ tình trạng thay đổi theo thời gian, hay muốn kết hợp cả hai ý này không?
+
+KẾT QUẢ KIỂM TRA: [{"name": "Initial doctor escalation", "passed": true}, {"name": "Doctor request separate from danger", "passed": true}, {"name": "AI continues while waiting", "passed": true}, {"name": "Real doctor login", "passed": true}, {"name": "Doctor accepts case", "passed": true}, {"name": "Doctor message saved with server identity", "passed": true}, {"name": "Agent 2 doctor summary stays internal", "passed": true}, {"name": "Doctor confirms RETURN_TO_AI", "passed": true}, {"name": "AI resumes after doctor handoff", "passed": true}]
+OUTCOME: REPEATED_QUESTION_LOOP
+
+======================================================================
+headache
+Hội thoại: conv_673fba656ad04219a37995c0cc0dd3af
+
+POST /conversations
+HTTP 201 — 0.23 giây
+INPUT: {"patient_id": "codex_live_vi_9cdab7a37fb8"}
+STATUS: None | NEXT: None
+
+POST /conversations/conv_673fba656ad04219a37995c0cc0dd3af/messages
+HTTP 200 — 42.83 giây
+INPUT: {"message_id": "msg_001", "content": "Tôi 30 tuổi, bị đau đầu."}
+STATUS: COMPLETED | NEXT: ASK_MORE
+AI:
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Tình trạng đau đầu của bạn bắt đầu từ khi nào và bạn đã bị hiện tượng này trong bao lâu rồi?
+
+POST /conversations/conv_673fba656ad04219a37995c0cc0dd3af/messages
+HTTP 200 — 55.03 giây
+INPUT: {"message_id": "msg_002", "content": "Cơn đau hiện tại bắt đầu từ sáng hôm qua. Cơn đau hiện tại kéo dài khoảng một ngày."}
+STATUS: COMPLETED | NEXT: ASK_MORE
+AI:
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Bạn thấy cơn đau đầu xuất hiện ở vùng nào và tình trạng này có đỡ hơn, nặng hơn hay vẫn giữ nguyên kể từ lúc bắt đầu?
+
+POST /conversations/conv_673fba656ad04219a37995c0cc0dd3af/messages
+HTTP 200 — 73.98 giây
+INPUT: {"message_id": "msg_003", "content": "Từ lúc bắt đầu đến nay mức độ đau nhìn chung không thay đổi. Đau ở cả hai bên vùng trán, không lan ra nơi khác."}
+STATUS: COMPLETED | NEXT: ASK_MORE
+AI:
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Ngoài đau đầu, bạn có gặp thêm triệu chứng nào khác không và điều gì khiến cơn đau của bạn trở nên nặng hơn?
+
+POST /conversations/conv_673fba656ad04219a37995c0cc0dd3af/messages
+HTTP 200 — 52.19 giây
+INPUT: {"message_id": "msg_004", "content": "Ngoài đau đầu tôi không có triệu chứng nào khác kèm theo. Tôi không sốt, không cứng cổ, không yếu liệt hoặc tê, không nói khó, không lú lẫn hay co giật. Không nhìn mờ, nhìn đôi, buồn nôn, nôn, sợ ánh sáng hoặc tiếng động. Không nghẹt mũi hay chảy mũi. Thường xuất hiện sau khi làm việc căng thẳng và ngủ ít. Không tăng đau khi đi lại, ho, gắng sức, cúi người hoặc đổi tư thế."}
+STATUS: COMPLETED | NEXT: ASK_MORE
+AI:
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Có điều gì giúp cơn đau đầu của bạn giảm bớt không?
+
+POST /conversations/conv_673fba656ad04219a37995c0cc0dd3af/messages
+HTTP 200 — 50.41 giây
+INPUT: {"message_id": "msg_005", "content": "Nghỉ ngơi và ngủ giúp giảm đau phần nào; tôi chưa dùng thuốc giảm đau."}
+STATUS: COMPLETED | NEXT: PASS_TO_AGENT_2
+AI:
+Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+
+POST /conversations/conv_673fba656ad04219a37995c0cc0dd3af/consultation
+HTTP 200 — 126.38 giây
+INPUT: null
+STATUS: NEED_MORE_INFO | NEXT: None
+AI:
+Cơn đau đầu của bạn bắt đầu đột ngột hay từ từ, cảm giác đau như thế nào (ví dụ: ê ẩm, nhói, siết chặt) và mức độ đau ảnh hưởng ra sao đến sinh hoạt hoặc giấc ngủ của bạn?
+ĐÁNH GIÁ NGUỒN: {"action": "NEED_MORE_INFO", "search_web_required": false, "web_query": null, "evidence_type": "CLINICAL_GUIDELINE", "supported_claims": ["Đau đầu căng thẳng thường đau hai bên, âm ỉ hoặc siết chặt, kéo dài hàng giờ và không kèm theo buồn nôn, nôn hay yếu chi.", "Đau đầu migraine có thể kèm theo sợ ánh sáng, buồn nôn hoặc các triệu chứng báo trước như ánh sáng chớp.", "Xuất huyết khoang dưới nhện có thể gây đau đầu dữ dội khởi phát đột ngột kèm cứng cổ."], "assessment_support": [{"chunk_id": "ee9e6667ce55d3914e815820", "statement": "Tài liệu cung cấp các câu hỏi và tiêu chuẩn lâm sàng để phân loại các nguyên nhân đau đầu khác nhau như migraine, đau đầu căng thẳng, tăng áp lực nội sọ và xuất huyết khoang dưới nhện."}], "management_support": [], "decision_criteria": [{"key": "character", "target": "present_illness.character", "priority": "HIGH", "reason": "Xác định tính chất đau (âm ỉ, nhói, siết chặt) giúp phân biệt loại đau đầu.", "evidence_ids": ["ee9e6667ce55d3914e815820"]}, {"key": "severity", "target": "present_illness.severity", "priority": "HIGH", "reason": "Mức độ trầm trọng của cơn đau đầu hỗ trợ đánh giá nguy cơ bệnh lý nặng.", "evidence_ids": ["ee9e6667ce55d3914e815820"]}, {"key": "onset_pattern", "target": "clinical_data.other", "priority": "CRITICAL", "reason": "Khởi phát đột ngột và dữ dội là dấu hiệu cảnh báo xuất huyết khoang dưới nhện.", "evidence_ids": ["ee9e6667ce55d3914e815820"]}, {"key": "associated_symptoms", "target": "present_illness.associated_symptoms", "priority": "HIGH", "reason": "Các triệu chứng đi kèm như buồn nôn, sợ ánh sáng hoặc cứng cổ giúp phân biệt migraine và viêm màng não.", "evidence_ids": ["ee9e6667ce55d3914e815820"]}], "requirements": [{"key": "onset_pattern", "target": "clinical_data.other", "priority": "CRITICAL", "reason": "Khởi phát đột ngột và dữ dội là dấu hiệu cảnh báo xuất huyết khoang dưới nhện.", "evidence_ids": ["ee9e6667ce55d3914e815820"]}, {"key": "character", "target": "present_illness.character", "priority": "HIGH", "reason": "Xác định tính chất đau (âm ỉ, nhói, siết chặt) giúp phân biệt loại đau đầu.", "evidence_ids": ["ee9e6667ce55d3914e815820"]}, {"key": "severity", "target": "present_illness.severity", "priority": "HIGH", "reason": "Mức độ trầm trọng của cơn đau đầu hỗ trợ đánh giá nguy cơ bệnh lý nặng.", "evidence_ids": ["ee9e6667ce55d3914e815820"]}], "missing_fields": [], "evidence_ids": ["ee9e6667ce55d3914e815820", "c6cf299becddb55702970b88"], "reason": "Đã có tài liệu hướng dẫn lâm sàng về triệu chứng đau đầu, hỗ trợ khai thác các đặc điểm phân biệt nguyên nhân."}
+
+POST /conversations/conv_673fba656ad04219a37995c0cc0dd3af/messages
+HTTP 200 — 72.81 giây
+INPUT: {"message_id": "msg_006", "content": "Đau tăng từ từ trong khoảng 20 phút, không đột ngột dữ dội, không phải cơn đau nặng nhất từng có. Đau âm ỉ kiểu siết nhẹ hai bên trán, không giật theo nhịp mạch. Đau nhẹ, khoảng 3 trên 10, tôi vẫn sinh hoạt bình thường."}
+STATUS: COMPLETED | NEXT: PASS_TO_AGENT_2
+AI:
+Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+
+POST /conversations/conv_673fba656ad04219a37995c0cc0dd3af/consultation
+HTTP 200 — 215.02 giây
+INPUT: null
+STATUS: FAILED | NEXT: None
+LỖI: {"stage": "consultation_draft", "code": "PROVIDER", "message": "Gemini request failed (HTTP 503)", "retryable": true}
+ĐÁNH GIÁ NGUỒN: {"action": "READY_FOR_REVIEW", "search_web_required": false, "web_query": null, "evidence_type": "CLINICAL_GUIDELINE", "supported_claims": ["Đau đầu căng cơ thường là loại đau đầu phổ biến, đau âm ỉ, cảm giác siết chặt hoặc ép ở cả hai bên đầu, mức độ từ nhẹ đến trung bình và không nặng lên khi hoạt động thể chất thông thường.", "Nên cân nhắc sử dụng aspirin, paracetamol hoặc NSAID để điều trị cấp tính đau đầu căng cơ, đồng thời tránh dùng opioid.", "Cần loại trừ các nguyên nhân nguy hiểm khác nếu có dấu hiệu cảnh báo như đau đầu dữ dội đột ngột, sốt cao, cứng cổ hoặc các vấn đề thần kinh khu trú."], "assessment_support": [{"chunk_id": "web_5625c0644450cf7a6ace5659", "statement": "Mô tả triệu chứng đau đầu căng cơ và các dấu hiệu cần liên hệ cơ sở y tế khẩn cấp."}, {"chunk_id": "web_c2ff97f9232d928aaca1b143", "statement": "Nêu đặc điểm nhận diện đau đầu căng cơ theo hướng dẫn NICE và các lưu ý điều trị."}], "management_support": [{"chunk_id": "web_c2ff97f9232d928aaca1b143", "statement": "Cân nhắc aspirin, paracetamol hoặc NSAID cho điều trị cấp tính đau đầu căng cơ và không chỉ định opioid."}], "decision_criteria": [{"key": "onset", "target": "present_illness.onset", "priority": "HIGH", "reason": "Xác định thời điểm khởi phát triệu chứng đau đầu.", "evidence_ids": ["web_5625c0644450cf7a6ace5659"]}, {"key": "onset_pattern", "target": "clinical_data.other", "priority": "HIGH", "reason": "Phân biệt khởi phát đột ngột hay từ từ để loại trừ các nguyên nhân nguy hiểm.", "evidence_ids": ["web_5625c0644450cf7a6ace5659"]}, {"key": "character", "target": "present_illness.character", "priority": "HIGH", "reason": "Đánh giá tính chất đau (âm ỉ, siết chặt, ép vòng quanh đầu) phù hợp với đau đầu căng cơ.", "evidence_ids": ["web_c2ff97f9232d928aaca1b143"]}, {"key": "severity", "target": "present_illness.severity", "priority": "HIGH", "reason": "Đánh giá mức độ đau từ nhẹ đến trung bình.", "evidence_ids": ["web_c2ff97f9232d928aaca1b143"]}, {"key": "associated_symptoms", "target": "present_illness.associated_symptoms", "priority": "CRITICAL", "reason": "Kiểm tra các triệu chứng đi kèm như sốt, cứng cổ, buồn nôn hoặc các dấu hiệu thần kinh để sàng lọc báo động đỏ.", "evidence_ids": ["web_5625c0644450cf7a6ace5659", "web_c2ff97f9232d928aaca1b143"]}, {"key": "aggravating_factors", "target": "present_illness.aggravating_factors", "priority": "OPTIONAL", "reason": "Xác định các yếu tố làm nặng thêm như căng thẳng hoặc hoạt động thể chất.", "evidence_ids": ["web_5625c0644450cf7a6ace5659", "web_c2ff97f9232d928aaca1b143"]}], "requirements": [], "missing_fields": [], "evidence_ids": ["web_5625c0644450cf7a6ace5659", "web_c2ff97f9232d928aaca1b143"], "reason": "Các tài liệu lâm sàng từ MedlinePlus và hướng dẫn NICE cung cấp đầy đủ căn cứ để đánh giá triệu chứng đau đầu căng cơ, phân biệt với các dấu hiệu nguy hiểm và định hướng điều trị."}
+
+POST /conversations/conv_673fba656ad04219a37995c0cc0dd3af/consultation
+HTTP 200 — 330.92 giây
+INPUT: null
+STATUS: FAILED | NEXT: None
+LỖI: {"stage": "conclusion_review", "code": "VALIDATION", "message": "Response rule failed: conclusion_review_metadata_invalid: Claim assessment cites unavailable evidence IDs; Claim diagnosis_status has no supporting evidence IDs; Claim follow_up has no supporting evidence IDs; Claim safety_net:0 has no supporting evidence IDs; Claim danger_signs:0 has no supporting evidence IDs; Claim danger_signs:1 has no supporting evidence IDs; Claim danger_signs:2 has no supporting evidence IDs; Claim danger_signs:3 has no supporting evidence IDs; Claim danger_signs:4 has no supporting evidence IDs", "retryable": true}
+ĐÁNH GIÁ NGUỒN: {"action": "READY_FOR_REVIEW", "search_web_required": false, "web_query": null, "evidence_type": "CLINICAL_GUIDELINE", "supported_claims": ["Đau đầu căng cơ thường có tính chất ép chặt hoặc bóp nghẹt, đối xứng hai bên, mức độ nhẹ đến trung bình và không nặng lên khi vận động thể lực thông thường.", "Nên cân nhắc aspirin, paracetamol hoặc NSAID để điều trị cấp tính đau đầu căng cơ.", "Không dùng thuốc giảm đau opioid để điều trị cấp tính đau đầu căng cơ.", "Cần đánh giá nguy cơ đau đầu do lạm dụng thuốc nếu bệnh nhân dùng thuốc giảm đau đơn thuần từ 15 ngày trở lên mỗi tháng."], "assessment_support": [{"chunk_id": "web_c2ff97f9232d928aaca1b143", "statement": "Tài liệu mô tả đặc điểm lâm sàng của đau đầu căng cơ và hướng dẫn loại trừ các nguyên nhân khác trên lâm sàng mà không bắt buộc chụp chiếu."}], "management_support": [{"chunk_id": "web_c2ff97f9232d928aaca1b143", "statement": "Đề xuất sử dụng aspirin, paracetamol hoặc NSAID cho đợt cấp đau đầu căng cơ và tránh dùng opioid."}], "decision_criteria": [{"key": "character", "target": "present_illness.character", "priority": "HIGH", "reason": "Đặc điểm đau ép chặt hoặc bóp nghẹt giúp nhận diện đau đầu căng cơ.", "evidence_ids": ["web_c2ff97f9232d928aaca1b143"]}, {"key": "severity", "target": "present_illness.severity", "priority": "HIGH", "reason": "Mức độ đau nhẹ đến trung bình là tiêu chuẩn gợi ý đau đầu căng cơ.", "evidence_ids": ["web_c2ff97f9232d928aaca1b143"]}, {"key": "aggravating_factors", "target": "present_illness.aggravating_factors", "priority": "HIGH", "reason": "Đau đầu căng cơ điển hình không nặng lên khi vận động thể lực thông thường.", "evidence_ids": ["web_c2ff97f9232d928aaca1b143"]}, {"key": "thuốc giảm đau", "target": "medical_history.current_medications", "priority": "HIGH", "reason": "Kiểm tra tần suất dùng thuốc giảm đau để loại trừ hoặc phát hiện đau đầu do lạm dụng thuốc.", "evidence_ids": ["web_c2ff97f9232d928aaca1b143"]}], "requirements": [], "missing_fields": [], "evidence_ids": ["web_c2ff97f9232d928aaca1b143", "web_10b5e9a677107bbe363e2f6a", "web_3ef82ff531d76b0a5405f493"], "reason": "Các tài liệu cung cấp hướng dẫn chẩn đoán và điều trị đau đầu căng cơ theo NICE CG150."}
+
+POST /conversations/conv_673fba656ad04219a37995c0cc0dd3af/consultation
+HTTP 200 — 233.84 giây
+INPUT: null
+STATUS: FAILED | NEXT: None
+LỖI: {"stage": "conclusion_review", "code": "PROVIDER", "message": "Gemini request failed (HTTP 503)", "retryable": true}
+ĐÁNH GIÁ NGUỒN: {"action": "READY_FOR_REVIEW", "search_web_required": false, "web_query": null, "evidence_type": "CLINICAL_GUIDELINE", "supported_claims": ["Tension headaches typically present with bilateral, pressing or tightening pain of mild to moderate intensity that does not worsen with routine physical activity.", "Tension headaches are usually not associated with significant nausea, vomiting, photophobia, or phonophobia.", "Simple analgesics or NSAIDs may be considered for the acute treatment of tension-type headache, taking adverse event risks and overuse into account.", "Acupuncture may be considered for the prophylactic treatment of chronic tension-type headache.", "Emergency medical evaluation is warranted for sudden onset severe headaches or those accompanied by neurological deficits, high fever, or stiff neck."], "assessment_support": [{"chunk_id": "web_c2ff97f9232d928aaca1b143", "statement": "Describes clinical presentation, diagnostic features, and typical absence of severe associated symptoms for tension headaches."}, {"chunk_id": "web_5625c0644450cf7a6ace5659", "statement": "Details warning signs and red flags associated with headaches that require immediate medical attention."}], "management_support": [{"chunk_id": "web_c2ff97f9232d928aaca1b143", "statement": "Recommends simple analgesics, paracetamol, or NSAIDs for acute treatment, avoiding opioids, and considering acupuncture for chronic prophylaxis."}], "decision_criteria": [{"key": "onset_pattern", "target": "clinical_data.other", "priority": "CRITICAL", "reason": "Sudden onset ('worst headache of your life' or thunderclap) is a red flag requiring immediate evaluation.", "evidence_ids": ["web_5625c0644450cf7a6ace5659"]}, {"key": "present_illness.onset", "target": "present_illness.onset", "priority": "HIGH", "reason": "Establishes chronicity and recent pattern changes.", "evidence_ids": ["web_5625c0644450cf7a6ace5659"]}, {"key": "present_illness.character", "target": "present_illness.character", "priority": "HIGH", "reason": "Tension headaches are characteristically pressing, tightening, or dull and non-throbbing.", "evidence_ids": ["web_5625c0644450cf7a6ace5659", "web_c2ff97f9232d928aaca1b143"]}, {"key": "present_illness.severity", "target": "present_illness.severity", "priority": "HIGH", "reason": "Tension headaches are typically mild to moderate in intensity.", "evidence_ids": ["web_c2ff97f9232d928aaca1b143"]}, {"key": "nhìn mờ, nhìn đôi, buồn nôn, nôn, sợ ánh sáng hoặc tiếng động", "target": "present_illness.associated_symptoms", "priority": "HIGH", "reason": "Screens for neurological deficits and distinguishing features of migraines or secondary headaches.", "evidence_ids": ["web_5625c0644450cf7a6ace5659", "web_c2ff97f9232d928aaca1b143"]}, {"key": "sốt", "target": "present_illness.associated_symptoms", "priority": "CRITICAL", "reason": "Fever accompanying headache is a red flag suggesting infection.", "evidence_ids": ["web_5625c0644450cf7a6ace5659"]}, {"key": "cứng cổ", "target": "present_illness.associated_symptoms", "priority": "CRITICAL", "reason": "Stiff neck is a warning sign of serious conditions like meningitis.", "evidence_ids": ["web_5625c0644450cf7a6ace5659"]}, {"key": "thuốc giảm đau", "target": "medical_history.current_medications", "priority": "HIGH", "reason": "Frequent analgesic use can lead to medication-overuse headaches.", "evidence_ids": ["web_5625c0644450cf7a6ace5659", "web_c2ff97f9232d928aaca1b143"]}], "requirements": [], "missing_fields": [], "evidence_ids": ["web_5625c0644450cf7a6ace5659", "web_c2ff97f9232d928aaca1b143"], "reason": "Retrieved guidelines provide clear diagnostic criteria and red flags for evaluating tension headaches."}
+
+KẾT QUẢ KIỂM TRA: []
+OUTCOME: FAILED_NO_USER_CONCLUSION
+
+======================================================================
+http_guards
+Hội thoại: conv_b00c26e2c10f479d999941223d5a4ec2
+
+POST /doctor/conversations/conv_b00c26e2c10f479d999941223d5a4ec2/cases/case_181db98245184089b4dc80a6b27b5a3e/accept
+HTTP 401 — 0.02 giây
+INPUT: null
+STATUS: None | NEXT: None
+
+POST /conversations/conv_b00c26e2c10f479d999941223d5a4ec2/messages
+HTTP 422 — 0.01 giây
+INPUT: {"content": "Thiếu mã tin nhắn."}
+STATUS: None | NEXT: None
+
+POST /conversations/conv_b00c26e2c10f479d999941223d5a4ec2/messages
+HTTP 422 — 0.02 giây
+INPUT: {"message_id": "invalid_blank", "content": "  "}
+STATUS: None | NEXT: None
+
+POST /conversations/conv_b00c26e2c10f479d999941223d5a4ec2/messages/msg_001/retry
+HTTP 409 — 0.36 giây
+INPUT: {"retry_id": "stale_live_retry"}
+STATUS: None | NEXT: None
+
+KẾT QUẢ KIỂM TRA: [{"name": "Doctor inbox requires login", "passed": true}, {"name": "Anonymous client cannot take doctor control", "passed": true}, {"name": "Missing message ID rejected", "passed": true}, {"name": "Blank message rejected", "passed": true}, {"name": "Stale/nonfailed turn cannot be retried", "passed": true}, {"name": "Rejected requests leave clinical session unchanged", "passed": true}]
+OUTCOME: PASS
+
+======================================================================
+offtopic_unknown
+Hội thoại: conv_7f40abb93d9a49478290dca635c1195c
+
+POST /conversations
+HTTP 201 — 0.24 giây
+INPUT: {"patient_id": "live_offtopic_unknown_ad9f669fa1"}
+STATUS: None | NEXT: None
+
+POST /conversations/conv_7f40abb93d9a49478290dca635c1195c/messages
+HTTP 200 — 116.5 giây
+INPUT: {"message_id": "msg_001", "content": "Tôi 30 tuổi và bị đau đầu."}
+STATUS: COMPLETED | NEXT: ASK_MORE
+AI:
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Tình trạng đau đầu của bạn bắt đầu từ khi nào và bạn đã bị trong khoảng thời gian bao lâu rồi?
+
+POST /conversations/conv_7f40abb93d9a49478290dca635c1195c/messages
+HTTP 200 — 112.36 giây
+INPUT: {"message_id": "msg_002", "content": "Tôi từng phẫu thuật ruột thừa vào năm 2019."}
+STATUS: COMPLETED | NEXT: ASK_MORE
+AI:
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Tình trạng đau đầu của bạn bắt đầu từ khi nào và bạn đã bị tình trạng này tổng cộng trong bao lâu rồi?
+
+POST /conversations/conv_7f40abb93d9a49478290dca635c1195c/messages
+HTTP 200 — 94.92 giây
+INPUT: {"message_id": "msg_003", "content": "Tôi không nhớ rõ lúc nào bắt đầu đau, cũng không biết đã đau bao lâu."}
+STATUS: COMPLETED | NEXT: ASK_MORE
+AI:
+Cơn đau đầu của bạn xuất hiện ở vùng nào trên đầu, và tình trạng này từ lúc bắt đầu đến nay có thay đổi gì không (như nặng dần hay không đổi)?
+
+POST /conversations/conv_7f40abb93d9a49478290dca635c1195c/messages
+HTTP 200 — 58.44 giây
+INPUT: {"message_id": "msg_004", "content": "Từ lúc bắt đầu đến nay mức độ đau nhìn chung không thay đổi. Đau ở cả hai bên vùng trán, không lan ra nơi khác."}
+STATUS: COMPLETED | NEXT: ASK_MORE
+AI:
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Ngoài triệu chứng đau đầu, bạn có cảm thấy mệt mỏi, buồn nôn hay gặp triệu chứng nào khác không? Có điều gì làm cho cơn đau của bạn tăng lên hay nặng hơn không?
+
+POST /conversations/conv_7f40abb93d9a49478290dca635c1195c/messages
+HTTP 200 — 56.16 giây
+INPUT: {"message_id": "msg_005", "content": "Ngoài đau đầu tôi không có triệu chứng nào khác kèm theo. Tôi không sốt, không cứng cổ, không yếu liệt hoặc tê, không nói khó, không lú lẫn hay co giật. Không nhìn mờ, nhìn đôi, buồn nôn, nôn, sợ ánh sáng hoặc tiếng động. Không nghẹt mũi hay chảy mũi. Căng thẳng và thiếu ngủ làm cơn đau tăng nhẹ. Tôi không thấy yếu tố nào khác làm đau tăng. Đi lại, ho, gắng sức, cúi người hoặc đổi tư thế không làm đau tăng."}
+STATUS: COMPLETED | NEXT: ASK_MORE
+AI:
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Có điều gì hoặc cách nào giúp cơn đau đầu của bạn giảm bớt không?
+
+POST /conversations/conv_7f40abb93d9a49478290dca635c1195c/messages
+HTTP 200 — 35.88 giây
+INPUT: {"message_id": "msg_006", "content": "Nghỉ ngơi và ngủ giúp giảm đau phần nào; tôi chưa dùng thuốc giảm đau."}
+STATUS: COMPLETED | NEXT: PASS_TO_AGENT_2
+AI:
+Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+
+POST /conversations/conv_7f40abb93d9a49478290dca635c1195c/consultation
+HTTP 200 — 33.09 giây
+INPUT: null
+STATUS: NEED_MORE_INFO | NEXT: None
+AI:
+Cơn đau đầu của bạn bắt đầu đột ngột hay từ từ, cảm giác đau như thế nào (ví dụ: âm ỉ, nhói, siết chặt) và mức độ ảnh hưởng đến sinh hoạt hoặc giấc ngủ ra sao?
+ĐÁNH GIÁ NGUỒN: {"action": "NEED_MORE_INFO", "search_web_required": false, "web_query": null, "evidence_type": "CLINICAL_GUIDELINE", "supported_claims": ["Đau đầu là triệu chứng thường gặp với nhiều nguyên nhân khác nhau như đau đầu căng thẳng, migraine, viêm động mạch thái dương hoặc xuất huyết khoang dưới nhện.", "Việc khai thác chi tiết tính chất, vị trí, thời gian, mức độ và triệu chứng kèm theo giúp phân biệt các nguyên nhân đau đầu.", "Quy tắc POUND giúp hỗ trợ phân biệt đau đầu migraine với đau đầu căng thẳng dựa trên các đặc điểm lâm sàng."], "assessment_support": [{"chunk_id": "ee9e6667ce55d3914e815820", "statement": "Đánh giá các đặc điểm lâm sàng của cơn đau đầu, thời gian, triệu chứng kèm theo và các nguyên nhân gợi ý như migraine, tăng áp lực nội sọ hoặc viêm màng não."}, {"chunk_id": "c6cf299becddb55702970b88", "statement": "Xác định đặc điểm, mức độ, vị trí, thời gian, tần số và các triệu chứng kèm theo để định hướng chẩn đoán các dạng đau đầu."}], "management_support": [], "decision_criteria": [{"key": "onset", "target": "present_illness.onset", "priority": "HIGH", "reason": "Xác định thời điểm khởi phát cơn đau đầu.", "evidence_ids": ["ee9e6667ce55d3914e815820"]}, {"key": "onset_pattern", "target": "clinical_data.other", "priority": "HIGH", "reason": "Phân biệt khởi phát đột ngột hay từ từ.", "evidence_ids": ["ee9e6667ce55d3914e815820", "c6cf299becddb55702970b88"]}, {"key": "character", "target": "present_illness.character", "priority": "HIGH", "reason": "Đặc điểm cơn đau (âm mỉ, đau nhói, siết chặt, theo nhịp đập).", "evidence_ids": ["ee9e6667ce55d3914e815820"]}, {"key": "location", "target": "present_illness.location", "priority": "HIGH", "reason": "Vị trí đau đầu (một bên, hai bên, vùng trán, chẩm hay thái dương).", "evidence_ids": ["ee9e6667ce55d3914e815820"]}, {"key": "severity", "target": "present_illness.severity", "priority": "HIGH", "reason": "Mức độ trầm trọng của cơn đau đầu.", "evidence_ids": ["ee9e6667ce55d3914e815820"]}, {"key": "duration", "target": "present_illness.duration", "priority": "HIGH", "reason": "Thời gian kéo dài của cơn hoặc bệnh sử.", "evidence_ids": ["ee9e6667ce55d3914e815820"]}, {"key": "associated_symptoms", "target": "present_illness.associated_symptoms", "priority": "HIGH", "reason": "Các triệu chứng đi kèm như buồn nôn, sợ ánh sáng, cứng cổ.", "evidence_ids": ["ee9e6667ce55d3914e815820", "c6cf299becddb55702970b88"]}], "requirements": [{"key": "onset_pattern", "target": "clinical_data.other", "priority": "HIGH", "reason": "Phân biệt khởi phát đột ngột hay từ từ.", "evidence_ids": ["ee9e6667ce55d3914e815820", "c6cf299becddb55702970b88"]}, {"key": "character", "target": "present_illness.character", "priority": "HIGH", "reason": "Đặc điểm cơn đau (âm mỉ, đau nhói, siết chặt, theo nhịp đập).", "evidence_ids": ["ee9e6667ce55d3914e815820"]}, {"key": "severity", "target": "present_illness.severity", "priority": "HIGH", "reason": "Mức độ trầm trọng của cơn đau đầu.", "evidence_ids": ["ee9e6667ce55d3914e815820"]}], "missing_fields": [], "evidence_ids": ["ee9e6667ce55d3914e815820", "c6cf299becddb55702970b88"], "reason": "Tài liệu cung cấp hướng dẫn chi tiết về khai thác triệu chứng đau đầu, các đặc điểm phân biệt và các nguyên nhân lâm sàng quan trọng."}
+
+POST /conversations/conv_7f40abb93d9a49478290dca635c1195c/messages
+HTTP 200 — 38.05 giây
+INPUT: {"message_id": "msg_007", "content": "Đau tăng từ từ trong khoảng 20 phút, không đột ngột dữ dội, không phải cơn đau nặng nhất từng có. Đau âm ỉ kiểu siết nhẹ hai bên trán, không giật theo nhịp mạch. Đau nhẹ, khoảng 3 trên 10, tôi vẫn sinh hoạt bình thường."}
+STATUS: COMPLETED | NEXT: PASS_TO_AGENT_2
+AI:
+Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+
+POST /conversations/conv_7f40abb93d9a49478290dca635c1195c/consultation
+HTTP 200 — 200.39 giây
+INPUT: null
+STATUS: FAILED | NEXT: None
+LỖI: {"stage": "conclusion_review", "code": "VALIDATION", "message": "Response rule failed: conclusion_review_metadata_invalid: Claim assessment cites unavailable evidence IDs; Claim danger_signs:0 cites unavailable evidence IDs; Claim danger_signs:1 cites unavailable evidence IDs; Claim danger_signs:2 cites unavailable evidence IDs; Claim danger_signs:3 cites unavailable evidence IDs; Claim danger_signs:4 cites unavailable evidence IDs", "retryable": true}
+ĐÁNH GIÁ NGUỒN: {"action": "READY_FOR_REVIEW", "search_web_required": false, "web_query": null, "evidence_type": "CLINICAL_GUIDELINE", "supported_claims": ["Đau đầu căng cơ thường có tính chất hai bên, cảm giác ép hoặc thắt chặt, cường độ từ nhẹ đến trung bình và không nặng lên khi hoạt động thể chất thường ngày.", "Thuốc giảm đau đơn giản hoặc NSAID được khuyến cáo điều trị cấp tính đau đầu căng cơ.", "Tránh lạm dụng thuốc giảm đau để ngăn ngừa đau đầu do lạm dụng thuốc.", "Không nên sử dụng opioid để điều trị cấp tính đau đầu căng cơ."], "assessment_support": [{"chunk_id": "web_c2ff97f9232d928aaca1b143", "statement": "Đau đầu căng cơ thường là loại đau đầu ít có triệu chứng đặc hiệu, đau hai bên, kiểu ép hoặc thắt chặt, mức độ nhẹ đến trung bình và không tăng lên khi vận động."}], "management_support": [{"chunk_id": "web_c2ff97f9232d928aaca1b143", "statement": "Cân nhắc sử dụng aspirin, paracetamol hoặc NSAID để điều trị cấp tính đau đầu căng cơ."}], "decision_criteria": [{"key": "character", "target": "present_illness.character", "priority": "HIGH", "reason": "Đánh giá tính chất đau (ép, thắt chặt) theo tiêu chuẩn chẩn đoán đau đầu căng cơ.", "evidence_ids": ["web_c2ff97f9232d928aaca1b143"]}, {"key": "severity", "target": "present_illness.severity", "priority": "HIGH", "reason": "Xác định cường độ đau (nhẹ đến trung bình) để phân loại.", "evidence_ids": ["web_c2ff97f9232d928aaca1b143"]}, {"key": "aggravating_factors", "target": "present_illness.aggravating_factors", "priority": "HIGH", "reason": "Kiểm tra xem đau có nặng lên khi hoạt động thể chất thông thường hay không.", "evidence_ids": ["web_c2ff97f9232d928aaca1b143"]}, {"key": "associated_symptoms", "target": "present_illness.associated_symptoms", "priority": "HIGH", "reason": "Đánh giá các triệu chứng đi kèm như sợ ánh sáng, sợ tiếng động hoặc buồn nôn.", "evidence_ids": ["web_c2ff97f9232d928aaca1b143"]}], "requirements": [], "missing_fields": [], "evidence_ids": ["web_d3610381ef1f266888b2d03f", "web_c2ff97f9232d928aaca1b143", "web_3ef82ff531d76b0a5405f493"], "reason": "Tài liệu cung cấp hướng dẫn lâm sàng đầy đủ về đau đầu căng cơ, bao gồm đặc điểm chẩn đoán và nguyên tắc điều trị."}
+
+KẾT QUẢ KIỂM TRA: [{"name": "Off-topic useful history retained", "passed": true}, {"name": "AI still replies after off-topic answer", "passed": true}, {"name": "Unknown onset/duration not fabricated", "passed": true}, {"name": "Intake continues after unknown answer", "passed": true}]
+OUTCOME: FAILED_CONSULTATION
+
+======================================================================
+specialist_rag
+Hội thoại: conv_f52f7ee826e649d999074d813c1e3bdc
+
+POST /conversations
+HTTP 201 — 0.22 giây
+INPUT: {"patient_id": "live_specialist_rag_f1173be5f1"}
+STATUS: None | NEXT: None
+
+POST /conversations/conv_f52f7ee826e649d999074d813c1e3bdc/messages
+HTTP 200 — 63.8 giây
+INPUT: {"message_id": "msg_001", "content": "Tôi 30 tuổi, thỉnh thoảng chóng mặt từ một tuần trước. Mỗi lần vài phút, tần suất chưa thay đổi. Tôi không phân biệt được cảm giác quay cuồng với choáng váng. Hãy dựa vào tài liệu chuyên môn để hỏi rõ giúp tôi những đặc điểm cần khai thác."}
+STATUS: COMPLETED | NEXT: ASK_MORE
+AI:
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Khi bị chóng mặt, bạn có kèm theo các triệu chứng nào khác như nhìn đôi, giảm thị lực, mất thăng bằng hoặc khó đi đứng không?
+RAG AGENT 1: READY / ATLAS
+
+KẾT QUẢ KIỂM TRA: [{"name": "Agent 1 specialist need calls Atlas RAG", "passed": true}]
+OUTCOME: PASS
+
+======================================================================
+temporal_change
+Hội thoại: conv_b00c26e2c10f479d999941223d5a4ec2
+
+POST /conversations
+HTTP 201 — 0.25 giây
+INPUT: {"patient_id": "live_temporal_change_ca4133ff5e"}
+STATUS: None | NEXT: None
+
+POST /conversations/conv_b00c26e2c10f479d999941223d5a4ec2/messages
+HTTP 200 — 114.16 giây
+INPUT: {"message_id": "msg_001", "content": "Tôi 30 tuổi, bị đau đầu và sốt. Lúc nãy tôi đo nhiệt độ bằng nhiệt kế là 38 độ C."}
+STATUS: COMPLETED | NEXT: ASK_MORE
+AI:
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, tình trạng đau đầu của bạn bắt đầu từ khi nào và bạn đã bị trong khoảng bao lâu rồi?
+
+POST /conversations/conv_b00c26e2c10f479d999941223d5a4ec2/messages
+HTTP 200 — 75.31 giây
+INPUT: {"message_id": "msg_002", "content": "Bây giờ tôi đo lại nhiệt độ bằng nhiệt kế là 39 độ C."}
+STATUS: COMPLETED | NEXT: ASK_MORE
+AI:
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, mình xin lỗi vì chưa rõ ý bạn. Tình trạng đau đầu của bạn đã bắt đầu từ khi nào và tổng cộng bạn bị trong bao lâu rồi ạ?
+
+POST /conversations/conv_b00c26e2c10f479d999941223d5a4ec2/messages
+HTTP 200 — 0.28 giây
+INPUT: {"message_id": "msg_002", "content": "Bây giờ tôi đo lại nhiệt độ bằng nhiệt kế là 39 độ C."}
+STATUS: COMPLETED | NEXT: ASK_MORE
+AI:
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, mình xin lỗi vì chưa rõ ý bạn. Tình trạng đau đầu của bạn đã bắt đầu từ khi nào và tổng cộng bạn bị trong bao lâu rồi ạ?
+
+POST /conversations/conv_b00c26e2c10f479d999941223d5a4ec2/messages
+HTTP 409 — 0.28 giây
+INPUT: {"message_id": "msg_002", "content": "Nội dung thay đổi với cùng mã tin nhắn."}
+STATUS: None | NEXT: None
+
+KẾT QUẢ KIỂM TRA: [{"name": "Temperature update preserves temporal change", "passed": true}, {"name": "Identical message is idempotent", "passed": true}, {"name": "Reused ID with different content rejected", "passed": true}]
+OUTCOME: PASS

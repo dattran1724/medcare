@@ -1,0 +1,158 @@
+{
+  "patient_profile": {
+    "age": "Tôi 30 tuổi.",
+    "sex": "Tôi là nam.",
+    "conditions": "Tôi chưa có bệnh nền đã được chẩn đoán.",
+    "current_medications": "Tôi chưa dùng thuốc cho đợt này và không dùng thuốc thường xuyên.",
+    "allergies": "Tôi chưa biết tiền sử dị ứng thuốc.",
+    "temperature": "Tôi không có nhiệt kế nên chưa đo.",
+    "blood_pressure": "Tôi không có máy đo huyết áp.",
+    "oxygen_saturation": "Tôi không có máy đo SpO2.",
+    "chief_complaint": "Tôi ho khan và hơi rát họng.",
+    "onset": "Bắt đầu ba ngày trước.",
+    "duration": "Kéo dài ba ngày.",
+    "course": "Chưa nặng hơn.",
+    "location": "Rát ở họng, không đau ngực.",
+    "associated_symptoms": "Không có triệu chứng khác; không khó thở, không ho ra máu, không rét run.",
+    "aggravating_factors": "Nói nhiều và phòng lạnh làm ho tăng.",
+    "relieving_factors": "Uống nước ấm giúp dịu họng.",
+    "severity": "Triệu chứng nhẹ, tôi vẫn sinh hoạt được; không biết chấm điểm."
+  },
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "input": null,
+      "http_status": 200,
+      "started_at": "2026-12-11T10:54:02.395639+00:00",
+      "elapsed_seconds": 0.0,
+      "response": {
+        "status": "ok",
+        "storage": "mongodb",
+        "clinical_validation": false,
+        "rag": true,
+        "rag_backend": "atlas",
+        "rag_corpus_configured": true,
+        "agent_2": true,
+        "agent_3": true
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/conversations",
+      "input": {
+        "patient_id": "codex_live_vi_90046b286172"
+      },
+      "http_status": 201,
+      "started_at": "2026-12-11T10:54:02.399215+00:00",
+      "elapsed_seconds": 0.16,
+      "response": {
+        "conversation": {
+          "conversation_id": "conv_da7f6e699d93416980598cd9afa00f26",
+          "patient_id": "codex_live_vi_90046b286172",
+          "messages": [],
+          "clinical_state": {
+            "patient_info": {
+              "age": null,
+              "sex": null,
+              "pregnancy_status": null
+            },
+            "medical_history": {
+              "conditions": [],
+              "surgical_history": [],
+              "current_medications": [],
+              "allergies": [],
+              "family_history": []
+            },
+            "current_case_id": null,
+            "cases": []
+          }
+        },
+        "facts": [],
+        "conflicts": [],
+        "pending": [],
+        "risk_by_case": {},
+        "unbound_risk": null,
+        "latest_risk": null,
+        "pending_question": null,
+        "pending_question_for": null,
+        "pending_question_risk": null,
+        "pending_question_case": null,
+        "question_attempts": 0,
+        "doctor_summary_mode": false
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "input": null,
+      "http_status": 200,
+      "started_at": "2026-12-11T10:56:24.049377+00:00",
+      "elapsed_seconds": 0.02,
+      "response": {
+        "status": "ok",
+        "storage": "mongodb",
+        "clinical_validation": false,
+        "rag": true,
+        "rag_backend": "atlas",
+        "rag_corpus_configured": true,
+        "agent_2": true,
+        "agent_3": true
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/conversations/conv_da7f6e699d93416980598cd9afa00f26",
+      "input": null,
+      "http_status": 200,
+      "started_at": "2026-12-11T10:56:24.066185+00:00",
+      "elapsed_seconds": 0.11,
+      "response": {
+        "conversation": {
+          "conversation_id": "conv_da7f6e699d93416980598cd9afa00f26",
+          "patient_id": "codex_live_vi_90046b286172",
+          "messages": [],
+          "clinical_state": {
+            "patient_info": {
+              "age": null,
+              "sex": null,
+              "pregnancy_status": null
+            },
+            "medical_history": {
+              "conditions": [],
+              "surgical_history": [],
+              "current_medications": [],
+              "allergies": [],
+              "family_history": []
+            },
+            "current_case_id": null,
+            "cases": []
+          }
+        },
+        "facts": [],
+        "conflicts": [],
+        "pending": [],
+        "risk_by_case": {},
+        "unbound_risk": null,
+        "latest_risk": null,
+        "pending_question": null,
+        "pending_question_for": null,
+        "pending_question_risk": null,
+        "pending_question_case": null,
+        "question_attempts": 0,
+        "doctor_summary_mode": false
+      }
+    }
+  ],
+  "completed": false,
+  "health": {
+    "status": "ok",
+    "storage": "mongodb",
+    "clinical_validation": false,
+    "rag": true,
+    "rag_backend": "atlas",
+    "rag_corpus_configured": true,
+    "agent_2": true,
+    "agent_3": true
+  }
+}

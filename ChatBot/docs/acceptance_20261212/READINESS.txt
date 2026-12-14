@@ -1,0 +1,51 @@
+KẾT QUẢ KIỂM THỬ CHỐT PHẠM VI — 2026-12-12
+
+CHỐT ĐƯỢC
+- 572 test tự động đạt; 15 tích hợp tùy chọn bỏ qua trong lệnh pytest mặc định.
+- 6/6 test Atlas thật đạt khi chạy riêng; dùng provider y khoa giả lập. Bao gồm khôi phục phiên, lịch sử, cache/idempotency, retry/snapshot, rollback, ghi đồng thời và metadata hỏi/trả lời conflict.
+- 3 test API mới giữ nguyên toàn bộ code Agent 1, Agent 2, Agent 3 và validator; chỉ giả lập model/truy xuất. Không thay run_consultation hoặc check_consultation bằng một kết quả PASS cố định.
+  1. Atlas đủ nguồn -> Agent 2 NEED_MORE_INFO -> Agent 1 hỏi mức độ -> nhập bổ sung -> Agent 2 READY_FOR_REVIEW -> Agent 3 PASS -> lưu phản hồi.
+  2. Atlas thiếu căn cứ xử trí -> Web -> NEED_MORE_INFO -> Agent 1 hỏi -> nhập bổ sung -> Atlas/Web -> kết luận -> Agent 3 PASS.
+  3. Cùng luồng nhưng model giả lập trả ID bằng chứng không tồn tại -> FAILED ở conclusion_review; không công bố kết luận, không tự coi là lý do y khoa để chuyển bác sĩ; dữ liệu intake được giữ.
+
+CÁC NHÓM LOGIC ĐÃ ĐƯỢC KIỂM TRA BỞI BỘ TEST
+- Thu thập nhiều lượt, trả lời lạc đề, trả lời một phần, không biết/từ chối/không có phép đo. Không suy ra chỉ số bình thường hoặc SAFE từ dữ liệu thiếu.
+- Case mới/cũ/mơ hồ, dữ liệu pending và gắn lại đúng ca, giữ nguồn/thời gian cũ khi replay, dữ liệu cũ không ghi đè dữ liệu mới.
+- Làm rõ conflict: giữ thông tin cũ, sửa, gộp mô tả, diễn tiến theo thời gian, UNKNOWN/DECLINED/UNAVAILABLE; không xóa conflict vì câu nói “không thay đổi”, không hỏi lại conflict đã được báo không xác minh được.
+- Agent 1 gọi RAG theo điều kiện; không dùng web search. RAG không có bằng chứng hoặc gặp lỗi không cho model tự tạo câu hỏi chuyên môn.
+- Yêu cầu gặp bác sĩ và nguy hiểm là hai trường hợp riêng. Vẫn trò chuyện khi chờ; nguy hiểm giữ cảnh báo qua các lượt và không tự tắt. Chức năng bác sĩ duyệt/bàn giao kiểm tra ở lớp logic.
+- Agent 2 yêu cầu thông tin có căn cứ -> Agent 1 hỏi; Atlas trước Web theo thiếu hụt bằng chứng; không lấy tài liệu để suy ra dữ kiện bệnh nhân.
+- Agent 3 kiểm tra ID nguồn, review, hash của bản nháp, các claim và chất lượng đầu ra. ID hợp lệ hoặc nhãn PASS không tự thay thế một review đầy đủ.
+- Lỗi JSON/schema/provider/timeout/429/503/504, retry không nhân đôi USER/fact, trả lại cùng message_id/nội dung, từ chối ID dùng lại với nội dung khác, giữ dữ liệu khi xử lý lỗi.
+- Lưu phiên/hội thoại/tin nhắn/fact, snapshot/rollback/concurrency; xác thực tài khoản được kiểm tra trong test riêng.
+Đây là các nhánh có test, không phải bằng chứng đã thử mọi câu nói, mọi tổ hợp lâm sàng hoặc mọi bệnh.
+
+TRUY XUẤT THẬT
+- Atlas query tiếng Việt do ứng dụng tạo: “đau đầu người lớn trán dấu hiệu nguy hiểm” trả 5 đoạn và đủ 5 trường chunk_id/text/source/pages/heading_path. Hai đoạn đầu đúng chủ đề khai thác/nhận diện đau đầu. Các đoạn sau có chủ đề bệnh khác; không được coi toàn bộ top 5 là căn cứ kết luận.
+- Kết quả đầu ghi ra sau khoảng 313,93 giây từ khi tiến trình probe khởi động, gồm import/nạp model/truy vấn/rerank. Đây không phải số đo riêng MongoDB hay rerank.
+- Tại mốc 582,98 giây, query thứ hai vẫn chưa ghi được kết quả. Đã dừng probe chỉ đọc để không tiếp tục chiếm tài nguyên. Đây là giới hạn quan sát của phép thử, không phải timeout có sẵn của sản phẩm.
+- GPU ghi nhận tải 100%, dùng 3747/4096 MiB; sau khi dừng tiến trình của tôi, GPU vẫn tải 100%, dùng 2982 MiB. Có tải ngoài tiến trình probe; chưa thể quy nguyên nhân độ trễ cho code. Cần benchmark khi GPU rảnh và đo riêng encode/Atlas/rerank/ghép đoạn.
+- Tavily thật kiểm tra riêng trả 5 kết quả có text, khoảng 3,42 giây. Không gọi Gemini cho bước này. Việc đọc được text không chứng minh mọi nội dung đều đủ/áp dụng được cho một ca cụ thể.
+
+GEMINI THẬT — LÀM RÕ ĐƯỢC 429
+- Gửi đúng một request nhỏ, attempts=1, không gửi thông tin bệnh nhân.
+- Gemini trả HTTP 429, quotaMetric=generate_content_free_tier_requests, quotaId=GenerateRequestsPerDayPerProjectPerModel-FreeTier, quotaValue=500; quota dimension ghi model gemini-3.5-flash-lite.
+- Tại thời điểm probe, retryDelay là 49102 giây (khoảng 13 giờ 38 phút). Đây là hint được ghi lại, không phải bảo đảm thời điểm quota phục hồi.
+- Chỉ giãn request 5 giây không giải quyết được việc hết quota ngày. Đã dừng, không gửi tiếp loạt hội thoại thật để tạo thêm 429.
+- Chưa chốt khả năng hiểu ngôn ngữ tự nhiên, tiêu chí lâm sàng, chất lượng kết luận Gemini thật hoặc end-to-end nhiều bệnh trên phiên bản hiện tại. Phản hồi trong api_transcripts_synthetic.txt là giả lập, không phải Gemini.
+
+PHẦN CHƯA CÓ ĐỂ KIỂM THỬ TOÀN VÒNG HTTP
+- API hiện chưa có endpoint lâm sàng cho bác sĩ tiếp nhận, gửi tin và duyệt bàn giao lại AI; xem api_paths.json. Test lớp case_manager không thay thế vòng HTTP này.
+- PENDING/USER_REQUEST/DANGER/CLINICAL_REVIEW là bản ghi thông báo nội bộ, không phải xác nhận đã gửi push/email tới bác sĩ.
+
+QUYẾT ĐỊNH
+- Chốt các luồng kỹ thuật đã liệt kê để tiếp tục phát triển phần khác; lượt này không sửa code nghiệp vụ, chỉ bổ sung 3 kịch bản API và báo cáo.
+- Phần độc lập có thể triển khai tiếp: API bác sĩ tiếp nhận/gửi tin/duyệt bàn giao lại AI.
+- Giữ mở hai hạng mục nghiệm thu: full flow với Gemini sau khi quota cho phép và độ trễ RAG trong môi trường tài nguyên phù hợp. Không kết luận toàn bộ sản phẩm/độ chính xác y khoa đã hoàn tất.
+
+ĐỐI CHIẾU
+- summary.json: tổng hợp máy đọc được.
+- api_transcripts_synthetic.txt và api_*_synthetic.json: input, output, câu hỏi, kết luận giả lập và kết quả kiểm duyệt từng lượt.
+- provider_probe.json: lỗi quota chính xác từ Gemini đã lọc thông tin nhạy cảm.
+- retrieval_live.json, retrieval_observation.json, tavily_live.json: truy xuất thật và điều kiện đo.
+- ../test_acceptance_20261212.xml, ../test_acceptance_20261212_atlas.xml: kết quả pytest.

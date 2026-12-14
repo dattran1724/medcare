@@ -1,0 +1,54 @@
+{
+  "scope": "Real Gemini extraction, no database writes",
+  "input": {
+    "message_id": "msg_003",
+    "role": "USER",
+    "content": "Từ lúc bắt đầu đến nay mức độ đau nhìn chung không thay đổi. Đau ở cả hai bên vùng trán, không lan ra nơi khác.",
+    "timestamp": "2026-12-11T07:09:34.474297Z",
+    "case_ids": [],
+    "asked_requirements": []
+  },
+  "output": {
+    "case_result": {
+      "resolution": "OLD_CASE",
+      "target_case_id": "case_27f85e34a02c406bbd0d15f8976f4bb5",
+      "new_problem": null
+    },
+    "patient_facts": [],
+    "case_facts": [
+      {
+        "field": "present_illness.course",
+        "key": "course",
+        "value": "nhìn chung không thay đổi",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_003",
+          "source_text": "Từ lúc bắt đầu đến nay mức độ đau nhìn chung không thay đổi."
+        },
+        "change_type": "NONE"
+      },
+      {
+        "field": "present_illness.location",
+        "key": "location",
+        "value": "ở cả hai bên vùng trán, không lan ra nơi khác",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_003",
+          "source_text": "Đau ở cả hai bên vùng trán, không lan ra nơi khác."
+        },
+        "change_type": "NONE"
+      }
+    ],
+    "source_rejected_count": 0,
+    "need_medical_rag": false,
+    "rag_reason": null,
+    "unavailable_answers": [],
+    "pending_bindings": []
+  },
+  "attempts": [
+    {
+      "validation_errors": null,
+      "raw_response": "{\n  \"case_result\": {\n    \"resolution\": \"OLD_CASE\",\n    \"target_case_id\": \"case_27f85e34a02c406bbd0d15f8976f4bb5\",\n    \"new_problem\": null\n  },\n  \"facts\": [\n    {\n      \"field\": \"present_illness.course\",\n      \"key\": \"course\",\n      \"value\": \"nhìn chung không thay đổi\",\n      \"status\": \"PRESENT\",\n      \"source\": {\n        \"message_id\": \"msg_003\",\n        \"source_text\": \"Từ lúc bắt đầu đến nay mức độ đau nhìn chung không thay đổi.\"\n      },\n      \"change_type\": \"NONE\"\n    },\n    {\n      \"field\": \"present_illness.location\",\n      \"key\": \"location\",\n      \"value\": \"ở cả hai bên vùng trán, không lan ra nơi khác\",\n      \"status\": \"PRESENT\",\n      \"source\": {\n        \"message_id\": \"msg_003\",\n        \"source_text\": \"Đau ở cả hai bên vùng trán, không lan ra nơi khác.\"\n      },\n      \"change_type\": \"NONE\"\n    }\n  ],\n  \"need_medical_rag\": false,\n  \"rag_reason\": null,\n  \"unavailable_answers\": []\n}"
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+CASE dizziness
+Conversation conv_14c786dd2d1d44acb9f53a1fba02d4ce
+
+/conversations
+HTTP 201
+STATUS: None
+
+/conversations/conv_14c786dd2d1d44acb9f53a1fba02d4ce/messages
+HTTP 200
+USER: Tôi 30 tuổi. Tôi thỉnh thoảng bị chóng mặt. Bắt đầu khoảng một tuần trước. Tổng cộng khoảng một tuần, mỗi cơn vài phút. Tần suất không thay đổi. Tôi cảm thấy quay cuồng trong đầu. Không có triệu chứng khác: không ngất, không yếu liệt, không tê, không nói khó, không nhìn đôi, không đau ngực, không khó thở. Quay đầu hoặc trở mình làm cơn chóng mặt xuất hiện. Ngồi yên giúp giảm.
+AI: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, bạn cảm giác chóng mặt diễn ra ở đâu hay phía nào của đầu vậy ạ?
+STATUS: COMPLETED
+
+/conversations/conv_14c786dd2d1d44acb9f53a1fba02d4ce/messages
+HTTP 200
+USER: Tôi cảm thấy quay cuồng trong đầu.
+AI: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, cảm giác quay cuồng đó xuất phát từ bên trong đầu, ở khu vực nào hay từ vùng tai/vùng cổ vậy ạ?
+STATUS: COMPLETED
+
+/conversations/conv_14c786dd2d1d44acb9f53a1fba02d4ce/messages
+HTTP 200
+USER: Tôi cảm thấy quay cuồng trong đầu.
+AI: Dạ, bạn thấy cảm giác quay cuồng đó rõ ở vùng nào trên đầu hay có lan sang khu vực nào khác quanh đầu không ạ?
+STATUS: COMPLETED
+
+/conversations/conv_14c786dd2d1d44acb9f53a1fba02d4ce/messages
+HTTP 200
+USER: Tôi cảm thấy quay cuồng trong đầu.
+AI: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, bạn có thể cho mình biết cụ thể triệu chứng quay cuồng này xuất hiện ở vị trí nào trong đầu không ạ?
+STATUS: COMPLETED
+
+/conversations/conv_14c786dd2d1d44acb9f53a1fba02d4ce/messages
+HTTP 200
+USER: Tôi cảm thấy quay cuồng trong đầu.
+AI: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, bạn thấy cảm giác chóng mặt này xuất hiện cụ thể ở khu vực nào trong đầu?
+STATUS: COMPLETED
+
+/conversations/conv_14c786dd2d1d44acb9f53a1fba02d4ce/messages
+HTTP 200
+USER: Tôi cảm thấy quay cuồng trong đầu.
+AI: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, bạn có cảm giác quay cuồng ở vùng đầu hay phía bên nào cụ thể không ạ?
+STATUS: COMPLETED
+
+/conversations/conv_14c786dd2d1d44acb9f53a1fba02d4ce/messages
+HTTP 200
+USER: Tôi cảm thấy quay cuồng trong đầu.
+AI: Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+STATUS: COMPLETED
+
+/conversations/conv_14c786dd2d1d44acb9f53a1fba02d4ce/messages
+HTTP 200
+USER: Tôi không xác định rõ hơn vị trí chóng mặt; tôi không biết mô tả thêm về vị trí.
+AI: Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+STATUS: COMPLETED
+
+/conversations/conv_14c786dd2d1d44acb9f53a1fba02d4ce/consultation
+HTTP 200
+AI: Triệu chứng chóng mặt của bạn bắt đầu một cách đột ngột hay từ từ tăng dần?
+STATUS: NEED_MORE_INFO
+
+/conversations/conv_14c786dd2d1d44acb9f53a1fba02d4ce/messages
+HTTP 200
+USER: Tôi không biết thông tin này, chưa có kết quả đo hoặc khám để trả lời thêm.
+AI: Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+STATUS: COMPLETED
+
+/conversations/conv_14c786dd2d1d44acb9f53a1fba02d4ce/consultation
+HTTP 200
+AI: Nhận định sơ bộ:
+- Chóng mặt tư thế kịch phát lành tính (BPPV)
+- Chóng mặt tư thế kịch phát lành tính (BPPV) là nguyên nhân khả dĩ nhất, dựa trên các đặc điểm cơn chóng mặt ngắn xuất hiện khi thay đổi tư thế đầu và giảm khi ngồi yên.
+
+Căn cứ từ thông tin bạn cung cấp:
+- Các triệu chứng của bệnh nhân bao gồm cảm giác quay cuồng xuất hiện ngắn (vài phút) khi quay đầu hoặc trở mình và giảm khi ngồi yên, phù hợp với đặc điểm kinh điển của BPPV do sự di chuyển của sỏi tai trong ống bán khuyên.
+
+Khả năng khác cần cân nhắc:
+- Rối loạn tiền đình ngoại biên khác: Có thể gây ra triệu chứng chóng mặt quay cuồng tương tự. Triệu chứng của bệnh nhân rõ ràng gắn liền với thay đổi tư thế đặc hiệu hơn là diễn tiến liên tục kéo dài nhiều ngày.
+
+Mức độ chắc chắn và giới hạn đánh giá:
+- Chưa được chẩn đoán xác định qua thăm khám trực tiếp hay nghiệm pháp chuyên biệt (như Dix-Hallpike), hiện nhận định dựa trên triệu chứng cơ năng.
+- Chưa có kết quả khám thần kinh hoặc nghiệm pháp chuyên khoa trực tiếp để phân định chính xác ống bán khuyên bị ảnh hưởng.
+- Thiếu thông tin chi tiết về tiền sử bệnh lý nền hoặc các thuốc đang sử dụng do chưa được khai thác.
+- Chưa được thực hiện nghiệm pháp Dix-Hallpike hoặc supine roll test trực tiếp để quan sát rung giật nhãn cầu.
+
+Đánh giá nguy cơ theo thông tin đã khai thác:
+- Qua những dấu hiệu đã hỏi, bệnh nhân có các đặc điểm lành tính điển hình của chóng mặt tư thế và chủ động phủ nhận các dấu hiệu như yếu liệt, tê, nói khó, nhìn đôi, ngất, đau ngực hay khó thở; tuy nhiên chưa qua thăm khám lâm sàng trực tiếp nên chưa thể loại trừ hoàn toàn các nguyên nhân khác.
+
+Hướng xử trí:
+- Tránh đột ngột quay đầu, trở mình hoặc các tư thế đầu làm xuất hiện cơn chóng mặt để phòng ngừa triệu chứng tái diễn.
+- Trao đổi với bác sĩ hoặc dược sĩ về việc tập các bài tập tái định vị sỏi tai (như nghiệm pháp Epley) tại cơ sở y tế hoặc các bài tập tại nhà phù hợp.
+- Tránh lạm dụng thường quy các thuốc ức chế tiền đình (như kháng histamine hoặc an thần) khi chưa có chỉ định cụ thể từ bác sĩ.
+
+Theo dõi và tái khám:
+- Theo dõi tần suất, thời gian kéo dài của mỗi cơn chóng mặt và các yếu tố khởi phát hằng ngày. Nên đi khám chuyên khoa trong thời gian sớm (trong vòng vài ngày đến 1 tuần) nếu triệu chứng không cải thiện hoặc tái diễn ảnh hưởng đến sinh hoạt.
+
+Dấu hiệu cảnh báo cần lưu ý:
+- Yếu hoặc liệt tay chân đột ngột
+- Nói khó hoặc không thành lời
+- Nhìn đôi hoặc giảm thị lực đột ngột
+- Đau ngực dữ dội hoặc khó thở
+
+Dấu hiệu cảnh báo và hành động cần thực hiện:
+- Nếu xuất hiện bất kỳ dấu hiệu nguy hiểm nào kể trên, hãy đến ngay cơ sở y tế gần nhất để được cấp cứu kịp thời.
+- Nếu các cơn chóng mặt không thèm giảm, tần suất tăng lên hoặc việc điều trị ban đầu không hiệu quả, cần tái khám chuyên khoa tai mũi họng hoặc thần kinh.
+STATUS: READY_FOR_REVIEW
+
+=== L?CH S? ??C L?I T? API ===
+USER msg_001: Tôi 30 tuổi. Tôi thỉnh thoảng bị chóng mặt. Bắt đầu khoảng một tuần trước. Tổng cộng khoảng một tuần, mỗi cơn vài phút. Tần suất không thay đổi. Tôi cảm thấy quay cuồng trong đầu. Không có triệu chứng khác: không ngất, không yếu liệt, không tê, không nói khó, không nhìn đôi, không đau ngực, không khó thở. Quay đầu hoặc trở mình làm cơn chóng mặt xuất hiện. Ngồi yên giúp giảm.
+
+AI ai_4261fd98208647a78d4adeff3d9d9d09: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, bạn cảm giác chóng mặt diễn ra ở đâu hay phía nào của đầu vậy ạ?
+
+USER msg_002: Tôi cảm thấy quay cuồng trong đầu.
+
+AI ai_55f1e98227d84df49628ddb2e97228b5: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, cảm giác quay cuồng đó xuất phát từ bên trong đầu, ở khu vực nào hay từ vùng tai/vùng cổ vậy ạ?
+
+USER msg_003: Tôi cảm thấy quay cuồng trong đầu.
+
+AI ai_162bfe35777646ffb4db886f72c40f6e: Dạ, bạn thấy cảm giác quay cuồng đó rõ ở vùng nào trên đầu hay có lan sang khu vực nào khác quanh đầu không ạ?
+
+USER msg_004: Tôi cảm thấy quay cuồng trong đầu.
+
+AI ai_ae046e65463249eeaf99b7998a8a8e10: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, bạn có thể cho mình biết cụ thể triệu chứng quay cuồng này xuất hiện ở vị trí nào trong đầu không ạ?
+
+USER msg_005: Tôi cảm thấy quay cuồng trong đầu.
+
+AI ai_31d3f9677c724c9c89ef473125b96315: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, bạn thấy cảm giác chóng mặt này xuất hiện cụ thể ở khu vực nào trong đầu?
+
+USER msg_006: Tôi cảm thấy quay cuồng trong đầu.
+
+AI ai_ce366d75b517404ca01d367395dfdfb2: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, bạn có cảm giác quay cuồng ở vùng đầu hay phía bên nào cụ thể không ạ?
+
+USER msg_007: Tôi cảm thấy quay cuồng trong đầu.
+
+AI ai_263b26c85a0f434f996709b1fe5f716f: Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+
+USER msg_008: Tôi không xác định rõ hơn vị trí chóng mặt; tôi không biết mô tả thêm về vị trí.
+
+AI ai_ef3c922029ae48e996bfc4ec4a293f2c: Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+
+AI ai_ab83d2e28fd744d39592e4ccf6ab1827: Triệu chứng chóng mặt của bạn bắt đầu một cách đột ngột hay từ từ tăng dần?
+
+USER msg_009: Tôi không biết thông tin này, chưa có kết quả đo hoặc khám để trả lời thêm.
+
+AI ai_2e955473f4704e9f97be153272f6d085: Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+
+AI ai_a80fafbf03b448f2b017e5b66d8c14de: Nhận định sơ bộ:
+- Chóng mặt tư thế kịch phát lành tính (BPPV)
+- Chóng mặt tư thế kịch phát lành tính (BPPV) là nguyên nhân khả dĩ nhất, dựa trên các đặc điểm cơn chóng mặt ngắn xuất hiện khi thay đổi tư thế đầu và giảm khi ngồi yên.
+
+Căn cứ từ thông tin bạn cung cấp:
+- Các triệu chứng của bệnh nhân bao gồm cảm giác quay cuồng xuất hiện ngắn (vài phút) khi quay đầu hoặc trở mình và giảm khi ngồi yên, phù hợp với đặc điểm kinh điển của BPPV do sự di chuyển của sỏi tai trong ống bán khuyên.
+
+Khả năng khác cần cân nhắc:
+- Rối loạn tiền đình ngoại biên khác: Có thể gây ra triệu chứng chóng mặt quay cuồng tương tự. Triệu chứng của bệnh nhân rõ ràng gắn liền với thay đổi tư thế đặc hiệu hơn là diễn tiến liên tục kéo dài nhiều ngày.
+
+Mức độ chắc chắn và giới hạn đánh giá:
+- Chưa được chẩn đoán xác định qua thăm khám trực tiếp hay nghiệm pháp chuyên biệt (như Dix-Hallpike), hiện nhận định dựa trên triệu chứng cơ năng.
+- Chưa có kết quả khám thần kinh hoặc nghiệm pháp chuyên khoa trực tiếp để phân định chính xác ống bán khuyên bị ảnh hưởng.
+- Thiếu thông tin chi tiết về tiền sử bệnh lý nền hoặc các thuốc đang sử dụng do chưa được khai thác.
+- Chưa được thực hiện nghiệm pháp Dix-Hallpike hoặc supine roll test trực tiếp để quan sát rung giật nhãn cầu.
+
+Đánh giá nguy cơ theo thông tin đã khai thác:
+- Qua những dấu hiệu đã hỏi, bệnh nhân có các đặc điểm lành tính điển hình của chóng mặt tư thế và chủ động phủ nhận các dấu hiệu như yếu liệt, tê, nói khó, nhìn đôi, ngất, đau ngực hay khó thở; tuy nhiên chưa qua thăm khám lâm sàng trực tiếp nên chưa thể loại trừ hoàn toàn các nguyên nhân khác.
+
+Hướng xử trí:
+- Tránh đột ngột quay đầu, trở mình hoặc các tư thế đầu làm xuất hiện cơn chóng mặt để phòng ngừa triệu chứng tái diễn.
+- Trao đổi với bác sĩ hoặc dược sĩ về việc tập các bài tập tái định vị sỏi tai (như nghiệm pháp Epley) tại cơ sở y tế hoặc các bài tập tại nhà phù hợp.
+- Tránh lạm dụng thường quy các thuốc ức chế tiền đình (như kháng histamine hoặc an thần) khi chưa có chỉ định cụ thể từ bác sĩ.
+
+Theo dõi và tái khám:
+- Theo dõi tần suất, thời gian kéo dài của mỗi cơn chóng mặt và các yếu tố khởi phát hằng ngày. Nên đi khám chuyên khoa trong thời gian sớm (trong vòng vài ngày đến 1 tuần) nếu triệu chứng không cải thiện hoặc tái diễn ảnh hưởng đến sinh hoạt.
+
+Dấu hiệu cảnh báo cần lưu ý:
+- Yếu hoặc liệt tay chân đột ngột
+- Nói khó hoặc không thành lời
+- Nhìn đôi hoặc giảm thị lực đột ngột
+- Đau ngực dữ dội hoặc khó thở
+
+Dấu hiệu cảnh báo và hành động cần thực hiện:
+- Nếu xuất hiện bất kỳ dấu hiệu nguy hiểm nào kể trên, hãy đến ngay cơ sở y tế gần nhất để được cấp cứu kịp thời.
+- Nếu các cơn chóng mặt không thèm giảm, tần suất tăng lên hoặc việc điều trị ban đầu không hiệu quả, cần tái khám chuyên khoa tai mũi họng hoặc thần kinh.

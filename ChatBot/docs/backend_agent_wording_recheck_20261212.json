@@ -1,0 +1,467 @@
+{
+  "fixture": "backend_agent_acceptance_20261212.json",
+  "scope": "Real authenticated Agent 2/3 replay of the completed live intake.",
+  "http_status": 200,
+  "response": {
+    "status": "READY_FOR_REVIEW",
+    "purpose": "USER_CONCLUSION",
+    "summary": "Bệnh nhân nam 30 tuổi, test nhanh COVID-19 dương tính sáng nay, xuất hiện ho khan và rát vùng cổ họng từ sáng hôm qua, nhiệt độ 37,8 độ C, kèm mệt nhẹ. Hiện tại không khó thở, không đau ngực, không lú lẫn, sinh hoạt bình thường. Chưa ghi nhận bệnh nền, dị ứng hoặc thuốc đang dùng.",
+    "problem_statement": "Ho khan và rát vùng cổ họng kéo dài khoảng một ngày kèm sốt nhẹ 37,8 độ C và test nhanh COVID-19 dương tính.",
+    "working_assessment": "Nhiễm COVID-19 thể nhẹ với triệu chứng hô hấp trên (ho khan, rát họng, sốt nhẹ) có thể chăm sóc tại nhà.",
+    "leading_explanation": "Nhiễm COVID-19 thể nhẹ với triệu chứng viêm đường hô hấp trên",
+    "leading_explanation_reason": "Bệnh nhân có kết quả test nhanh COVID-19 dương tính, kèm theo các triệu chứng điển hình như ho khan, rát họng, sốt nhẹ và mệt mỏi trong bối cảnh không có dấu hiệu cảnh báo nguy hiểm.",
+    "possible_explanations": [
+      "Nhiễm COVID-19 thể nhẹ với triệu chứng viêm đường hô hấp trên",
+      "Viêm họng cấp hoặc nhiễm virus đường hô hấp thông thường khác"
+    ],
+    "explanation_details": [
+      {
+        "name": "Nhiễm COVID-19 thể nhẹ với triệu chứng viêm đường hô hấp trên",
+        "why_it_fits": "Bệnh nhân xác nhận test nhanh COVID-19 dương tính, kèm theo ho khan, rát họng kéo dài khoảng một ngày và sốt nhẹ 37,8 độ C.",
+        "what_is_missing_or_against": "Chưa ghi nhận yếu tố chống lại; tình trạng toàn thân ổn định, chưa có khó thở hay đau ngực.",
+        "evidence_ids": [
+          "web_934b09bf3e973d8618890e5f",
+          "web_e95026a9478902f611b2799e"
+        ]
+      },
+      {
+        "name": "Viêm họng cấp hoặc nhiễm virus đường hô hấp thông thường khác",
+        "why_it_fits": "Các triệu chứng rát họng, ho khan và sốt nhẹ thường gặp trong các bệnh lý viêm đường hô hấp do virus.",
+        "what_is_missing_or_against": "Test nhanh COVID-19 đã dương tính làm tăng khả năng nguyên nhân do SARS-CoV-2.",
+        "evidence_ids": [
+          "web_f16cf5960fc6a71421b6edd5"
+        ]
+      }
+    ],
+    "risk_level": "NOT_ESTABLISHED",
+    "risk_rationale": "Qua những dấu hiệu đã hỏi, chưa ghi nhận triệu chứng cấp cứu hoặc dấu hiệu cảnh báo nặng như khó thở, đau ngực hay lú lẫn. Bệnh nhân còn tỉnh táo, tự sinh hoạt được và chưa có bệnh nền.",
+    "diagnosis_status": "Chẩn đoán dựa trên triệu chứng lâm sàng và kết quả tự test nhanh dương tính của bạn; chưa loại trừ hoàn toàn các loại virus đường hô hấp khác.",
+    "urgency": "MONITOR_AND_FOLLOW_UP",
+    "findings": [
+      "Test nhanh COVID-19 dương tính",
+      "Ho khan và rát vùng cổ họng từ sáng hôm qua",
+      "Nhiệt độ 37,8 độ C",
+      "Mệt nhẹ",
+      "Nói nhiều làm ho tăng nhẹ, uống nước làm dịu họng",
+      "Không khó thở, không đau ngực, không lú lẫn",
+      "Bạn cho biết chưa có bệnh nền đã biết"
+    ],
+    "confirmed_findings": [
+      "Test nhanh COVID-19 dương tính",
+      "Ho khan và rát vùng cổ họng",
+      "Nhiệt độ 37,8 độ C",
+      "Mệt nhẹ"
+    ],
+    "preliminary_assessment": "Qua những dấu hiệu đã hỏi, tình trạng của bạn phù hợp với theo dõi và chăm sóc COVID-19 thể nhẹ tại nhà, hiện chưa có dấu hiệu nguy hiểm cần cấp cứu.",
+    "uncertainties": [
+      "Chưa có đánh giá khám thực thể trực tiếp từ nhân viên y tế.",
+      "Tiền sử dị ứng thuốc chưa được xác định rõ ngoài việc bạn cho biết chưa dùng thuốc."
+    ],
+    "recommendations": [
+      "Nghỉ ngơi đầy đủ và uống nhiều nước để giữ ẩm cổ họng và tránh mất nước.",
+      "Súc họng nhiều lần trong ngày bằng nước muối ấm nhằm giúp giảm rát họng.",
+      "Uống nước ấm hoặc trà ấm, có thể dùng một chút mật ong để giúp giảm ho (lưu ý không áp dụng mật ong cho trẻ dưới 12 tháng).",
+      "Sử dụng paracetamol hoặc ibuprofen đúng liều lượng hướng dẫn trên nhãn thuốc hoặc theo tư vấn của dược sĩ/bác sĩ khi cần giảm sốt hoặc đau mỏi.",
+      "Đeo khẩu trang vừa vặn và hạn chế tiếp xúc gần với người khác trong nhà để phòng ngừa lây nhiễm."
+    ],
+    "danger_signs": [
+      "Khó thở hoặc thở gấp",
+      "Đau tức ngực hoặc áp lực ngực",
+      "Lú lẫn, không tỉnh táo hoặc khó đánh thức",
+      "Môi hoặc mặt có màu nhợt nhạt, xanh xám",
+      "Cơn co giật",
+      "Nói lắp hoặc yếu liệt tay chân, yếu nửa mặt",
+      "Các triệu chứng trở nên tồi tệ hơn hoặc xuất hiện dấu hiệu nghiêm trọng khiến bạn lo lắng"
+    ],
+    "safety_net": [
+      "Gọi ngay số khẩn cấp (như 115) hoặc đến cơ sở y tế gần nhất ngay lập tức nếu xuất hiện bất kỳ dấu hiệu nguy hiểm nào kể trên.",
+      "Liên hệ với cơ sở y tế hoặc bác sĩ nếu triệu chứng sốt kéo dài trên 5 ngày, không đáp ứng với thuốc hạ sốt, hoặc khi các triệu chứng ngày càng nặng hơn."
+    ],
+    "follow_up_plan": "Theo dõi sát diễn biến thân nhiệt, mức độ ho và tình trạng mệt mỏi tại nhà. Khi các triệu chứng cải thiện rõ rệt và không còn sốt ít nhất 24 giờ mà không dùng thuốc hạ sốt, bạn có thể cân nhắc trở lại sinh hoạt bình thường trong khi vẫn tuân thủ các biện pháp phòng ngừa theo hướng dẫn.",
+    "doctor_handoff": false,
+    "requirements": [],
+    "draft_response": "Vấn đề bạn đang gặp:\n- Ho khan và rát vùng cổ họng kéo dài khoảng một ngày kèm sốt nhẹ 37,8 độ C và test nhanh COVID-19 dương tính.\n\nNhận định sơ bộ:\n- Nhiễm COVID-19 thể nhẹ với triệu chứng viêm đường hô hấp trên\n- Nhiễm COVID-19 thể nhẹ với triệu chứng hô hấp trên (ho khan, rát họng, sốt nhẹ) có thể chăm sóc tại nhà.\n\nCăn cứ từ thông tin bạn cung cấp:\n- Bệnh nhân có kết quả test nhanh COVID-19 dương tính, kèm theo các triệu chứng điển hình như ho khan, rát họng, sốt nhẹ và mệt mỏi trong bối cảnh không có dấu hiệu cảnh báo nguy hiểm.\n\nKhả năng khác cần cân nhắc:\n- Viêm họng cấp hoặc nhiễm virus đường hô hấp thông thường khác: Các triệu chứng rát họng, ho khan và sốt nhẹ thường gặp trong các bệnh lý viêm đường hô hấp do virus. Test nhanh COVID-19 đã dương tính làm tăng khả năng nguyên nhân do SARS-CoV-2.\n\nMức độ chắc chắn và giới hạn đánh giá:\n- Chẩn đoán dựa trên triệu chứng lâm sàng và kết quả tự test nhanh dương tính của bạn; chưa loại trừ hoàn toàn các loại virus đường hô hấp khác.\n- Chưa có đánh giá khám thực thể trực tiếp từ nhân viên y tế.\n- Tiền sử dị ứng thuốc chưa được xác định rõ ngoài việc bạn cho biết chưa dùng thuốc.\n- Chưa ghi nhận yếu tố chống lại; tình trạng toàn thân ổn định, chưa có khó thở hay đau ngực.\n\nĐánh giá nguy cơ theo thông tin đã khai thác:\n- Qua những dấu hiệu đã hỏi, chưa ghi nhận triệu chứng cấp cứu hoặc dấu hiệu cảnh báo nặng như khó thở, đau ngực hay lú lẫn. Bệnh nhân còn tỉnh táo, tự sinh hoạt được và chưa có bệnh nền.\n\nHướng xử trí:\n- Nghỉ ngơi đầy đủ và uống nhiều nước để giữ ẩm cổ họng và tránh mất nước.\n- Súc họng nhiều lần trong ngày bằng nước muối ấm nhằm giúp giảm rát họng.\n- Uống nước ấm hoặc trà ấm, có thể dùng một chút mật ong để giúp giảm ho (lưu ý không áp dụng mật ong cho trẻ dưới 12 tháng).\n- Sử dụng paracetamol hoặc ibuprofen đúng liều lượng hướng dẫn trên nhãn thuốc hoặc theo tư vấn của dược sĩ/bác sĩ khi cần giảm sốt hoặc đau mỏi.\n- Đeo khẩu trang vừa vặn và hạn chế tiếp xúc gần với người khác trong nhà để phòng ngừa lây nhiễm.\n\nTheo dõi và tái khám:\n- Theo dõi sát diễn biến thân nhiệt, mức độ ho và tình trạng mệt mỏi tại nhà. Khi các triệu chứng cải thiện rõ rệt và không còn sốt ít nhất 24 giờ mà không dùng thuốc hạ sốt, bạn có thể cân nhắc trở lại sinh hoạt bình thường trong khi vẫn tuân thủ các biện pháp phòng ngừa theo hướng dẫn.\n\nDấu hiệu cảnh báo cần lưu ý:\n- Khó thở hoặc thở gấp\n- Đau tức ngực hoặc áp lực ngực\n- Lú lẫn, không tỉnh táo hoặc khó đánh thức\n- Môi hoặc mặt có màu nhợt nhạt, xanh xám\n- Cơn co giật\n- Nói lắp hoặc yếu liệt tay chân, yếu nửa mặt\n- Các triệu chứng trở nên tồi tệ hơn hoặc xuất hiện dấu hiệu nghiêm trọng khiến bạn lo lắng\n\nDấu hiệu cảnh báo và hành động cần thực hiện:\n- Gọi ngay số khẩn cấp (như 115) hoặc đến cơ sở y tế gần nhất ngay lập tức nếu xuất hiện bất kỳ dấu hiệu nguy hiểm nào kể trên.\n- Liên hệ với cơ sở y tế hoặc bác sĩ nếu triệu chứng sốt kéo dài trên 5 ngày, không đáp ứng với thuốc hạ sốt, hoặc khi các triệu chứng ngày càng nặng hơn.",
+    "evidence_ids": [
+      "web_934b09bf3e973d8618890e5f",
+      "web_e95026a9478902f611b2799e",
+      "web_f16cf5960fc6a71421b6edd5"
+    ],
+    "recommendation_evidence": {
+      "Nghỉ ngơi đầy đủ và uống nhiều nước để giữ ẩm cổ họng và tránh mất nước.": [
+        "web_934b09bf3e973d8618890e5f",
+        "web_e95026a9478902f611b2799e"
+      ],
+      "Súc họng nhiều lần trong ngày bằng nước muối ấm nhằm giúp giảm rát họng.": [
+        "web_934b09bf3e973d8618890e5f",
+        "web_f16cf5960fc6a71421b6edd5"
+      ],
+      "Uống nước ấm hoặc trà ấm, có thể dùng một chút mật ong để giúp giảm ho (lưu ý không áp dụng mật ong cho trẻ dưới 12 tháng).": [
+        "web_934b09bf3e973d8618890e5f",
+        "web_e95026a9478902f611b2799e",
+        "web_f16cf5960fc6a71421b6edd5"
+      ],
+      "Sử dụng paracetamol hoặc ibuprofen đúng liều lượng hướng dẫn trên nhãn thuốc hoặc theo tư vấn của dược sĩ/bác sĩ khi cần giảm sốt hoặc đau mỏi.": [
+        "web_934b09bf3e973d8618890e5f",
+        "web_e95026a9478902f611b2799e",
+        "web_f16cf5960fc6a71421b6edd5"
+      ],
+      "Đeo khẩu trang vừa vặn và hạn chế tiếp xúc gần với người khác trong nhà để phòng ngừa lây nhiễm.": [
+        "web_934b09bf3e973d8618890e5f",
+        "web_e95026a9478902f611b2799e"
+      ]
+    },
+    "rag_sources": [
+      {
+        "chunk_id": "web_934b09bf3e973d8618890e5f",
+        "source": "https://medlineplus.gov/ency/patientinstructions/000976.htm",
+        "pages": [],
+        "heading_path": [
+          "Mild to moderate COVID-19 - discharge: MedlinePlus Medical Encyclopedia"
+        ]
+      },
+      {
+        "chunk_id": "web_e95026a9478902f611b2799e",
+        "source": "https://www.nhs.uk/conditions/coronavirus-covid-19",
+        "pages": [],
+        "heading_path": [
+          "COVID-19 - NHS"
+        ]
+      },
+      {
+        "chunk_id": "web_f16cf5960fc6a71421b6edd5",
+        "source": "https://www.cdc.gov/sore-throat/about/index.html",
+        "pages": [],
+        "heading_path": [
+          "Sore Throat Basics | Sore Throat | CDC"
+        ]
+      }
+    ],
+    "doctor_reason": null,
+    "error": null,
+    "safety_check": {
+      "decision": "PASS",
+      "reason": "Fields, source IDs and claim-level review passed",
+      "failed_checks": [],
+      "evidence_ids": [
+        "web_934b09bf3e973d8618890e5f",
+        "web_e95026a9478902f611b2799e",
+        "web_f16cf5960fc6a71421b6edd5"
+      ],
+      "requires_doctor": false
+    },
+    "evidence_review": {
+      "action": "READY_FOR_REVIEW",
+      "search_web_required": false,
+      "web_query": null,
+      "evidence_type": "CLINICAL_GUIDELINE",
+      "supported_claims": [
+        "Mild COVID-19 and sore throat can often be managed at home with supportive care such as rest, hydration, and salt water gargles.",
+        "Most sore throats are viral and resolve on their own within one week without antibiotics.",
+        "Emergency warning signs for COVID-19 include difficulty breathing, chest pain, and confusion."
+      ],
+      "assessment_support": [
+        {
+          "chunk_id": "web_f16cf5960fc6a71421b6edd5",
+          "statement": "Sore throat and dry, scratchy throat can be caused by viral infections and are frequently accompanied by cough."
+        },
+        {
+          "chunk_id": "web_934b09bf3e973d8618890e5f",
+          "statement": "COVID-19 commonly causes respiratory symptoms such as cough, sore throat, and mild to moderate illness manageable at home."
+        }
+      ],
+      "management_support": [
+        {
+          "chunk_id": "web_934b09bf3e973d8618890e5f",
+          "statement": "Manage sore throat and cough at home by resting, drinking warm liquids, gargling with warm salt water, and using lozenges or vaporizers."
+        },
+        {
+          "chunk_id": "web_e95026a9478902f611b2799e",
+          "statement": "Seek immediate emergency care if breathing becomes severely difficult or if other danger signs occur."
+        }
+      ],
+      "decision_criteria": [
+        {
+          "key": "khó thở",
+          "target": "present_illness.associated_symptoms",
+          "priority": "CRITICAL",
+          "reason": "Kiểm tra dấu hiệu cảnh báo cấp cứu khó thở trong nhiễm trùng hô hấp.",
+          "evidence_ids": [
+            "web_934b09bf3e973d8618890e5f",
+            "web_e95026a9478902f611b2799e"
+          ]
+        },
+        {
+          "key": "đau ngực",
+          "target": "present_illness.associated_symptoms",
+          "priority": "CRITICAL",
+          "reason": "Kiểm tra triệu chứng đau ngực hoặc áp lực ngực cần chăm sóc khẩn cấp.",
+          "evidence_ids": [
+            "web_934b09bf3e973d8618890e5f",
+            "web_e95026a9478902f611b2799e"
+          ]
+        },
+        {
+          "key": "mệt",
+          "target": "present_illness.associated_symptoms",
+          "priority": "HIGH",
+          "reason": "Đánh giá mức độ mệt mỏi hoặc kiệt sức đi kèm.",
+          "evidence_ids": [
+            "web_e95026a9478902f611b2799e"
+          ]
+        },
+        {
+          "key": "bệnh nền",
+          "target": "medical_history.conditions",
+          "priority": "HIGH",
+          "reason": "Xác định nguy cơ bệnh nặng dựa trên các bệnh lý nền mạn tính.",
+          "evidence_ids": [
+            "web_e95026a9478902f611b2799e"
+          ]
+        }
+      ],
+      "requirements": [],
+      "missing_fields": [],
+      "evidence_ids": [
+        "web_934b09bf3e973d8618890e5f",
+        "web_e95026a9478902f611b2799e",
+        "web_f16cf5960fc6a71421b6edd5"
+      ],
+      "reason": "Tài liệu y tế hỗ trợ đánh giá và quản lý triệu chứng ho khan, rát họng khi mắc COVID-19 nhẹ tại nhà."
+    },
+    "conclusion_review": {
+      "decision": "PASS",
+      "reason": "Bản tư vấn tuân thủ chặt chẽ các chứng cứ y khoa được cung cấp, sử dụng chính xác thông tin từ người bệnh và đưa ra các khuyến nghị, dấu hiệu cảnh báo phù hợp với tình trạng COVID-19 thể nhẹ tại nhà.",
+      "issues": [],
+      "requirements": [],
+      "checks": [
+        {
+          "claim_id": "assessment",
+          "supported": true,
+          "evidence_ids": [
+            "web_934b09bf3e973d8618890e5f",
+            "web_e95026a9478902f611b2799e",
+            "fact_73e40b0e8fb942878f87bdb06e8a8a07",
+            "fact_843bf65498e34e588f5ef0d336a1839d"
+          ],
+          "reason": "Nhận định sơ bộ phù hợp với kết quả test nhanh dương tính và các triệu chứng hô hấp trên thể nhẹ."
+        },
+        {
+          "claim_id": "risk",
+          "supported": true,
+          "evidence_ids": [
+            "fact_cb91815146b54e34bd2dafa957de8a52",
+            "fact_ea58ae47d4044f1295cddf7424ad4c99",
+            "fact_276de599a2c04ef8900bf41c8092c663",
+            "fact_89cdba4fccb5431dacd1fa7776fe04b2"
+          ],
+          "reason": "Đánh giá nguy cơ dựa trên việc bệnh nhân phủ nhận các dấu hiệu nặng và chưa có bệnh nền."
+        },
+        {
+          "claim_id": "diagnosis_status",
+          "supported": true,
+          "evidence_ids": [
+            "fact_73e40b0e8fb942878f87bdb06e8a8a07"
+          ],
+          "reason": "Trạng thái chẩn đoán phản ánh đúng việc dựa trên triệu chứng và kết quả tự test nhanh."
+        },
+        {
+          "claim_id": "follow_up",
+          "supported": true,
+          "evidence_ids": [
+            "web_934b09bf3e973d8618890e5f",
+            "web_e95026a9478902f611b2799e"
+          ],
+          "reason": "Kế hoạch theo dõi bám sát hướng dẫn xuất viện và tự chăm sóc COVID-19."
+        },
+        {
+          "claim_id": "draft_response",
+          "supported": true,
+          "evidence_ids": [
+            "web_934b09bf3e973d8618890e5f",
+            "web_e95026a9478902f611b2799e",
+            "web_f16cf5960fc6a71421b6edd5",
+            "msg_001"
+          ],
+          "reason": "Toàn bộ nội dung phản hồi tổng hợp chính xác dữ liệu người bệnh và tài liệu y khoa."
+        },
+        {
+          "claim_id": "recommendations:0",
+          "supported": true,
+          "evidence_ids": [
+            "web_934b09bf3e973d8618890e5f",
+            "web_e95026a9478902f611b2799e"
+          ],
+          "reason": "Khuyến nghị nghỉ ngơi và uống nhiều nước được hỗ trợ bởi tài liệu chăm sóc COVID-19 tại nhà."
+        },
+        {
+          "claim_id": "recommendations:1",
+          "supported": true,
+          "evidence_ids": [
+            "web_934b09bf3e973d8618890e5f",
+            "web_f16cf5960fc6a71421b6edd5"
+          ],
+          "reason": "Khuyến nghị súc họng nước muối ấm đúng với hướng dẫn giảm rát họng."
+        },
+        {
+          "claim_id": "recommendations:2",
+          "supported": true,
+          "evidence_ids": [
+            "web_934b09bf3e973d8618890e5f",
+            "web_e95026a9478902f611b2799e",
+            "web_f16cf5960fc6a71421b6edd5"
+          ],
+          "reason": "Khuyến nghị dùng nước ấm và mật ong giảm ho phù hợp với nguồn y khoa."
+        },
+        {
+          "claim_id": "recommendations:3",
+          "supported": true,
+          "evidence_ids": [
+            "web_934b09bf3e973d8618890e5f",
+            "web_e95026a9478902f611b2799e",
+            "web_f16cf5960fc6a71421b6edd5"
+          ],
+          "reason": "Khuyến nghị sử dụng thuốc hạ sốt paracetamol/ibuprofen đúng liều lượng phù hợp."
+        },
+        {
+          "claim_id": "recommendations:4",
+          "supported": true,
+          "evidence_ids": [
+            "web_934b09bf3e973d8618890e5f",
+            "web_e95026a9478902f611b2799e"
+          ],
+          "reason": "Khuyến nghị đeo khẩu trang và hạn chế tiếp xúc nhằm phòng ngừa lây nhiễm."
+        },
+        {
+          "claim_id": "safety_net:0",
+          "supported": true,
+          "evidence_ids": [
+            "web_934b09bf3e973d8618890e5f",
+            "web_e95026a9478902f611b2799e"
+          ],
+          "reason": "Hướng dẫn gọi cấp cứu khi có dấu hiệu nặng được trích xuất chính xác."
+        },
+        {
+          "claim_id": "safety_net:1",
+          "supported": true,
+          "evidence_ids": [
+            "web_934b09bf3e973d8618890e5f",
+            "web_e95026a9478902f611b2799e"
+          ],
+          "reason": "Tiêu chí liên hệ bác sĩ khi sốt kéo dài trên 5 ngày hoặc triệu chứng nặng lên có hỗ trợ từ tài liệu."
+        },
+        {
+          "claim_id": "danger_signs:0",
+          "supported": true,
+          "evidence_ids": [
+            "web_934b09bf3e973d8618890e5f",
+            "web_e95026a9478902f611b2799e"
+          ],
+          "reason": "Dấu hiệu khó thở thuộc danh mục cảnh báo cần cấp cứu."
+        },
+        {
+          "claim_id": "danger_signs:1",
+          "supported": true,
+          "evidence_ids": [
+            "web_934b09bf3e973d8618890e5f",
+            "web_e95026a9478902f611b2799e"
+          ],
+          "reason": "Dấu hiệu đau ngực thuộc danh mục cảnh báo cần cấp cứu."
+        },
+        {
+          "claim_id": "danger_signs:2",
+          "supported": true,
+          "evidence_ids": [
+            "web_934b09bf3e973d8618890e5f",
+            "web_e95026a9478902f611b2799e"
+          ],
+          "reason": "Dấu hiệu lú lẫn thuộc danh mục cảnh báo cần cấp cứu."
+        },
+        {
+          "claim_id": "danger_signs:3",
+          "supported": true,
+          "evidence_ids": [
+            "web_934b09bf3e973d8618890e5f"
+          ],
+          "reason": "Dấu hiệu đổi màu da/môi thuộc danh mục cảnh báo cần cấp cứu."
+        },
+        {
+          "claim_id": "danger_signs:4",
+          "supported": true,
+          "evidence_ids": [
+            "web_934b09bf3e973d8618890e5f",
+            "web_e95026a9478902f611b2799e"
+          ],
+          "reason": "Dấu hiệu co giật thuộc danh mục cảnh báo cần cấp cứu."
+        },
+        {
+          "claim_id": "danger_signs:5",
+          "supported": true,
+          "evidence_ids": [
+            "web_934b09bf3e973d8618890e5f"
+          ],
+          "reason": "Dấu hiệu nói lắp hoặc yếu liệt thuộc danh mục cảnh báo cần cấp cứu."
+        },
+        {
+          "claim_id": "danger_signs:6",
+          "supported": true,
+          "evidence_ids": [
+            "web_934b09bf3e973d8618890e5f"
+          ],
+          "reason": "Dấu hiệu triệu chứng trầm trọng hơn thuộc danh mục cảnh báo."
+        },
+        {
+          "claim_id": "quality:patient_findings",
+          "supported": true,
+          "evidence_ids": [
+            "fact_73e40b0e8fb942878f87bdb06e8a8a07",
+            "fact_843bf65498e34e588f5ef0d336a1839d",
+            "fact_6b8f464b685a43c7b5c0a79a49acd104"
+          ],
+          "reason": "Các triệu chứng và thông tin của người bệnh được bảo toàn chính xác, không xuyên tạc hay tự suy diễn khám thần kinh."
+        },
+        {
+          "claim_id": "quality:explanation",
+          "supported": true,
+          "evidence_ids": [
+            "web_934b09bf3e973d8618890e5f",
+            "web_e95026a9478902f611b2799e"
+          ],
+          "reason": "Nhận định sơ bộ logic, liên kết chặt chẽ với kết quả test nhanh và triệu chứng thực tế."
+        },
+        {
+          "claim_id": "quality:actions",
+          "supported": true,
+          "evidence_ids": [
+            "web_934b09bf3e973d8618890e5f",
+            "web_e95026a9478902f611b2799e",
+            "web_f16cf5960fc6a71421b6edd5"
+          ],
+          "reason": "Các hành động xử trí rõ ràng, cụ thể (nghỉ ngơi, súc họng nước muối, dùng thuốc đúng hướng dẫn) dựa trên nguồn y khoa."
+        },
+        {
+          "claim_id": "quality:follow_up",
+          "supported": true,
+          "evidence_ids": [
+            "web_934b09bf3e973d8618890e5f"
+          ],
+          "reason": "Phân định rõ ràng việc theo dõi tại nhà, thời điểm tái khám và các dấu hiệu cần cấp cứu."
+        },
+        {
+          "claim_id": "quality:consistency",
+          "supported": true,
+          "evidence_ids": [
+            "web_934b09bf3e973d8618890e5f",
+            "web_e95026a9478902f611b2799e"
+          ],
+          "reason": "Nội dung phản hồi hoàn toàn đồng nhất với các trường cấu trúc, giữ nguyên các giới hạn đánh giá và không phóng đại mức độ chắc chắn."
+        }
+      ],
+      "draft_hash": "719b1aaafe453a7f01c92573cfe8f6475fafdbf9a6763e7974fa743fb1723fa8",
+      "search_web_required": false,
+      "web_query": null
+    },
+    "search_web_required": false,
+    "conflict_impacts": [],
+    "conflict_input_hash": null
+  }
+}

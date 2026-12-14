@@ -1,0 +1,52 @@
+CASE diarrhea
+Conversation conv_8bb7a5871dc44e379735622620a4a89c
+
+/conversations
+HTTP 201
+STATUS: None
+
+/conversations/conv_8bb7a5871dc44e379735622620a4a89c/messages
+HTTP 200
+USER: Tôi 30 tuổi. Tôi đi ngoài phân lỏng. Bắt đầu sáng hôm qua. Khoảng một ngày. Số lần chưa tăng thêm. Có cảm giác quặn nhẹ quanh rốn khi muốn đi ngoài. Không có triệu chứng khác, không nôn, không phân máu hoặc phân đen. Chưa nhận thấy yếu tố làm nặng. Nghỉ ngơi giúp dễ chịu.
+AI: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Bạn thấy tình trạng này từ lúc bắt đầu đến giờ có đỡ hơn, nặng lên hay vẫn vậy, và vị trí cảm giác khó chịu rõ nhất ở đâu ạ?
+STATUS: COMPLETED
+
+/conversations/conv_8bb7a5871dc44e379735622620a4a89c/messages
+HTTP 200
+USER: Số lần chưa tăng thêm. Có cảm giác quặn nhẹ quanh rốn khi muốn đi ngoài.
+AI: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Từ lúc bị đến nay, tình trạng của bạn có đỡ hơn, nặng lên hay vẫn như vậy?
+STATUS: COMPLETED
+
+/conversations/conv_8bb7a5871dc44e379735622620a4a89c/messages
+HTTP 200
+USER: Tôi không biết mô tả rõ hơn cho câu hỏi này; tôi không xác định thêm được.
+AI: Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+STATUS: COMPLETED
+
+/conversations/conv_8bb7a5871dc44e379735622620a4a89c/consultation
+HTTP 200
+ERROR: {"stage": "conclusion_review", "code": "VALIDATION", "message": "Response failed source, case or answer consistency checks", "retryable": true}
+STATUS: FAILED
+
+/conversations/conv_8bb7a5871dc44e379735622620a4a89c/consultation
+HTTP 200
+ERROR: {"stage": "conclusion_review", "code": "PROVIDER", "message": "Gemini request failed (HTTP 503)", "retryable": true}
+STATUS: FAILED
+
+/conversations/conv_8bb7a5871dc44e379735622620a4a89c/consultation
+HTTP 200
+ERROR: {"stage": "conclusion_review", "code": "VALIDATION", "message": "Response rule failed: conclusion_review_metadata_invalid: Claim draft_response cites unavailable evidence IDs", "retryable": true}
+STATUS: FAILED
+
+=== L?CH S? ??C L?I T? API ===
+USER msg_001: Tôi 30 tuổi. Tôi đi ngoài phân lỏng. Bắt đầu sáng hôm qua. Khoảng một ngày. Số lần chưa tăng thêm. Có cảm giác quặn nhẹ quanh rốn khi muốn đi ngoài. Không có triệu chứng khác, không nôn, không phân máu hoặc phân đen. Chưa nhận thấy yếu tố làm nặng. Nghỉ ngơi giúp dễ chịu.
+
+AI ai_7b5ed5be6e9c4fce985fd7dee082970d: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Bạn thấy tình trạng này từ lúc bắt đầu đến giờ có đỡ hơn, nặng lên hay vẫn vậy, và vị trí cảm giác khó chịu rõ nhất ở đâu ạ?
+
+USER msg_002: Số lần chưa tăng thêm. Có cảm giác quặn nhẹ quanh rốn khi muốn đi ngoài.
+
+AI ai_7e7ca43fa8284d0984ccd8c281454a40: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Từ lúc bị đến nay, tình trạng của bạn có đỡ hơn, nặng lên hay vẫn như vậy?
+
+USER msg_003: Tôi không biết mô tả rõ hơn cho câu hỏi này; tôi không xác định thêm được.
+
+AI ai_6e3921ba35d94c8a85faff05e68037e9: Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.

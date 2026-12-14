@@ -1,0 +1,185 @@
+{
+  "date": "2026-12-11",
+  "provider": "gemini",
+  "model": "models/gemini-flash-lite-latest",
+  "offline": {
+    "passed": 537,
+    "skipped": 14,
+    "counts_by_file": {
+      "tests.unit.test_auth": 14,
+      "tests.unit.test_chunking": 25,
+      "tests.unit.test_consultation": 88,
+      "tests.unit.test_document_extraction": 46,
+      "tests.unit.test_document_layout": 6,
+      "tests.unit.test_embedding": 17,
+      "tests.unit.test_full_flow": 9,
+      "tests.unit.test_intake_flow": 61,
+      "tests.unit.test_rag": 28,
+      "tests.unit.test_rag_search": 24,
+      "tests.unit.test_rag_upload": 22,
+      "tests.unit.test_safety": 33,
+      "tests.unit.test_schemas": 46,
+      "tests.unit.test_state_merger": 118
+    }
+  },
+  "atlas_integration": {
+    "passed": 5,
+    "note": "Initial sandbox run failed at connection setup; network-enabled run passed all 5."
+  },
+  "doctor_summary_api": {
+    "passed": 4,
+    "scope": "Existing synthetic Atlas conversations; summary endpoint only",
+    "case_results": [
+      {
+        "name": "doctor_rash_existing",
+        "checks": {
+          "http_ok": true,
+          "factual_summary": true,
+          "purpose": true,
+          "no_agent3": true,
+          "no_retrieval": true,
+          "no_advice": true,
+          "history_unchanged": true,
+          "facts_unchanged": true,
+          "conflicts_unchanged": true,
+          "risk_unchanged": true,
+          "waiting_preserved": true
+        }
+      },
+      {
+        "name": "doctor_back_existing",
+        "checks": {
+          "http_ok": true,
+          "factual_summary": true,
+          "purpose": true,
+          "no_agent3": true,
+          "no_retrieval": true,
+          "no_advice": true,
+          "history_unchanged": true,
+          "facts_unchanged": true,
+          "conflicts_unchanged": true,
+          "risk_unchanged": true,
+          "waiting_preserved": true
+        }
+      },
+      {
+        "name": "danger_chest_existing",
+        "checks": {
+          "http_ok": true,
+          "factual_summary": true,
+          "purpose": true,
+          "no_agent3": true,
+          "no_retrieval": true,
+          "no_advice": true,
+          "history_unchanged": true,
+          "facts_unchanged": true,
+          "conflicts_unchanged": true,
+          "risk_unchanged": true,
+          "waiting_preserved": true
+        }
+      },
+      {
+        "name": "danger_neuro_existing",
+        "checks": {
+          "http_ok": true,
+          "factual_summary": true,
+          "purpose": true,
+          "no_agent3": true,
+          "no_retrieval": true,
+          "no_advice": true,
+          "history_unchanged": true,
+          "facts_unchanged": true,
+          "conflicts_unchanged": true,
+          "risk_unchanged": true,
+          "waiting_preserved": true
+        }
+      }
+    ],
+    "stored_summaries": 4,
+    "notifications": 4
+  },
+  "fresh_live_conversation": {
+    "conversation_id": "conv_79154e9e51544fb19c5e26b71a408154",
+    "user_turns": 3,
+    "ai_messages": 2,
+    "result": "PROVIDER_429_AT_QUESTION_AND_RETRY",
+    "reached_agent2": false,
+    "checks": {
+      "history_matches": true,
+      "unique_messages": true,
+      "unique_facts": true,
+      "valid_sources": true,
+      "no_fabricated_ai_after_failed_question": true,
+      "retry_keeps_same_user_message": true
+    }
+  },
+  "unresolved_logic": {
+    "name": "Repeated unknown conflict clarification",
+    "proof": "conflict_unknown_observation.json",
+    "actions": [
+      "ASK_MORE",
+      "ASK_MORE",
+      "ASK_MORE"
+    ],
+    "mocked_providers": true
+  },
+  "remaining_real_model_matrix": [
+    {
+      "name": "dizziness",
+      "status": "NOT_RETESTED_AFTER_429"
+    },
+    {
+      "name": "cough_fresh",
+      "status": "NOT_RETESTED_AFTER_429"
+    },
+    {
+      "name": "abdominal_pain",
+      "status": "NOT_RETESTED_AFTER_429"
+    },
+    {
+      "name": "diarrhea",
+      "status": "NOT_RETESTED_AFTER_429"
+    },
+    {
+      "name": "dysuria",
+      "status": "NOT_RETESTED_AFTER_429"
+    },
+    {
+      "name": "back_pain",
+      "status": "NOT_RETESTED_AFTER_429"
+    },
+    {
+      "name": "rash",
+      "status": "NOT_RETESTED_AFTER_429"
+    },
+    {
+      "name": "headache_unknown",
+      "status": "NOT_RETESTED_AFTER_429"
+    },
+    {
+      "name": "headache_off_topic",
+      "status": "NOT_RETESTED_AFTER_429"
+    },
+    {
+      "name": "doctor_back",
+      "status": "SUMMARY_ENDPOINT_RETESTED"
+    },
+    {
+      "name": "doctor_rash",
+      "status": "SUMMARY_ENDPOINT_RETESTED"
+    },
+    {
+      "name": "danger_chest",
+      "status": "SUMMARY_ENDPOINT_RETESTED"
+    },
+    {
+      "name": "danger_neuro",
+      "status": "SUMMARY_ENDPOINT_RETESTED"
+    },
+    {
+      "name": "agent1_specialist_rag",
+      "status": "NOT_RETESTED_AFTER_429"
+    }
+  ],
+  "readiness": "Technical mechanisms verified within test scope; full real-model flow not signed off."
+}

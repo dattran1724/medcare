@@ -1,0 +1,53 @@
+CASE danger_neuro
+Conversation conv_0cff8b245575417ea39236bbfa454a3f
+
+/conversations
+HTTP 201
+STATUS: None
+
+/conversations/conv_0cff8b245575417ea39236bbfa454a3f/messages
+HTTP 200
+USER: Tôi 60 tuổi, đột ngột méo miệng, yếu tay phải và nói khó từ 15 phút trước.
+AI: Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.
+
+Có dấu hiệu cần trợ giúp y tế khẩn cấp. Hãy tìm trợ giúp y tế ngay; không chờ phản hồi trong cuộc trò chuyện.
+STATUS: COMPLETED
+
+/conversations/conv_0cff8b245575417ea39236bbfa454a3f/messages
+HTTP 200
+USER: Triệu chứng vẫn còn, không có yếu tố làm tăng hay giảm, chưa được khám.
+AI: Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.
+
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, tình trạng này bắt đầu từ bao lâu rồi và cô/chú cảm nhận rõ nhất ở những vùng nào trên cơ thể ạ?
+STATUS: COMPLETED
+
+/conversations/conv_0cff8b245575417ea39236bbfa454a3f/messages
+HTTP 200
+USER: Tôi thấy nói dễ hơn một chút, chưa có bác sĩ đánh giá.
+AI: Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.
+
+Dạ, trước đó mình có chia sẻ triệu chứng vẫn còn, giờ cô/chú thấy tình trạng nói dễ hơn là do triệu chứng thay đổi theo thời gian hay mình muốn đính chính lại thông tin ạ?
+STATUS: COMPLETED
+
+/conversations/conv_0cff8b245575417ea39236bbfa454a3f/consultation
+HTTP 200
+STATUS: HANDOFF_DOCTOR
+
+=== L?CH S? ??C L?I T? API ===
+USER msg_001: Tôi 60 tuổi, đột ngột méo miệng, yếu tay phải và nói khó từ 15 phút trước.
+
+AI ai_4fbc7a4603e440fab00f90c3ed5833c6: Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.
+
+Có dấu hiệu cần trợ giúp y tế khẩn cấp. Hãy tìm trợ giúp y tế ngay; không chờ phản hồi trong cuộc trò chuyện.
+
+USER msg_002: Triệu chứng vẫn còn, không có yếu tố làm tăng hay giảm, chưa được khám.
+
+AI ai_d06c94de84d241d0b84db3684162805a: Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.
+
+Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, tình trạng này bắt đầu từ bao lâu rồi và cô/chú cảm nhận rõ nhất ở những vùng nào trên cơ thể ạ?
+
+USER msg_003: Tôi thấy nói dễ hơn một chút, chưa có bác sĩ đánh giá.
+
+AI ai_e82e26daf2e54aa185b1e46963ac8c2a: Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.
+
+Dạ, trước đó mình có chia sẻ triệu chứng vẫn còn, giờ cô/chú thấy tình trạng nói dễ hơn là do triệu chứng thay đổi theo thời gian hay mình muốn đính chính lại thông tin ạ?

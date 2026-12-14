@@ -1,0 +1,14 @@
+doctor_rash_existing
+REAL HTTP / GEMINI / ATLAS
+
+/conversations/conv_c06a2903939142e0be128a4bb177c9a8/consultation
+INPUT: null
+HTTP: 200
+AI: Triệu chứng chính: ngứa da tay một ngày. onset: hôm qua. duration: một ngày. course: đỡ ngứa hơn một chút so với lúc đầu. location: da hai cẳng tay. character: Ngứa nhẹ. severity: nhẹ. aggravating_factors: gãi làm ngứa tăng. relieving_factors: rửa nhẹ giúp dịu. patient_info.age: 30. Người dùng phủ nhận present_illness.associated_symptoms/khó thở (tin msg_001). Người dùng phủ nhận present_illness.associated_symptoms/sưng môi (tin msg_001). Người dùng phủ nhận present_illness.associated_symptoms/associated_symptoms (tin msg_002). Diễn biến đã lưu: {"field":"present_illness.course","key":"course","old_value":"không thay đổi","new_value":"đỡ ngứa hơn một chút so với lúc đầu","time":"2026-12-11T11:29:37.971036Z","type":"TEMPORAL_CHANGE"} Diễn biến đã lưu: {"field":"present_illness.location","key":"location","old_value":"da tay","new_value":"da hai cẳng tay","time":"2026-12-11T11:46:31.286800Z","type":"CORRECTION"}
+
+Đánh giá nguy cơ (LLM_SCREENING): ASSESSED; SAFE. Patient provides duration and timeline details without any reported danger signs or emergency indicators.
+STATUS: READY_FOR_REVIEW; NEXT: None
+ERROR: null
+
+RESULT: PASS
+CHECKS: {"http_ok": true, "factual_summary": true, "purpose": true, "no_agent3": true, "no_retrieval": true, "no_advice": true, "history_unchanged": true, "facts_unchanged": true, "conflicts_unchanged": true, "risk_unchanged": true, "waiting_preserved": true}

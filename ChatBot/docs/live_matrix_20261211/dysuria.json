@@ -1,0 +1,3540 @@
+{
+  "patient_profile": {
+    "age": "Tôi 30 tuổi.",
+    "sex": "Tôi là nữ.",
+    "conditions": "Tôi chưa có bệnh nền đã được chẩn đoán.",
+    "current_medications": "Tôi chưa dùng thuốc cho đợt này và không dùng thuốc thường xuyên.",
+    "allergies": "Tôi chưa biết tiền sử dị ứng thuốc.",
+    "temperature": "Tôi không có nhiệt kế nên chưa đo.",
+    "blood_pressure": "Tôi không có máy đo huyết áp.",
+    "oxygen_saturation": "Tôi không có máy đo SpO2.",
+    "chief_complaint": "Tôi bị tiểu buốt.",
+    "onset": "Bắt đầu hai ngày trước.",
+    "duration": "Khoảng hai ngày.",
+    "course": "Không thay đổi.",
+    "location": "Buốt ở niệu đạo khi tiểu.",
+    "associated_symptoms": "Có tiểu lắt nhắt; không đau hông lưng, không rét run, không nôn hay tiểu máu.",
+    "aggravating_factors": "Buốt trong lúc đi tiểu.",
+    "relieving_factors": "Chưa có yếu tố giúp giảm rõ rệt.",
+    "severity": "Triệu chứng nhẹ, tôi vẫn sinh hoạt được; không biết chấm điểm."
+  },
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "input": null,
+      "http_status": 200,
+      "started_at": "2026-12-11T11:05:38.612830+00:00",
+      "elapsed_seconds": 0.01,
+      "response": {
+        "status": "ok",
+        "storage": "mongodb",
+        "clinical_validation": false,
+        "rag": true,
+        "rag_backend": "atlas",
+        "rag_corpus_configured": true,
+        "agent_2": true,
+        "agent_3": true
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/conversations",
+      "input": {
+        "patient_id": "codex_live_vi_751a4df1787c"
+      },
+      "http_status": 201,
+      "started_at": "2026-12-11T11:05:38.617844+00:00",
+      "elapsed_seconds": 0.16,
+      "response": {
+        "conversation": {
+          "conversation_id": "conv_7c3d5f99776f4bdda1156473894a4ebf",
+          "patient_id": "codex_live_vi_751a4df1787c",
+          "messages": [],
+          "clinical_state": {
+            "patient_info": {
+              "age": null,
+              "sex": null,
+              "pregnancy_status": null
+            },
+            "medical_history": {
+              "conditions": [],
+              "surgical_history": [],
+              "current_medications": [],
+              "allergies": [],
+              "family_history": []
+            },
+            "current_case_id": null,
+            "cases": []
+          }
+        },
+        "facts": [],
+        "conflicts": [],
+        "pending": [],
+        "risk_by_case": {},
+        "unbound_risk": null,
+        "latest_risk": null,
+        "pending_question": null,
+        "pending_question_for": null,
+        "pending_question_risk": null,
+        "pending_question_case": null,
+        "question_attempts": 0,
+        "doctor_summary_mode": false
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/conversations/conv_7c3d5f99776f4bdda1156473894a4ebf/messages",
+      "input": {
+        "message_id": "msg_001",
+        "content": "Tôi 30 tuổi. Tôi bị tiểu buốt. Bắt đầu hai ngày trước. Khoảng hai ngày. Không thay đổi. Buốt ở niệu đạo khi tiểu. Có tiểu lắt nhắt; không đau hông lưng, không rét run, không nôn hay tiểu máu. Buốt trong lúc đi tiểu. Chưa có yếu tố giúp giảm rõ rệt."
+      },
+      "http_status": 200,
+      "started_at": "2026-12-11T11:05:43.774743+00:00",
+      "elapsed_seconds": 20.62,
+      "response": {
+        "session": {
+          "conversation": {
+            "conversation_id": "conv_7c3d5f99776f4bdda1156473894a4ebf",
+            "patient_id": "codex_live_vi_751a4df1787c",
+            "messages": [
+              {
+                "message_id": "msg_001",
+                "role": "USER",
+                "content": "Tôi 30 tuổi. Tôi bị tiểu buốt. Bắt đầu hai ngày trước. Khoảng hai ngày. Không thay đổi. Buốt ở niệu đạo khi tiểu. Có tiểu lắt nhắt; không đau hông lưng, không rét run, không nôn hay tiểu máu. Buốt trong lúc đi tiểu. Chưa có yếu tố giúp giảm rõ rệt.",
+                "timestamp": "2026-12-11T11:05:43.896023Z",
+                "case_ids": [
+                  "case_074e19fd65924b8d95ddb72655b4cac0"
+                ],
+                "asked_requirements": []
+              },
+              {
+                "message_id": "ai_2a958db0185a4b9da1ce38304ba6feaa",
+                "role": "AI",
+                "content": "Mình đã ghi nhận phần thông tin xác thực được; một số chi tiết chưa được cập nhật. Có điều gì làm tình trạng tiểu buốt của bạn tệ hơn không?",
+                "timestamp": "2026-12-11T11:06:02.807303Z",
+                "case_ids": [
+                  "case_074e19fd65924b8d95ddb72655b4cac0"
+                ],
+                "asked_requirements": [
+                  {
+                    "key": "aggravating_factors",
+                    "target": "present_illness.aggravating_factors",
+                    "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: aggravating_factors",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 0,
+                    "evidence_ids": []
+                  }
+                ]
+              }
+            ],
+            "clinical_state": {
+              "patient_info": {
+                "age": 30,
+                "sex": null,
+                "pregnancy_status": null
+              },
+              "medical_history": {
+                "conditions": [],
+                "surgical_history": [],
+                "current_medications": [],
+                "allergies": [],
+                "family_history": []
+              },
+              "current_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "cases": [
+                {
+                  "case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+                  "chief_complaint": "tiểu buốt",
+                  "status": "ACTIVE",
+                  "response_mode": "AI_ACTIVE",
+                  "present_illness": {
+                    "onset": "hai ngày trước",
+                    "duration": "hai ngày",
+                    "episode_duration": null,
+                    "frequency": null,
+                    "course": "Không thay đổi",
+                    "location": "ở niệu đạo",
+                    "character": "buốt trong lúc đi tiểu",
+                    "severity": null,
+                    "associated_symptoms": [
+                      "tiểu lắt nhắt"
+                    ],
+                    "aggravating_factors": [],
+                    "relieving_factors": []
+                  },
+                  "clinical_data": {
+                    "vitals": {},
+                    "lab_results": [],
+                    "imaging": [],
+                    "other": []
+                  },
+                  "progress_history": [],
+                  "risk_assessment": {
+                    "level": "NOT_ASSESSED",
+                    "danger_signs": [],
+                    "requires_emergency_care": false,
+                    "requires_in_person_evaluation": false
+                  },
+                  "missing_information": [
+                    {
+                      "key": "aggravating_factors",
+                      "target": "present_illness.aggravating_factors",
+                      "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+                      "priority": "HIGH",
+                      "source": "CORE",
+                      "reason": "Initial intake: aggravating_factors",
+                      "applicable": true,
+                      "blocking": true,
+                      "status": "MISSING",
+                      "asked_count": 1,
+                      "evidence_ids": []
+                    }
+                  ],
+                  "workflow": {
+                    "status": "COLLECTING",
+                    "next_action": "ASK_MORE"
+                  },
+                  "doctor_handoff": null
+                }
+              ]
+            }
+          },
+          "facts": [
+            {
+              "fact_id": "fact_9c768823206b40a19ec2d01e17be0e51",
+              "field": "patient_info.age",
+              "key": "age",
+              "value": 30,
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Tôi 30 tuổi"
+              },
+              "target_case_id": null,
+              "observed_at": "2026-12-11T11:05:43.896023Z"
+            },
+            {
+              "fact_id": "fact_60299120ae5e431eb2df7f7d5f73b1fe",
+              "field": "chief_complaint",
+              "key": "chief_complaint",
+              "value": "tiểu buốt",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Tôi bị tiểu buốt"
+              },
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "observed_at": "2026-12-11T11:05:43.896023Z"
+            },
+            {
+              "fact_id": "fact_e65d391ffe5a447fa93202c8e8dcdae8",
+              "field": "present_illness.onset",
+              "key": "onset",
+              "value": "hai ngày trước",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Bắt đầu hai ngày trước"
+              },
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "observed_at": "2026-12-11T11:05:43.896023Z"
+            },
+            {
+              "fact_id": "fact_f8b5f0573ea54a0093ca867a7347a634",
+              "field": "present_illness.duration",
+              "key": "duration",
+              "value": "hai ngày",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Khoảng hai ngày"
+              },
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "observed_at": "2026-12-11T11:05:43.896023Z"
+            },
+            {
+              "fact_id": "fact_3d31264c21c443d780d296f3acda0c11",
+              "field": "present_illness.course",
+              "key": "course",
+              "value": "Không thay đổi",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Không thay đổi"
+              },
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "observed_at": "2026-12-11T11:05:43.896023Z"
+            },
+            {
+              "fact_id": "fact_ec65ebda57c5400892c52e6fc72fc163",
+              "field": "present_illness.location",
+              "key": "location",
+              "value": "ở niệu đạo",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Buốt ở niệu đạo khi tiểu"
+              },
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "observed_at": "2026-12-11T11:05:43.896023Z"
+            },
+            {
+              "fact_id": "fact_a9e4d8fe26ca4536b5516c782b2690e4",
+              "field": "present_illness.character",
+              "key": "character",
+              "value": "buốt trong lúc đi tiểu",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Buốt trong lúc đi tiểu"
+              },
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "observed_at": "2026-12-11T11:05:43.896023Z"
+            },
+            {
+              "fact_id": "fact_6016ac7cfa044257be74665db0700df3",
+              "field": "present_illness.associated_symptoms",
+              "key": "tiểu lắt nhắt",
+              "value": "tiểu lắt nhắt",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Có tiểu lắt nhắt"
+              },
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "observed_at": "2026-12-11T11:05:43.896023Z"
+            },
+            {
+              "fact_id": "fact_37abae39d5b74de0ba9d681175c0f12b",
+              "field": "present_illness.associated_symptoms",
+              "key": "đau hông lưng",
+              "value": null,
+              "status": "ABSENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "không đau hông lưng"
+              },
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "observed_at": "2026-12-11T11:05:43.896023Z"
+            },
+            {
+              "fact_id": "fact_7de0b3d8b7f5447fbf579a5b7635fbf0",
+              "field": "present_illness.associated_symptoms",
+              "key": "rét run",
+              "value": null,
+              "status": "ABSENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "không rét run"
+              },
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "observed_at": "2026-12-11T11:05:43.896023Z"
+            },
+            {
+              "fact_id": "fact_578bfb0438874f949651b96478c5bb4f",
+              "field": "present_illness.associated_symptoms",
+              "key": "nôn",
+              "value": null,
+              "status": "ABSENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "không nôn"
+              },
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "observed_at": "2026-12-11T11:05:43.896023Z"
+            },
+            {
+              "fact_id": "fact_76a2b01b51ac4f849541992924374d02",
+              "field": "present_illness.relieving_factors",
+              "key": "relieving_factors",
+              "value": null,
+              "status": "ABSENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Chưa có yếu tố giúp giảm rõ rệt"
+              },
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "observed_at": "2026-12-11T11:05:43.896023Z"
+            }
+          ],
+          "conflicts": [],
+          "pending": [],
+          "risk_by_case": {},
+          "unbound_risk": null,
+          "latest_risk": {
+            "assessment_source": "LLM_SCREENING",
+            "evidence_ids": [],
+            "assessment_status": "ASSESSED",
+            "result": "SAFE",
+            "reason": "Patient reports dysuria and urinary frequency without red flag symptoms like flank pain, chills, or hematuria.",
+            "signals": [],
+            "emergency": false,
+            "error": null
+          },
+          "pending_question": null,
+          "pending_question_for": null,
+          "pending_question_risk": null,
+          "pending_question_case": null,
+          "question_attempts": 0,
+          "doctor_summary_mode": false
+        },
+        "output": {
+          "status": "COMPLETED",
+          "case_result": {
+            "resolution": "NEW_CASE",
+            "target_case_id": null,
+            "new_problem": "Tôi bị tiểu buốt"
+          },
+          "risk": {
+            "assessment_source": "LLM_SCREENING",
+            "evidence_ids": [],
+            "assessment_status": "ASSESSED",
+            "result": "SAFE",
+            "reason": "Patient reports dysuria and urinary frequency without red flag symptoms like flank pain, chills, or hematuria.",
+            "signals": [],
+            "emergency": false,
+            "error": null
+          },
+          "requirements": [
+            {
+              "key": "aggravating_factors",
+              "target": "present_illness.aggravating_factors",
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: aggravating_factors",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 1,
+              "evidence_ids": []
+            }
+          ],
+          "unresolved_conflict_count": 0,
+          "chief_complaint_known": false,
+          "next_action": "ASK_MORE",
+          "response_text": "Mình đã ghi nhận phần thông tin xác thực được; một số chi tiết chưa được cập nhật. Có điều gì làm tình trạng tiểu buốt của bạn tệ hơn không?",
+          "risk_warning": null,
+          "error": null
+        },
+        "processing_errors": [],
+        "rag": null,
+        "rag_skip_reason": "not_requested",
+        "user_notice": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/conversations/conv_7c3d5f99776f4bdda1156473894a4ebf",
+      "input": null,
+      "http_status": 200,
+      "started_at": "2026-12-11T11:06:04.398543+00:00",
+      "elapsed_seconds": 0.09,
+      "response": {
+        "conversation": {
+          "conversation_id": "conv_7c3d5f99776f4bdda1156473894a4ebf",
+          "patient_id": "codex_live_vi_751a4df1787c",
+          "messages": [
+            {
+              "message_id": "msg_001",
+              "role": "USER",
+              "content": "Tôi 30 tuổi. Tôi bị tiểu buốt. Bắt đầu hai ngày trước. Khoảng hai ngày. Không thay đổi. Buốt ở niệu đạo khi tiểu. Có tiểu lắt nhắt; không đau hông lưng, không rét run, không nôn hay tiểu máu. Buốt trong lúc đi tiểu. Chưa có yếu tố giúp giảm rõ rệt.",
+              "timestamp": "2026-12-11T11:05:43.896023Z",
+              "case_ids": [
+                "case_074e19fd65924b8d95ddb72655b4cac0"
+              ],
+              "asked_requirements": []
+            },
+            {
+              "message_id": "ai_2a958db0185a4b9da1ce38304ba6feaa",
+              "role": "AI",
+              "content": "Mình đã ghi nhận phần thông tin xác thực được; một số chi tiết chưa được cập nhật. Có điều gì làm tình trạng tiểu buốt của bạn tệ hơn không?",
+              "timestamp": "2026-12-11T11:06:02.807303Z",
+              "case_ids": [
+                "case_074e19fd65924b8d95ddb72655b4cac0"
+              ],
+              "asked_requirements": [
+                {
+                  "key": "aggravating_factors",
+                  "target": "present_illness.aggravating_factors",
+                  "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+                  "priority": "HIGH",
+                  "source": "CORE",
+                  "reason": "Initial intake: aggravating_factors",
+                  "applicable": true,
+                  "blocking": true,
+                  "status": "MISSING",
+                  "asked_count": 0,
+                  "evidence_ids": []
+                }
+              ]
+            }
+          ],
+          "clinical_state": {
+            "patient_info": {
+              "age": 30,
+              "sex": null,
+              "pregnancy_status": null
+            },
+            "medical_history": {
+              "conditions": [],
+              "surgical_history": [],
+              "current_medications": [],
+              "allergies": [],
+              "family_history": []
+            },
+            "current_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+            "cases": [
+              {
+                "case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+                "chief_complaint": "tiểu buốt",
+                "status": "ACTIVE",
+                "response_mode": "AI_ACTIVE",
+                "present_illness": {
+                  "onset": "hai ngày trước",
+                  "duration": "hai ngày",
+                  "episode_duration": null,
+                  "frequency": null,
+                  "course": "Không thay đổi",
+                  "location": "ở niệu đạo",
+                  "character": "buốt trong lúc đi tiểu",
+                  "severity": null,
+                  "associated_symptoms": [
+                    "tiểu lắt nhắt"
+                  ],
+                  "aggravating_factors": [],
+                  "relieving_factors": []
+                },
+                "clinical_data": {
+                  "vitals": {},
+                  "lab_results": [],
+                  "imaging": [],
+                  "other": []
+                },
+                "progress_history": [],
+                "risk_assessment": {
+                  "level": "NOT_ASSESSED",
+                  "danger_signs": [],
+                  "requires_emergency_care": false,
+                  "requires_in_person_evaluation": false
+                },
+                "missing_information": [
+                  {
+                    "key": "aggravating_factors",
+                    "target": "present_illness.aggravating_factors",
+                    "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: aggravating_factors",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 1,
+                    "evidence_ids": []
+                  }
+                ],
+                "workflow": {
+                  "status": "COLLECTING",
+                  "next_action": "ASK_MORE"
+                },
+                "doctor_handoff": null
+              }
+            ]
+          }
+        },
+        "facts": [
+          {
+            "fact_id": "fact_9c768823206b40a19ec2d01e17be0e51",
+            "field": "patient_info.age",
+            "key": "age",
+            "value": 30,
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Tôi 30 tuổi"
+            },
+            "target_case_id": null,
+            "observed_at": "2026-12-11T11:05:43.896023Z"
+          },
+          {
+            "fact_id": "fact_60299120ae5e431eb2df7f7d5f73b1fe",
+            "field": "chief_complaint",
+            "key": "chief_complaint",
+            "value": "tiểu buốt",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Tôi bị tiểu buốt"
+            },
+            "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+            "observed_at": "2026-12-11T11:05:43.896023Z"
+          },
+          {
+            "fact_id": "fact_e65d391ffe5a447fa93202c8e8dcdae8",
+            "field": "present_illness.onset",
+            "key": "onset",
+            "value": "hai ngày trước",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Bắt đầu hai ngày trước"
+            },
+            "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+            "observed_at": "2026-12-11T11:05:43.896023Z"
+          },
+          {
+            "fact_id": "fact_f8b5f0573ea54a0093ca867a7347a634",
+            "field": "present_illness.duration",
+            "key": "duration",
+            "value": "hai ngày",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Khoảng hai ngày"
+            },
+            "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+            "observed_at": "2026-12-11T11:05:43.896023Z"
+          },
+          {
+            "fact_id": "fact_3d31264c21c443d780d296f3acda0c11",
+            "field": "present_illness.course",
+            "key": "course",
+            "value": "Không thay đổi",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Không thay đổi"
+            },
+            "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+            "observed_at": "2026-12-11T11:05:43.896023Z"
+          },
+          {
+            "fact_id": "fact_ec65ebda57c5400892c52e6fc72fc163",
+            "field": "present_illness.location",
+            "key": "location",
+            "value": "ở niệu đạo",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Buốt ở niệu đạo khi tiểu"
+            },
+            "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+            "observed_at": "2026-12-11T11:05:43.896023Z"
+          },
+          {
+            "fact_id": "fact_a9e4d8fe26ca4536b5516c782b2690e4",
+            "field": "present_illness.character",
+            "key": "character",
+            "value": "buốt trong lúc đi tiểu",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Buốt trong lúc đi tiểu"
+            },
+            "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+            "observed_at": "2026-12-11T11:05:43.896023Z"
+          },
+          {
+            "fact_id": "fact_6016ac7cfa044257be74665db0700df3",
+            "field": "present_illness.associated_symptoms",
+            "key": "tiểu lắt nhắt",
+            "value": "tiểu lắt nhắt",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Có tiểu lắt nhắt"
+            },
+            "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+            "observed_at": "2026-12-11T11:05:43.896023Z"
+          },
+          {
+            "fact_id": "fact_37abae39d5b74de0ba9d681175c0f12b",
+            "field": "present_illness.associated_symptoms",
+            "key": "đau hông lưng",
+            "value": null,
+            "status": "ABSENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "không đau hông lưng"
+            },
+            "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+            "observed_at": "2026-12-11T11:05:43.896023Z"
+          },
+          {
+            "fact_id": "fact_7de0b3d8b7f5447fbf579a5b7635fbf0",
+            "field": "present_illness.associated_symptoms",
+            "key": "rét run",
+            "value": null,
+            "status": "ABSENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "không rét run"
+            },
+            "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+            "observed_at": "2026-12-11T11:05:43.896023Z"
+          },
+          {
+            "fact_id": "fact_578bfb0438874f949651b96478c5bb4f",
+            "field": "present_illness.associated_symptoms",
+            "key": "nôn",
+            "value": null,
+            "status": "ABSENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "không nôn"
+            },
+            "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+            "observed_at": "2026-12-11T11:05:43.896023Z"
+          },
+          {
+            "fact_id": "fact_76a2b01b51ac4f849541992924374d02",
+            "field": "present_illness.relieving_factors",
+            "key": "relieving_factors",
+            "value": null,
+            "status": "ABSENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Chưa có yếu tố giúp giảm rõ rệt"
+            },
+            "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+            "observed_at": "2026-12-11T11:05:43.896023Z"
+          }
+        ],
+        "conflicts": [],
+        "pending": [],
+        "risk_by_case": {},
+        "unbound_risk": null,
+        "latest_risk": {
+          "assessment_source": "LLM_SCREENING",
+          "evidence_ids": [],
+          "assessment_status": "ASSESSED",
+          "result": "SAFE",
+          "reason": "Patient reports dysuria and urinary frequency without red flag symptoms like flank pain, chills, or hematuria.",
+          "signals": [],
+          "emergency": false,
+          "error": null
+        },
+        "pending_question": null,
+        "pending_question_for": null,
+        "pending_question_risk": null,
+        "pending_question_case": null,
+        "question_attempts": 0,
+        "doctor_summary_mode": false
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/conversations/conv_7c3d5f99776f4bdda1156473894a4ebf/messages",
+      "input": {
+        "message_id": "msg_002",
+        "content": "Buốt trong lúc đi tiểu."
+      },
+      "http_status": 200,
+      "started_at": "2026-12-11T11:06:09.405496+00:00",
+      "elapsed_seconds": 20.72,
+      "response": {
+        "session": {
+          "conversation": {
+            "conversation_id": "conv_7c3d5f99776f4bdda1156473894a4ebf",
+            "patient_id": "codex_live_vi_751a4df1787c",
+            "messages": [
+              {
+                "message_id": "msg_001",
+                "role": "USER",
+                "content": "Tôi 30 tuổi. Tôi bị tiểu buốt. Bắt đầu hai ngày trước. Khoảng hai ngày. Không thay đổi. Buốt ở niệu đạo khi tiểu. Có tiểu lắt nhắt; không đau hông lưng, không rét run, không nôn hay tiểu máu. Buốt trong lúc đi tiểu. Chưa có yếu tố giúp giảm rõ rệt.",
+                "timestamp": "2026-12-11T11:05:43.896023Z",
+                "case_ids": [
+                  "case_074e19fd65924b8d95ddb72655b4cac0"
+                ],
+                "asked_requirements": []
+              },
+              {
+                "message_id": "ai_2a958db0185a4b9da1ce38304ba6feaa",
+                "role": "AI",
+                "content": "Mình đã ghi nhận phần thông tin xác thực được; một số chi tiết chưa được cập nhật. Có điều gì làm tình trạng tiểu buốt của bạn tệ hơn không?",
+                "timestamp": "2026-12-11T11:06:02.807303Z",
+                "case_ids": [
+                  "case_074e19fd65924b8d95ddb72655b4cac0"
+                ],
+                "asked_requirements": [
+                  {
+                    "key": "aggravating_factors",
+                    "target": "present_illness.aggravating_factors",
+                    "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: aggravating_factors",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 0,
+                    "evidence_ids": []
+                  }
+                ]
+              },
+              {
+                "message_id": "msg_002",
+                "role": "USER",
+                "content": "Buốt trong lúc đi tiểu.",
+                "timestamp": "2026-12-11T11:06:09.522398Z",
+                "case_ids": [
+                  "case_074e19fd65924b8d95ddb72655b4cac0"
+                ],
+                "asked_requirements": []
+              },
+              {
+                "message_id": "ai_434e5d7f99074ad186a1798b063f2f99",
+                "role": "AI",
+                "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Có yếu tố hay thời điểm nào làm tình trạng tiểu buốt của bạn tệ hơn không?",
+                "timestamp": "2026-12-11T11:06:28.610492Z",
+                "case_ids": [
+                  "case_074e19fd65924b8d95ddb72655b4cac0"
+                ],
+                "asked_requirements": [
+                  {
+                    "key": "aggravating_factors",
+                    "target": "present_illness.aggravating_factors",
+                    "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: aggravating_factors",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 1,
+                    "evidence_ids": []
+                  }
+                ]
+              }
+            ],
+            "clinical_state": {
+              "patient_info": {
+                "age": 30,
+                "sex": null,
+                "pregnancy_status": null
+              },
+              "medical_history": {
+                "conditions": [],
+                "surgical_history": [],
+                "current_medications": [],
+                "allergies": [],
+                "family_history": []
+              },
+              "current_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "cases": [
+                {
+                  "case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+                  "chief_complaint": "tiểu buốt",
+                  "status": "ACTIVE",
+                  "response_mode": "AI_ACTIVE",
+                  "present_illness": {
+                    "onset": "hai ngày trước",
+                    "duration": "hai ngày",
+                    "episode_duration": null,
+                    "frequency": null,
+                    "course": "Không thay đổi",
+                    "location": "ở niệu đạo",
+                    "character": "buốt trong lúc đi tiểu",
+                    "severity": null,
+                    "associated_symptoms": [
+                      "tiểu lắt nhắt"
+                    ],
+                    "aggravating_factors": [],
+                    "relieving_factors": []
+                  },
+                  "clinical_data": {
+                    "vitals": {},
+                    "lab_results": [],
+                    "imaging": [],
+                    "other": []
+                  },
+                  "progress_history": [],
+                  "risk_assessment": {
+                    "level": "NOT_ASSESSED",
+                    "danger_signs": [],
+                    "requires_emergency_care": false,
+                    "requires_in_person_evaluation": false
+                  },
+                  "missing_information": [
+                    {
+                      "key": "aggravating_factors",
+                      "target": "present_illness.aggravating_factors",
+                      "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+                      "priority": "HIGH",
+                      "source": "CORE",
+                      "reason": "Initial intake: aggravating_factors",
+                      "applicable": true,
+                      "blocking": true,
+                      "status": "MISSING",
+                      "asked_count": 2,
+                      "evidence_ids": []
+                    }
+                  ],
+                  "workflow": {
+                    "status": "COLLECTING",
+                    "next_action": "ASK_MORE"
+                  },
+                  "doctor_handoff": null
+                }
+              ]
+            }
+          },
+          "facts": [
+            {
+              "fact_id": "fact_9c768823206b40a19ec2d01e17be0e51",
+              "field": "patient_info.age",
+              "key": "age",
+              "value": 30,
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Tôi 30 tuổi"
+              },
+              "target_case_id": null,
+              "observed_at": "2026-12-11T11:05:43.896023Z"
+            },
+            {
+              "fact_id": "fact_60299120ae5e431eb2df7f7d5f73b1fe",
+              "field": "chief_complaint",
+              "key": "chief_complaint",
+              "value": "tiểu buốt",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Tôi bị tiểu buốt"
+              },
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "observed_at": "2026-12-11T11:05:43.896023Z"
+            },
+            {
+              "fact_id": "fact_e65d391ffe5a447fa93202c8e8dcdae8",
+              "field": "present_illness.onset",
+              "key": "onset",
+              "value": "hai ngày trước",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Bắt đầu hai ngày trước"
+              },
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "observed_at": "2026-12-11T11:05:43.896023Z"
+            },
+            {
+              "fact_id": "fact_f8b5f0573ea54a0093ca867a7347a634",
+              "field": "present_illness.duration",
+              "key": "duration",
+              "value": "hai ngày",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Khoảng hai ngày"
+              },
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "observed_at": "2026-12-11T11:05:43.896023Z"
+            },
+            {
+              "fact_id": "fact_3d31264c21c443d780d296f3acda0c11",
+              "field": "present_illness.course",
+              "key": "course",
+              "value": "Không thay đổi",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Không thay đổi"
+              },
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "observed_at": "2026-12-11T11:05:43.896023Z"
+            },
+            {
+              "fact_id": "fact_ec65ebda57c5400892c52e6fc72fc163",
+              "field": "present_illness.location",
+              "key": "location",
+              "value": "ở niệu đạo",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Buốt ở niệu đạo khi tiểu"
+              },
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "observed_at": "2026-12-11T11:05:43.896023Z"
+            },
+            {
+              "fact_id": "fact_a9e4d8fe26ca4536b5516c782b2690e4",
+              "field": "present_illness.character",
+              "key": "character",
+              "value": "buốt trong lúc đi tiểu",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Buốt trong lúc đi tiểu"
+              },
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "observed_at": "2026-12-11T11:05:43.896023Z"
+            },
+            {
+              "fact_id": "fact_6016ac7cfa044257be74665db0700df3",
+              "field": "present_illness.associated_symptoms",
+              "key": "tiểu lắt nhắt",
+              "value": "tiểu lắt nhắt",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Có tiểu lắt nhắt"
+              },
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "observed_at": "2026-12-11T11:05:43.896023Z"
+            },
+            {
+              "fact_id": "fact_37abae39d5b74de0ba9d681175c0f12b",
+              "field": "present_illness.associated_symptoms",
+              "key": "đau hông lưng",
+              "value": null,
+              "status": "ABSENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "không đau hông lưng"
+              },
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "observed_at": "2026-12-11T11:05:43.896023Z"
+            },
+            {
+              "fact_id": "fact_7de0b3d8b7f5447fbf579a5b7635fbf0",
+              "field": "present_illness.associated_symptoms",
+              "key": "rét run",
+              "value": null,
+              "status": "ABSENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "không rét run"
+              },
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "observed_at": "2026-12-11T11:05:43.896023Z"
+            },
+            {
+              "fact_id": "fact_578bfb0438874f949651b96478c5bb4f",
+              "field": "present_illness.associated_symptoms",
+              "key": "nôn",
+              "value": null,
+              "status": "ABSENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "không nôn"
+              },
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "observed_at": "2026-12-11T11:05:43.896023Z"
+            },
+            {
+              "fact_id": "fact_76a2b01b51ac4f849541992924374d02",
+              "field": "present_illness.relieving_factors",
+              "key": "relieving_factors",
+              "value": null,
+              "status": "ABSENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Chưa có yếu tố giúp giảm rõ rệt"
+              },
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "observed_at": "2026-12-11T11:05:43.896023Z"
+            },
+            {
+              "fact_id": "fact_57250794919d482993df1290a50ebcf8",
+              "field": "present_illness.character",
+              "key": "character",
+              "value": "buốt trong lúc đi tiểu",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_002",
+                "source_text": "Buốt trong lúc đi tiểu."
+              },
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "observed_at": "2026-12-11T11:06:09.522398Z"
+            }
+          ],
+          "conflicts": [],
+          "pending": [],
+          "risk_by_case": {},
+          "unbound_risk": null,
+          "latest_risk": {
+            "assessment_source": "LLM_SCREENING",
+            "evidence_ids": [],
+            "assessment_status": "ASSESSED",
+            "result": "SAFE",
+            "reason": "The patient reports dysuria and urinary frequency without emergency red flags such as flank pain, chills, or hematuria.",
+            "signals": [],
+            "emergency": false,
+            "error": null
+          },
+          "pending_question": null,
+          "pending_question_for": null,
+          "pending_question_risk": null,
+          "pending_question_case": null,
+          "question_attempts": 0,
+          "doctor_summary_mode": false
+        },
+        "output": {
+          "status": "COMPLETED",
+          "case_result": {
+            "resolution": "OLD_CASE",
+            "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+            "new_problem": null
+          },
+          "risk": {
+            "assessment_source": "LLM_SCREENING",
+            "evidence_ids": [],
+            "assessment_status": "ASSESSED",
+            "result": "SAFE",
+            "reason": "The patient reports dysuria and urinary frequency without emergency red flags such as flank pain, chills, or hematuria.",
+            "signals": [],
+            "emergency": false,
+            "error": null
+          },
+          "requirements": [
+            {
+              "key": "aggravating_factors",
+              "target": "present_illness.aggravating_factors",
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: aggravating_factors",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 2,
+              "evidence_ids": []
+            }
+          ],
+          "unresolved_conflict_count": 0,
+          "chief_complaint_known": false,
+          "next_action": "ASK_MORE",
+          "response_text": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Có yếu tố hay thời điểm nào làm tình trạng tiểu buốt của bạn tệ hơn không?",
+          "risk_warning": null,
+          "error": null
+        },
+        "processing_errors": [],
+        "rag": null,
+        "rag_skip_reason": "not_requested",
+        "user_notice": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/conversations/conv_7c3d5f99776f4bdda1156473894a4ebf",
+      "input": null,
+      "http_status": 200,
+      "started_at": "2026-12-11T11:06:30.121523+00:00",
+      "elapsed_seconds": 0.09,
+      "response": {
+        "conversation": {
+          "conversation_id": "conv_7c3d5f99776f4bdda1156473894a4ebf",
+          "patient_id": "codex_live_vi_751a4df1787c",
+          "messages": [
+            {
+              "message_id": "msg_001",
+              "role": "USER",
+              "content": "Tôi 30 tuổi. Tôi bị tiểu buốt. Bắt đầu hai ngày trước. Khoảng hai ngày. Không thay đổi. Buốt ở niệu đạo khi tiểu. Có tiểu lắt nhắt; không đau hông lưng, không rét run, không nôn hay tiểu máu. Buốt trong lúc đi tiểu. Chưa có yếu tố giúp giảm rõ rệt.",
+              "timestamp": "2026-12-11T11:05:43.896023Z",
+              "case_ids": [
+                "case_074e19fd65924b8d95ddb72655b4cac0"
+              ],
+              "asked_requirements": []
+            },
+            {
+              "message_id": "ai_2a958db0185a4b9da1ce38304ba6feaa",
+              "role": "AI",
+              "content": "Mình đã ghi nhận phần thông tin xác thực được; một số chi tiết chưa được cập nhật. Có điều gì làm tình trạng tiểu buốt của bạn tệ hơn không?",
+              "timestamp": "2026-12-11T11:06:02.807303Z",
+              "case_ids": [
+                "case_074e19fd65924b8d95ddb72655b4cac0"
+              ],
+              "asked_requirements": [
+                {
+                  "key": "aggravating_factors",
+                  "target": "present_illness.aggravating_factors",
+                  "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+                  "priority": "HIGH",
+                  "source": "CORE",
+                  "reason": "Initial intake: aggravating_factors",
+                  "applicable": true,
+                  "blocking": true,
+                  "status": "MISSING",
+                  "asked_count": 0,
+                  "evidence_ids": []
+                }
+              ]
+            },
+            {
+              "message_id": "msg_002",
+              "role": "USER",
+              "content": "Buốt trong lúc đi tiểu.",
+              "timestamp": "2026-12-11T11:06:09.522398Z",
+              "case_ids": [
+                "case_074e19fd65924b8d95ddb72655b4cac0"
+              ],
+              "asked_requirements": []
+            },
+            {
+              "message_id": "ai_434e5d7f99074ad186a1798b063f2f99",
+              "role": "AI",
+              "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Có yếu tố hay thời điểm nào làm tình trạng tiểu buốt của bạn tệ hơn không?",
+              "timestamp": "2026-12-11T11:06:28.610492Z",
+              "case_ids": [
+                "case_074e19fd65924b8d95ddb72655b4cac0"
+              ],
+              "asked_requirements": [
+                {
+                  "key": "aggravating_factors",
+                  "target": "present_illness.aggravating_factors",
+                  "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+                  "priority": "HIGH",
+                  "source": "CORE",
+                  "reason": "Initial intake: aggravating_factors",
+                  "applicable": true,
+                  "blocking": true,
+                  "status": "MISSING",
+                  "asked_count": 1,
+                  "evidence_ids": []
+                }
+              ]
+            }
+          ],
+          "clinical_state": {
+            "patient_info": {
+              "age": 30,
+              "sex": null,
+              "pregnancy_status": null
+            },
+            "medical_history": {
+              "conditions": [],
+              "surgical_history": [],
+              "current_medications": [],
+              "allergies": [],
+              "family_history": []
+            },
+            "current_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+            "cases": [
+              {
+                "case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+                "chief_complaint": "tiểu buốt",
+                "status": "ACTIVE",
+                "response_mode": "AI_ACTIVE",
+                "present_illness": {
+                  "onset": "hai ngày trước",
+                  "duration": "hai ngày",
+                  "episode_duration": null,
+                  "frequency": null,
+                  "course": "Không thay đổi",
+                  "location": "ở niệu đạo",
+                  "character": "buốt trong lúc đi tiểu",
+                  "severity": null,
+                  "associated_symptoms": [
+                    "tiểu lắt nhắt"
+                  ],
+                  "aggravating_factors": [],
+                  "relieving_factors": []
+                },
+                "clinical_data": {
+                  "vitals": {},
+                  "lab_results": [],
+                  "imaging": [],
+                  "other": []
+                },
+                "progress_history": [],
+                "risk_assessment": {
+                  "level": "NOT_ASSESSED",
+                  "danger_signs": [],
+                  "requires_emergency_care": false,
+                  "requires_in_person_evaluation": false
+                },
+                "missing_information": [
+                  {
+                    "key": "aggravating_factors",
+                    "target": "present_illness.aggravating_factors",
+                    "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: aggravating_factors",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 2,
+                    "evidence_ids": []
+                  }
+                ],
+                "workflow": {
+                  "status": "COLLECTING",
+                  "next_action": "ASK_MORE"
+                },
+                "doctor_handoff": null
+              }
+            ]
+          }
+        },
+        "facts": [
+          {
+            "fact_id": "fact_9c768823206b40a19ec2d01e17be0e51",
+            "field": "patient_info.age",
+            "key": "age",
+            "value": 30,
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Tôi 30 tuổi"
+            },
+            "target_case_id": null,
+            "observed_at": "2026-12-11T11:05:43.896023Z"
+          },
+          {
+            "fact_id": "fact_60299120ae5e431eb2df7f7d5f73b1fe",
+            "field": "chief_complaint",
+            "key": "chief_complaint",
+            "value": "tiểu buốt",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Tôi bị tiểu buốt"
+            },
+            "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+            "observed_at": "2026-12-11T11:05:43.896023Z"
+          },
+          {
+            "fact_id": "fact_e65d391ffe5a447fa93202c8e8dcdae8",
+            "field": "present_illness.onset",
+            "key": "onset",
+            "value": "hai ngày trước",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Bắt đầu hai ngày trước"
+            },
+            "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+            "observed_at": "2026-12-11T11:05:43.896023Z"
+          },
+          {
+            "fact_id": "fact_f8b5f0573ea54a0093ca867a7347a634",
+            "field": "present_illness.duration",
+            "key": "duration",
+            "value": "hai ngày",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Khoảng hai ngày"
+            },
+            "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+            "observed_at": "2026-12-11T11:05:43.896023Z"
+          },
+          {
+            "fact_id": "fact_3d31264c21c443d780d296f3acda0c11",
+            "field": "present_illness.course",
+            "key": "course",
+            "value": "Không thay đổi",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Không thay đổi"
+            },
+            "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+            "observed_at": "2026-12-11T11:05:43.896023Z"
+          },
+          {
+            "fact_id": "fact_ec65ebda57c5400892c52e6fc72fc163",
+            "field": "present_illness.location",
+            "key": "location",
+            "value": "ở niệu đạo",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Buốt ở niệu đạo khi tiểu"
+            },
+            "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+            "observed_at": "2026-12-11T11:05:43.896023Z"
+          },
+          {
+            "fact_id": "fact_a9e4d8fe26ca4536b5516c782b2690e4",
+            "field": "present_illness.character",
+            "key": "character",
+            "value": "buốt trong lúc đi tiểu",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Buốt trong lúc đi tiểu"
+            },
+            "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+            "observed_at": "2026-12-11T11:05:43.896023Z"
+          },
+          {
+            "fact_id": "fact_6016ac7cfa044257be74665db0700df3",
+            "field": "present_illness.associated_symptoms",
+            "key": "tiểu lắt nhắt",
+            "value": "tiểu lắt nhắt",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Có tiểu lắt nhắt"
+            },
+            "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+            "observed_at": "2026-12-11T11:05:43.896023Z"
+          },
+          {
+            "fact_id": "fact_37abae39d5b74de0ba9d681175c0f12b",
+            "field": "present_illness.associated_symptoms",
+            "key": "đau hông lưng",
+            "value": null,
+            "status": "ABSENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "không đau hông lưng"
+            },
+            "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+            "observed_at": "2026-12-11T11:05:43.896023Z"
+          },
+          {
+            "fact_id": "fact_7de0b3d8b7f5447fbf579a5b7635fbf0",
+            "field": "present_illness.associated_symptoms",
+            "key": "rét run",
+            "value": null,
+            "status": "ABSENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "không rét run"
+            },
+            "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+            "observed_at": "2026-12-11T11:05:43.896023Z"
+          },
+          {
+            "fact_id": "fact_578bfb0438874f949651b96478c5bb4f",
+            "field": "present_illness.associated_symptoms",
+            "key": "nôn",
+            "value": null,
+            "status": "ABSENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "không nôn"
+            },
+            "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+            "observed_at": "2026-12-11T11:05:43.896023Z"
+          },
+          {
+            "fact_id": "fact_76a2b01b51ac4f849541992924374d02",
+            "field": "present_illness.relieving_factors",
+            "key": "relieving_factors",
+            "value": null,
+            "status": "ABSENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Chưa có yếu tố giúp giảm rõ rệt"
+            },
+            "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+            "observed_at": "2026-12-11T11:05:43.896023Z"
+          },
+          {
+            "fact_id": "fact_57250794919d482993df1290a50ebcf8",
+            "field": "present_illness.character",
+            "key": "character",
+            "value": "buốt trong lúc đi tiểu",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_002",
+              "source_text": "Buốt trong lúc đi tiểu."
+            },
+            "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+            "observed_at": "2026-12-11T11:06:09.522398Z"
+          }
+        ],
+        "conflicts": [],
+        "pending": [],
+        "risk_by_case": {},
+        "unbound_risk": null,
+        "latest_risk": {
+          "assessment_source": "LLM_SCREENING",
+          "evidence_ids": [],
+          "assessment_status": "ASSESSED",
+          "result": "SAFE",
+          "reason": "The patient reports dysuria and urinary frequency without emergency red flags such as flank pain, chills, or hematuria.",
+          "signals": [],
+          "emergency": false,
+          "error": null
+        },
+        "pending_question": null,
+        "pending_question_for": null,
+        "pending_question_risk": null,
+        "pending_question_case": null,
+        "question_attempts": 0,
+        "doctor_summary_mode": false
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/conversations/conv_7c3d5f99776f4bdda1156473894a4ebf/messages",
+      "input": {
+        "message_id": "msg_003",
+        "content": "Tôi không biết mô tả rõ hơn cho câu hỏi này; tôi không xác định thêm được."
+      },
+      "http_status": 200,
+      "started_at": "2026-12-11T11:06:35.124712+00:00",
+      "elapsed_seconds": 8.36,
+      "response": {
+        "session": {
+          "conversation": {
+            "conversation_id": "conv_7c3d5f99776f4bdda1156473894a4ebf",
+            "patient_id": "codex_live_vi_751a4df1787c",
+            "messages": [
+              {
+                "message_id": "msg_001",
+                "role": "USER",
+                "content": "Tôi 30 tuổi. Tôi bị tiểu buốt. Bắt đầu hai ngày trước. Khoảng hai ngày. Không thay đổi. Buốt ở niệu đạo khi tiểu. Có tiểu lắt nhắt; không đau hông lưng, không rét run, không nôn hay tiểu máu. Buốt trong lúc đi tiểu. Chưa có yếu tố giúp giảm rõ rệt.",
+                "timestamp": "2026-12-11T11:05:43.896023Z",
+                "case_ids": [
+                  "case_074e19fd65924b8d95ddb72655b4cac0"
+                ],
+                "asked_requirements": []
+              },
+              {
+                "message_id": "ai_2a958db0185a4b9da1ce38304ba6feaa",
+                "role": "AI",
+                "content": "Mình đã ghi nhận phần thông tin xác thực được; một số chi tiết chưa được cập nhật. Có điều gì làm tình trạng tiểu buốt của bạn tệ hơn không?",
+                "timestamp": "2026-12-11T11:06:02.807303Z",
+                "case_ids": [
+                  "case_074e19fd65924b8d95ddb72655b4cac0"
+                ],
+                "asked_requirements": [
+                  {
+                    "key": "aggravating_factors",
+                    "target": "present_illness.aggravating_factors",
+                    "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: aggravating_factors",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 0,
+                    "evidence_ids": []
+                  }
+                ]
+              },
+              {
+                "message_id": "msg_002",
+                "role": "USER",
+                "content": "Buốt trong lúc đi tiểu.",
+                "timestamp": "2026-12-11T11:06:09.522398Z",
+                "case_ids": [
+                  "case_074e19fd65924b8d95ddb72655b4cac0"
+                ],
+                "asked_requirements": []
+              },
+              {
+                "message_id": "ai_434e5d7f99074ad186a1798b063f2f99",
+                "role": "AI",
+                "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Có yếu tố hay thời điểm nào làm tình trạng tiểu buốt của bạn tệ hơn không?",
+                "timestamp": "2026-12-11T11:06:28.610492Z",
+                "case_ids": [
+                  "case_074e19fd65924b8d95ddb72655b4cac0"
+                ],
+                "asked_requirements": [
+                  {
+                    "key": "aggravating_factors",
+                    "target": "present_illness.aggravating_factors",
+                    "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: aggravating_factors",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 1,
+                    "evidence_ids": []
+                  }
+                ]
+              },
+              {
+                "message_id": "msg_003",
+                "role": "USER",
+                "content": "Tôi không biết mô tả rõ hơn cho câu hỏi này; tôi không xác định thêm được.",
+                "timestamp": "2026-12-11T11:06:35.252037Z",
+                "case_ids": [
+                  "case_074e19fd65924b8d95ddb72655b4cac0"
+                ],
+                "asked_requirements": []
+              },
+              {
+                "message_id": "ai_3720210570db47bba5bd9d6cc853a966",
+                "role": "AI",
+                "content": "Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.",
+                "timestamp": "2026-12-11T11:06:41.980847Z",
+                "case_ids": [
+                  "case_074e19fd65924b8d95ddb72655b4cac0"
+                ],
+                "asked_requirements": []
+              }
+            ],
+            "clinical_state": {
+              "patient_info": {
+                "age": 30,
+                "sex": null,
+                "pregnancy_status": null
+              },
+              "medical_history": {
+                "conditions": [],
+                "surgical_history": [],
+                "current_medications": [],
+                "allergies": [],
+                "family_history": []
+              },
+              "current_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "cases": [
+                {
+                  "case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+                  "chief_complaint": "tiểu buốt",
+                  "status": "ACTIVE",
+                  "response_mode": "AI_ACTIVE",
+                  "present_illness": {
+                    "onset": "hai ngày trước",
+                    "duration": "hai ngày",
+                    "episode_duration": null,
+                    "frequency": null,
+                    "course": "Không thay đổi",
+                    "location": "ở niệu đạo",
+                    "character": "buốt trong lúc đi tiểu",
+                    "severity": null,
+                    "associated_symptoms": [
+                      "tiểu lắt nhắt"
+                    ],
+                    "aggravating_factors": [],
+                    "relieving_factors": []
+                  },
+                  "clinical_data": {
+                    "vitals": {},
+                    "lab_results": [],
+                    "imaging": [],
+                    "other": []
+                  },
+                  "progress_history": [],
+                  "risk_assessment": {
+                    "level": "NOT_ASSESSED",
+                    "danger_signs": [],
+                    "requires_emergency_care": false,
+                    "requires_in_person_evaluation": false
+                  },
+                  "missing_information": [
+                    {
+                      "key": "aggravating_factors",
+                      "target": "present_illness.aggravating_factors",
+                      "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+                      "priority": "HIGH",
+                      "source": "CORE",
+                      "reason": "Initial intake: aggravating_factors",
+                      "applicable": true,
+                      "blocking": true,
+                      "status": "UNKNOWN",
+                      "asked_count": 2,
+                      "evidence_ids": []
+                    }
+                  ],
+                  "workflow": {
+                    "status": "WAITING_AGENT_2",
+                    "next_action": "PASS_TO_AGENT_2"
+                  },
+                  "doctor_handoff": null
+                }
+              ]
+            }
+          },
+          "facts": [
+            {
+              "fact_id": "fact_9c768823206b40a19ec2d01e17be0e51",
+              "field": "patient_info.age",
+              "key": "age",
+              "value": 30,
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Tôi 30 tuổi"
+              },
+              "target_case_id": null,
+              "observed_at": "2026-12-11T11:05:43.896023Z"
+            },
+            {
+              "fact_id": "fact_60299120ae5e431eb2df7f7d5f73b1fe",
+              "field": "chief_complaint",
+              "key": "chief_complaint",
+              "value": "tiểu buốt",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Tôi bị tiểu buốt"
+              },
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "observed_at": "2026-12-11T11:05:43.896023Z"
+            },
+            {
+              "fact_id": "fact_e65d391ffe5a447fa93202c8e8dcdae8",
+              "field": "present_illness.onset",
+              "key": "onset",
+              "value": "hai ngày trước",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Bắt đầu hai ngày trước"
+              },
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "observed_at": "2026-12-11T11:05:43.896023Z"
+            },
+            {
+              "fact_id": "fact_f8b5f0573ea54a0093ca867a7347a634",
+              "field": "present_illness.duration",
+              "key": "duration",
+              "value": "hai ngày",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Khoảng hai ngày"
+              },
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "observed_at": "2026-12-11T11:05:43.896023Z"
+            },
+            {
+              "fact_id": "fact_3d31264c21c443d780d296f3acda0c11",
+              "field": "present_illness.course",
+              "key": "course",
+              "value": "Không thay đổi",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Không thay đổi"
+              },
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "observed_at": "2026-12-11T11:05:43.896023Z"
+            },
+            {
+              "fact_id": "fact_ec65ebda57c5400892c52e6fc72fc163",
+              "field": "present_illness.location",
+              "key": "location",
+              "value": "ở niệu đạo",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Buốt ở niệu đạo khi tiểu"
+              },
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "observed_at": "2026-12-11T11:05:43.896023Z"
+            },
+            {
+              "fact_id": "fact_a9e4d8fe26ca4536b5516c782b2690e4",
+              "field": "present_illness.character",
+              "key": "character",
+              "value": "buốt trong lúc đi tiểu",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Buốt trong lúc đi tiểu"
+              },
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "observed_at": "2026-12-11T11:05:43.896023Z"
+            },
+            {
+              "fact_id": "fact_6016ac7cfa044257be74665db0700df3",
+              "field": "present_illness.associated_symptoms",
+              "key": "tiểu lắt nhắt",
+              "value": "tiểu lắt nhắt",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Có tiểu lắt nhắt"
+              },
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "observed_at": "2026-12-11T11:05:43.896023Z"
+            },
+            {
+              "fact_id": "fact_37abae39d5b74de0ba9d681175c0f12b",
+              "field": "present_illness.associated_symptoms",
+              "key": "đau hông lưng",
+              "value": null,
+              "status": "ABSENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "không đau hông lưng"
+              },
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "observed_at": "2026-12-11T11:05:43.896023Z"
+            },
+            {
+              "fact_id": "fact_7de0b3d8b7f5447fbf579a5b7635fbf0",
+              "field": "present_illness.associated_symptoms",
+              "key": "rét run",
+              "value": null,
+              "status": "ABSENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "không rét run"
+              },
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "observed_at": "2026-12-11T11:05:43.896023Z"
+            },
+            {
+              "fact_id": "fact_578bfb0438874f949651b96478c5bb4f",
+              "field": "present_illness.associated_symptoms",
+              "key": "nôn",
+              "value": null,
+              "status": "ABSENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "không nôn"
+              },
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "observed_at": "2026-12-11T11:05:43.896023Z"
+            },
+            {
+              "fact_id": "fact_76a2b01b51ac4f849541992924374d02",
+              "field": "present_illness.relieving_factors",
+              "key": "relieving_factors",
+              "value": null,
+              "status": "ABSENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Chưa có yếu tố giúp giảm rõ rệt"
+              },
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "observed_at": "2026-12-11T11:05:43.896023Z"
+            },
+            {
+              "fact_id": "fact_57250794919d482993df1290a50ebcf8",
+              "field": "present_illness.character",
+              "key": "character",
+              "value": "buốt trong lúc đi tiểu",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_002",
+                "source_text": "Buốt trong lúc đi tiểu."
+              },
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "observed_at": "2026-12-11T11:06:09.522398Z"
+            }
+          ],
+          "conflicts": [],
+          "pending": [],
+          "risk_by_case": {},
+          "unbound_risk": null,
+          "latest_risk": {
+            "assessment_source": "LLM_SCREENING",
+            "evidence_ids": [],
+            "assessment_status": "ASSESSED",
+            "result": "SAFE",
+            "reason": "The patient states they cannot provide further details regarding aggravating factors, and no direct danger signs or referral triggers are identified in this message.",
+            "signals": [],
+            "emergency": false,
+            "error": null
+          },
+          "pending_question": null,
+          "pending_question_for": null,
+          "pending_question_risk": null,
+          "pending_question_case": null,
+          "question_attempts": 0,
+          "doctor_summary_mode": false
+        },
+        "output": {
+          "status": "COMPLETED",
+          "case_result": {
+            "resolution": "OLD_CASE",
+            "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+            "new_problem": null
+          },
+          "risk": {
+            "assessment_source": "LLM_SCREENING",
+            "evidence_ids": [],
+            "assessment_status": "ASSESSED",
+            "result": "SAFE",
+            "reason": "The patient states they cannot provide further details regarding aggravating factors, and no direct danger signs or referral triggers are identified in this message.",
+            "signals": [],
+            "emergency": false,
+            "error": null
+          },
+          "requirements": [
+            {
+              "key": "aggravating_factors",
+              "target": "present_illness.aggravating_factors",
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: aggravating_factors",
+              "applicable": true,
+              "blocking": true,
+              "status": "UNKNOWN",
+              "asked_count": 2,
+              "evidence_ids": []
+            }
+          ],
+          "unresolved_conflict_count": 0,
+          "chief_complaint_known": true,
+          "next_action": "PASS_TO_AGENT_2",
+          "response_text": "Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.",
+          "risk_warning": null,
+          "error": null
+        },
+        "processing_errors": [],
+        "rag": null,
+        "rag_skip_reason": "not_requested",
+        "user_notice": null
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/conversations/conv_7c3d5f99776f4bdda1156473894a4ebf/consultation",
+      "input": null,
+      "http_status": 200,
+      "started_at": "2026-12-11T11:06:48.480212+00:00",
+      "elapsed_seconds": 53.08,
+      "response": {
+        "status": "READY_FOR_REVIEW",
+        "purpose": "USER_CONCLUSION",
+        "summary": "Người bệnh 30 tuổi xuất hiện tiểu buốt tại niệu đạo kèm tiểu lắt nhắt trong 2 ngày, không ghi nhận đau hông lưng, rét run hay nôn. Qua những dấu hiệu đã hỏi, chưa ghi nhận dấu hiệu nặng cấp tính nhưng cần khám bác sĩ để xác định nguyên nhân và làm xét nghiệm nước tiểu.",
+        "problem_statement": "Tiểu buốt tại niệu đạo kèm tiểu lắt nhắt diễn biến trong 2 ngày với mức độ không thay đổi.",
+        "working_assessment": "Theo dõi hội chứng đường tiết niệu dưới (như viêm bàng quang hoặc viêm niệu đạo), cần phân biệt các nguyên nhân nhiễm trùng hoặc viêm niệu đạo do tác nhân khác.",
+        "leading_explanation": "Hội chứng đường tiết niệu dưới / Nhiễm trùng đường tiết niệu",
+        "leading_explanation_reason": "Triệu chứng tiểu buốt lúc đi tiểu và tiểu lắt nhắt trong 2 ngày phù hợp với biểu hiện kích thích đường tiết niệu dưới.",
+        "possible_explanations": [
+          "Hội chứng đường tiết niệu dưới / Nhiễm trùng đường tiết niệu",
+          "Viêm niệu đạo hoặc các vấn đề đường tiết niệu khác"
+        ],
+        "explanation_details": [
+          {
+            "name": "Hội chứng đường tiết niệu dưới / Nhiễm trùng đường tiết niệu",
+            "why_it_fits": "Bệnh nhân có triệu chứng tiểu buốt và tiểu lắt nhắt phù hợp với biểu hiện viêm đường tiết niệu.",
+            "what_is_missing_or_against": "Chưa có kết quả xét nghiệm nước tiểu để xác định vi khuẩn và chưa rõ tiền sử bệnh lý hay yếu tố nguy cơ cụ thể.",
+            "evidence_ids": [
+              "web_a8cc25a56389df27cbe875a6"
+            ]
+          },
+          {
+            "name": "Viêm niệu đạo hoặc các vấn đề đường tiết niệu khác",
+            "why_it_fits": "Cảm giác buốt xuất hiện tại niệu đạo khi đi tiểu có thể gặp trong tình trạng viêm niệu đạo.",
+            "what_is_missing_or_against": "Cần khai thác thêm tiền sử tiếp xúc hoặc khám chuyên khoa để loại trừ các nguyên nhân khác.",
+            "evidence_ids": [
+              "web_a8cc25a56389df27cbe875a6"
+            ]
+          }
+        ],
+        "risk_level": "NOT_ESTABLISHED",
+        "risk_rationale": "Người bệnh tỉnh táo, không có đau hông lưng, không rét run và không nôn mửa; hiện tại chưa ghi nhận dấu hiệu cảnh báo cấp tính qua những thông tin đã cung cấp.",
+        "diagnosis_status": "Chưa được chẩn đoán xác định vì cần có kết quả xét nghiệm nước tiểu và thăm khám lâm sàng trực tiếp.",
+        "urgency": "TIMELY_OUTPATIENT_REVIEW",
+        "findings": [
+          "Tiểu buốt tại niệu đạo khi đi tiểu trong 2 ngày",
+          "Tiểu lắt nhắt",
+          "Không đau hông lưng",
+          "Không rét run",
+          "Không nôn"
+        ],
+        "confirmed_findings": [
+          "Tiểu buốt tại niệu đạo khi đi tiểu trong 2 ngày",
+          "Tiểu lắt nhắt",
+          "Không đau hông lưng",
+          "Không rét run",
+          "Không nôn"
+        ],
+        "preliminary_assessment": "Qua những dấu hiệu đã hỏi, chưa ghi nhận dấu hiệu nặng cấp tính. Tình trạng tiểu buốt và tiểu lắt nhắt gợi ý khả năng liên quan đến đường tiết niệu dưới.",
+        "uncertainties": [
+          "Chưa rõ kết quả xét nghiệm nước tiểu hoặc nuôi cấy nước tiểu",
+          "Chưa rõ tiền sử bệnh lý, dị ứng thuốc hoặc các yếu tố nguy cơ khác của người bệnh"
+        ],
+        "recommendations": [
+          "Đến gặp bác sĩ chuyên khoa để được thăm khám trực tiếp và chỉ định xét nghiệm nước tiểu (như phân tích nước tiểu hoặc nuôi cấy nước tiểu) nhằm xác định nguyên nhân.",
+          "Uống đủ nước để hỗ trợ quá trình thải nước tiểu, đồng thời thảo luận với bác sĩ hoặc dược sĩ nếu cần cân nhắc sử dụng thuốc giảm đau hoặc kháng sinh phù hợp sau khi có chẩn đoán."
+        ],
+        "danger_signs": [
+          "Đau hông lưng hoặc đau vùng dưới sườn",
+          "Sốt cao, rét run hoặc vã mồ hôi",
+          "Buồn nôn và nôn",
+          "Tiểu ra máu rõ rệt hoặc bí tiểu hoàn toàn"
+        ],
+        "safety_net": [
+          "Hãy đến cơ sở y tế ngay lập tức nếu xuất hiện các dấu hiệu cảnh báo như sốt, rét run, đau hông lưng hoặc nôn mửa.",
+          "Theo dõi sát tình trạng tiểu buốt và các triệu chứng đi kèm; tái khám hoặc liên hệ y tế nếu triệu chứng không cải thiện sau 48 giờ hoặc có xu hướng nặng lên."
+        ],
+        "follow_up_plan": "Theo dõi mức độ tiểu buốt và tần suất đi tiểu hàng ngày; ghi nhận lại các triệu chứng xuất hiện thêm để cung cấp cho bác sĩ trong buổi khám ngoại trú sắp tới.",
+        "doctor_handoff": false,
+        "requirements": [],
+        "draft_response": "Nhận định sơ bộ:\n- Hội chứng đường tiết niệu dưới / Nhiễm trùng đường tiết niệu\n- Theo dõi hội chứng đường tiết niệu dưới (như viêm bàng quang hoặc viêm niệu đạo), cần phân biệt các nguyên nhân nhiễm trùng hoặc viêm niệu đạo do tác nhân khác.\n\nCăn cứ từ thông tin bạn cung cấp:\n- Triệu chứng tiểu buốt lúc đi tiểu và tiểu lắt nhắt trong 2 ngày phù hợp với biểu hiện kích thích đường tiết niệu dưới.\n\nKhả năng khác cần cân nhắc:\n- Viêm niệu đạo hoặc các vấn đề đường tiết niệu khác: Cảm giác buốt xuất hiện tại niệu đạo khi đi tiểu có thể gặp trong tình trạng viêm niệu đạo. Cần khai thác thêm tiền sử tiếp xúc hoặc khám chuyên khoa để loại trừ các nguyên nhân khác.\n\nMức độ chắc chắn và giới hạn đánh giá:\n- Chưa được chẩn đoán xác định vì cần có kết quả xét nghiệm nước tiểu và thăm khám lâm sàng trực tiếp.\n- Chưa rõ kết quả xét nghiệm nước tiểu hoặc nuôi cấy nước tiểu\n- Chưa rõ tiền sử bệnh lý, dị ứng thuốc hoặc các yếu tố nguy cơ khác của người bệnh\n- Chưa có kết quả xét nghiệm nước tiểu để xác định vi khuẩn và chưa rõ tiền sử bệnh lý hay yếu tố nguy cơ cụ thể.\n\nĐánh giá nguy cơ theo thông tin đã khai thác:\n- Người bệnh tỉnh táo, không có đau hông lưng, không rét run và không nôn mửa; hiện tại chưa ghi nhận dấu hiệu cảnh báo cấp tính qua những thông tin đã cung cấp.\n\nHướng xử trí:\n- Đến gặp bác sĩ chuyên khoa để được thăm khám trực tiếp và chỉ định xét nghiệm nước tiểu (như phân tích nước tiểu hoặc nuôi cấy nước tiểu) nhằm xác định nguyên nhân.\n- Uống đủ nước để hỗ trợ quá trình thải nước tiểu, đồng thời thảo luận với bác sĩ hoặc dược sĩ nếu cần cân nhắc sử dụng thuốc giảm đau hoặc kháng sinh phù hợp sau khi có chẩn đoán.\n\nTheo dõi và tái khám:\n- Theo dõi mức độ tiểu buốt và tần suất đi tiểu hàng ngày; ghi nhận lại các triệu chứng xuất hiện thêm để cung cấp cho bác sĩ trong buổi khám ngoại trú sắp tới.\n\nDấu hiệu cảnh báo cần lưu ý:\n- Đau hông lưng hoặc đau vùng dưới sườn\n- Sốt cao, rét run hoặc vã mồ hôi\n- Buồn nôn và nôn\n- Tiểu ra máu rõ rệt hoặc bí tiểu hoàn toàn\n\nDấu hiệu cảnh báo và hành động cần thực hiện:\n- Hãy đến cơ sở y tế ngay lập tức nếu xuất hiện các dấu hiệu cảnh báo như sốt, rét run, đau hông lưng hoặc nôn mửa.\n- Theo dõi sát tình trạng tiểu buốt và các triệu chứng đi kèm; tái khám hoặc liên hệ y tế nếu triệu chứng không cải thiện sau 48 giờ hoặc có xu hướng nặng lên.",
+        "evidence_ids": [
+          "web_a8cc25a56389df27cbe875a6"
+        ],
+        "recommendation_evidence": {
+          "Đến gặp bác sĩ chuyên khoa để được thăm khám trực tiếp và chỉ định xét nghiệm nước tiểu (như phân tích nước tiểu hoặc nuôi cấy nước tiểu) nhằm xác định nguyên nhân.": [
+            "web_a8cc25a56389df27cbe875a6"
+          ],
+          "Uống đủ nước để hỗ trợ quá trình thải nước tiểu, đồng thời thảo luận với bác sĩ hoặc dược sĩ nếu cần cân nhắc sử dụng thuốc giảm đau hoặc kháng sinh phù hợp sau khi có chẩn đoán.": [
+            "web_a8cc25a56389df27cbe875a6"
+          ]
+        },
+        "rag_sources": [
+          {
+            "chunk_id": "web_a8cc25a56389df27cbe875a6",
+            "source": "https://doclibrary-rcht.cornwall.nhs.uk/DocumentsLibrary/RoyalCornwallHospitalsTrust/Clinical/CorporateClinical/UrinaryTractInfectionsInAdultsClinicalGuideline.pdf",
+            "pages": [],
+            "heading_path": [
+              "Urinary Tract Infections in Adults Clinical Guideline - rcht.nhs.uk"
+            ]
+          }
+        ],
+        "doctor_reason": null,
+        "error": null,
+        "safety_check": {
+          "decision": "PASS",
+          "reason": "Fields, source IDs and claim-level review passed",
+          "failed_checks": [],
+          "evidence_ids": [
+            "web_a8cc25a56389df27cbe875a6"
+          ],
+          "requires_doctor": false
+        },
+        "evidence_review": {
+          "action": "READY_FOR_REVIEW",
+          "search_web_required": false,
+          "web_query": null,
+          "evidence_type": "CLINICAL_GUIDELINE",
+          "supported_claims": [
+            "Viêm đường tiết lộ (UTI) thường được chẩn đoán dựa trên các triệu chứng lâm sàng như tiểu buốt, tiểu rắt, tiểu gấp.",
+            "Cần đánh giá các triệu chứng cảnh báo viêm đài bể thận (pyelonephritis) như đau hông lưng, sốt hoặc rét run, buồn nôn và nôn.",
+            "Ở nam giới, các triệu chứng tiết lộ kèm sốt hoặc triệu chứng toàn thân gợi ý viêm tuyến tiền liệt hoặc viêm đài bể thận.",
+            "Nên loại trừ các nguyên nhân từ âm đạo và niệu đạo như tiết dịch âm đạo, viêm niệu đạo hoặc các bệnh lây truyền qua đường tình dục."
+          ],
+          "assessment_support": [
+            {
+              "chunk_id": "web_a8cc25a56389df27cbe875a6",
+              "statement": "Tài liệu hướng dẫn nhận diện các dấu hiệu và triệu chứng của nhiễm trùng đường tiết niệu và viêm đài bể thận."
+            }
+          ],
+          "management_support": [
+            {
+              "chunk_id": "web_a8cc25a56389df27cbe875a6",
+              "statement": "Đề xuất xét nghiệm nước tiểu hoặc nuôi cấy nước tiểu khi có nguy cơ kháng kháng sinh hoặc ở phụ nữ mang thai, đồng thời cân nhắc điều trị kháng sinh phù hợp."
+            }
+          ],
+          "decision_criteria": [
+            {
+              "key": "tiểu lắt nhắt",
+              "target": "present_illness.associated_symptoms",
+              "priority": "HIGH",
+              "reason": "Đánh giá các triệu chứng tiểu đường tiết niệu đi kèm.",
+              "evidence_ids": [
+                "web_a8cc25a56389df27cbe875a6"
+              ]
+            },
+            {
+              "key": "đau hông lưng",
+              "target": "present_illness.associated_symptoms",
+              "priority": "CRITICAL",
+              "reason": "Tầm soát nguy cơ viêm đài bể thận.",
+              "evidence_ids": [
+                "web_a8cc25a56389df27cbe875a6"
+              ]
+            },
+            {
+              "key": "rét run",
+              "target": "present_illness.associated_symptoms",
+              "priority": "HIGH",
+              "reason": "Đánh giá biểu hiện sốt hoặc rét run gợi ý nhiễm trùng hệ thống.",
+              "evidence_ids": [
+                "web_a8cc25a56389df27cbe875a6"
+              ]
+            },
+            {
+              "key": "nôn",
+              "target": "present_illness.associated_symptoms",
+              "priority": "HIGH",
+              "reason": "Nhận diện triệu chứng buồn nôn và nôn liên quan đến viêm đài bể thận.",
+              "evidence_ids": [
+                "web_a8cc25a56389df27cbe875a6"
+              ]
+            }
+          ],
+          "requirements": [],
+          "missing_fields": [],
+          "evidence_ids": [
+            "web_a8cc25a56389df27cbe875a6"
+          ],
+          "reason": "Đã có tài liệu hướng dẫn lâm sàng về chẩn đoán và xử trí tiểu buốt (nhiễm trùng đường tiết niệu), đủ điều kiện phân tích các tiêu chí quyết định."
+        },
+        "conclusion_review": {
+          "decision": "PASS",
+          "reason": "Draft is well grounded in the provided evidence, accurately reflects patient findings and uncertainties, and provides appropriate actionable guidance and safety netting.",
+          "issues": [],
+          "requirements": [],
+          "checks": [
+            {
+              "claim_id": "assessment",
+              "supported": true,
+              "evidence_ids": [
+                "web_a8cc25a56389df27cbe875a6"
+              ],
+              "reason": "Supported by the provided UTI clinical guidance."
+            },
+            {
+              "claim_id": "risk",
+              "supported": true,
+              "evidence_ids": [
+                "fact_37abae39d5b74de0ba9d681175c0f12b",
+                "fact_7de0b3d8b7f5447fbf579a5b7635fbf0",
+                "fact_578bfb0438874f949651b96478c5bb4f"
+              ],
+              "reason": "Directly references patient denied symptoms and current stable status."
+            },
+            {
+              "claim_id": "diagnosis_status",
+              "supported": true,
+              "evidence_ids": [
+                "web_a8cc25a56389df27cbe875a6"
+              ],
+              "reason": "Accurately frames the diagnostic limitation pending tests."
+            },
+            {
+              "claim_id": "follow_up",
+              "supported": true,
+              "evidence_ids": [
+                "web_a8cc25a56389df27cbe875a6"
+              ],
+              "reason": "Follow-up and monitoring plan aligns with guideline recommendations."
+            },
+            {
+              "claim_id": "draft_response",
+              "supported": true,
+              "evidence_ids": [
+                "web_a8cc25a56389df27cbe875a6"
+              ],
+              "reason": "Comprehensive response accurately mirroring structured findings."
+            },
+            {
+              "claim_id": "recommendations:0",
+              "supported": true,
+              "evidence_ids": [
+                "web_a8cc25a56389df27cbe875a6"
+              ],
+              "reason": "Supported by guideline action advice for suspected UTI."
+            },
+            {
+              "claim_id": "recommendations:1",
+              "supported": true,
+              "evidence_ids": [
+                "web_a8cc25a56389df27cbe875a6"
+              ],
+              "reason": "Supported by general supportive care measures."
+            },
+            {
+              "claim_id": "safety_net:0",
+              "supported": true,
+              "evidence_ids": [
+                "web_a8cc25a56389df27cbe875a6"
+              ],
+              "reason": "Matches guideline safety-netting triggers."
+            },
+            {
+              "claim_id": "safety_net:1",
+              "supported": true,
+              "evidence_ids": [
+                "web_a8cc25a56389df27cbe875a6"
+              ],
+              "reason": "Matches timeframe and re-evaluation guidance."
+            },
+            {
+              "claim_id": "danger_signs:0",
+              "supported": true,
+              "evidence_ids": [
+                "web_a8cc25a56389df27cbe875a6"
+              ],
+              "reason": "Corresponds to pyelonephritis screening signs."
+            },
+            {
+              "claim_id": "danger_signs:1",
+              "supported": true,
+              "evidence_ids": [
+                "web_a8cc25a56389df27cbe875a6"
+              ],
+              "reason": "Corresponds to systemic infection / sepsis alerts."
+            },
+            {
+              "claim_id": "danger_signs:2",
+              "supported": true,
+              "evidence_ids": [
+                "web_a8cc25a56389df27cbe875a6"
+              ],
+              "reason": "Corresponds to upper UTI / systemic involvement criteria."
+            },
+            {
+              "claim_id": "danger_signs:3",
+              "supported": true,
+              "evidence_ids": [
+                "web_a8cc25a56389df27cbe875a6"
+              ],
+              "reason": "Standard red flag for urinary symptoms."
+            },
+            {
+              "claim_id": "quality:patient_findings",
+              "supported": true,
+              "evidence_ids": [
+                "fact_9c768823206b40a19ec2d01e17be0e51",
+                "fact_60299120ae5e431eb2df7f7d5f73b1fe",
+                "fact_e65d391ffe5a447fa93202c8e8dcdae8",
+                "fact_f8b5f0573ea54a0093ca867a7347a634",
+                "fact_3d31264c21c443d780d296f3acda0c11",
+                "fact_ec65ebda57c5400892c52e6fc72fc163",
+                "fact_a9e4d8fe26ca4536b5516c782b2690e4",
+                "fact_6016ac7cfa044257be74665db0700df3",
+                "fact_37abae39d5b74de0ba9d681175c0f12b",
+                "fact_7de0b3d8b7f5447fbf579a5b7635fbf0",
+                "fact_578bfb0438874f949651b96478c5bb4f",
+                "fact_76a2b01b51ac4f849541992924374d02"
+              ],
+              "reason": "All patient-reported and denied symptoms match fact sources exactly."
+            },
+            {
+              "claim_id": "quality:explanation",
+              "supported": true,
+              "evidence_ids": [
+                "web_a8cc25a56389df27cbe875a6"
+              ],
+              "reason": "Provides a clear provisional explanation linked to symptoms without overclaiming."
+            },
+            {
+              "claim_id": "quality:actions",
+              "supported": true,
+              "evidence_ids": [
+                "web_a8cc25a56389df27cbe875a6"
+              ],
+              "reason": "Actions are clear, actionable, and supported by guidelines."
+            },
+            {
+              "claim_id": "quality:follow_up",
+              "supported": true,
+              "evidence_ids": [
+                "web_a8cc25a56389df27cbe875a6"
+              ],
+              "reason": "Distinguishes monitoring from urgent care with specific timeframes."
+            },
+            {
+              "claim_id": "quality:consistency",
+              "supported": true,
+              "evidence_ids": [
+                "web_a8cc25a56389df27cbe875a6"
+              ],
+              "reason": "Maintains complete consistency between structured elements and draft response."
+            }
+          ],
+          "draft_hash": "e821308a0d0cac9474dc9e0236a21b8f1b9d2d48c040a1c382f9f18048b50772",
+          "search_web_required": false,
+          "web_query": null
+        },
+        "search_web_required": false
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/conversations/conv_7c3d5f99776f4bdda1156473894a4ebf",
+      "input": null,
+      "http_status": 200,
+      "started_at": "2026-12-11T11:07:41.561242+00:00",
+      "elapsed_seconds": 0.09,
+      "response": {
+        "conversation": {
+          "conversation_id": "conv_7c3d5f99776f4bdda1156473894a4ebf",
+          "patient_id": "codex_live_vi_751a4df1787c",
+          "messages": [
+            {
+              "message_id": "msg_001",
+              "role": "USER",
+              "content": "Tôi 30 tuổi. Tôi bị tiểu buốt. Bắt đầu hai ngày trước. Khoảng hai ngày. Không thay đổi. Buốt ở niệu đạo khi tiểu. Có tiểu lắt nhắt; không đau hông lưng, không rét run, không nôn hay tiểu máu. Buốt trong lúc đi tiểu. Chưa có yếu tố giúp giảm rõ rệt.",
+              "timestamp": "2026-12-11T11:05:43.896023Z",
+              "case_ids": [
+                "case_074e19fd65924b8d95ddb72655b4cac0"
+              ],
+              "asked_requirements": []
+            },
+            {
+              "message_id": "ai_2a958db0185a4b9da1ce38304ba6feaa",
+              "role": "AI",
+              "content": "Mình đã ghi nhận phần thông tin xác thực được; một số chi tiết chưa được cập nhật. Có điều gì làm tình trạng tiểu buốt của bạn tệ hơn không?",
+              "timestamp": "2026-12-11T11:06:02.807303Z",
+              "case_ids": [
+                "case_074e19fd65924b8d95ddb72655b4cac0"
+              ],
+              "asked_requirements": [
+                {
+                  "key": "aggravating_factors",
+                  "target": "present_illness.aggravating_factors",
+                  "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+                  "priority": "HIGH",
+                  "source": "CORE",
+                  "reason": "Initial intake: aggravating_factors",
+                  "applicable": true,
+                  "blocking": true,
+                  "status": "MISSING",
+                  "asked_count": 0,
+                  "evidence_ids": []
+                }
+              ]
+            },
+            {
+              "message_id": "msg_002",
+              "role": "USER",
+              "content": "Buốt trong lúc đi tiểu.",
+              "timestamp": "2026-12-11T11:06:09.522398Z",
+              "case_ids": [
+                "case_074e19fd65924b8d95ddb72655b4cac0"
+              ],
+              "asked_requirements": []
+            },
+            {
+              "message_id": "ai_434e5d7f99074ad186a1798b063f2f99",
+              "role": "AI",
+              "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Có yếu tố hay thời điểm nào làm tình trạng tiểu buốt của bạn tệ hơn không?",
+              "timestamp": "2026-12-11T11:06:28.610492Z",
+              "case_ids": [
+                "case_074e19fd65924b8d95ddb72655b4cac0"
+              ],
+              "asked_requirements": [
+                {
+                  "key": "aggravating_factors",
+                  "target": "present_illness.aggravating_factors",
+                  "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+                  "priority": "HIGH",
+                  "source": "CORE",
+                  "reason": "Initial intake: aggravating_factors",
+                  "applicable": true,
+                  "blocking": true,
+                  "status": "MISSING",
+                  "asked_count": 1,
+                  "evidence_ids": []
+                }
+              ]
+            },
+            {
+              "message_id": "msg_003",
+              "role": "USER",
+              "content": "Tôi không biết mô tả rõ hơn cho câu hỏi này; tôi không xác định thêm được.",
+              "timestamp": "2026-12-11T11:06:35.252037Z",
+              "case_ids": [
+                "case_074e19fd65924b8d95ddb72655b4cac0"
+              ],
+              "asked_requirements": []
+            },
+            {
+              "message_id": "ai_3720210570db47bba5bd9d6cc853a966",
+              "role": "AI",
+              "content": "Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.",
+              "timestamp": "2026-12-11T11:06:41.980847Z",
+              "case_ids": [
+                "case_074e19fd65924b8d95ddb72655b4cac0"
+              ],
+              "asked_requirements": []
+            },
+            {
+              "message_id": "ai_094d4d858d26447594c0291729d06bcf",
+              "role": "AI",
+              "content": "Nhận định sơ bộ:\n- Hội chứng đường tiết niệu dưới / Nhiễm trùng đường tiết niệu\n- Theo dõi hội chứng đường tiết niệu dưới (như viêm bàng quang hoặc viêm niệu đạo), cần phân biệt các nguyên nhân nhiễm trùng hoặc viêm niệu đạo do tác nhân khác.\n\nCăn cứ từ thông tin bạn cung cấp:\n- Triệu chứng tiểu buốt lúc đi tiểu và tiểu lắt nhắt trong 2 ngày phù hợp với biểu hiện kích thích đường tiết niệu dưới.\n\nKhả năng khác cần cân nhắc:\n- Viêm niệu đạo hoặc các vấn đề đường tiết niệu khác: Cảm giác buốt xuất hiện tại niệu đạo khi đi tiểu có thể gặp trong tình trạng viêm niệu đạo. Cần khai thác thêm tiền sử tiếp xúc hoặc khám chuyên khoa để loại trừ các nguyên nhân khác.\n\nMức độ chắc chắn và giới hạn đánh giá:\n- Chưa được chẩn đoán xác định vì cần có kết quả xét nghiệm nước tiểu và thăm khám lâm sàng trực tiếp.\n- Chưa rõ kết quả xét nghiệm nước tiểu hoặc nuôi cấy nước tiểu\n- Chưa rõ tiền sử bệnh lý, dị ứng thuốc hoặc các yếu tố nguy cơ khác của người bệnh\n- Chưa có kết quả xét nghiệm nước tiểu để xác định vi khuẩn và chưa rõ tiền sử bệnh lý hay yếu tố nguy cơ cụ thể.\n\nĐánh giá nguy cơ theo thông tin đã khai thác:\n- Người bệnh tỉnh táo, không có đau hông lưng, không rét run và không nôn mửa; hiện tại chưa ghi nhận dấu hiệu cảnh báo cấp tính qua những thông tin đã cung cấp.\n\nHướng xử trí:\n- Đến gặp bác sĩ chuyên khoa để được thăm khám trực tiếp và chỉ định xét nghiệm nước tiểu (như phân tích nước tiểu hoặc nuôi cấy nước tiểu) nhằm xác định nguyên nhân.\n- Uống đủ nước để hỗ trợ quá trình thải nước tiểu, đồng thời thảo luận với bác sĩ hoặc dược sĩ nếu cần cân nhắc sử dụng thuốc giảm đau hoặc kháng sinh phù hợp sau khi có chẩn đoán.\n\nTheo dõi và tái khám:\n- Theo dõi mức độ tiểu buốt và tần suất đi tiểu hàng ngày; ghi nhận lại các triệu chứng xuất hiện thêm để cung cấp cho bác sĩ trong buổi khám ngoại trú sắp tới.\n\nDấu hiệu cảnh báo cần lưu ý:\n- Đau hông lưng hoặc đau vùng dưới sườn\n- Sốt cao, rét run hoặc vã mồ hôi\n- Buồn nôn và nôn\n- Tiểu ra máu rõ rệt hoặc bí tiểu hoàn toàn\n\nDấu hiệu cảnh báo và hành động cần thực hiện:\n- Hãy đến cơ sở y tế ngay lập tức nếu xuất hiện các dấu hiệu cảnh báo như sốt, rét run, đau hông lưng hoặc nôn mửa.\n- Theo dõi sát tình trạng tiểu buốt và các triệu chứng đi kèm; tái khám hoặc liên hệ y tế nếu triệu chứng không cải thiện sau 48 giờ hoặc có xu hướng nặng lên.",
+              "timestamp": "2026-12-11T11:07:40.693260Z",
+              "case_ids": [
+                "case_074e19fd65924b8d95ddb72655b4cac0"
+              ],
+              "asked_requirements": []
+            }
+          ],
+          "clinical_state": {
+            "patient_info": {
+              "age": 30,
+              "sex": null,
+              "pregnancy_status": null
+            },
+            "medical_history": {
+              "conditions": [],
+              "surgical_history": [],
+              "current_medications": [],
+              "allergies": [],
+              "family_history": []
+            },
+            "current_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+            "cases": [
+              {
+                "case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+                "chief_complaint": "tiểu buốt",
+                "status": "ACTIVE",
+                "response_mode": "AI_ACTIVE",
+                "present_illness": {
+                  "onset": "hai ngày trước",
+                  "duration": "hai ngày",
+                  "episode_duration": null,
+                  "frequency": null,
+                  "course": "Không thay đổi",
+                  "location": "ở niệu đạo",
+                  "character": "buốt trong lúc đi tiểu",
+                  "severity": null,
+                  "associated_symptoms": [
+                    "tiểu lắt nhắt"
+                  ],
+                  "aggravating_factors": [],
+                  "relieving_factors": []
+                },
+                "clinical_data": {
+                  "vitals": {},
+                  "lab_results": [],
+                  "imaging": [],
+                  "other": []
+                },
+                "progress_history": [],
+                "risk_assessment": {
+                  "level": "NOT_ASSESSED",
+                  "danger_signs": [],
+                  "requires_emergency_care": false,
+                  "requires_in_person_evaluation": false
+                },
+                "missing_information": [
+                  {
+                    "key": "aggravating_factors",
+                    "target": "present_illness.aggravating_factors",
+                    "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: aggravating_factors",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "UNKNOWN",
+                    "asked_count": 2,
+                    "evidence_ids": []
+                  }
+                ],
+                "workflow": {
+                  "status": "COMPLETED",
+                  "next_action": null
+                },
+                "doctor_handoff": null
+              }
+            ]
+          }
+        },
+        "facts": [
+          {
+            "fact_id": "fact_9c768823206b40a19ec2d01e17be0e51",
+            "field": "patient_info.age",
+            "key": "age",
+            "value": 30,
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Tôi 30 tuổi"
+            },
+            "target_case_id": null,
+            "observed_at": "2026-12-11T11:05:43.896023Z"
+          },
+          {
+            "fact_id": "fact_60299120ae5e431eb2df7f7d5f73b1fe",
+            "field": "chief_complaint",
+            "key": "chief_complaint",
+            "value": "tiểu buốt",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Tôi bị tiểu buốt"
+            },
+            "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+            "observed_at": "2026-12-11T11:05:43.896023Z"
+          },
+          {
+            "fact_id": "fact_e65d391ffe5a447fa93202c8e8dcdae8",
+            "field": "present_illness.onset",
+            "key": "onset",
+            "value": "hai ngày trước",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Bắt đầu hai ngày trước"
+            },
+            "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+            "observed_at": "2026-12-11T11:05:43.896023Z"
+          },
+          {
+            "fact_id": "fact_f8b5f0573ea54a0093ca867a7347a634",
+            "field": "present_illness.duration",
+            "key": "duration",
+            "value": "hai ngày",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Khoảng hai ngày"
+            },
+            "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+            "observed_at": "2026-12-11T11:05:43.896023Z"
+          },
+          {
+            "fact_id": "fact_3d31264c21c443d780d296f3acda0c11",
+            "field": "present_illness.course",
+            "key": "course",
+            "value": "Không thay đổi",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Không thay đổi"
+            },
+            "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+            "observed_at": "2026-12-11T11:05:43.896023Z"
+          },
+          {
+            "fact_id": "fact_ec65ebda57c5400892c52e6fc72fc163",
+            "field": "present_illness.location",
+            "key": "location",
+            "value": "ở niệu đạo",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Buốt ở niệu đạo khi tiểu"
+            },
+            "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+            "observed_at": "2026-12-11T11:05:43.896023Z"
+          },
+          {
+            "fact_id": "fact_a9e4d8fe26ca4536b5516c782b2690e4",
+            "field": "present_illness.character",
+            "key": "character",
+            "value": "buốt trong lúc đi tiểu",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Buốt trong lúc đi tiểu"
+            },
+            "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+            "observed_at": "2026-12-11T11:05:43.896023Z"
+          },
+          {
+            "fact_id": "fact_6016ac7cfa044257be74665db0700df3",
+            "field": "present_illness.associated_symptoms",
+            "key": "tiểu lắt nhắt",
+            "value": "tiểu lắt nhắt",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Có tiểu lắt nhắt"
+            },
+            "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+            "observed_at": "2026-12-11T11:05:43.896023Z"
+          },
+          {
+            "fact_id": "fact_37abae39d5b74de0ba9d681175c0f12b",
+            "field": "present_illness.associated_symptoms",
+            "key": "đau hông lưng",
+            "value": null,
+            "status": "ABSENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "không đau hông lưng"
+            },
+            "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+            "observed_at": "2026-12-11T11:05:43.896023Z"
+          },
+          {
+            "fact_id": "fact_7de0b3d8b7f5447fbf579a5b7635fbf0",
+            "field": "present_illness.associated_symptoms",
+            "key": "rét run",
+            "value": null,
+            "status": "ABSENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "không rét run"
+            },
+            "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+            "observed_at": "2026-12-11T11:05:43.896023Z"
+          },
+          {
+            "fact_id": "fact_578bfb0438874f949651b96478c5bb4f",
+            "field": "present_illness.associated_symptoms",
+            "key": "nôn",
+            "value": null,
+            "status": "ABSENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "không nôn"
+            },
+            "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+            "observed_at": "2026-12-11T11:05:43.896023Z"
+          },
+          {
+            "fact_id": "fact_76a2b01b51ac4f849541992924374d02",
+            "field": "present_illness.relieving_factors",
+            "key": "relieving_factors",
+            "value": null,
+            "status": "ABSENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Chưa có yếu tố giúp giảm rõ rệt"
+            },
+            "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+            "observed_at": "2026-12-11T11:05:43.896023Z"
+          },
+          {
+            "fact_id": "fact_57250794919d482993df1290a50ebcf8",
+            "field": "present_illness.character",
+            "key": "character",
+            "value": "buốt trong lúc đi tiểu",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_002",
+              "source_text": "Buốt trong lúc đi tiểu."
+            },
+            "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+            "observed_at": "2026-12-11T11:06:09.522398Z"
+          }
+        ],
+        "conflicts": [],
+        "pending": [],
+        "risk_by_case": {},
+        "unbound_risk": null,
+        "latest_risk": {
+          "assessment_source": "LLM_SCREENING",
+          "evidence_ids": [],
+          "assessment_status": "ASSESSED",
+          "result": "SAFE",
+          "reason": "The patient states they cannot provide further details regarding aggravating factors, and no direct danger signs or referral triggers are identified in this message.",
+          "signals": [],
+          "emergency": false,
+          "error": null
+        },
+        "pending_question": null,
+        "pending_question_for": null,
+        "pending_question_risk": null,
+        "pending_question_case": null,
+        "question_attempts": 0,
+        "doctor_summary_mode": false
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/conversations/conv_7c3d5f99776f4bdda1156473894a4ebf/messages?limit=200",
+      "input": null,
+      "http_status": 200,
+      "started_at": "2026-12-11T11:07:41.663029+00:00",
+      "elapsed_seconds": 0.08,
+      "response": [
+        {
+          "message_id": "msg_001",
+          "role": "USER",
+          "content": "Tôi 30 tuổi. Tôi bị tiểu buốt. Bắt đầu hai ngày trước. Khoảng hai ngày. Không thay đổi. Buốt ở niệu đạo khi tiểu. Có tiểu lắt nhắt; không đau hông lưng, không rét run, không nôn hay tiểu máu. Buốt trong lúc đi tiểu. Chưa có yếu tố giúp giảm rõ rệt.",
+          "timestamp": "2026-12-11T11:05:43.896023Z",
+          "case_ids": [
+            "case_074e19fd65924b8d95ddb72655b4cac0"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "ai_2a958db0185a4b9da1ce38304ba6feaa",
+          "role": "AI",
+          "content": "Mình đã ghi nhận phần thông tin xác thực được; một số chi tiết chưa được cập nhật. Có điều gì làm tình trạng tiểu buốt của bạn tệ hơn không?",
+          "timestamp": "2026-12-11T11:06:02.807303Z",
+          "case_ids": [
+            "case_074e19fd65924b8d95ddb72655b4cac0"
+          ],
+          "asked_requirements": [
+            {
+              "key": "aggravating_factors",
+              "target": "present_illness.aggravating_factors",
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: aggravating_factors",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 0,
+              "evidence_ids": []
+            }
+          ]
+        },
+        {
+          "message_id": "msg_002",
+          "role": "USER",
+          "content": "Buốt trong lúc đi tiểu.",
+          "timestamp": "2026-12-11T11:06:09.522398Z",
+          "case_ids": [
+            "case_074e19fd65924b8d95ddb72655b4cac0"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "ai_434e5d7f99074ad186a1798b063f2f99",
+          "role": "AI",
+          "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Có yếu tố hay thời điểm nào làm tình trạng tiểu buốt của bạn tệ hơn không?",
+          "timestamp": "2026-12-11T11:06:28.610492Z",
+          "case_ids": [
+            "case_074e19fd65924b8d95ddb72655b4cac0"
+          ],
+          "asked_requirements": [
+            {
+              "key": "aggravating_factors",
+              "target": "present_illness.aggravating_factors",
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: aggravating_factors",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 1,
+              "evidence_ids": []
+            }
+          ]
+        },
+        {
+          "message_id": "msg_003",
+          "role": "USER",
+          "content": "Tôi không biết mô tả rõ hơn cho câu hỏi này; tôi không xác định thêm được.",
+          "timestamp": "2026-12-11T11:06:35.252037Z",
+          "case_ids": [
+            "case_074e19fd65924b8d95ddb72655b4cac0"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "ai_3720210570db47bba5bd9d6cc853a966",
+          "role": "AI",
+          "content": "Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.",
+          "timestamp": "2026-12-11T11:06:41.980847Z",
+          "case_ids": [
+            "case_074e19fd65924b8d95ddb72655b4cac0"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "ai_094d4d858d26447594c0291729d06bcf",
+          "role": "AI",
+          "content": "Nhận định sơ bộ:\n- Hội chứng đường tiết niệu dưới / Nhiễm trùng đường tiết niệu\n- Theo dõi hội chứng đường tiết niệu dưới (như viêm bàng quang hoặc viêm niệu đạo), cần phân biệt các nguyên nhân nhiễm trùng hoặc viêm niệu đạo do tác nhân khác.\n\nCăn cứ từ thông tin bạn cung cấp:\n- Triệu chứng tiểu buốt lúc đi tiểu và tiểu lắt nhắt trong 2 ngày phù hợp với biểu hiện kích thích đường tiết niệu dưới.\n\nKhả năng khác cần cân nhắc:\n- Viêm niệu đạo hoặc các vấn đề đường tiết niệu khác: Cảm giác buốt xuất hiện tại niệu đạo khi đi tiểu có thể gặp trong tình trạng viêm niệu đạo. Cần khai thác thêm tiền sử tiếp xúc hoặc khám chuyên khoa để loại trừ các nguyên nhân khác.\n\nMức độ chắc chắn và giới hạn đánh giá:\n- Chưa được chẩn đoán xác định vì cần có kết quả xét nghiệm nước tiểu và thăm khám lâm sàng trực tiếp.\n- Chưa rõ kết quả xét nghiệm nước tiểu hoặc nuôi cấy nước tiểu\n- Chưa rõ tiền sử bệnh lý, dị ứng thuốc hoặc các yếu tố nguy cơ khác của người bệnh\n- Chưa có kết quả xét nghiệm nước tiểu để xác định vi khuẩn và chưa rõ tiền sử bệnh lý hay yếu tố nguy cơ cụ thể.\n\nĐánh giá nguy cơ theo thông tin đã khai thác:\n- Người bệnh tỉnh táo, không có đau hông lưng, không rét run và không nôn mửa; hiện tại chưa ghi nhận dấu hiệu cảnh báo cấp tính qua những thông tin đã cung cấp.\n\nHướng xử trí:\n- Đến gặp bác sĩ chuyên khoa để được thăm khám trực tiếp và chỉ định xét nghiệm nước tiểu (như phân tích nước tiểu hoặc nuôi cấy nước tiểu) nhằm xác định nguyên nhân.\n- Uống đủ nước để hỗ trợ quá trình thải nước tiểu, đồng thời thảo luận với bác sĩ hoặc dược sĩ nếu cần cân nhắc sử dụng thuốc giảm đau hoặc kháng sinh phù hợp sau khi có chẩn đoán.\n\nTheo dõi và tái khám:\n- Theo dõi mức độ tiểu buốt và tần suất đi tiểu hàng ngày; ghi nhận lại các triệu chứng xuất hiện thêm để cung cấp cho bác sĩ trong buổi khám ngoại trú sắp tới.\n\nDấu hiệu cảnh báo cần lưu ý:\n- Đau hông lưng hoặc đau vùng dưới sườn\n- Sốt cao, rét run hoặc vã mồ hôi\n- Buồn nôn và nôn\n- Tiểu ra máu rõ rệt hoặc bí tiểu hoàn toàn\n\nDấu hiệu cảnh báo và hành động cần thực hiện:\n- Hãy đến cơ sở y tế ngay lập tức nếu xuất hiện các dấu hiệu cảnh báo như sốt, rét run, đau hông lưng hoặc nôn mửa.\n- Theo dõi sát tình trạng tiểu buốt và các triệu chứng đi kèm; tái khám hoặc liên hệ y tế nếu triệu chứng không cải thiện sau 48 giờ hoặc có xu hướng nặng lên.",
+          "timestamp": "2026-12-11T11:07:40.693260Z",
+          "case_ids": [
+            "case_074e19fd65924b8d95ddb72655b4cac0"
+          ],
+          "asked_requirements": []
+        }
+      ]
+    }
+  ],
+  "completed": true,
+  "health": {
+    "status": "ok",
+    "storage": "mongodb",
+    "clinical_validation": false,
+    "rag": true,
+    "rag_backend": "atlas",
+    "rag_corpus_configured": true,
+    "agent_2": true,
+    "agent_3": true
+  },
+  "conversation_id": "conv_7c3d5f99776f4bdda1156473894a4ebf",
+  "final_agent2": {
+    "status": "READY_FOR_REVIEW",
+    "purpose": "USER_CONCLUSION",
+    "summary": "Người bệnh 30 tuổi xuất hiện tiểu buốt tại niệu đạo kèm tiểu lắt nhắt trong 2 ngày, không ghi nhận đau hông lưng, rét run hay nôn. Qua những dấu hiệu đã hỏi, chưa ghi nhận dấu hiệu nặng cấp tính nhưng cần khám bác sĩ để xác định nguyên nhân và làm xét nghiệm nước tiểu.",
+    "problem_statement": "Tiểu buốt tại niệu đạo kèm tiểu lắt nhắt diễn biến trong 2 ngày với mức độ không thay đổi.",
+    "working_assessment": "Theo dõi hội chứng đường tiết niệu dưới (như viêm bàng quang hoặc viêm niệu đạo), cần phân biệt các nguyên nhân nhiễm trùng hoặc viêm niệu đạo do tác nhân khác.",
+    "leading_explanation": "Hội chứng đường tiết niệu dưới / Nhiễm trùng đường tiết niệu",
+    "leading_explanation_reason": "Triệu chứng tiểu buốt lúc đi tiểu và tiểu lắt nhắt trong 2 ngày phù hợp với biểu hiện kích thích đường tiết niệu dưới.",
+    "possible_explanations": [
+      "Hội chứng đường tiết niệu dưới / Nhiễm trùng đường tiết niệu",
+      "Viêm niệu đạo hoặc các vấn đề đường tiết niệu khác"
+    ],
+    "explanation_details": [
+      {
+        "name": "Hội chứng đường tiết niệu dưới / Nhiễm trùng đường tiết niệu",
+        "why_it_fits": "Bệnh nhân có triệu chứng tiểu buốt và tiểu lắt nhắt phù hợp với biểu hiện viêm đường tiết niệu.",
+        "what_is_missing_or_against": "Chưa có kết quả xét nghiệm nước tiểu để xác định vi khuẩn và chưa rõ tiền sử bệnh lý hay yếu tố nguy cơ cụ thể.",
+        "evidence_ids": [
+          "web_a8cc25a56389df27cbe875a6"
+        ]
+      },
+      {
+        "name": "Viêm niệu đạo hoặc các vấn đề đường tiết niệu khác",
+        "why_it_fits": "Cảm giác buốt xuất hiện tại niệu đạo khi đi tiểu có thể gặp trong tình trạng viêm niệu đạo.",
+        "what_is_missing_or_against": "Cần khai thác thêm tiền sử tiếp xúc hoặc khám chuyên khoa để loại trừ các nguyên nhân khác.",
+        "evidence_ids": [
+          "web_a8cc25a56389df27cbe875a6"
+        ]
+      }
+    ],
+    "risk_level": "NOT_ESTABLISHED",
+    "risk_rationale": "Người bệnh tỉnh táo, không có đau hông lưng, không rét run và không nôn mửa; hiện tại chưa ghi nhận dấu hiệu cảnh báo cấp tính qua những thông tin đã cung cấp.",
+    "diagnosis_status": "Chưa được chẩn đoán xác định vì cần có kết quả xét nghiệm nước tiểu và thăm khám lâm sàng trực tiếp.",
+    "urgency": "TIMELY_OUTPATIENT_REVIEW",
+    "findings": [
+      "Tiểu buốt tại niệu đạo khi đi tiểu trong 2 ngày",
+      "Tiểu lắt nhắt",
+      "Không đau hông lưng",
+      "Không rét run",
+      "Không nôn"
+    ],
+    "confirmed_findings": [
+      "Tiểu buốt tại niệu đạo khi đi tiểu trong 2 ngày",
+      "Tiểu lắt nhắt",
+      "Không đau hông lưng",
+      "Không rét run",
+      "Không nôn"
+    ],
+    "preliminary_assessment": "Qua những dấu hiệu đã hỏi, chưa ghi nhận dấu hiệu nặng cấp tính. Tình trạng tiểu buốt và tiểu lắt nhắt gợi ý khả năng liên quan đến đường tiết niệu dưới.",
+    "uncertainties": [
+      "Chưa rõ kết quả xét nghiệm nước tiểu hoặc nuôi cấy nước tiểu",
+      "Chưa rõ tiền sử bệnh lý, dị ứng thuốc hoặc các yếu tố nguy cơ khác của người bệnh"
+    ],
+    "recommendations": [
+      "Đến gặp bác sĩ chuyên khoa để được thăm khám trực tiếp và chỉ định xét nghiệm nước tiểu (như phân tích nước tiểu hoặc nuôi cấy nước tiểu) nhằm xác định nguyên nhân.",
+      "Uống đủ nước để hỗ trợ quá trình thải nước tiểu, đồng thời thảo luận với bác sĩ hoặc dược sĩ nếu cần cân nhắc sử dụng thuốc giảm đau hoặc kháng sinh phù hợp sau khi có chẩn đoán."
+    ],
+    "danger_signs": [
+      "Đau hông lưng hoặc đau vùng dưới sườn",
+      "Sốt cao, rét run hoặc vã mồ hôi",
+      "Buồn nôn và nôn",
+      "Tiểu ra máu rõ rệt hoặc bí tiểu hoàn toàn"
+    ],
+    "safety_net": [
+      "Hãy đến cơ sở y tế ngay lập tức nếu xuất hiện các dấu hiệu cảnh báo như sốt, rét run, đau hông lưng hoặc nôn mửa.",
+      "Theo dõi sát tình trạng tiểu buốt và các triệu chứng đi kèm; tái khám hoặc liên hệ y tế nếu triệu chứng không cải thiện sau 48 giờ hoặc có xu hướng nặng lên."
+    ],
+    "follow_up_plan": "Theo dõi mức độ tiểu buốt và tần suất đi tiểu hàng ngày; ghi nhận lại các triệu chứng xuất hiện thêm để cung cấp cho bác sĩ trong buổi khám ngoại trú sắp tới.",
+    "doctor_handoff": false,
+    "requirements": [],
+    "draft_response": "Nhận định sơ bộ:\n- Hội chứng đường tiết niệu dưới / Nhiễm trùng đường tiết niệu\n- Theo dõi hội chứng đường tiết niệu dưới (như viêm bàng quang hoặc viêm niệu đạo), cần phân biệt các nguyên nhân nhiễm trùng hoặc viêm niệu đạo do tác nhân khác.\n\nCăn cứ từ thông tin bạn cung cấp:\n- Triệu chứng tiểu buốt lúc đi tiểu và tiểu lắt nhắt trong 2 ngày phù hợp với biểu hiện kích thích đường tiết niệu dưới.\n\nKhả năng khác cần cân nhắc:\n- Viêm niệu đạo hoặc các vấn đề đường tiết niệu khác: Cảm giác buốt xuất hiện tại niệu đạo khi đi tiểu có thể gặp trong tình trạng viêm niệu đạo. Cần khai thác thêm tiền sử tiếp xúc hoặc khám chuyên khoa để loại trừ các nguyên nhân khác.\n\nMức độ chắc chắn và giới hạn đánh giá:\n- Chưa được chẩn đoán xác định vì cần có kết quả xét nghiệm nước tiểu và thăm khám lâm sàng trực tiếp.\n- Chưa rõ kết quả xét nghiệm nước tiểu hoặc nuôi cấy nước tiểu\n- Chưa rõ tiền sử bệnh lý, dị ứng thuốc hoặc các yếu tố nguy cơ khác của người bệnh\n- Chưa có kết quả xét nghiệm nước tiểu để xác định vi khuẩn và chưa rõ tiền sử bệnh lý hay yếu tố nguy cơ cụ thể.\n\nĐánh giá nguy cơ theo thông tin đã khai thác:\n- Người bệnh tỉnh táo, không có đau hông lưng, không rét run và không nôn mửa; hiện tại chưa ghi nhận dấu hiệu cảnh báo cấp tính qua những thông tin đã cung cấp.\n\nHướng xử trí:\n- Đến gặp bác sĩ chuyên khoa để được thăm khám trực tiếp và chỉ định xét nghiệm nước tiểu (như phân tích nước tiểu hoặc nuôi cấy nước tiểu) nhằm xác định nguyên nhân.\n- Uống đủ nước để hỗ trợ quá trình thải nước tiểu, đồng thời thảo luận với bác sĩ hoặc dược sĩ nếu cần cân nhắc sử dụng thuốc giảm đau hoặc kháng sinh phù hợp sau khi có chẩn đoán.\n\nTheo dõi và tái khám:\n- Theo dõi mức độ tiểu buốt và tần suất đi tiểu hàng ngày; ghi nhận lại các triệu chứng xuất hiện thêm để cung cấp cho bác sĩ trong buổi khám ngoại trú sắp tới.\n\nDấu hiệu cảnh báo cần lưu ý:\n- Đau hông lưng hoặc đau vùng dưới sườn\n- Sốt cao, rét run hoặc vã mồ hôi\n- Buồn nôn và nôn\n- Tiểu ra máu rõ rệt hoặc bí tiểu hoàn toàn\n\nDấu hiệu cảnh báo và hành động cần thực hiện:\n- Hãy đến cơ sở y tế ngay lập tức nếu xuất hiện các dấu hiệu cảnh báo như sốt, rét run, đau hông lưng hoặc nôn mửa.\n- Theo dõi sát tình trạng tiểu buốt và các triệu chứng đi kèm; tái khám hoặc liên hệ y tế nếu triệu chứng không cải thiện sau 48 giờ hoặc có xu hướng nặng lên.",
+    "evidence_ids": [
+      "web_a8cc25a56389df27cbe875a6"
+    ],
+    "recommendation_evidence": {
+      "Đến gặp bác sĩ chuyên khoa để được thăm khám trực tiếp và chỉ định xét nghiệm nước tiểu (như phân tích nước tiểu hoặc nuôi cấy nước tiểu) nhằm xác định nguyên nhân.": [
+        "web_a8cc25a56389df27cbe875a6"
+      ],
+      "Uống đủ nước để hỗ trợ quá trình thải nước tiểu, đồng thời thảo luận với bác sĩ hoặc dược sĩ nếu cần cân nhắc sử dụng thuốc giảm đau hoặc kháng sinh phù hợp sau khi có chẩn đoán.": [
+        "web_a8cc25a56389df27cbe875a6"
+      ]
+    },
+    "rag_sources": [
+      {
+        "chunk_id": "web_a8cc25a56389df27cbe875a6",
+        "source": "https://doclibrary-rcht.cornwall.nhs.uk/DocumentsLibrary/RoyalCornwallHospitalsTrust/Clinical/CorporateClinical/UrinaryTractInfectionsInAdultsClinicalGuideline.pdf",
+        "pages": [],
+        "heading_path": [
+          "Urinary Tract Infections in Adults Clinical Guideline - rcht.nhs.uk"
+        ]
+      }
+    ],
+    "doctor_reason": null,
+    "error": null,
+    "safety_check": {
+      "decision": "PASS",
+      "reason": "Fields, source IDs and claim-level review passed",
+      "failed_checks": [],
+      "evidence_ids": [
+        "web_a8cc25a56389df27cbe875a6"
+      ],
+      "requires_doctor": false
+    },
+    "evidence_review": {
+      "action": "READY_FOR_REVIEW",
+      "search_web_required": false,
+      "web_query": null,
+      "evidence_type": "CLINICAL_GUIDELINE",
+      "supported_claims": [
+        "Viêm đường tiết lộ (UTI) thường được chẩn đoán dựa trên các triệu chứng lâm sàng như tiểu buốt, tiểu rắt, tiểu gấp.",
+        "Cần đánh giá các triệu chứng cảnh báo viêm đài bể thận (pyelonephritis) như đau hông lưng, sốt hoặc rét run, buồn nôn và nôn.",
+        "Ở nam giới, các triệu chứng tiết lộ kèm sốt hoặc triệu chứng toàn thân gợi ý viêm tuyến tiền liệt hoặc viêm đài bể thận.",
+        "Nên loại trừ các nguyên nhân từ âm đạo và niệu đạo như tiết dịch âm đạo, viêm niệu đạo hoặc các bệnh lây truyền qua đường tình dục."
+      ],
+      "assessment_support": [
+        {
+          "chunk_id": "web_a8cc25a56389df27cbe875a6",
+          "statement": "Tài liệu hướng dẫn nhận diện các dấu hiệu và triệu chứng của nhiễm trùng đường tiết niệu và viêm đài bể thận."
+        }
+      ],
+      "management_support": [
+        {
+          "chunk_id": "web_a8cc25a56389df27cbe875a6",
+          "statement": "Đề xuất xét nghiệm nước tiểu hoặc nuôi cấy nước tiểu khi có nguy cơ kháng kháng sinh hoặc ở phụ nữ mang thai, đồng thời cân nhắc điều trị kháng sinh phù hợp."
+        }
+      ],
+      "decision_criteria": [
+        {
+          "key": "tiểu lắt nhắt",
+          "target": "present_illness.associated_symptoms",
+          "priority": "HIGH",
+          "reason": "Đánh giá các triệu chứng tiểu đường tiết niệu đi kèm.",
+          "evidence_ids": [
+            "web_a8cc25a56389df27cbe875a6"
+          ]
+        },
+        {
+          "key": "đau hông lưng",
+          "target": "present_illness.associated_symptoms",
+          "priority": "CRITICAL",
+          "reason": "Tầm soát nguy cơ viêm đài bể thận.",
+          "evidence_ids": [
+            "web_a8cc25a56389df27cbe875a6"
+          ]
+        },
+        {
+          "key": "rét run",
+          "target": "present_illness.associated_symptoms",
+          "priority": "HIGH",
+          "reason": "Đánh giá biểu hiện sốt hoặc rét run gợi ý nhiễm trùng hệ thống.",
+          "evidence_ids": [
+            "web_a8cc25a56389df27cbe875a6"
+          ]
+        },
+        {
+          "key": "nôn",
+          "target": "present_illness.associated_symptoms",
+          "priority": "HIGH",
+          "reason": "Nhận diện triệu chứng buồn nôn và nôn liên quan đến viêm đài bể thận.",
+          "evidence_ids": [
+            "web_a8cc25a56389df27cbe875a6"
+          ]
+        }
+      ],
+      "requirements": [],
+      "missing_fields": [],
+      "evidence_ids": [
+        "web_a8cc25a56389df27cbe875a6"
+      ],
+      "reason": "Đã có tài liệu hướng dẫn lâm sàng về chẩn đoán và xử trí tiểu buốt (nhiễm trùng đường tiết niệu), đủ điều kiện phân tích các tiêu chí quyết định."
+    },
+    "conclusion_review": {
+      "decision": "PASS",
+      "reason": "Draft is well grounded in the provided evidence, accurately reflects patient findings and uncertainties, and provides appropriate actionable guidance and safety netting.",
+      "issues": [],
+      "requirements": [],
+      "checks": [
+        {
+          "claim_id": "assessment",
+          "supported": true,
+          "evidence_ids": [
+            "web_a8cc25a56389df27cbe875a6"
+          ],
+          "reason": "Supported by the provided UTI clinical guidance."
+        },
+        {
+          "claim_id": "risk",
+          "supported": true,
+          "evidence_ids": [
+            "fact_37abae39d5b74de0ba9d681175c0f12b",
+            "fact_7de0b3d8b7f5447fbf579a5b7635fbf0",
+            "fact_578bfb0438874f949651b96478c5bb4f"
+          ],
+          "reason": "Directly references patient denied symptoms and current stable status."
+        },
+        {
+          "claim_id": "diagnosis_status",
+          "supported": true,
+          "evidence_ids": [
+            "web_a8cc25a56389df27cbe875a6"
+          ],
+          "reason": "Accurately frames the diagnostic limitation pending tests."
+        },
+        {
+          "claim_id": "follow_up",
+          "supported": true,
+          "evidence_ids": [
+            "web_a8cc25a56389df27cbe875a6"
+          ],
+          "reason": "Follow-up and monitoring plan aligns with guideline recommendations."
+        },
+        {
+          "claim_id": "draft_response",
+          "supported": true,
+          "evidence_ids": [
+            "web_a8cc25a56389df27cbe875a6"
+          ],
+          "reason": "Comprehensive response accurately mirroring structured findings."
+        },
+        {
+          "claim_id": "recommendations:0",
+          "supported": true,
+          "evidence_ids": [
+            "web_a8cc25a56389df27cbe875a6"
+          ],
+          "reason": "Supported by guideline action advice for suspected UTI."
+        },
+        {
+          "claim_id": "recommendations:1",
+          "supported": true,
+          "evidence_ids": [
+            "web_a8cc25a56389df27cbe875a6"
+          ],
+          "reason": "Supported by general supportive care measures."
+        },
+        {
+          "claim_id": "safety_net:0",
+          "supported": true,
+          "evidence_ids": [
+            "web_a8cc25a56389df27cbe875a6"
+          ],
+          "reason": "Matches guideline safety-netting triggers."
+        },
+        {
+          "claim_id": "safety_net:1",
+          "supported": true,
+          "evidence_ids": [
+            "web_a8cc25a56389df27cbe875a6"
+          ],
+          "reason": "Matches timeframe and re-evaluation guidance."
+        },
+        {
+          "claim_id": "danger_signs:0",
+          "supported": true,
+          "evidence_ids": [
+            "web_a8cc25a56389df27cbe875a6"
+          ],
+          "reason": "Corresponds to pyelonephritis screening signs."
+        },
+        {
+          "claim_id": "danger_signs:1",
+          "supported": true,
+          "evidence_ids": [
+            "web_a8cc25a56389df27cbe875a6"
+          ],
+          "reason": "Corresponds to systemic infection / sepsis alerts."
+        },
+        {
+          "claim_id": "danger_signs:2",
+          "supported": true,
+          "evidence_ids": [
+            "web_a8cc25a56389df27cbe875a6"
+          ],
+          "reason": "Corresponds to upper UTI / systemic involvement criteria."
+        },
+        {
+          "claim_id": "danger_signs:3",
+          "supported": true,
+          "evidence_ids": [
+            "web_a8cc25a56389df27cbe875a6"
+          ],
+          "reason": "Standard red flag for urinary symptoms."
+        },
+        {
+          "claim_id": "quality:patient_findings",
+          "supported": true,
+          "evidence_ids": [
+            "fact_9c768823206b40a19ec2d01e17be0e51",
+            "fact_60299120ae5e431eb2df7f7d5f73b1fe",
+            "fact_e65d391ffe5a447fa93202c8e8dcdae8",
+            "fact_f8b5f0573ea54a0093ca867a7347a634",
+            "fact_3d31264c21c443d780d296f3acda0c11",
+            "fact_ec65ebda57c5400892c52e6fc72fc163",
+            "fact_a9e4d8fe26ca4536b5516c782b2690e4",
+            "fact_6016ac7cfa044257be74665db0700df3",
+            "fact_37abae39d5b74de0ba9d681175c0f12b",
+            "fact_7de0b3d8b7f5447fbf579a5b7635fbf0",
+            "fact_578bfb0438874f949651b96478c5bb4f",
+            "fact_76a2b01b51ac4f849541992924374d02"
+          ],
+          "reason": "All patient-reported and denied symptoms match fact sources exactly."
+        },
+        {
+          "claim_id": "quality:explanation",
+          "supported": true,
+          "evidence_ids": [
+            "web_a8cc25a56389df27cbe875a6"
+          ],
+          "reason": "Provides a clear provisional explanation linked to symptoms without overclaiming."
+        },
+        {
+          "claim_id": "quality:actions",
+          "supported": true,
+          "evidence_ids": [
+            "web_a8cc25a56389df27cbe875a6"
+          ],
+          "reason": "Actions are clear, actionable, and supported by guidelines."
+        },
+        {
+          "claim_id": "quality:follow_up",
+          "supported": true,
+          "evidence_ids": [
+            "web_a8cc25a56389df27cbe875a6"
+          ],
+          "reason": "Distinguishes monitoring from urgent care with specific timeframes."
+        },
+        {
+          "claim_id": "quality:consistency",
+          "supported": true,
+          "evidence_ids": [
+            "web_a8cc25a56389df27cbe875a6"
+          ],
+          "reason": "Maintains complete consistency between structured elements and draft response."
+        }
+      ],
+      "draft_hash": "e821308a0d0cac9474dc9e0236a21b8f1b9d2d48c040a1c382f9f18048b50772",
+      "search_web_required": false,
+      "web_query": null
+    },
+    "search_web_required": false
+  },
+  "final_session": {
+    "conversation": {
+      "conversation_id": "conv_7c3d5f99776f4bdda1156473894a4ebf",
+      "patient_id": "codex_live_vi_751a4df1787c",
+      "messages": [
+        {
+          "message_id": "msg_001",
+          "role": "USER",
+          "content": "Tôi 30 tuổi. Tôi bị tiểu buốt. Bắt đầu hai ngày trước. Khoảng hai ngày. Không thay đổi. Buốt ở niệu đạo khi tiểu. Có tiểu lắt nhắt; không đau hông lưng, không rét run, không nôn hay tiểu máu. Buốt trong lúc đi tiểu. Chưa có yếu tố giúp giảm rõ rệt.",
+          "timestamp": "2026-12-11T11:05:43.896023Z",
+          "case_ids": [
+            "case_074e19fd65924b8d95ddb72655b4cac0"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "ai_2a958db0185a4b9da1ce38304ba6feaa",
+          "role": "AI",
+          "content": "Mình đã ghi nhận phần thông tin xác thực được; một số chi tiết chưa được cập nhật. Có điều gì làm tình trạng tiểu buốt của bạn tệ hơn không?",
+          "timestamp": "2026-12-11T11:06:02.807303Z",
+          "case_ids": [
+            "case_074e19fd65924b8d95ddb72655b4cac0"
+          ],
+          "asked_requirements": [
+            {
+              "key": "aggravating_factors",
+              "target": "present_illness.aggravating_factors",
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: aggravating_factors",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 0,
+              "evidence_ids": []
+            }
+          ]
+        },
+        {
+          "message_id": "msg_002",
+          "role": "USER",
+          "content": "Buốt trong lúc đi tiểu.",
+          "timestamp": "2026-12-11T11:06:09.522398Z",
+          "case_ids": [
+            "case_074e19fd65924b8d95ddb72655b4cac0"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "ai_434e5d7f99074ad186a1798b063f2f99",
+          "role": "AI",
+          "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Có yếu tố hay thời điểm nào làm tình trạng tiểu buốt của bạn tệ hơn không?",
+          "timestamp": "2026-12-11T11:06:28.610492Z",
+          "case_ids": [
+            "case_074e19fd65924b8d95ddb72655b4cac0"
+          ],
+          "asked_requirements": [
+            {
+              "key": "aggravating_factors",
+              "target": "present_illness.aggravating_factors",
+              "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: aggravating_factors",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 1,
+              "evidence_ids": []
+            }
+          ]
+        },
+        {
+          "message_id": "msg_003",
+          "role": "USER",
+          "content": "Tôi không biết mô tả rõ hơn cho câu hỏi này; tôi không xác định thêm được.",
+          "timestamp": "2026-12-11T11:06:35.252037Z",
+          "case_ids": [
+            "case_074e19fd65924b8d95ddb72655b4cac0"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "ai_3720210570db47bba5bd9d6cc853a966",
+          "role": "AI",
+          "content": "Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.",
+          "timestamp": "2026-12-11T11:06:41.980847Z",
+          "case_ids": [
+            "case_074e19fd65924b8d95ddb72655b4cac0"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "ai_094d4d858d26447594c0291729d06bcf",
+          "role": "AI",
+          "content": "Nhận định sơ bộ:\n- Hội chứng đường tiết niệu dưới / Nhiễm trùng đường tiết niệu\n- Theo dõi hội chứng đường tiết niệu dưới (như viêm bàng quang hoặc viêm niệu đạo), cần phân biệt các nguyên nhân nhiễm trùng hoặc viêm niệu đạo do tác nhân khác.\n\nCăn cứ từ thông tin bạn cung cấp:\n- Triệu chứng tiểu buốt lúc đi tiểu và tiểu lắt nhắt trong 2 ngày phù hợp với biểu hiện kích thích đường tiết niệu dưới.\n\nKhả năng khác cần cân nhắc:\n- Viêm niệu đạo hoặc các vấn đề đường tiết niệu khác: Cảm giác buốt xuất hiện tại niệu đạo khi đi tiểu có thể gặp trong tình trạng viêm niệu đạo. Cần khai thác thêm tiền sử tiếp xúc hoặc khám chuyên khoa để loại trừ các nguyên nhân khác.\n\nMức độ chắc chắn và giới hạn đánh giá:\n- Chưa được chẩn đoán xác định vì cần có kết quả xét nghiệm nước tiểu và thăm khám lâm sàng trực tiếp.\n- Chưa rõ kết quả xét nghiệm nước tiểu hoặc nuôi cấy nước tiểu\n- Chưa rõ tiền sử bệnh lý, dị ứng thuốc hoặc các yếu tố nguy cơ khác của người bệnh\n- Chưa có kết quả xét nghiệm nước tiểu để xác định vi khuẩn và chưa rõ tiền sử bệnh lý hay yếu tố nguy cơ cụ thể.\n\nĐánh giá nguy cơ theo thông tin đã khai thác:\n- Người bệnh tỉnh táo, không có đau hông lưng, không rét run và không nôn mửa; hiện tại chưa ghi nhận dấu hiệu cảnh báo cấp tính qua những thông tin đã cung cấp.\n\nHướng xử trí:\n- Đến gặp bác sĩ chuyên khoa để được thăm khám trực tiếp và chỉ định xét nghiệm nước tiểu (như phân tích nước tiểu hoặc nuôi cấy nước tiểu) nhằm xác định nguyên nhân.\n- Uống đủ nước để hỗ trợ quá trình thải nước tiểu, đồng thời thảo luận với bác sĩ hoặc dược sĩ nếu cần cân nhắc sử dụng thuốc giảm đau hoặc kháng sinh phù hợp sau khi có chẩn đoán.\n\nTheo dõi và tái khám:\n- Theo dõi mức độ tiểu buốt và tần suất đi tiểu hàng ngày; ghi nhận lại các triệu chứng xuất hiện thêm để cung cấp cho bác sĩ trong buổi khám ngoại trú sắp tới.\n\nDấu hiệu cảnh báo cần lưu ý:\n- Đau hông lưng hoặc đau vùng dưới sườn\n- Sốt cao, rét run hoặc vã mồ hôi\n- Buồn nôn và nôn\n- Tiểu ra máu rõ rệt hoặc bí tiểu hoàn toàn\n\nDấu hiệu cảnh báo và hành động cần thực hiện:\n- Hãy đến cơ sở y tế ngay lập tức nếu xuất hiện các dấu hiệu cảnh báo như sốt, rét run, đau hông lưng hoặc nôn mửa.\n- Theo dõi sát tình trạng tiểu buốt và các triệu chứng đi kèm; tái khám hoặc liên hệ y tế nếu triệu chứng không cải thiện sau 48 giờ hoặc có xu hướng nặng lên.",
+          "timestamp": "2026-12-11T11:07:40.693260Z",
+          "case_ids": [
+            "case_074e19fd65924b8d95ddb72655b4cac0"
+          ],
+          "asked_requirements": []
+        }
+      ],
+      "clinical_state": {
+        "patient_info": {
+          "age": 30,
+          "sex": null,
+          "pregnancy_status": null
+        },
+        "medical_history": {
+          "conditions": [],
+          "surgical_history": [],
+          "current_medications": [],
+          "allergies": [],
+          "family_history": []
+        },
+        "current_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+        "cases": [
+          {
+            "case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+            "chief_complaint": "tiểu buốt",
+            "status": "ACTIVE",
+            "response_mode": "AI_ACTIVE",
+            "present_illness": {
+              "onset": "hai ngày trước",
+              "duration": "hai ngày",
+              "episode_duration": null,
+              "frequency": null,
+              "course": "Không thay đổi",
+              "location": "ở niệu đạo",
+              "character": "buốt trong lúc đi tiểu",
+              "severity": null,
+              "associated_symptoms": [
+                "tiểu lắt nhắt"
+              ],
+              "aggravating_factors": [],
+              "relieving_factors": []
+            },
+            "clinical_data": {
+              "vitals": {},
+              "lab_results": [],
+              "imaging": [],
+              "other": []
+            },
+            "progress_history": [],
+            "risk_assessment": {
+              "level": "NOT_ASSESSED",
+              "danger_signs": [],
+              "requires_emergency_care": false,
+              "requires_in_person_evaluation": false
+            },
+            "missing_information": [
+              {
+                "key": "aggravating_factors",
+                "target": "present_illness.aggravating_factors",
+                "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+                "priority": "HIGH",
+                "source": "CORE",
+                "reason": "Initial intake: aggravating_factors",
+                "applicable": true,
+                "blocking": true,
+                "status": "UNKNOWN",
+                "asked_count": 2,
+                "evidence_ids": []
+              }
+            ],
+            "workflow": {
+              "status": "COMPLETED",
+              "next_action": null
+            },
+            "doctor_handoff": null
+          }
+        ]
+      }
+    },
+    "facts": [
+      {
+        "fact_id": "fact_9c768823206b40a19ec2d01e17be0e51",
+        "field": "patient_info.age",
+        "key": "age",
+        "value": 30,
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_001",
+          "source_text": "Tôi 30 tuổi"
+        },
+        "target_case_id": null,
+        "observed_at": "2026-12-11T11:05:43.896023Z"
+      },
+      {
+        "fact_id": "fact_60299120ae5e431eb2df7f7d5f73b1fe",
+        "field": "chief_complaint",
+        "key": "chief_complaint",
+        "value": "tiểu buốt",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_001",
+          "source_text": "Tôi bị tiểu buốt"
+        },
+        "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+        "observed_at": "2026-12-11T11:05:43.896023Z"
+      },
+      {
+        "fact_id": "fact_e65d391ffe5a447fa93202c8e8dcdae8",
+        "field": "present_illness.onset",
+        "key": "onset",
+        "value": "hai ngày trước",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_001",
+          "source_text": "Bắt đầu hai ngày trước"
+        },
+        "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+        "observed_at": "2026-12-11T11:05:43.896023Z"
+      },
+      {
+        "fact_id": "fact_f8b5f0573ea54a0093ca867a7347a634",
+        "field": "present_illness.duration",
+        "key": "duration",
+        "value": "hai ngày",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_001",
+          "source_text": "Khoảng hai ngày"
+        },
+        "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+        "observed_at": "2026-12-11T11:05:43.896023Z"
+      },
+      {
+        "fact_id": "fact_3d31264c21c443d780d296f3acda0c11",
+        "field": "present_illness.course",
+        "key": "course",
+        "value": "Không thay đổi",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_001",
+          "source_text": "Không thay đổi"
+        },
+        "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+        "observed_at": "2026-12-11T11:05:43.896023Z"
+      },
+      {
+        "fact_id": "fact_ec65ebda57c5400892c52e6fc72fc163",
+        "field": "present_illness.location",
+        "key": "location",
+        "value": "ở niệu đạo",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_001",
+          "source_text": "Buốt ở niệu đạo khi tiểu"
+        },
+        "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+        "observed_at": "2026-12-11T11:05:43.896023Z"
+      },
+      {
+        "fact_id": "fact_a9e4d8fe26ca4536b5516c782b2690e4",
+        "field": "present_illness.character",
+        "key": "character",
+        "value": "buốt trong lúc đi tiểu",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_001",
+          "source_text": "Buốt trong lúc đi tiểu"
+        },
+        "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+        "observed_at": "2026-12-11T11:05:43.896023Z"
+      },
+      {
+        "fact_id": "fact_6016ac7cfa044257be74665db0700df3",
+        "field": "present_illness.associated_symptoms",
+        "key": "tiểu lắt nhắt",
+        "value": "tiểu lắt nhắt",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_001",
+          "source_text": "Có tiểu lắt nhắt"
+        },
+        "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+        "observed_at": "2026-12-11T11:05:43.896023Z"
+      },
+      {
+        "fact_id": "fact_37abae39d5b74de0ba9d681175c0f12b",
+        "field": "present_illness.associated_symptoms",
+        "key": "đau hông lưng",
+        "value": null,
+        "status": "ABSENT",
+        "source": {
+          "message_id": "msg_001",
+          "source_text": "không đau hông lưng"
+        },
+        "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+        "observed_at": "2026-12-11T11:05:43.896023Z"
+      },
+      {
+        "fact_id": "fact_7de0b3d8b7f5447fbf579a5b7635fbf0",
+        "field": "present_illness.associated_symptoms",
+        "key": "rét run",
+        "value": null,
+        "status": "ABSENT",
+        "source": {
+          "message_id": "msg_001",
+          "source_text": "không rét run"
+        },
+        "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+        "observed_at": "2026-12-11T11:05:43.896023Z"
+      },
+      {
+        "fact_id": "fact_578bfb0438874f949651b96478c5bb4f",
+        "field": "present_illness.associated_symptoms",
+        "key": "nôn",
+        "value": null,
+        "status": "ABSENT",
+        "source": {
+          "message_id": "msg_001",
+          "source_text": "không nôn"
+        },
+        "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+        "observed_at": "2026-12-11T11:05:43.896023Z"
+      },
+      {
+        "fact_id": "fact_76a2b01b51ac4f849541992924374d02",
+        "field": "present_illness.relieving_factors",
+        "key": "relieving_factors",
+        "value": null,
+        "status": "ABSENT",
+        "source": {
+          "message_id": "msg_001",
+          "source_text": "Chưa có yếu tố giúp giảm rõ rệt"
+        },
+        "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+        "observed_at": "2026-12-11T11:05:43.896023Z"
+      },
+      {
+        "fact_id": "fact_57250794919d482993df1290a50ebcf8",
+        "field": "present_illness.character",
+        "key": "character",
+        "value": "buốt trong lúc đi tiểu",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_002",
+          "source_text": "Buốt trong lúc đi tiểu."
+        },
+        "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+        "observed_at": "2026-12-11T11:06:09.522398Z"
+      }
+    ],
+    "conflicts": [],
+    "pending": [],
+    "risk_by_case": {},
+    "unbound_risk": null,
+    "latest_risk": {
+      "assessment_source": "LLM_SCREENING",
+      "evidence_ids": [],
+      "assessment_status": "ASSESSED",
+      "result": "SAFE",
+      "reason": "The patient states they cannot provide further details regarding aggravating factors, and no direct danger signs or referral triggers are identified in this message.",
+      "signals": [],
+      "emergency": false,
+      "error": null
+    },
+    "pending_question": null,
+    "pending_question_for": null,
+    "pending_question_risk": null,
+    "pending_question_case": null,
+    "question_attempts": 0,
+    "doctor_summary_mode": false
+  },
+  "saved_history": [
+    {
+      "message_id": "msg_001",
+      "role": "USER",
+      "content": "Tôi 30 tuổi. Tôi bị tiểu buốt. Bắt đầu hai ngày trước. Khoảng hai ngày. Không thay đổi. Buốt ở niệu đạo khi tiểu. Có tiểu lắt nhắt; không đau hông lưng, không rét run, không nôn hay tiểu máu. Buốt trong lúc đi tiểu. Chưa có yếu tố giúp giảm rõ rệt.",
+      "timestamp": "2026-12-11T11:05:43.896023Z",
+      "case_ids": [
+        "case_074e19fd65924b8d95ddb72655b4cac0"
+      ],
+      "asked_requirements": []
+    },
+    {
+      "message_id": "ai_2a958db0185a4b9da1ce38304ba6feaa",
+      "role": "AI",
+      "content": "Mình đã ghi nhận phần thông tin xác thực được; một số chi tiết chưa được cập nhật. Có điều gì làm tình trạng tiểu buốt của bạn tệ hơn không?",
+      "timestamp": "2026-12-11T11:06:02.807303Z",
+      "case_ids": [
+        "case_074e19fd65924b8d95ddb72655b4cac0"
+      ],
+      "asked_requirements": [
+        {
+          "key": "aggravating_factors",
+          "target": "present_illness.aggravating_factors",
+          "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+          "priority": "HIGH",
+          "source": "CORE",
+          "reason": "Initial intake: aggravating_factors",
+          "applicable": true,
+          "blocking": true,
+          "status": "MISSING",
+          "asked_count": 0,
+          "evidence_ids": []
+        }
+      ]
+    },
+    {
+      "message_id": "msg_002",
+      "role": "USER",
+      "content": "Buốt trong lúc đi tiểu.",
+      "timestamp": "2026-12-11T11:06:09.522398Z",
+      "case_ids": [
+        "case_074e19fd65924b8d95ddb72655b4cac0"
+      ],
+      "asked_requirements": []
+    },
+    {
+      "message_id": "ai_434e5d7f99074ad186a1798b063f2f99",
+      "role": "AI",
+      "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Có yếu tố hay thời điểm nào làm tình trạng tiểu buốt của bạn tệ hơn không?",
+      "timestamp": "2026-12-11T11:06:28.610492Z",
+      "case_ids": [
+        "case_074e19fd65924b8d95ddb72655b4cac0"
+      ],
+      "asked_requirements": [
+        {
+          "key": "aggravating_factors",
+          "target": "present_illness.aggravating_factors",
+          "target_case_id": "case_074e19fd65924b8d95ddb72655b4cac0",
+          "priority": "HIGH",
+          "source": "CORE",
+          "reason": "Initial intake: aggravating_factors",
+          "applicable": true,
+          "blocking": true,
+          "status": "MISSING",
+          "asked_count": 1,
+          "evidence_ids": []
+        }
+      ]
+    },
+    {
+      "message_id": "msg_003",
+      "role": "USER",
+      "content": "Tôi không biết mô tả rõ hơn cho câu hỏi này; tôi không xác định thêm được.",
+      "timestamp": "2026-12-11T11:06:35.252037Z",
+      "case_ids": [
+        "case_074e19fd65924b8d95ddb72655b4cac0"
+      ],
+      "asked_requirements": []
+    },
+    {
+      "message_id": "ai_3720210570db47bba5bd9d6cc853a966",
+      "role": "AI",
+      "content": "Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.",
+      "timestamp": "2026-12-11T11:06:41.980847Z",
+      "case_ids": [
+        "case_074e19fd65924b8d95ddb72655b4cac0"
+      ],
+      "asked_requirements": []
+    },
+    {
+      "message_id": "ai_094d4d858d26447594c0291729d06bcf",
+      "role": "AI",
+      "content": "Nhận định sơ bộ:\n- Hội chứng đường tiết niệu dưới / Nhiễm trùng đường tiết niệu\n- Theo dõi hội chứng đường tiết niệu dưới (như viêm bàng quang hoặc viêm niệu đạo), cần phân biệt các nguyên nhân nhiễm trùng hoặc viêm niệu đạo do tác nhân khác.\n\nCăn cứ từ thông tin bạn cung cấp:\n- Triệu chứng tiểu buốt lúc đi tiểu và tiểu lắt nhắt trong 2 ngày phù hợp với biểu hiện kích thích đường tiết niệu dưới.\n\nKhả năng khác cần cân nhắc:\n- Viêm niệu đạo hoặc các vấn đề đường tiết niệu khác: Cảm giác buốt xuất hiện tại niệu đạo khi đi tiểu có thể gặp trong tình trạng viêm niệu đạo. Cần khai thác thêm tiền sử tiếp xúc hoặc khám chuyên khoa để loại trừ các nguyên nhân khác.\n\nMức độ chắc chắn và giới hạn đánh giá:\n- Chưa được chẩn đoán xác định vì cần có kết quả xét nghiệm nước tiểu và thăm khám lâm sàng trực tiếp.\n- Chưa rõ kết quả xét nghiệm nước tiểu hoặc nuôi cấy nước tiểu\n- Chưa rõ tiền sử bệnh lý, dị ứng thuốc hoặc các yếu tố nguy cơ khác của người bệnh\n- Chưa có kết quả xét nghiệm nước tiểu để xác định vi khuẩn và chưa rõ tiền sử bệnh lý hay yếu tố nguy cơ cụ thể.\n\nĐánh giá nguy cơ theo thông tin đã khai thác:\n- Người bệnh tỉnh táo, không có đau hông lưng, không rét run và không nôn mửa; hiện tại chưa ghi nhận dấu hiệu cảnh báo cấp tính qua những thông tin đã cung cấp.\n\nHướng xử trí:\n- Đến gặp bác sĩ chuyên khoa để được thăm khám trực tiếp và chỉ định xét nghiệm nước tiểu (như phân tích nước tiểu hoặc nuôi cấy nước tiểu) nhằm xác định nguyên nhân.\n- Uống đủ nước để hỗ trợ quá trình thải nước tiểu, đồng thời thảo luận với bác sĩ hoặc dược sĩ nếu cần cân nhắc sử dụng thuốc giảm đau hoặc kháng sinh phù hợp sau khi có chẩn đoán.\n\nTheo dõi và tái khám:\n- Theo dõi mức độ tiểu buốt và tần suất đi tiểu hàng ngày; ghi nhận lại các triệu chứng xuất hiện thêm để cung cấp cho bác sĩ trong buổi khám ngoại trú sắp tới.\n\nDấu hiệu cảnh báo cần lưu ý:\n- Đau hông lưng hoặc đau vùng dưới sườn\n- Sốt cao, rét run hoặc vã mồ hôi\n- Buồn nôn và nôn\n- Tiểu ra máu rõ rệt hoặc bí tiểu hoàn toàn\n\nDấu hiệu cảnh báo và hành động cần thực hiện:\n- Hãy đến cơ sở y tế ngay lập tức nếu xuất hiện các dấu hiệu cảnh báo như sốt, rét run, đau hông lưng hoặc nôn mửa.\n- Theo dõi sát tình trạng tiểu buốt và các triệu chứng đi kèm; tái khám hoặc liên hệ y tế nếu triệu chứng không cải thiện sau 48 giờ hoặc có xu hướng nặng lên.",
+      "timestamp": "2026-12-11T11:07:40.693260Z",
+      "case_ids": [
+        "case_074e19fd65924b8d95ddb72655b4cac0"
+      ],
+      "asked_requirements": []
+    }
+  ]
+}

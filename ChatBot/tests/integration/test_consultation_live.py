@@ -9,9 +9,10 @@ import os
 import pytest
 
 from medical_chatbot.agents.consultation.graph import run_consultation
+from medical_chatbot.agents.consultation.evaluator import _audit_conclusion
 from medical_chatbot.rag import Citation, IntakeRag, RagResult, RetrievedChunk
 from medical_chatbot.schemas.clinical_state import ClinicalCase, ClinicalState
-from medical_chatbot.schemas.consultation import ConsultationInput
+from medical_chatbot.schemas.consultation import ConsultationAnswer, ConsultationInput
 from medical_chatbot.schemas.conversation import Conversation, Message
 from medical_chatbot.schemas.facts import Fact
 from medical_chatbot.schemas.risk import RiskResult
@@ -95,3 +96,38 @@ def test_real_consultation(saved_rag, complete, tmp_path):
     if result.status == "READY_FOR_REVIEW":
         assert result.conclusion_review.decision == "PASS"
         assert result.draft_response and result.evidence_ids
+
+
+@pytest.mark.parametrize("statement,doctor_report,supported", [
+    ("Không có dấu hiệu thần kinh khu trú.", False, False),
+    ("Nhiệt độ bình thường.", False, False),
+    ("Không dị ứng thuốc.", False, False),
+    ("Bạn cho biết không yếu liệt, tê hay nói khó. Nhiệt độ chưa đo, tiền sử dị ứng thuốc chưa rõ.", False, True),
+    ("Bạn mô tả đau nhẹ, vẫn làm việc được; chưa biết chấm điểm đau.", False, True),
+    ("Theo ghi nhận của bác sĩ trong hội thoại, khám thần kinh không có dấu hiệu khu trú.", True, True),
+], ids=["invented-exam", "unmeasured-temperature", "unknown-allergies", "reported-history",
+        "qualitative-severity", "documented-exam"])
+def test_real_patient_findings_review(statement, doctor_report, supported, tmp_path):
+    """Isolate real model provenance review; this does not validate a full consultation."""
+    os.environ["GEMINI_MIN_INTERVAL_MS"] = "5000"
+    data = patient_context(False)
+    data.conversation.messages[0].content += (
+        " Tôi không yếu liệt, tê hay nói khó. Tôi không có nhiệt kế nên chưa đo nhiệt độ. "
+        "Tôi chưa biết tiền sử dị ứng thuốc. Tôi không biết chấm điểm đau nhưng đau nhẹ, vẫn làm việc được.")
+    if doctor_report:
+        data.conversation.messages.append(Message(message_id="doctor1", role="DOCTOR",
+            content="Tôi đã khám thần kinh trực tiếp: không có dấu hiệu thần kinh khu trú.",
+            timestamp="2026-12-11T00:00:00Z"))
+    draft = ConsultationAnswer(status="READY_FOR_REVIEW", summary=statement,
+        confirmed_findings=[statement], risk_rationale=statement, draft_response=statement)
+    # No medical documents: the question is whether patient evidence establishes
+    # the finding, not whether a guideline describes the disease or its management.
+    review = _audit_conclusion(data, draft, RagResult(status="READY"), None)
+    (tmp_path / "patient_findings_review.json").write_text(json.dumps({
+        "input": data.model_dump(mode="json"), "statement": statement,
+        "review": review.model_dump(mode="json"),
+    }, ensure_ascii=False, indent=2), encoding="utf-8")
+    check = next(item for item in review.checks if item.claim_id == "quality:patient_findings")
+    assert check.supported is supported, review.model_dump()
+    if not supported:
+        assert review.decision == "REVISE"

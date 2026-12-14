@@ -1,69 +1,124 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { CalendarDays, Plus } from "lucide-react";
-import { DemoNote, EmptyState, PageHeading } from "../../components/ui";
+import { EmptyState, PageHeading } from "../../components/ui";
 import { dateLabel } from "../../lib/api-client";
-import { doctors, specialties } from "../clinic/data";
-import { getAppointments, saveAppointments } from "./store";
+import { appointmentsApi, statusLabels, type Page } from "./store";
 
-export const statusLabels = {
-  PENDING: "Chờ xác nhận",
-  CONFIRMED: "Đã xác nhận",
-  CANCELLED: "Đã hủy",
-};
-export default function AppointmentsPage() {
-  const [appointments, setAppointments] = useState(getAppointments);
+export default function AppointmentsPage({
+  scope = "patient",
+}: {
+  scope?: "patient" | "doctor" | "admin";
+}) {
+  const patient = scope === "patient";
   const [params, setParams] = useSearchParams();
-  const filter = params.get("status") || "ALL";
+  const status = params.get("status") || "";
+  const offset = Math.max(Number(params.get("offset")) || 0, 0);
+  const [page, setPage] = useState<Page>();
+  const [revision, setRevision] = useState(0);
   const [error, setError] = useState("");
-  function cancel(id: string) {
-    if (!window.confirm("Bạn muốn hủy lịch hẹn demo này?")) return;
-    const next = appointments.map((item) =>
-      item.id === id ? { ...item, status: "CANCELLED" as const } : item,
-    );
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    setPage(undefined);
+    setError("");
+    appointmentsApi
+      .list(status, offset, controller.signal)
+      .then((value) => {
+        if (!controller.signal.aborted) setPage(value);
+      })
+      .catch((cause: Error) => {
+        if (!controller.signal.aborted) setError(cause.message);
+      });
+    return () => controller.abort();
+  }, [status, offset, revision]);
+
+  async function change(id: string, action: "confirm" | "cancel") {
+    if (
+      busy ||
+      (action === "cancel" && !window.confirm("Bạn muốn hủy lịch hẹn này?"))
+    )
+      return;
+    setBusy(true);
+    setError("");
     try {
-      saveAppointments(next);
-      setAppointments(next);
+      await appointmentsApi.change(id, action);
+      setRevision((value) => value + 1);
     } catch (cause) {
       setError((cause as Error).message);
+    } finally {
+      setBusy(false);
     }
   }
-  const visible = appointments.filter(
-    (item) => filter === "ALL" || item.status === filter,
-  );
+
   return (
-    <div className="container page">
+    <div className={patient ? "container page" : undefined}>
       <PageHeading
-        title="Lịch hẹn của tôi"
-        description="Theo dõi các yêu cầu đặt lịch và chuẩn bị cho buổi khám sắp tới."
+        title={
+          patient
+            ? "Lịch hẹn của tôi"
+            : scope === "doctor"
+              ? "Lịch hẹn phụ trách"
+              : "Lịch hẹn phòng khám"
+        }
+        description={
+          scope === "doctor"
+            ? "Xem và xác nhận lịch hẹn được phân công cho bạn."
+            : "Theo dõi trạng thái và thời gian hẹn khám."
+        }
       >
-        <Link className="button button-primary" to="/dat-lich">
-          <Plus size={18} aria-hidden="true" /> Đặt lịch mới
-        </Link>
+        {patient && (
+          <Link className="button button-primary" to="/dat-lich">
+            <Plus size={18} aria-hidden="true" /> Đặt lịch mới
+          </Link>
+        )}
       </PageHeading>
       <div className="tabs" aria-label="Lọc lịch hẹn">
-        {[["ALL", "Tất cả"], ...Object.entries(statusLabels)].map(
+        {[["", "Tất cả"], ...Object.entries(statusLabels)].map(
           ([key, label]) => (
             <button
               type="button"
               key={key}
-              className={filter === key ? "active" : ""}
-              aria-pressed={filter === key}
-              onClick={() => setParams(key === "ALL" ? {} : { status: key })}
+              className={status === key ? "active" : ""}
+              aria-pressed={status === key}
+              onClick={() => setParams(key ? { status: key } : {})}
             >
               {label}
             </button>
           ),
         )}
       </div>
-      {error ? (
-        <p role="alert" className="error-note">
-          {error}
-        </p>
-      ) : null}
-      {visible.length ? (
-        <div className="appointment-list">
-          {visible.toReversed().map((item) => (
+      {error && (
+        <div className="error-note">
+          <p role="alert">{error}</p>
+          <button
+            type="button"
+            className="button button-outline"
+            onClick={() => setRevision((value) => value + 1)}
+          >
+            Tải lại
+          </button>
+        </div>
+      )}
+      {!page && !error && <p role="status">Đang tải lịch hẹn…</p>}
+      {page && !page.items.length && (
+        <EmptyState
+          icon={<CalendarDays size={40} aria-hidden="true" />}
+          title="Chưa có lịch hẹn trong mục này"
+        >
+          <p>
+            {scope === "doctor"
+              ? "Lịch được phân công cho bạn sẽ xuất hiện tại đây."
+              : "Yêu cầu đặt lịch sẽ xuất hiện ở đây."}
+          </p>
+        </EmptyState>
+      )}
+      <div className="appointment-list">
+        {page?.items.map((item) => {
+          const upcoming =
+            new Date(`${item.date}T${item.time}:00+07:00`).getTime() >
+            Date.now();
+          return (
             <article className="panel appointment-card" key={item.id}>
               <div className="appointment-date">
                 <CalendarDays size={22} aria-hidden="true" />
@@ -74,41 +129,71 @@ export default function AppointmentsPage() {
                 <span className={`badge status-${item.status.toLowerCase()}`}>
                   {statusLabels[item.status]}
                 </span>
-                <h2>
-                  {specialties.find((s) => s.id === item.specialty)?.name}
-                </h2>
+                {item.is_demo && <p>Lịch thử nghiệm</p>}
+                <h2>{item.specialty_name}</h2>
                 <p>
-                  {doctors.find((doctor) => doctor.id === item.doctor)?.name ||
-                    "Phòng khám phân công bác sĩ"}
+                  {item.is_demo ? "Hồ sơ minh họa" : "BS."} {item.doctor_name}
                 </p>
                 <span className="muted small">Người khám: {item.name}</span>
-                {item.reason ? <p>{item.reason}</p> : null}
+                {!patient && <p>{item.phone}</p>}
+                {item.reason && <p>{item.reason}</p>}
               </div>
-              {item.status !== "CANCELLED" ? (
-                <button
-                  className="button button-outline"
-                  onClick={() => cancel(item.id)}
-                >
-                  Hủy lịch
-                </button>
-              ) : null}
+              {upcoming && item.status !== "CANCELLED" && (
+                <div className="button-row">
+                  {!patient && item.status === "PENDING" && (
+                    <button
+                      type="button"
+                      className="button button-primary"
+                      disabled={busy}
+                      onClick={() => void change(item.id, "confirm")}
+                    >
+                      Xác nhận
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className="button button-outline"
+                    disabled={busy}
+                    onClick={() => void change(item.id, "cancel")}
+                  >
+                    Hủy lịch
+                  </button>
+                </div>
+              )}
             </article>
-          ))}
-        </div>
-      ) : (
-        <EmptyState
-          icon={<CalendarDays size={40} aria-hidden="true" />}
-          title="Chưa có lịch hẹn trong mục này"
-        >
-          <p>Chọn bác sĩ và thời gian phù hợp để tạo lịch hẹn đầu tiên.</p>
-          <Link className="button button-primary" to="/dat-lich">
-            Đặt lịch khám
-          </Link>
-        </EmptyState>
+          );
+        })}
+      </div>
+      {page && (offset > 0 || page.total > 20) && (
+        <nav className="button-row" aria-label="Phân trang lịch hẹn">
+          <button
+            type="button"
+            className="button button-outline"
+            disabled={!offset}
+            onClick={() =>
+              setParams({
+                ...(status ? { status } : {}),
+                offset: String(Math.max(0, offset - 20)),
+              })
+            }
+          >
+            Trang trước
+          </button>
+          <button
+            type="button"
+            className="button button-outline"
+            disabled={offset + 20 >= page.total}
+            onClick={() =>
+              setParams({
+                ...(status ? { status } : {}),
+                offset: String(offset + 20),
+              })
+            }
+          >
+            Trang sau
+          </button>
+        </nav>
       )}
-      <DemoNote>
-        Lịch hẹn chỉ lưu trong phiên demo của tab này, chưa đồng bộ máy chủ.
-      </DemoNote>
     </div>
   );
 }

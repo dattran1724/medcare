@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="5" skipped="0" tests="5" time="51.683" timestamp="2026-12-11T23:17:35.803049+07:00" hostname="TTD"><testcase classname="tests.integration.test_mongodb" name="test_atlas_api_restart_history_and_idempotency" time="10.309"><failure message="medical_chatbot.storage.StorageError: MongoDB unavailable; check URI, database user and Atlas IP access">atlas = (&lt;function atlas.&lt;locals&gt;.factory at 0x0000026AE387C220&gt;, &lt;function atlas.&lt;locals&gt;.new_id at 0x0000026AE387C5E0&gt;, set())
+
+    def test_atlas_api_restart_history_and_idempotency(atlas):
+        factory, _, ids = atlas
+        calls = []
+&gt;       first_store = factory()
+                      ^^^^^^^^^
+
+tests\integration\test_mongodb.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\integration\test_mongodb.py:39: in factory
+    store.initialize()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;medical_chatbot.mongo_storage.MongoStore object at 0x0000026AE3AFA300&gt;
+
+    def initialize(self):
+        with self._lock:
+            if self._client is not None:
+                return
+            try:
+                from pymongo import MongoClient
+                from pymongo.errors import PyMongoError
+            except ImportError:
+                raise StorageError('Install the mongodb extra: pip install -e ".[mongodb]"') from None
+            client = None
+            try:
+                client = MongoClient(self._uri, serverSelectionTimeoutMS=10000,
+                                     connectTimeoutMS=10000, socketTimeoutMS=20000,
+                                     appname="MedCare-Agent1")
+                client.admin.command("ping")
+                database = client[self._name]
+                for name in ("sessions", "turns", "conversations", "messages", "facts", "message_versions", "fact_versions"):
+                    # Create collections/indexes outside application transactions.
+                    database[name].create_index("conversation_id")
+                database.messages.create_index([("conversation_id", 1), ("message_id", 1)], unique=True)
+                database.messages.create_index([("conversation_id", 1), ("sequence", 1)], unique=True)
+                database.facts.create_index([("conversation_id", 1), ("fact_id", 1)], unique=True)
+                database.conversations.create_index([("patient_id", 1), ("updated_at", -1)])
+            except (PyMongoError, ValueError):
+                if client is not None:
+                    client.close()
+&gt;               raise StorageError("MongoDB unavailable; check URI, database user and Atlas IP access") from None
+E               medical_chatbot.storage.StorageError: MongoDB unavailable; check URI, database user and Atlas IP access
+
+src\medical_chatbot\mongo_storage.py:50: StorageError</failure></testcase><testcase classname="tests.integration.test_mongodb" name="test_atlas_retry_preserves_old_snapshot_and_cache" time="10.023"><failure message="medical_chatbot.storage.StorageError: MongoDB unavailable; check URI, database user and Atlas IP access">atlas = (&lt;function atlas.&lt;locals&gt;.factory at 0x0000026AE4140E00&gt;, &lt;function atlas.&lt;locals&gt;.new_id at 0x0000026AE4140D60&gt;, set())
+
+    def test_atlas_retry_preserves_old_snapshot_and_cache(atlas):
+        factory, _, ids = atlas
+&gt;       with TestClient(create_app(providers(bad_question=True), storage=factory())) as client:
+                                                                         ^^^^^^^^^
+
+tests\integration\test_mongodb.py:109: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\integration\test_mongodb.py:39: in factory
+    store.initialize()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;medical_chatbot.mongo_storage.MongoStore object at 0x0000026AE4214680&gt;
+
+    def initialize(self):
+        with self._lock:
+            if self._client is not None:
+                return
+            try:
+                from pymongo import MongoClient
+                from pymongo.errors import PyMongoError
+            except ImportError:
+                raise StorageError('Install the mongodb extra: pip install -e ".[mongodb]"') from None
+            client = None
+            try:
+                client = MongoClient(self._uri, serverSelectionTimeoutMS=10000,
+                                     connectTimeoutMS=10000, socketTimeoutMS=20000,
+                                     appname="MedCare-Agent1")
+                client.admin.command("ping")
+                database = client[self._name]
+                for name in ("sessions", "turns", "conversations", "messages", "facts", "message_versions", "fact_versions"):
+                    # Create collections/indexes outside application transactions.
+                    database[name].create_index("conversation_id")
+                database.messages.create_index([("conversation_id", 1), ("message_id", 1)], unique=True)
+                database.messages.create_index([("conversation_id", 1), ("sequence", 1)], unique=True)
+                database.facts.create_index([("conversation_id", 1), ("fact_id", 1)], unique=True)
+                database.conversations.create_index([("patient_id", 1), ("updated_at", -1)])
+            except (PyMongoError, ValueError):
+                if client is not None:
+                    client.close()
+&gt;               raise StorageError("MongoDB unavailable; check URI, database user and Atlas IP access") from None
+E               medical_chatbot.storage.StorageError: MongoDB unavailable; check URI, database user and Atlas IP access
+
+src\medical_chatbot\mongo_storage.py:50: StorageError</failure></testcase><testcase classname="tests.integration.test_mongodb" name="test_atlas_commit_failure_rolls_back_all_documents" time="10.015"><failure message="medical_chatbot.storage.StorageError: MongoDB unavailable; check URI, database user and Atlas IP access">atlas = (&lt;function atlas.&lt;locals&gt;.factory at 0x0000026AE4141580&gt;, &lt;function atlas.&lt;locals&gt;.new_id at 0x0000026AE4141620&gt;, set())
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000026AE42144D0&gt;
+
+    def test_atlas_commit_failure_rolls_back_all_documents(atlas, monkeypatch):
+        factory, new_id, _ = atlas
+&gt;       store, cid = factory(), new_id()
+                     ^^^^^^^^^
+
+tests\integration\test_mongodb.py:130: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\integration\test_mongodb.py:39: in factory
+    store.initialize()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;medical_chatbot.mongo_storage.MongoStore object at 0x0000026AE42152E0&gt;
+
+    def initialize(self):
+        with self._lock:
+            if self._client is not None:
+                return
+            try:
+                from pymongo import MongoClient
+                from pymongo.errors import PyMongoError
+            except ImportError:
+                raise StorageError('Install the mongodb extra: pip install -e ".[mongodb]"') from None
+            client = None
+            try:
+                client = MongoClient(self._uri, serverSelectionTimeoutMS=10000,
+                                     connectTimeoutMS=10000, socketTimeoutMS=20000,
+                                     appname="MedCare-Agent1")
+                client.admin.command("ping")
+                database = client[self._name]
+                for name in ("sessions", "turns", "conversations", "messages", "facts", "message_versions", "fact_versions"):
+                    # Create collections/indexes outside application transactions.
+                    database[name].create_index("conversation_id")
+                database.messages.create_index([("conversation_id", 1), ("message_id", 1)], unique=True)
+                database.messages.create_index([("conversation_id", 1), ("sequence", 1)], unique=True)
+                database.facts.create_index([("conversation_id", 1), ("fact_id", 1)], unique=True)
+                database.conversations.create_index([("patient_id", 1), ("updated_at", -1)])
+            except (PyMongoError, ValueError):
+                if client is not None:
+                    client.close()
+&gt;               raise StorageError("MongoDB unavailable; check URI, database user and Atlas IP access") from None
+E               medical_chatbot.storage.StorageError: MongoDB unavailable; check URI, database user and Atlas IP access
+
+src\medical_chatbot\mongo_storage.py:50: StorageError</failure></testcase><testcase classname="tests.integration.test_mongodb" name="test_atlas_concurrent_writers_cannot_overwrite_each_other" time="10.015"><failure message="medical_chatbot.storage.StorageError: MongoDB unavailable; check URI, database user and Atlas IP access">atlas = (&lt;function atlas.&lt;locals&gt;.factory at 0x0000026AE4141EE0&gt;, &lt;function atlas.&lt;locals&gt;.new_id at 0x0000026AE4141E40&gt;, set())
+
+    def test_atlas_concurrent_writers_cannot_overwrite_each_other(atlas):
+        factory, new_id, _ = atlas
+&gt;       first, second, cid = factory(), factory(), new_id()
+                             ^^^^^^^^^
+
+tests\integration\test_mongodb.py:144: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\integration\test_mongodb.py:39: in factory
+    store.initialize()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;medical_chatbot.mongo_storage.MongoStore object at 0x0000026AE4216510&gt;
+
+    def initialize(self):
+        with self._lock:
+            if self._client is not None:
+                return
+            try:
+                from pymongo import MongoClient
+                from pymongo.errors import PyMongoError
+            except ImportError:
+                raise StorageError('Install the mongodb extra: pip install -e ".[mongodb]"') from None
+            client = None
+            try:
+                client = MongoClient(self._uri, serverSelectionTimeoutMS=10000,
+                                     connectTimeoutMS=10000, socketTimeoutMS=20000,
+                                     appname="MedCare-Agent1")
+                client.admin.command("ping")
+                database = client[self._name]
+                for name in ("sessions", "turns", "conversations", "messages", "facts", "message_versions", "fact_versions"):
+                    # Create collections/indexes outside application transactions.
+                    database[name].create_index("conversation_id")
+                database.messages.create_index([("conversation_id", 1), ("message_id", 1)], unique=True)
+                database.messages.create_index([("conversation_id", 1), ("sequence", 1)], unique=True)
+                database.facts.create_index([("conversation_id", 1), ("fact_id", 1)], unique=True)
+                database.conversations.create_index([("patient_id", 1), ("updated_at", -1)])
+            except (PyMongoError, ValueError):
+                if client is not None:
+                    client.close()
+&gt;               raise StorageError("MongoDB unavailable; check URI, database user and Atlas IP access") from None
+E               medical_chatbot.storage.StorageError: MongoDB unavailable; check URI, database user and Atlas IP access
+
+src\medical_chatbot\mongo_storage.py:50: StorageError</failure></testcase><testcase classname="tests.integration.test_mongodb" name="test_atlas_snapshot_versions_do_not_duplicate_current_messages" time="10.006"><failure message="medical_chatbot.storage.StorageError: MongoDB unavailable; check URI, database user and Atlas IP access">atlas = (&lt;function atlas.&lt;locals&gt;.factory at 0x0000026AE3FC1800&gt;, &lt;function atlas.&lt;locals&gt;.new_id at 0x0000026AE40A23E0&gt;, set())
+
+    def test_atlas_snapshot_versions_do_not_duplicate_current_messages(atlas):
+        factory, new_id, _ = atlas
+&gt;       store, cid = factory(), new_id()
+                     ^^^^^^^^^
+
+tests\integration\test_mongodb.py:168: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\integration\test_mongodb.py:39: in factory
+    store.initialize()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;medical_chatbot.mongo_storage.MongoStore object at 0x0000026AE3E6F0E0&gt;
+
+    def initialize(self):
+        with self._lock:
+            if self._client is not None:
+                return
+            try:
+                from pymongo import MongoClient
+                from pymongo.errors import PyMongoError
+            except ImportError:
+                raise StorageError('Install the mongodb extra: pip install -e ".[mongodb]"') from None
+            client = None
+            try:
+                client = MongoClient(self._uri, serverSelectionTimeoutMS=10000,
+                                     connectTimeoutMS=10000, socketTimeoutMS=20000,
+                                     appname="MedCare-Agent1")
+                client.admin.command("ping")
+                database = client[self._name]
+                for name in ("sessions", "turns", "conversations", "messages", "facts", "message_versions", "fact_versions"):
+                    # Create collections/indexes outside application transactions.
+                    database[name].create_index("conversation_id")
+                database.messages.create_index([("conversation_id", 1), ("message_id", 1)], unique=True)
+                database.messages.create_index([("conversation_id", 1), ("sequence", 1)], unique=True)
+                database.facts.create_index([("conversation_id", 1), ("fact_id", 1)], unique=True)
+                database.conversations.create_index([("patient_id", 1), ("updated_at", -1)])
+            except (PyMongoError, ValueError):
+                if client is not None:
+                    client.close()
+&gt;               raise StorageError("MongoDB unavailable; check URI, database user and Atlas IP access") from None
+E               medical_chatbot.storage.StorageError: MongoDB unavailable; check URI, database user and Atlas IP access
+
+src\medical_chatbot\mongo_storage.py:50: StorageError</failure></testcase></testsuite></testsuites>

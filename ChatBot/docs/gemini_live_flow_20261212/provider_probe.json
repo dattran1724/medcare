@@ -1,0 +1,10 @@
+{
+  "scope": "One real Gemini availability request; no mocked provider",
+  "model": "models/gemini-flash-lite-latest",
+  "configured_provider": "gemini",
+  "atlas_configured": true,
+  "tavily_configured": true,
+  "status": "AVAILABLE",
+  "response": "{\"ok\": true}",
+  "elapsed_seconds": 6.22
+}

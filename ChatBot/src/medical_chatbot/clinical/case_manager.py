@@ -5,7 +5,7 @@ from hashlib import sha256
 from uuid import uuid4
 
 from medical_chatbot.schemas.base import NonEmpty, Schema
-from medical_chatbot.schemas.clinical_state import DoctorHandoff, DoctorHandoffContent
+from medical_chatbot.schemas.clinical_state import CaseRisk, DangerClearance, DoctorHandoff, DoctorHandoffContent
 from medical_chatbot.schemas.conversation import Conversation, Message
 from medical_chatbot.schemas.outputs import DoctorHandoffDraft
 
@@ -20,12 +20,32 @@ class DoctorContext(Schema):
     doctor_id: NonEmpty
 
 
-def _doctor_case(conversation, case_id):
+def danger_was_cleared(risk, case, history, *, require_case_tag=False):
+    """A doctor can clear existing signals, never a newly reported danger."""
+    handoff = case.doctor_handoff
+    cleared_at = case.danger_clearance.cleared_at if case.danger_clearance else None
+    if cleared_at is None and handoff and handoff.action == "CLEAR_DANGER":
+        cleared_at = handoff.confirmed_at
+    return bool(risk and risk.signals and cleared_at and all(
+        signal.source.message_id in history
+        and history[signal.source.message_id].timestamp <= cleared_at
+        and (not require_case_tag or case.case_id in history[signal.source.message_id].case_ids)
+        for signal in risk.signals))
+
+
+def record_danger_clearance(case, doctor, cleared_at):
+    case.risk_assessment = CaseRisk()
+    case.danger_clearance = DangerClearance(doctor_id=doctor.doctor_id, cleared_at=cleared_at)
+
+
+def _doctor_case(conversation, case_id, doctor):
     case = next((c for c in conversation.clinical_state.cases if c.case_id == case_id), None)
     if case is None:
         raise ValueError("Case does not belong to this conversation")
     if case.response_mode != "DOCTOR_ACTIVE":
         raise ValueError("Case is not under doctor control")
+    if case.active_doctor_id and case.active_doctor_id != doctor.doctor_id:
+        raise PermissionError("Case is being handled by another doctor")
     return case
 
 
@@ -45,14 +65,16 @@ def prepare_doctor_handoff(
     """
     conversation = Conversation.model_validate(conversation.model_dump())
     doctor = DoctorContext.model_validate(doctor.model_dump())
-    _doctor_case(conversation, case_id)
+    _doctor_case(conversation, case_id, doctor)
     messages = [m for m in conversation.messages if case_id in m.case_ids]
     doctor_messages = [m for m in messages if m.role == "DOCTOR"]
     if not doctor_messages:
         raise ValueError("No doctor messages to review")
     return DoctorHandoffDraft(
+        draft_id=f"draft_{uuid4().hex}",
         conversation_id=conversation.conversation_id, case_id=case_id,
         doctor_id=doctor.doctor_id, snapshot=_snapshot(conversation), messages=messages,
+        clinical_state=conversation.clinical_state,
         content=DoctorHandoffContent(summary="\n\n".join(m.content for m in doctor_messages)),
     )
 
@@ -76,7 +98,7 @@ def confirm_doctor_handoff(
     draft = DoctorHandoffDraft.model_validate(draft.model_dump())
     content = DoctorHandoffContent.model_validate(content.model_dump())
     doctor = DoctorContext.model_validate(doctor.model_dump())
-    case = _doctor_case(updated, draft.case_id)
+    case = _doctor_case(updated, draft.case_id, doctor)
     if draft.doctor_id != doctor.doctor_id or draft.conversation_id != updated.conversation_id:
         raise PermissionError("Draft belongs to a different doctor or conversation")
     if draft.snapshot != _snapshot(updated):
@@ -88,15 +110,13 @@ def confirm_doctor_handoff(
         raise ValueError("Confirmation time cannot precede conversation messages")
     case.doctor_handoff = handoff
     case.response_mode = "AI_ACTIVE"
+    case.active_doctor_id = None
     case.status = "RESOLVED" if action == "CLOSE_CASE" else "ACTIVE"
     case.workflow.status = "COMPLETED" if action == "CLOSE_CASE" else "COLLECTING"
     case.workflow.next_action = None
     # Only an explicit, authenticated doctor action can clear danger.
     if action == "CLEAR_DANGER":
-        case.risk_assessment.level = "NOT_ASSESSED"
-        case.risk_assessment.danger_signs = []
-        case.risk_assessment.requires_emergency_care = False
-        case.risk_assessment.requires_in_person_evaluation = False
+        record_danger_clearance(case, doctor, confirmed_at)
     elif case.risk_assessment.level == "SAFE":
         case.risk_assessment.level = "NOT_ASSESSED"
     updated.messages.append(Message(

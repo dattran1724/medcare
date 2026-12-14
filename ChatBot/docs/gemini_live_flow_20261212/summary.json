@@ -1,0 +1,703 @@
+[
+  {
+    "scenario": "conflict_correction",
+    "outcome": "PASS",
+    "conversation_id": "conv_26f162b1de4241ddbb98a821075838b7",
+    "requests": 18,
+    "ai_messages": 8,
+    "agent2_statuses": [
+      {
+        "purpose": "USER_CONCLUSION",
+        "status": "NEED_MORE_INFO"
+      },
+      {
+        "purpose": "USER_CONCLUSION",
+        "status": "READY_FOR_REVIEW"
+      }
+    ],
+    "agent3_decisions": [
+      "PASS"
+    ],
+    "rag_sources": [
+      {
+        "chunk_id": "ee9e6667ce55d3914e815820",
+        "source": "[YhocData.com] Tham Kham Lam Sang.md",
+        "pages": [
+          595,
+          596
+        ],
+        "heading_path": [
+          "BỆNH SỬ BỆNH LÝ",
+          "31.1.1. Triệu chứng đau đầu và đau vùng mặt",
+          "Questions box 31.3. Những câu hỏi để hỏi BN bị đau đầu."
+        ]
+      },
+      {
+        "chunk_id": "c6cf299becddb55702970b88",
+        "source": "[YhocData.com] Tham Kham Lam Sang.md",
+        "pages": [
+          594,
+          595
+        ],
+        "heading_path": [
+          "BỆNH SỬ BỆNH LÝ",
+          "31.1.1. Triệu chứng đau đầu và đau vùng mặt"
+        ]
+      },
+      {
+        "chunk_id": "web_d3610381ef1f266888b2d03f",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/20482606",
+        "pages": [],
+        "heading_path": [
+          "EFNS guideline on the treatment of tension-type headache - report of an EFNS task force."
+        ]
+      },
+      {
+        "chunk_id": "web_c2ff97f9232d928aaca1b143",
+        "source": "https://southwest.devonformularyguidance.nhs.uk/formulary/chapters/4-central-nervous-system/tension-headache",
+        "pages": [],
+        "heading_path": [
+          "Adult tension headache treatment guidance - South & West"
+        ]
+      },
+      {
+        "chunk_id": "web_3ef82ff531d76b0a5405f493",
+        "source": "https://southwest.devonformularyguidance.nhs.uk/referral-guidance/western-locality/neurology/adult-tension-headache-treatment-guidelines-for-gps",
+        "pages": [],
+        "heading_path": [
+          "Adult Tension Headache - South & West"
+        ]
+      }
+    ],
+    "errors": [],
+    "checks": [
+      {
+        "name": "Contradiction kept pending",
+        "passed": true
+      },
+      {
+        "name": "AI explicitly asks about conflict",
+        "passed": true
+      },
+      {
+        "name": "Correction resolves asked conflict",
+        "passed": true
+      },
+      {
+        "name": "Correction history retained",
+        "passed": true
+      },
+      {
+        "name": "Agent 2 final conclusion reviewed by Agent 3",
+        "passed": true
+      }
+    ]
+  },
+  {
+    "scenario": "conflict_unknown",
+    "outcome": "RETRY_WITHOUT_FINAL_CONCLUSION",
+    "conversation_id": "conv_447c6a30574f4a89b7d85bbdea6071ea",
+    "requests": 26,
+    "ai_messages": 8,
+    "agent2_statuses": [
+      {
+        "purpose": "USER_CONCLUSION",
+        "status": "NEED_MORE_INFO"
+      },
+      {
+        "purpose": "USER_CONCLUSION",
+        "status": "FAILED"
+      },
+      {
+        "purpose": "USER_CONCLUSION",
+        "status": "FAILED"
+      }
+    ],
+    "agent3_decisions": [],
+    "rag_sources": [
+      {
+        "chunk_id": "ee9e6667ce55d3914e815820",
+        "source": "[YhocData.com] Tham Kham Lam Sang.md",
+        "pages": [
+          595,
+          596
+        ],
+        "heading_path": [
+          "BỆNH SỬ BỆNH LÝ",
+          "31.1.1. Triệu chứng đau đầu và đau vùng mặt",
+          "Questions box 31.3. Những câu hỏi để hỏi BN bị đau đầu."
+        ]
+      },
+      {
+        "chunk_id": "c6cf299becddb55702970b88",
+        "source": "[YhocData.com] Tham Kham Lam Sang.md",
+        "pages": [
+          594,
+          595
+        ],
+        "heading_path": [
+          "BỆNH SỬ BỆNH LÝ",
+          "31.1.1. Triệu chứng đau đầu và đau vùng mặt"
+        ]
+      },
+      {
+        "chunk_id": "1112bfac6e041c5e79ce9d44",
+        "source": "Huong-dan-chan-doan-va-dieu-tri-Noi-than-kinh.md",
+        "pages": [
+          61,
+          62
+        ],
+        "heading_path": [
+          "I. TRUYỀN THÔNG GIÁO DỤC NGƯỜI BỆNH"
+        ]
+      }
+    ],
+    "errors": [
+      {
+        "stage": "conclusion_review",
+        "code": "PROVIDER",
+        "message": "Gemini request failed (HTTP 503)",
+        "retryable": true
+      },
+      {
+        "stage": "conclusion_review",
+        "code": "VALIDATION",
+        "message": "Response rule failed: conclusion_review_metadata_invalid: Claim diagnosis_status cites unavailable evidence IDs",
+        "retryable": true
+      }
+    ],
+    "checks": [
+      {
+        "name": "Contradiction kept pending",
+        "passed": true
+      },
+      {
+        "name": "AI explicitly asks about conflict",
+        "passed": true
+      },
+      {
+        "name": "Unavailable conflict preserved",
+        "passed": true
+      },
+      {
+        "name": "Unavailable conflict not immediately reasked",
+        "passed": true
+      }
+    ]
+  },
+  {
+    "scenario": "covid_web",
+    "outcome": "FAILED_CONSULTATION",
+    "conversation_id": "conv_068eed5fd4c14f9780a1d82d09a01ab9",
+    "requests": 11,
+    "ai_messages": 4,
+    "agent2_statuses": [
+      {
+        "purpose": "USER_CONCLUSION",
+        "status": "FAILED"
+      }
+    ],
+    "agent3_decisions": [],
+    "rag_sources": [
+      {
+        "chunk_id": "web_d717a097b1447da914c5a5d8",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/11255530",
+        "pages": [],
+        "heading_path": [
+          "Principles of appropriate antibiotic use for acute pharyngitis in adults"
+        ]
+      },
+      {
+        "chunk_id": "web_af9e0e75c04db8a5754b63a7",
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7154615",
+        "pages": [],
+        "heading_path": [
+          "Recommendations for Management of Acute Pharyngitis in Adults☆"
+        ]
+      }
+    ],
+    "errors": [
+      {
+        "stage": "conclusion_review",
+        "code": "VALIDATION",
+        "message": "Response failed source, case or answer consistency checks",
+        "retryable": true
+      }
+    ],
+    "checks": [
+      {
+        "name": "Final Agent 2 result observed",
+        "passed": false
+      }
+    ]
+  },
+  {
+    "scenario": "danger",
+    "outcome": "PASS",
+    "conversation_id": "conv_6c13fac578f54fc68cafcb8aed4bc987",
+    "requests": 24,
+    "ai_messages": 5,
+    "agent2_statuses": [
+      {
+        "purpose": "DOCTOR_SUMMARY",
+        "status": "HANDOFF_DOCTOR"
+      },
+      {
+        "purpose": "DOCTOR_SUMMARY",
+        "status": "HANDOFF_DOCTOR"
+      }
+    ],
+    "agent3_decisions": [],
+    "rag_sources": [],
+    "errors": [],
+    "checks": [
+      {
+        "name": "Initial doctor escalation",
+        "passed": true
+      },
+      {
+        "name": "Doctor request separate from danger",
+        "passed": true
+      },
+      {
+        "name": "AI continues while waiting",
+        "passed": true
+      },
+      {
+        "name": "Waiting reply retains danger warning",
+        "passed": true
+      },
+      {
+        "name": "Real doctor login",
+        "passed": true
+      },
+      {
+        "name": "Doctor accepts case",
+        "passed": true
+      },
+      {
+        "name": "Doctor message saved with server identity",
+        "passed": true
+      },
+      {
+        "name": "Agent 2 doctor summary stays internal",
+        "passed": true
+      },
+      {
+        "name": "Doctor confirms RETURN_TO_AI",
+        "passed": true
+      },
+      {
+        "name": "RETURN_TO_AI preserves danger",
+        "passed": true
+      },
+      {
+        "name": "AI resumes after doctor handoff",
+        "passed": true
+      },
+      {
+        "name": "AI resumed reply retains warning",
+        "passed": true
+      },
+      {
+        "name": "Doctor accepts case",
+        "passed": true
+      },
+      {
+        "name": "Doctor message saved with server identity",
+        "passed": true
+      },
+      {
+        "name": "Agent 2 doctor summary stays internal",
+        "passed": true
+      },
+      {
+        "name": "Doctor confirms CLEAR_DANGER",
+        "passed": true
+      },
+      {
+        "name": "Explicit doctor clear removes case danger",
+        "passed": true
+      },
+      {
+        "name": "New danger after clearance still triggers warning",
+        "passed": true
+      },
+      {
+        "name": "Reactivated danger persists on a later neutral message",
+        "passed": true
+      }
+    ]
+  },
+  {
+    "scenario": "doctor_active_pause",
+    "outcome": "PASS",
+    "conversation_id": "conv_3ee935caf7c74541a07afd5d25ddb51c",
+    "requests": 13,
+    "ai_messages": 1,
+    "agent2_statuses": [],
+    "agent3_decisions": [],
+    "rag_sources": [],
+    "errors": [],
+    "checks": [
+      {
+        "name": "Real doctor login",
+        "passed": true
+      },
+      {
+        "name": "Doctor took control",
+        "passed": true
+      },
+      {
+        "name": "Patient can message doctor while bot is paused",
+        "passed": true
+      },
+      {
+        "name": "New patient message invalidates old doctor draft",
+        "passed": true
+      },
+      {
+        "name": "Doctor can close case after refreshed review",
+        "passed": true
+      }
+    ]
+  },
+  {
+    "scenario": "doctor_request",
+    "outcome": "REPEATED_QUESTION_LOOP",
+    "conversation_id": "conv_fec5ccd276e24024833053d0c4677af4",
+    "requests": 25,
+    "ai_messages": 8,
+    "agent2_statuses": [
+      {
+        "purpose": "DOCTOR_SUMMARY",
+        "status": "NEED_MORE_INFO"
+      },
+      {
+        "purpose": "DOCTOR_SUMMARY",
+        "status": "READY_FOR_REVIEW"
+      }
+    ],
+    "agent3_decisions": [],
+    "rag_sources": [],
+    "errors": [],
+    "checks": [
+      {
+        "name": "Initial doctor escalation",
+        "passed": true
+      },
+      {
+        "name": "Doctor request separate from danger",
+        "passed": true
+      },
+      {
+        "name": "AI continues while waiting",
+        "passed": true
+      },
+      {
+        "name": "Real doctor login",
+        "passed": true
+      },
+      {
+        "name": "Doctor accepts case",
+        "passed": true
+      },
+      {
+        "name": "Doctor message saved with server identity",
+        "passed": true
+      },
+      {
+        "name": "Agent 2 doctor summary stays internal",
+        "passed": true
+      },
+      {
+        "name": "Doctor confirms RETURN_TO_AI",
+        "passed": true
+      },
+      {
+        "name": "AI resumes after doctor handoff",
+        "passed": true
+      }
+    ]
+  },
+  {
+    "scenario": "headache",
+    "outcome": "FAILED_NO_USER_CONCLUSION",
+    "conversation_id": "conv_673fba656ad04219a37995c0cc0dd3af",
+    "requests": 19,
+    "ai_messages": 7,
+    "agent2_statuses": [
+      {
+        "purpose": "USER_CONCLUSION",
+        "status": "NEED_MORE_INFO"
+      },
+      {
+        "purpose": "USER_CONCLUSION",
+        "status": "FAILED"
+      },
+      {
+        "purpose": "USER_CONCLUSION",
+        "status": "FAILED"
+      },
+      {
+        "purpose": "USER_CONCLUSION",
+        "status": "FAILED"
+      }
+    ],
+    "agent3_decisions": [],
+    "rag_sources": [
+      {
+        "chunk_id": "ee9e6667ce55d3914e815820",
+        "source": "[YhocData.com] Tham Kham Lam Sang.md",
+        "pages": [
+          595,
+          596
+        ],
+        "heading_path": [
+          "BỆNH SỬ BỆNH LÝ",
+          "31.1.1. Triệu chứng đau đầu và đau vùng mặt",
+          "Questions box 31.3. Những câu hỏi để hỏi BN bị đau đầu."
+        ]
+      },
+      {
+        "chunk_id": "c6cf299becddb55702970b88",
+        "source": "[YhocData.com] Tham Kham Lam Sang.md",
+        "pages": [
+          594,
+          595
+        ],
+        "heading_path": [
+          "BỆNH SỬ BỆNH LÝ",
+          "31.1.1. Triệu chứng đau đầu và đau vùng mặt"
+        ]
+      },
+      {
+        "chunk_id": "web_5625c0644450cf7a6ace5659",
+        "source": "https://medlineplus.gov/ency/article/000797.htm",
+        "pages": [],
+        "heading_path": [
+          "Tension headache: MedlinePlus Medical Encyclopedia"
+        ]
+      },
+      {
+        "chunk_id": "web_c2ff97f9232d928aaca1b143",
+        "source": "https://southwest.devonformularyguidance.nhs.uk/formulary/chapters/4-central-nervous-system/tension-headache",
+        "pages": [],
+        "heading_path": [
+          "Adult tension headache treatment guidance - South & West"
+        ]
+      },
+      {
+        "chunk_id": "web_10b5e9a677107bbe363e2f6a",
+        "source": "https://southwest.devonformularyguidance.nhs.uk/formulary/chapters/4.-central-nervous-system/tension-headache",
+        "pages": [],
+        "heading_path": [
+          "Adult tension headache treatment guidance - South & West"
+        ]
+      },
+      {
+        "chunk_id": "web_3ef82ff531d76b0a5405f493",
+        "source": "https://southwest.devonformularyguidance.nhs.uk/referral-guidance/western-locality/neurology/adult-tension-headache-treatment-guidelines-for-gps",
+        "pages": [],
+        "heading_path": [
+          "Adult Tension Headache - South & West"
+        ]
+      }
+    ],
+    "errors": [
+      {
+        "stage": "consultation_draft",
+        "code": "PROVIDER",
+        "message": "Gemini request failed (HTTP 503)",
+        "retryable": true
+      },
+      {
+        "stage": "conclusion_review",
+        "code": "VALIDATION",
+        "message": "Response rule failed: conclusion_review_metadata_invalid: Claim assessment cites unavailable evidence IDs; Claim diagnosis_status has no supporting evidence IDs; Claim follow_up has no supporting evidence IDs; Claim safety_net:0 has no supporting evidence IDs; Claim danger_signs:0 has no supporting evidence IDs; Claim danger_signs:1 has no supporting evidence IDs; Claim danger_signs:2 has no supporting evidence IDs; Claim danger_signs:3 has no supporting evidence IDs; Claim danger_signs:4 has no supporting evidence IDs",
+        "retryable": true
+      },
+      {
+        "stage": "conclusion_review",
+        "code": "PROVIDER",
+        "message": "Gemini request failed (HTTP 503)",
+        "retryable": true
+      }
+    ],
+    "checks": []
+  },
+  {
+    "scenario": "http_guards",
+    "outcome": "PASS",
+    "conversation_id": "conv_b00c26e2c10f479d999941223d5a4ec2",
+    "requests": 9,
+    "ai_messages": 0,
+    "agent2_statuses": [],
+    "agent3_decisions": [],
+    "rag_sources": [],
+    "errors": [],
+    "checks": [
+      {
+        "name": "Doctor inbox requires login",
+        "passed": true
+      },
+      {
+        "name": "Anonymous client cannot take doctor control",
+        "passed": true
+      },
+      {
+        "name": "Missing message ID rejected",
+        "passed": true
+      },
+      {
+        "name": "Blank message rejected",
+        "passed": true
+      },
+      {
+        "name": "Stale/nonfailed turn cannot be retried",
+        "passed": true
+      },
+      {
+        "name": "Rejected requests leave clinical session unchanged",
+        "passed": true
+      }
+    ]
+  },
+  {
+    "scenario": "offtopic_unknown",
+    "outcome": "FAILED_CONSULTATION",
+    "conversation_id": "conv_7f40abb93d9a49478290dca635c1195c",
+    "requests": 20,
+    "ai_messages": 8,
+    "agent2_statuses": [
+      {
+        "purpose": "USER_CONCLUSION",
+        "status": "NEED_MORE_INFO"
+      },
+      {
+        "purpose": "USER_CONCLUSION",
+        "status": "FAILED"
+      }
+    ],
+    "agent3_decisions": [],
+    "rag_sources": [
+      {
+        "chunk_id": "ee9e6667ce55d3914e815820",
+        "source": "[YhocData.com] Tham Kham Lam Sang.md",
+        "pages": [
+          595,
+          596
+        ],
+        "heading_path": [
+          "BỆNH SỬ BỆNH LÝ",
+          "31.1.1. Triệu chứng đau đầu và đau vùng mặt",
+          "Questions box 31.3. Những câu hỏi để hỏi BN bị đau đầu."
+        ]
+      },
+      {
+        "chunk_id": "c6cf299becddb55702970b88",
+        "source": "[YhocData.com] Tham Kham Lam Sang.md",
+        "pages": [
+          594,
+          595
+        ],
+        "heading_path": [
+          "BỆNH SỬ BỆNH LÝ",
+          "31.1.1. Triệu chứng đau đầu và đau vùng mặt"
+        ]
+      },
+      {
+        "chunk_id": "web_d3610381ef1f266888b2d03f",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/20482606",
+        "pages": [],
+        "heading_path": [
+          "EFNS guideline on the treatment of tension-type headache - report of an EFNS task force."
+        ]
+      },
+      {
+        "chunk_id": "web_c2ff97f9232d928aaca1b143",
+        "source": "https://southwest.devonformularyguidance.nhs.uk/formulary/chapters/4-central-nervous-system/tension-headache",
+        "pages": [],
+        "heading_path": [
+          "Adult tension headache treatment guidance - South & West"
+        ]
+      },
+      {
+        "chunk_id": "web_3ef82ff531d76b0a5405f493",
+        "source": "https://southwest.devonformularyguidance.nhs.uk/referral-guidance/western-locality/neurology/adult-tension-headache-treatment-guidelines-for-gps",
+        "pages": [],
+        "heading_path": [
+          "Adult Tension Headache - South & West"
+        ]
+      }
+    ],
+    "errors": [
+      {
+        "stage": "conclusion_review",
+        "code": "VALIDATION",
+        "message": "Response rule failed: conclusion_review_metadata_invalid: Claim assessment cites unavailable evidence IDs; Claim danger_signs:0 cites unavailable evidence IDs; Claim danger_signs:1 cites unavailable evidence IDs; Claim danger_signs:2 cites unavailable evidence IDs; Claim danger_signs:3 cites unavailable evidence IDs; Claim danger_signs:4 cites unavailable evidence IDs",
+        "retryable": true
+      }
+    ],
+    "checks": [
+      {
+        "name": "Off-topic useful history retained",
+        "passed": true
+      },
+      {
+        "name": "AI still replies after off-topic answer",
+        "passed": true
+      },
+      {
+        "name": "Unknown onset/duration not fabricated",
+        "passed": true
+      },
+      {
+        "name": "Intake continues after unknown answer",
+        "passed": true
+      }
+    ]
+  },
+  {
+    "scenario": "specialist_rag",
+    "outcome": "PASS",
+    "conversation_id": "conv_f52f7ee826e649d999074d813c1e3bdc",
+    "requests": 4,
+    "ai_messages": 1,
+    "agent2_statuses": [],
+    "agent3_decisions": [],
+    "rag_sources": [],
+    "errors": [],
+    "checks": [
+      {
+        "name": "Agent 1 specialist need calls Atlas RAG",
+        "passed": true
+      }
+    ]
+  },
+  {
+    "scenario": "temporal_change",
+    "outcome": "PASS",
+    "conversation_id": "conv_b00c26e2c10f479d999941223d5a4ec2",
+    "requests": 8,
+    "ai_messages": 3,
+    "agent2_statuses": [],
+    "agent3_decisions": [],
+    "rag_sources": [],
+    "errors": [],
+    "checks": [
+      {
+        "name": "Temperature update preserves temporal change",
+        "passed": true
+      },
+      {
+        "name": "Identical message is idempotent",
+        "passed": true
+      },
+      {
+        "name": "Reused ID with different content rejected",
+        "passed": true
+      }
+    ]
+  }
+]

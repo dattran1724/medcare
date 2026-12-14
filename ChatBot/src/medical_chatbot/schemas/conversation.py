@@ -5,6 +5,13 @@ from pydantic import AwareDatetime, Field, model_validator
 from .base import NonEmpty, Schema
 from .clinical_state import ClinicalState
 from .requirements import Requirement
+from .facts import FactSource
+
+
+class ConflictAnswer(Schema):
+    conflict_id: NonEmpty
+    action: Literal["KEEP_EXISTING", "CORRECTION", "TEMPORAL_CHANGE", "UNKNOWN", "DECLINED", "UNAVAILABLE"]
+    source: FactSource
 
 
 class Message(Schema):
@@ -12,13 +19,27 @@ class Message(Schema):
     role: Literal["USER", "AI", "DOCTOR", "SYSTEM"]
     content: NonEmpty
     timestamp: AwareDatetime
+    doctor_id: NonEmpty | None = None
     case_ids: list[NonEmpty] = Field(default_factory=list)
     asked_requirements: list[Requirement] = Field(default_factory=list)
+    asked_conflicts: list[NonEmpty] = Field(default_factory=list)
+    conflict_answers: list[ConflictAnswer] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def check_question_context(self) -> Self:
-        if self.asked_requirements and self.role != "AI":
-            raise ValueError("Only AI messages may carry asked requirements")
+        if self.doctor_id is not None and self.role != "DOCTOR":
+            raise ValueError("Only doctor messages may identify a doctor")
+        if (self.asked_requirements or self.asked_conflicts) and self.role != "AI":
+            raise ValueError("Only AI messages may carry question metadata")
+        if len(self.asked_conflicts) != len(set(self.asked_conflicts)):
+            raise ValueError("Duplicate asked conflicts")
+        if self.conflict_answers and self.role != "USER":
+            raise ValueError("Only USER messages may carry conflict answers")
+        if len({answer.conflict_id for answer in self.conflict_answers}) != len(self.conflict_answers):
+            raise ValueError("Duplicate conflict answers")
+        if any(answer.source.message_id != self.message_id or answer.source.source_text not in self.content
+               for answer in self.conflict_answers):
+            raise ValueError("Conflict answer source does not match this message")
         identities = [(r.target_case_id, r.key) for r in self.asked_requirements]
         if len(identities) != len(set(identities)):
             raise ValueError("Duplicate asked requirements")

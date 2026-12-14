@@ -4,8 +4,8 @@ from pydantic import AwareDatetime, Field, JsonValue, model_validator
 from pydantic_core import PydanticCustomError
 
 from .base import NonEmpty, Schema
-from .conversation import Conversation, Message
-from .clinical_state import DoctorHandoffContent
+from .conversation import Conversation, Message, ConflictAnswer
+from .clinical_state import ClinicalState, DoctorHandoffContent
 from .facts import Fact, FactField, FactSource, FactStatus
 from .requirements import Requirement
 from .risk import ProcessingError, RiskResult
@@ -14,11 +14,13 @@ from .risk import ProcessingError, RiskResult
 class DoctorHandoffDraft(Schema):
     """Review-only data. Never interpreted as an approved case conclusion."""
 
+    draft_id: NonEmpty
     conversation_id: NonEmpty
     case_id: NonEmpty
     doctor_id: NonEmpty
     snapshot: NonEmpty
     messages: list[Message]
+    clinical_state: ClinicalState
     content: DoctorHandoffContent
 
 
@@ -88,6 +90,7 @@ class InputProcessorOutput(Schema):
     rag_reason: NonEmpty | None = None
     unavailable_answers: list[UnavailableAnswer] = Field(default_factory=list)
     pending_bindings: list[PendingBinding] = Field(default_factory=list)
+    conflict_answers: list[ConflictAnswer] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def check_proposals(self) -> Self:
@@ -124,6 +127,7 @@ class Agent1Output(Schema):
     risk: RiskResult = Field(default_factory=RiskResult)
     requirements: list[Requirement] = Field(default_factory=list)
     unresolved_conflict_count: int = Field(default=0, ge=0)
+    unavailable_conflict_count: int = Field(default=0, ge=0)
     chief_complaint_known: bool = False
     next_action: Literal["ASK_MORE", "CONTINUE_AI", "PASS_TO_AGENT_2", "HANDOFF_DOCTOR", "EMERGENCY"] | None = None
     response_text: NonEmpty | None = None
@@ -132,6 +136,8 @@ class Agent1Output(Schema):
 
     @model_validator(mode="after")
     def check_outcome(self) -> Self:
+        if self.unavailable_conflict_count > self.unresolved_conflict_count:
+            raise ValueError("Unavailable conflicts must be included in unresolved conflicts")
         if self.status == "FAILED":
             if self.error is None or self.next_action is not None or self.response_text is not None:
                 raise ValueError("FAILED requires error and no business action/reply")
@@ -153,7 +159,7 @@ class Agent1Output(Schema):
             raise ValueError("Continuing AI with DANGEROUS risk requires a visible warning")
         if self.next_action == "PASS_TO_AGENT_2":
             if (self.risk.assessment_status == "FAILED" or not self.chief_complaint_known
-                or self.unresolved_conflict_count
+                or self.unresolved_conflict_count != self.unavailable_conflict_count
                 or self.case_result is None or self.case_result.resolution != "OLD_CASE"
                 or any(r.applicable and r.blocking and r.status == "MISSING" for r in self.requirements)):
                 raise ValueError("PASS prerequisites are not satisfied")

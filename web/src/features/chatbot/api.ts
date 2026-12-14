@@ -2,7 +2,7 @@ import { api } from "../../lib/api-client";
 
 export type Message = {
   message_id: string;
-  role: "USER" | "AI" | "DOCTOR";
+  role: "USER" | "AI" | "DOCTOR" | "SYSTEM";
   content: string;
   timestamp: string;
 };
@@ -56,8 +56,13 @@ export type Consultation = {
 };
 
 export const chatApi = {
-  create: (patientId: string) =>
-    api<Session>("/conversations", { patient_id: patientId }),
+  list: (offset: number, signal?: AbortSignal) =>
+    api<{ items: { id: string; title: string }[]; total: number }>(
+      `/conversations?offset=${offset}&limit=20`,
+      undefined,
+      signal,
+    ),
+  create: () => api<Session>("/conversations", {}),
   load: (id: string, signal?: AbortSignal) =>
     api<Session>(`/conversations/${encodeURIComponent(id)}`, undefined, signal),
   send: (id: string, messageId: string, content: string) =>

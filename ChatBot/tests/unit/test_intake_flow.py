@@ -2,6 +2,7 @@
 import json
 import pytest
 from fastapi.testclient import TestClient
+from tests.api_helpers import login_patient
 from medical_chatbot.api import create_app
 from medical_chatbot.agents.intake.graph import IntakeSession, build_intake_graph, run_turn
 from medical_chatbot.schemas.conversation import Conversation, Message
@@ -166,11 +167,13 @@ def test_default_database_and_paginated_history_survive_restart(tmp_path, monkey
     monkeypatch.chdir(tmp_path)
     monkeypatch.delenv("MEDCARE_DB_PATH")
     with TestClient(create_app(graph())) as client:
+        login_patient(client)
         cid = client.post("/conversations", json={"patient_id": "synthetic"}).json()["conversation"]["conversation_id"]
         client.post(f"/conversations/{cid}/messages", json={"message_id": "u1", "content": "headache"})
         assert client.get("/health").json()["storage"] == "sqlite"
     assert (tmp_path / "agent1.sqlite3").exists()
     with TestClient(create_app(graph())) as client:
+        login_patient(client)
         url = f"/conversations/{cid}/messages"
         assert client.get(url, params={"limit": 1}).json()[0]["role"] == "USER"
         assert client.get(url, params={"offset": 1, "limit": 1}).json()[0]["role"] == "AI"
@@ -263,6 +266,7 @@ def test_local_api_idempotency_conflict_and_state_read():
         calls.append(1)
         return extraction(payload)
     client = TestClient(create_app(graph(extract_json=extract)))
+    login_patient(client)
     assert client.get("/health").json()["storage"] == "memory"
     created = client.post("/conversations", json={"patient_id": "p"})
     assert created.status_code == 201
@@ -286,10 +290,11 @@ def test_api_unexpected_failure_is_sanitized_and_not_committed():
             state["session"].conversation.patient_id = "mutated"
             raise ValueError("secret")
     client = TestClient(create_app(BrokenGraph()))
+    owner_id = login_patient(client)
     id = client.post("/conversations", json={"patient_id": "p"}).json()["conversation"]["conversation_id"]
     response = client.post(f"/conversations/{id}/messages", json={"message_id": "u1", "content": "text"})
     assert response.status_code == 503 and "secret" not in response.text
-    assert client.get(f"/conversations/{id}").json()["conversation"]["patient_id"] == "p"
+    assert client.get(f"/conversations/{id}").json()["conversation"]["patient_id"] == owner_id
 
 
 def test_pending_doctor_handoff_does_not_restart_normal_questions():
@@ -540,6 +545,7 @@ def retry_client(question_provider=None, risk_provider=screening, extract_provid
     workflow = graph(question_json=question_provider or question, risk_json=risk_provider,
                      extract_json=extract_provider)
     client = TestClient(create_app(workflow))
+    login_patient(client)
     id = client.post("/conversations", json={"patient_id": "test"}).json()["conversation"]["conversation_id"]
     return client, f"/conversations/{id}/messages"
 
@@ -593,6 +599,25 @@ def test_screening_failure_can_retry_without_duplicate_history():
     result = client.post(url + "/u1/retry", json={"retry_id": "r1"}).json()
     assert result["output"]["next_action"] == "ASK_MORE"
     assert len(result["session"]["conversation"]["messages"]) == 2
+
+
+def test_extraction_failure_retry_keeps_one_user_message_and_one_fact_set():
+    calls = []
+    def extract(payload):
+        calls.append(1)
+        return "bad JSON" if len(calls) == 1 else extraction(payload)
+    client, url = retry_client(extract_provider=extract)
+    first = client.post(url, json={"message_id": "u1", "content": "headache for two days"}).json()
+    assert first["output"]["error"]["stage"] == "extraction"
+    assert first["session"]["facts"] == []
+    retried = client.post(url + "/u1/retry", json={"retry_id": "r1"}).json()
+    assert retried["output"]["next_action"] == "ASK_MORE"
+    history = retried["session"]["conversation"]["messages"]
+    assert [m["role"] for m in history] == ["USER", "AI"]
+    facts = retried["session"]["facts"]
+    assert facts and len({f["fact_id"] for f in facts}) == len(facts)
+    assert client.post(url + "/u1/retry", json={"retry_id": "r1"}).json() == retried
+    assert len(calls) == 2
 
 
 def test_danger_signal_cannot_be_erased_by_retry():
@@ -685,6 +710,7 @@ def test_switching_cases_does_not_bypass_unreviewed_patient_danger():
 def test_sqlite_restart_preserves_session_history_and_cached_response(tmp_path):
     path = str(tmp_path / "agent1.sqlite3")
     with TestClient(create_app(graph(), database_path=path)) as client:
+        login_patient(client)
         id = client.post("/conversations", json={"patient_id": "p"}).json()["conversation"]["conversation_id"]
         url = f"/conversations/{id}/messages"
         body = {"message_id": "u1", "content": "headache for two days"}
@@ -695,6 +721,7 @@ def test_sqlite_restart_preserves_session_history_and_cached_response(tmp_path):
     def fail(_):
         pytest.fail("A cached request must not invoke the provider")
     with TestClient(create_app(graph(extract_json=fail, risk_json=fail, question_json=fail), database_path=path)) as client:
+        login_patient(client)
         assert client.get(f"/conversations/{id}").json() == saved
         assert client.post(url, json=body).json() == response.json()
         assert client.post(url, json=body | {"content": "different"}).status_code == 409
@@ -703,29 +730,35 @@ def test_sqlite_restart_preserves_session_history_and_cached_response(tmp_path):
 def test_sqlite_question_retry_survives_restart_without_duplicate_history(tmp_path):
     path = str(tmp_path / "agent1.sqlite3")
     with TestClient(create_app(graph(question_json=lambda _: "invalid"), database_path=path)) as client:
+        login_patient(client)
         id = client.post("/conversations", json={"patient_id": "p"}).json()["conversation"]["conversation_id"]
         url = f"/conversations/{id}/messages"
         first = client.post(url, json={"message_id": "u1", "content": "headache for two days"})
         assert first.json()["output"]["status"] == "FAILED"
     with TestClient(create_app(graph(), database_path=path)) as client:
+        login_patient(client)
         response = client.post(url + "/u1/retry", json={"retry_id": "r1"})
         assert response.status_code == 200
         assert response.json()["output"]["next_action"] == "ASK_MORE"
         assert [m["role"] for m in response.json()["session"]["conversation"]["messages"]] == ["USER", "AI"]
     with TestClient(create_app(graph(), database_path=path)) as client:
+        login_patient(client)
         assert client.post(url + "/u1/retry", json={"retry_id": "r1"}).json() == response.json()
 
 
 def test_sqlite_retry_attempt_limit_survives_restart(tmp_path):
     path = str(tmp_path / "agent1.sqlite3")
     with TestClient(create_app(graph(question_json=lambda _: "invalid"), database_path=path)) as client:
+        login_patient(client)
         id = client.post("/conversations", json={"patient_id": "p"}).json()["conversation"]["conversation_id"]
         url = f"/conversations/{id}/messages"
         client.post(url, json={"message_id": "u1", "content": "headache for two days"})
         assert client.post(url + "/u1/retry", json={"retry_id": "r1"}).status_code == 200
     with TestClient(create_app(graph(question_json=lambda _: "invalid"), database_path=path)) as client:
+        login_patient(client)
         assert client.post(url + "/u1/retry", json={"retry_id": "r2"}).status_code == 200
     with TestClient(create_app(graph(), database_path=path)) as client:
+        login_patient(client)
         assert client.post(url + "/u1/retry", json={"retry_id": "r3"}).status_code == 409
 
 
@@ -747,8 +780,10 @@ def test_sqlite_transaction_rolls_back_all_namespace_updates(tmp_path):
 
 def test_memory_storage_remains_isolated_across_app_restarts():
     with TestClient(create_app(graph(), database_path=":memory:")) as client:
+        login_patient(client)
         id = client.post("/conversations", json={"patient_id": "p"}).json()["conversation"]["conversation_id"]
     with TestClient(create_app(graph(), database_path=":memory:")) as client:
+        login_patient(client)
         assert client.get(f"/conversations/{id}").status_code == 404
         assert client.get("/health").json()["storage"] == "memory"
 
@@ -757,6 +792,7 @@ def test_database_config_reads_environment(tmp_path, monkeypatch):
     path = tmp_path / "configured.sqlite3"
     monkeypatch.setenv("MEDCARE_DB_PATH", str(path))
     with TestClient(create_app(graph())) as client:
+        login_patient(client)
         assert client.get("/health").json()["storage"] == "sqlite"
     assert path.exists()
 
@@ -790,7 +826,9 @@ def test_two_api_instances_share_idempotent_message_commit(tmp_path):
         return extraction(payload)
     path = str(tmp_path / "shared.sqlite3")
     with TestClient(create_app(graph(extract_json=extract), database_path=path)) as first:
+        login_patient(first)
         with TestClient(create_app(graph(extract_json=extract), database_path=path)) as second:
+            login_patient(second)
             id = first.post("/conversations", json={"patient_id": "p"}).json()["conversation"]["conversation_id"]
             url = f"/conversations/{id}/messages"
             body = {"message_id": "u1", "content": "headache for two days"}
@@ -805,6 +843,7 @@ def test_invalid_saved_session_returns_sanitized_storage_error(tmp_path):
     import sqlite3
     path = str(tmp_path / "agent1.sqlite3")
     with TestClient(create_app(graph(), database_path=path)) as client:
+        login_patient(client)
         id = client.post("/conversations", json={"patient_id": "p"}).json()["conversation"]["conversation_id"]
         with sqlite3.connect(path) as connection:
             connection.execute("UPDATE agent_data SET value=? WHERE namespace=? AND key=?",

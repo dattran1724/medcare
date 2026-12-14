@@ -5,12 +5,14 @@ The JSON report contains every HTTP input/output and final persisted history.
 """
 import argparse
 import json
+import os
+import secrets
 import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError
-from urllib.request import Request, urlopen
+from urllib.request import HTTPCookieProcessor, Request, build_opener
 from uuid import uuid4
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -84,8 +86,9 @@ def run(base_url, output, *, delay=5, max_turns=18, conversation_id=None, inspec
         report["completed"] = False
         report.pop("final_agent2", None)
     next_post_at = 0.0
+    opener = build_opener(HTTPCookieProcessor())
 
-    def request(method, path, body=None):
+    def request(method, path, body=None, *, record=True):
         nonlocal next_post_at
         wait = next_post_at - time.monotonic() if method == "POST" else 0
         if wait > 0:
@@ -96,7 +99,7 @@ def run(base_url, output, *, delay=5, max_turns=18, conversation_id=None, inspec
         req = Request(base_url.rstrip("/") + path, data=raw, method=method,
                       headers={"Content-Type": "application/json"})
         try:
-            with urlopen(req, timeout=900) as response:
+            with opener.open(req, timeout=900) as response:
                 status, data = response.status, json.load(response)
         except HTTPError as error:
             status = error.code
@@ -110,6 +113,8 @@ def run(base_url, output, *, delay=5, max_turns=18, conversation_id=None, inspec
             error = result.get("error") or {}
             limited = status == 429 or "429" in error.get("message", "")
             next_post_at = time.monotonic() + max(delay, 90 if limited else 0)
+        if not record:
+            return status, data
         entry = {"method": method, "path": path, "input": body, "http_status": status,
                  "started_at": started_at, "elapsed_seconds": round(time.monotonic() - started, 2),
                  "response": data}
@@ -131,6 +136,19 @@ def run(base_url, output, *, delay=5, max_turns=18, conversation_id=None, inspec
     report["health"] = health
     if code != 200:
         return report
+    email = os.getenv("MEDCARE_TEST_PATIENT_EMAIL")
+    password = os.getenv("MEDCARE_TEST_PATIENT_PASSWORD")
+    if bool(email) != bool(password) or (conversation_id and not email):
+        raise RuntimeError("Set MEDCARE_TEST_PATIENT_EMAIL and MEDCARE_TEST_PATIENT_PASSWORD to reuse a conversation.")
+    if email:
+        auth = {"email": email, "password": password}
+        code, _ = request("POST", "/auth/login", auth, record=False)
+    else:
+        auth = {"name": "Synthetic API Patient", "email": f"live_{uuid4().hex}@example.invalid",
+                "password": secrets.token_urlsafe(24)}
+        code, _ = request("POST", "/auth/register", auth, record=False)
+    if code not in {200, 201}:
+        raise RuntimeError(f"Could not authenticate the test patient (HTTP {code}).")
     if conversation_id:
         code, session = request("GET", f"/conversations/{conversation_id}")
         if code != 200:
@@ -141,7 +159,7 @@ def run(base_url, output, *, delay=5, max_turns=18, conversation_id=None, inspec
         start_turn = sum(m["role"] == "USER" for m in session["conversation"]["messages"]) + (0 if start_consultation else 1)
         report.pop("stop_reason", None)
     else:
-        code, session = request("POST", "/conversations", {"patient_id": "codex_live_vi_" + uuid4().hex[:12]})
+        code, session = request("POST", "/conversations")
         if code != 201:
             return report
         cid = session["conversation"]["conversation_id"]
@@ -226,7 +244,7 @@ if __name__ == "__main__":
         parser.error("--start-consultation requires --conversation-id and cannot inspect only")
     if args.no_aggravating_factor:
         ANSWERS["aggravating_factors"] = "Không có yếu tố nào làm đau tăng rõ rệt. Đi lại, ho, gắng sức, cúi người hoặc đổi tư thế đều không làm đau tăng."
-    result = run(args.base_url, args.output, delay=args.delay,
+    result = run(args.base_url, args.output, delay=args.delay, max_turns=args.max_turns,
                  conversation_id=args.conversation_id, inspect_only=args.inspect_only,
                  next_message=args.next_message, start_consultation=args.start_consultation)
     raise SystemExit(0 if result["completed"] else 1)

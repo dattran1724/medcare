@@ -1,0 +1,3714 @@
+{
+  "patient_profile": {
+    "age": "Tôi 30 tuổi.",
+    "sex": "Tôi là nam.",
+    "conditions": "Tôi chưa có bệnh nền đã được chẩn đoán.",
+    "current_medications": "Tôi chưa dùng thuốc cho đợt này và không dùng thuốc thường xuyên.",
+    "allergies": "Tôi chưa biết tiền sử dị ứng thuốc.",
+    "temperature": "Tôi không có nhiệt kế nên chưa đo.",
+    "blood_pressure": "Tôi không có máy đo huyết áp.",
+    "oxygen_saturation": "Tôi không có máy đo SpO2.",
+    "chief_complaint": "Tôi đi ngoài phân lỏng.",
+    "onset": "Bắt đầu sáng hôm qua.",
+    "duration": "Khoảng một ngày.",
+    "course": "Số lần chưa tăng thêm.",
+    "location": "Có cảm giác quặn nhẹ quanh rốn khi muốn đi ngoài.",
+    "associated_symptoms": "Không có triệu chứng khác, không nôn, không phân máu hoặc phân đen.",
+    "aggravating_factors": "Chưa nhận thấy yếu tố làm nặng.",
+    "relieving_factors": "Nghỉ ngơi giúp dễ chịu.",
+    "severity": "Triệu chứng nhẹ, tôi vẫn sinh hoạt được; không biết chấm điểm."
+  },
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "input": null,
+      "http_status": 200,
+      "started_at": "2026-12-11T10:58:09.186619+00:00",
+      "elapsed_seconds": 0.0,
+      "response": {
+        "status": "ok",
+        "storage": "mongodb",
+        "clinical_validation": false,
+        "rag": true,
+        "rag_backend": "atlas",
+        "rag_corpus_configured": true,
+        "agent_2": true,
+        "agent_3": true
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/conversations",
+      "input": {
+        "patient_id": "codex_live_vi_d2d8e7eab2f5"
+      },
+      "http_status": 201,
+      "started_at": "2026-12-11T10:58:09.189863+00:00",
+      "elapsed_seconds": 0.16,
+      "response": {
+        "conversation": {
+          "conversation_id": "conv_8bb7a5871dc44e379735622620a4a89c",
+          "patient_id": "codex_live_vi_d2d8e7eab2f5",
+          "messages": [],
+          "clinical_state": {
+            "patient_info": {
+              "age": null,
+              "sex": null,
+              "pregnancy_status": null
+            },
+            "medical_history": {
+              "conditions": [],
+              "surgical_history": [],
+              "current_medications": [],
+              "allergies": [],
+              "family_history": []
+            },
+            "current_case_id": null,
+            "cases": []
+          }
+        },
+        "facts": [],
+        "conflicts": [],
+        "pending": [],
+        "risk_by_case": {},
+        "unbound_risk": null,
+        "latest_risk": null,
+        "pending_question": null,
+        "pending_question_for": null,
+        "pending_question_risk": null,
+        "pending_question_case": null,
+        "question_attempts": 0,
+        "doctor_summary_mode": false
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/conversations/conv_8bb7a5871dc44e379735622620a4a89c/messages",
+      "input": {
+        "message_id": "msg_001",
+        "content": "Tôi 30 tuổi. Tôi đi ngoài phân lỏng. Bắt đầu sáng hôm qua. Khoảng một ngày. Số lần chưa tăng thêm. Có cảm giác quặn nhẹ quanh rốn khi muốn đi ngoài. Không có triệu chứng khác, không nôn, không phân máu hoặc phân đen. Chưa nhận thấy yếu tố làm nặng. Nghỉ ngơi giúp dễ chịu."
+      },
+      "http_status": 200,
+      "started_at": "2026-12-11T10:58:14.336604+00:00",
+      "elapsed_seconds": 35.19,
+      "response": {
+        "session": {
+          "conversation": {
+            "conversation_id": "conv_8bb7a5871dc44e379735622620a4a89c",
+            "patient_id": "codex_live_vi_d2d8e7eab2f5",
+            "messages": [
+              {
+                "message_id": "msg_001",
+                "role": "USER",
+                "content": "Tôi 30 tuổi. Tôi đi ngoài phân lỏng. Bắt đầu sáng hôm qua. Khoảng một ngày. Số lần chưa tăng thêm. Có cảm giác quặn nhẹ quanh rốn khi muốn đi ngoài. Không có triệu chứng khác, không nôn, không phân máu hoặc phân đen. Chưa nhận thấy yếu tố làm nặng. Nghỉ ngơi giúp dễ chịu.",
+                "timestamp": "2026-12-11T10:58:14.458668Z",
+                "case_ids": [
+                  "case_7cdba68a001f4295ac26d5062f43b836"
+                ],
+                "asked_requirements": []
+              },
+              {
+                "message_id": "ai_7b5ed5be6e9c4fce985fd7dee082970d",
+                "role": "AI",
+                "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Bạn thấy tình trạng này từ lúc bắt đầu đến giờ có đỡ hơn, nặng lên hay vẫn vậy, và vị trí cảm giác khó chịu rõ nhất ở đâu ạ?",
+                "timestamp": "2026-12-11T10:58:48.021401Z",
+                "case_ids": [
+                  "case_7cdba68a001f4295ac26d5062f43b836"
+                ],
+                "asked_requirements": [
+                  {
+                    "key": "course",
+                    "target": "present_illness.course",
+                    "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: course",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 0,
+                    "evidence_ids": []
+                  },
+                  {
+                    "key": "location",
+                    "target": "present_illness.location",
+                    "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: location",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 0,
+                    "evidence_ids": []
+                  }
+                ]
+              }
+            ],
+            "clinical_state": {
+              "patient_info": {
+                "age": 30,
+                "sex": null,
+                "pregnancy_status": null
+              },
+              "medical_history": {
+                "conditions": [],
+                "surgical_history": [],
+                "current_medications": [],
+                "allergies": [],
+                "family_history": []
+              },
+              "current_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "cases": [
+                {
+                  "case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+                  "chief_complaint": "đi ngoài phân lỏng",
+                  "status": "ACTIVE",
+                  "response_mode": "AI_ACTIVE",
+                  "present_illness": {
+                    "onset": "sáng hôm qua",
+                    "duration": "khoảng một ngày",
+                    "episode_duration": null,
+                    "frequency": "Số lần chưa tăng thêm",
+                    "course": null,
+                    "location": null,
+                    "character": "quặn nhẹ quanh rốn khi muốn đi ngoài",
+                    "severity": null,
+                    "associated_symptoms": [],
+                    "aggravating_factors": [],
+                    "relieving_factors": [
+                      "giúp dễ chịu"
+                    ]
+                  },
+                  "clinical_data": {
+                    "vitals": {},
+                    "lab_results": [],
+                    "imaging": [],
+                    "other": []
+                  },
+                  "progress_history": [],
+                  "risk_assessment": {
+                    "level": "NOT_ASSESSED",
+                    "danger_signs": [],
+                    "requires_emergency_care": false,
+                    "requires_in_person_evaluation": false
+                  },
+                  "missing_information": [
+                    {
+                      "key": "course",
+                      "target": "present_illness.course",
+                      "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+                      "priority": "HIGH",
+                      "source": "CORE",
+                      "reason": "Initial intake: course",
+                      "applicable": true,
+                      "blocking": true,
+                      "status": "MISSING",
+                      "asked_count": 1,
+                      "evidence_ids": []
+                    },
+                    {
+                      "key": "location",
+                      "target": "present_illness.location",
+                      "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+                      "priority": "HIGH",
+                      "source": "CORE",
+                      "reason": "Initial intake: location",
+                      "applicable": true,
+                      "blocking": true,
+                      "status": "MISSING",
+                      "asked_count": 1,
+                      "evidence_ids": []
+                    }
+                  ],
+                  "workflow": {
+                    "status": "COLLECTING",
+                    "next_action": "ASK_MORE"
+                  },
+                  "doctor_handoff": null
+                }
+              ]
+            }
+          },
+          "facts": [
+            {
+              "fact_id": "fact_5092cf09f54148678a9515c28d4ad4cd",
+              "field": "patient_info.age",
+              "key": "age",
+              "value": 30,
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Tôi 30 tuổi."
+              },
+              "target_case_id": null,
+              "observed_at": "2026-12-11T10:58:14.458668Z"
+            },
+            {
+              "fact_id": "fact_69bcd36abdad4477a2aa2a5f6304fbca",
+              "field": "chief_complaint",
+              "key": "chief_complaint",
+              "value": "đi ngoài phân lỏng",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Tôi đi ngoài phân lỏng."
+              },
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "observed_at": "2026-12-11T10:58:14.458668Z"
+            },
+            {
+              "fact_id": "fact_77cbaa27cfd244cc9b3eb9f70ba81288",
+              "field": "present_illness.onset",
+              "key": "onset",
+              "value": "sáng hôm qua",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Bắt đầu sáng hôm qua."
+              },
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "observed_at": "2026-12-11T10:58:14.458668Z"
+            },
+            {
+              "fact_id": "fact_5a4ce250667b46258e2d810da2a0825d",
+              "field": "present_illness.duration",
+              "key": "duration",
+              "value": "khoảng một ngày",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Khoảng một ngày."
+              },
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "observed_at": "2026-12-11T10:58:14.458668Z"
+            },
+            {
+              "fact_id": "fact_1762b0c6e05b439e8bc28365f19a6b23",
+              "field": "present_illness.frequency",
+              "key": "frequency",
+              "value": "Số lần chưa tăng thêm",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Số lần chưa tăng thêm."
+              },
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "observed_at": "2026-12-11T10:58:14.458668Z"
+            },
+            {
+              "fact_id": "fact_ea2e43f05cf24816bcfd1554978e078e",
+              "field": "present_illness.character",
+              "key": "character",
+              "value": "quặn nhẹ quanh rốn khi muốn đi ngoài",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Có cảm giác quặn nhẹ quanh rốn khi muốn đi ngoài."
+              },
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "observed_at": "2026-12-11T10:58:14.458668Z"
+            },
+            {
+              "fact_id": "fact_3aeec858a90b4f05bc5a8cc14b2a799d",
+              "field": "present_illness.associated_symptoms",
+              "key": "associated_symptoms",
+              "value": null,
+              "status": "ABSENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Không có triệu chứng khác"
+              },
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "observed_at": "2026-12-11T10:58:14.458668Z"
+            },
+            {
+              "fact_id": "fact_5dcd3dc875c84766a414044f1995f770",
+              "field": "present_illness.associated_symptoms",
+              "key": "nôn",
+              "value": null,
+              "status": "ABSENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "không nôn"
+              },
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "observed_at": "2026-12-11T10:58:14.458668Z"
+            },
+            {
+              "fact_id": "fact_ab00e5c0c9e942fa98fade608585567f",
+              "field": "present_illness.associated_symptoms",
+              "key": "phân máu hoặc phân đen",
+              "value": null,
+              "status": "ABSENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "không phân máu hoặc phân đen."
+              },
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "observed_at": "2026-12-11T10:58:14.458668Z"
+            },
+            {
+              "fact_id": "fact_98ff549f06c743459ee1d919f3c01dfe",
+              "field": "present_illness.aggravating_factors",
+              "key": "aggravating_factors",
+              "value": null,
+              "status": "ABSENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Chưa nhận thấy yếu tố làm nặng."
+              },
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "observed_at": "2026-12-11T10:58:14.458668Z"
+            },
+            {
+              "fact_id": "fact_00c604e416d74eab8e9367f7b3b8864a",
+              "field": "present_illness.relieving_factors",
+              "key": "Nghỉ ngơi",
+              "value": "giúp dễ chịu",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Nghỉ ngơi giúp dễ chịu."
+              },
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "observed_at": "2026-12-11T10:58:14.458668Z"
+            }
+          ],
+          "conflicts": [],
+          "pending": [],
+          "risk_by_case": {},
+          "unbound_risk": null,
+          "latest_risk": {
+            "assessment_source": "LLM_SCREENING",
+            "evidence_ids": [],
+            "assessment_status": "ASSESSED",
+            "result": "SAFE",
+            "reason": "The patient reports mild loose stools starting yesterday with mild cramping around the navel and no red flag symptoms such as vomiting, blood in stool, or high frequency, and rest helps.",
+            "signals": [],
+            "emergency": false,
+            "error": null
+          },
+          "pending_question": null,
+          "pending_question_for": null,
+          "pending_question_risk": null,
+          "pending_question_case": null,
+          "question_attempts": 0,
+          "doctor_summary_mode": false
+        },
+        "output": {
+          "status": "COMPLETED",
+          "case_result": {
+            "resolution": "NEW_CASE",
+            "target_case_id": null,
+            "new_problem": "Tôi đi ngoài phân lỏng."
+          },
+          "risk": {
+            "assessment_source": "LLM_SCREENING",
+            "evidence_ids": [],
+            "assessment_status": "ASSESSED",
+            "result": "SAFE",
+            "reason": "The patient reports mild loose stools starting yesterday with mild cramping around the navel and no red flag symptoms such as vomiting, blood in stool, or high frequency, and rest helps.",
+            "signals": [],
+            "emergency": false,
+            "error": null
+          },
+          "requirements": [
+            {
+              "key": "course",
+              "target": "present_illness.course",
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: course",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 1,
+              "evidence_ids": []
+            },
+            {
+              "key": "location",
+              "target": "present_illness.location",
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: location",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 1,
+              "evidence_ids": []
+            }
+          ],
+          "unresolved_conflict_count": 0,
+          "chief_complaint_known": false,
+          "next_action": "ASK_MORE",
+          "response_text": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Bạn thấy tình trạng này từ lúc bắt đầu đến giờ có đỡ hơn, nặng lên hay vẫn vậy, và vị trí cảm giác khó chịu rõ nhất ở đâu ạ?",
+          "risk_warning": null,
+          "error": null
+        },
+        "processing_errors": [],
+        "rag": null,
+        "rag_skip_reason": "not_requested",
+        "user_notice": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/conversations/conv_8bb7a5871dc44e379735622620a4a89c",
+      "input": null,
+      "http_status": 200,
+      "started_at": "2026-12-11T10:58:49.530237+00:00",
+      "elapsed_seconds": 0.11,
+      "response": {
+        "conversation": {
+          "conversation_id": "conv_8bb7a5871dc44e379735622620a4a89c",
+          "patient_id": "codex_live_vi_d2d8e7eab2f5",
+          "messages": [
+            {
+              "message_id": "msg_001",
+              "role": "USER",
+              "content": "Tôi 30 tuổi. Tôi đi ngoài phân lỏng. Bắt đầu sáng hôm qua. Khoảng một ngày. Số lần chưa tăng thêm. Có cảm giác quặn nhẹ quanh rốn khi muốn đi ngoài. Không có triệu chứng khác, không nôn, không phân máu hoặc phân đen. Chưa nhận thấy yếu tố làm nặng. Nghỉ ngơi giúp dễ chịu.",
+              "timestamp": "2026-12-11T10:58:14.458668Z",
+              "case_ids": [
+                "case_7cdba68a001f4295ac26d5062f43b836"
+              ],
+              "asked_requirements": []
+            },
+            {
+              "message_id": "ai_7b5ed5be6e9c4fce985fd7dee082970d",
+              "role": "AI",
+              "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Bạn thấy tình trạng này từ lúc bắt đầu đến giờ có đỡ hơn, nặng lên hay vẫn vậy, và vị trí cảm giác khó chịu rõ nhất ở đâu ạ?",
+              "timestamp": "2026-12-11T10:58:48.021401Z",
+              "case_ids": [
+                "case_7cdba68a001f4295ac26d5062f43b836"
+              ],
+              "asked_requirements": [
+                {
+                  "key": "course",
+                  "target": "present_illness.course",
+                  "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+                  "priority": "HIGH",
+                  "source": "CORE",
+                  "reason": "Initial intake: course",
+                  "applicable": true,
+                  "blocking": true,
+                  "status": "MISSING",
+                  "asked_count": 0,
+                  "evidence_ids": []
+                },
+                {
+                  "key": "location",
+                  "target": "present_illness.location",
+                  "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+                  "priority": "HIGH",
+                  "source": "CORE",
+                  "reason": "Initial intake: location",
+                  "applicable": true,
+                  "blocking": true,
+                  "status": "MISSING",
+                  "asked_count": 0,
+                  "evidence_ids": []
+                }
+              ]
+            }
+          ],
+          "clinical_state": {
+            "patient_info": {
+              "age": 30,
+              "sex": null,
+              "pregnancy_status": null
+            },
+            "medical_history": {
+              "conditions": [],
+              "surgical_history": [],
+              "current_medications": [],
+              "allergies": [],
+              "family_history": []
+            },
+            "current_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+            "cases": [
+              {
+                "case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+                "chief_complaint": "đi ngoài phân lỏng",
+                "status": "ACTIVE",
+                "response_mode": "AI_ACTIVE",
+                "present_illness": {
+                  "onset": "sáng hôm qua",
+                  "duration": "khoảng một ngày",
+                  "episode_duration": null,
+                  "frequency": "Số lần chưa tăng thêm",
+                  "course": null,
+                  "location": null,
+                  "character": "quặn nhẹ quanh rốn khi muốn đi ngoài",
+                  "severity": null,
+                  "associated_symptoms": [],
+                  "aggravating_factors": [],
+                  "relieving_factors": [
+                    "giúp dễ chịu"
+                  ]
+                },
+                "clinical_data": {
+                  "vitals": {},
+                  "lab_results": [],
+                  "imaging": [],
+                  "other": []
+                },
+                "progress_history": [],
+                "risk_assessment": {
+                  "level": "NOT_ASSESSED",
+                  "danger_signs": [],
+                  "requires_emergency_care": false,
+                  "requires_in_person_evaluation": false
+                },
+                "missing_information": [
+                  {
+                    "key": "course",
+                    "target": "present_illness.course",
+                    "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: course",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 1,
+                    "evidence_ids": []
+                  },
+                  {
+                    "key": "location",
+                    "target": "present_illness.location",
+                    "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: location",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 1,
+                    "evidence_ids": []
+                  }
+                ],
+                "workflow": {
+                  "status": "COLLECTING",
+                  "next_action": "ASK_MORE"
+                },
+                "doctor_handoff": null
+              }
+            ]
+          }
+        },
+        "facts": [
+          {
+            "fact_id": "fact_5092cf09f54148678a9515c28d4ad4cd",
+            "field": "patient_info.age",
+            "key": "age",
+            "value": 30,
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Tôi 30 tuổi."
+            },
+            "target_case_id": null,
+            "observed_at": "2026-12-11T10:58:14.458668Z"
+          },
+          {
+            "fact_id": "fact_69bcd36abdad4477a2aa2a5f6304fbca",
+            "field": "chief_complaint",
+            "key": "chief_complaint",
+            "value": "đi ngoài phân lỏng",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Tôi đi ngoài phân lỏng."
+            },
+            "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+            "observed_at": "2026-12-11T10:58:14.458668Z"
+          },
+          {
+            "fact_id": "fact_77cbaa27cfd244cc9b3eb9f70ba81288",
+            "field": "present_illness.onset",
+            "key": "onset",
+            "value": "sáng hôm qua",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Bắt đầu sáng hôm qua."
+            },
+            "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+            "observed_at": "2026-12-11T10:58:14.458668Z"
+          },
+          {
+            "fact_id": "fact_5a4ce250667b46258e2d810da2a0825d",
+            "field": "present_illness.duration",
+            "key": "duration",
+            "value": "khoảng một ngày",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Khoảng một ngày."
+            },
+            "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+            "observed_at": "2026-12-11T10:58:14.458668Z"
+          },
+          {
+            "fact_id": "fact_1762b0c6e05b439e8bc28365f19a6b23",
+            "field": "present_illness.frequency",
+            "key": "frequency",
+            "value": "Số lần chưa tăng thêm",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Số lần chưa tăng thêm."
+            },
+            "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+            "observed_at": "2026-12-11T10:58:14.458668Z"
+          },
+          {
+            "fact_id": "fact_ea2e43f05cf24816bcfd1554978e078e",
+            "field": "present_illness.character",
+            "key": "character",
+            "value": "quặn nhẹ quanh rốn khi muốn đi ngoài",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Có cảm giác quặn nhẹ quanh rốn khi muốn đi ngoài."
+            },
+            "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+            "observed_at": "2026-12-11T10:58:14.458668Z"
+          },
+          {
+            "fact_id": "fact_3aeec858a90b4f05bc5a8cc14b2a799d",
+            "field": "present_illness.associated_symptoms",
+            "key": "associated_symptoms",
+            "value": null,
+            "status": "ABSENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Không có triệu chứng khác"
+            },
+            "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+            "observed_at": "2026-12-11T10:58:14.458668Z"
+          },
+          {
+            "fact_id": "fact_5dcd3dc875c84766a414044f1995f770",
+            "field": "present_illness.associated_symptoms",
+            "key": "nôn",
+            "value": null,
+            "status": "ABSENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "không nôn"
+            },
+            "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+            "observed_at": "2026-12-11T10:58:14.458668Z"
+          },
+          {
+            "fact_id": "fact_ab00e5c0c9e942fa98fade608585567f",
+            "field": "present_illness.associated_symptoms",
+            "key": "phân máu hoặc phân đen",
+            "value": null,
+            "status": "ABSENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "không phân máu hoặc phân đen."
+            },
+            "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+            "observed_at": "2026-12-11T10:58:14.458668Z"
+          },
+          {
+            "fact_id": "fact_98ff549f06c743459ee1d919f3c01dfe",
+            "field": "present_illness.aggravating_factors",
+            "key": "aggravating_factors",
+            "value": null,
+            "status": "ABSENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Chưa nhận thấy yếu tố làm nặng."
+            },
+            "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+            "observed_at": "2026-12-11T10:58:14.458668Z"
+          },
+          {
+            "fact_id": "fact_00c604e416d74eab8e9367f7b3b8864a",
+            "field": "present_illness.relieving_factors",
+            "key": "Nghỉ ngơi",
+            "value": "giúp dễ chịu",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Nghỉ ngơi giúp dễ chịu."
+            },
+            "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+            "observed_at": "2026-12-11T10:58:14.458668Z"
+          }
+        ],
+        "conflicts": [],
+        "pending": [],
+        "risk_by_case": {},
+        "unbound_risk": null,
+        "latest_risk": {
+          "assessment_source": "LLM_SCREENING",
+          "evidence_ids": [],
+          "assessment_status": "ASSESSED",
+          "result": "SAFE",
+          "reason": "The patient reports mild loose stools starting yesterday with mild cramping around the navel and no red flag symptoms such as vomiting, blood in stool, or high frequency, and rest helps.",
+          "signals": [],
+          "emergency": false,
+          "error": null
+        },
+        "pending_question": null,
+        "pending_question_for": null,
+        "pending_question_risk": null,
+        "pending_question_case": null,
+        "question_attempts": 0,
+        "doctor_summary_mode": false
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/conversations/conv_8bb7a5871dc44e379735622620a4a89c/messages",
+      "input": {
+        "message_id": "msg_002",
+        "content": "Số lần chưa tăng thêm. Có cảm giác quặn nhẹ quanh rốn khi muốn đi ngoài."
+      },
+      "http_status": 200,
+      "started_at": "2026-12-11T10:58:54.526097+00:00",
+      "elapsed_seconds": 12.44,
+      "response": {
+        "session": {
+          "conversation": {
+            "conversation_id": "conv_8bb7a5871dc44e379735622620a4a89c",
+            "patient_id": "codex_live_vi_d2d8e7eab2f5",
+            "messages": [
+              {
+                "message_id": "msg_001",
+                "role": "USER",
+                "content": "Tôi 30 tuổi. Tôi đi ngoài phân lỏng. Bắt đầu sáng hôm qua. Khoảng một ngày. Số lần chưa tăng thêm. Có cảm giác quặn nhẹ quanh rốn khi muốn đi ngoài. Không có triệu chứng khác, không nôn, không phân máu hoặc phân đen. Chưa nhận thấy yếu tố làm nặng. Nghỉ ngơi giúp dễ chịu.",
+                "timestamp": "2026-12-11T10:58:14.458668Z",
+                "case_ids": [
+                  "case_7cdba68a001f4295ac26d5062f43b836"
+                ],
+                "asked_requirements": []
+              },
+              {
+                "message_id": "ai_7b5ed5be6e9c4fce985fd7dee082970d",
+                "role": "AI",
+                "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Bạn thấy tình trạng này từ lúc bắt đầu đến giờ có đỡ hơn, nặng lên hay vẫn vậy, và vị trí cảm giác khó chịu rõ nhất ở đâu ạ?",
+                "timestamp": "2026-12-11T10:58:48.021401Z",
+                "case_ids": [
+                  "case_7cdba68a001f4295ac26d5062f43b836"
+                ],
+                "asked_requirements": [
+                  {
+                    "key": "course",
+                    "target": "present_illness.course",
+                    "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: course",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 0,
+                    "evidence_ids": []
+                  },
+                  {
+                    "key": "location",
+                    "target": "present_illness.location",
+                    "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: location",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 0,
+                    "evidence_ids": []
+                  }
+                ]
+              },
+              {
+                "message_id": "msg_002",
+                "role": "USER",
+                "content": "Số lần chưa tăng thêm. Có cảm giác quặn nhẹ quanh rốn khi muốn đi ngoài.",
+                "timestamp": "2026-12-11T10:58:54.664310Z",
+                "case_ids": [
+                  "case_7cdba68a001f4295ac26d5062f43b836"
+                ],
+                "asked_requirements": []
+              },
+              {
+                "message_id": "ai_7e7ca43fa8284d0984ccd8c281454a40",
+                "role": "AI",
+                "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Từ lúc bị đến nay, tình trạng của bạn có đỡ hơn, nặng lên hay vẫn như vậy?",
+                "timestamp": "2026-12-11T10:59:05.629730Z",
+                "case_ids": [
+                  "case_7cdba68a001f4295ac26d5062f43b836"
+                ],
+                "asked_requirements": [
+                  {
+                    "key": "course",
+                    "target": "present_illness.course",
+                    "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: course",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 1,
+                    "evidence_ids": []
+                  }
+                ]
+              }
+            ],
+            "clinical_state": {
+              "patient_info": {
+                "age": 30,
+                "sex": null,
+                "pregnancy_status": null
+              },
+              "medical_history": {
+                "conditions": [],
+                "surgical_history": [],
+                "current_medications": [],
+                "allergies": [],
+                "family_history": []
+              },
+              "current_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "cases": [
+                {
+                  "case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+                  "chief_complaint": "đi ngoài phân lỏng",
+                  "status": "ACTIVE",
+                  "response_mode": "AI_ACTIVE",
+                  "present_illness": {
+                    "onset": "sáng hôm qua",
+                    "duration": "khoảng một ngày",
+                    "episode_duration": null,
+                    "frequency": "Số lần chưa tăng thêm",
+                    "course": null,
+                    "location": "quanh rốn",
+                    "character": "quặn nhẹ quanh rốn khi muốn đi ngoài",
+                    "severity": null,
+                    "associated_symptoms": [],
+                    "aggravating_factors": [],
+                    "relieving_factors": [
+                      "giúp dễ chịu"
+                    ]
+                  },
+                  "clinical_data": {
+                    "vitals": {},
+                    "lab_results": [],
+                    "imaging": [],
+                    "other": []
+                  },
+                  "progress_history": [],
+                  "risk_assessment": {
+                    "level": "NOT_ASSESSED",
+                    "danger_signs": [],
+                    "requires_emergency_care": false,
+                    "requires_in_person_evaluation": false
+                  },
+                  "missing_information": [
+                    {
+                      "key": "course",
+                      "target": "present_illness.course",
+                      "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+                      "priority": "HIGH",
+                      "source": "CORE",
+                      "reason": "Initial intake: course",
+                      "applicable": true,
+                      "blocking": true,
+                      "status": "MISSING",
+                      "asked_count": 2,
+                      "evidence_ids": []
+                    }
+                  ],
+                  "workflow": {
+                    "status": "COLLECTING",
+                    "next_action": "ASK_MORE"
+                  },
+                  "doctor_handoff": null
+                }
+              ]
+            }
+          },
+          "facts": [
+            {
+              "fact_id": "fact_5092cf09f54148678a9515c28d4ad4cd",
+              "field": "patient_info.age",
+              "key": "age",
+              "value": 30,
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Tôi 30 tuổi."
+              },
+              "target_case_id": null,
+              "observed_at": "2026-12-11T10:58:14.458668Z"
+            },
+            {
+              "fact_id": "fact_69bcd36abdad4477a2aa2a5f6304fbca",
+              "field": "chief_complaint",
+              "key": "chief_complaint",
+              "value": "đi ngoài phân lỏng",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Tôi đi ngoài phân lỏng."
+              },
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "observed_at": "2026-12-11T10:58:14.458668Z"
+            },
+            {
+              "fact_id": "fact_77cbaa27cfd244cc9b3eb9f70ba81288",
+              "field": "present_illness.onset",
+              "key": "onset",
+              "value": "sáng hôm qua",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Bắt đầu sáng hôm qua."
+              },
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "observed_at": "2026-12-11T10:58:14.458668Z"
+            },
+            {
+              "fact_id": "fact_5a4ce250667b46258e2d810da2a0825d",
+              "field": "present_illness.duration",
+              "key": "duration",
+              "value": "khoảng một ngày",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Khoảng một ngày."
+              },
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "observed_at": "2026-12-11T10:58:14.458668Z"
+            },
+            {
+              "fact_id": "fact_1762b0c6e05b439e8bc28365f19a6b23",
+              "field": "present_illness.frequency",
+              "key": "frequency",
+              "value": "Số lần chưa tăng thêm",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Số lần chưa tăng thêm."
+              },
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "observed_at": "2026-12-11T10:58:14.458668Z"
+            },
+            {
+              "fact_id": "fact_ea2e43f05cf24816bcfd1554978e078e",
+              "field": "present_illness.character",
+              "key": "character",
+              "value": "quặn nhẹ quanh rốn khi muốn đi ngoài",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Có cảm giác quặn nhẹ quanh rốn khi muốn đi ngoài."
+              },
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "observed_at": "2026-12-11T10:58:14.458668Z"
+            },
+            {
+              "fact_id": "fact_3aeec858a90b4f05bc5a8cc14b2a799d",
+              "field": "present_illness.associated_symptoms",
+              "key": "associated_symptoms",
+              "value": null,
+              "status": "ABSENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Không có triệu chứng khác"
+              },
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "observed_at": "2026-12-11T10:58:14.458668Z"
+            },
+            {
+              "fact_id": "fact_5dcd3dc875c84766a414044f1995f770",
+              "field": "present_illness.associated_symptoms",
+              "key": "nôn",
+              "value": null,
+              "status": "ABSENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "không nôn"
+              },
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "observed_at": "2026-12-11T10:58:14.458668Z"
+            },
+            {
+              "fact_id": "fact_ab00e5c0c9e942fa98fade608585567f",
+              "field": "present_illness.associated_symptoms",
+              "key": "phân máu hoặc phân đen",
+              "value": null,
+              "status": "ABSENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "không phân máu hoặc phân đen."
+              },
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "observed_at": "2026-12-11T10:58:14.458668Z"
+            },
+            {
+              "fact_id": "fact_98ff549f06c743459ee1d919f3c01dfe",
+              "field": "present_illness.aggravating_factors",
+              "key": "aggravating_factors",
+              "value": null,
+              "status": "ABSENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Chưa nhận thấy yếu tố làm nặng."
+              },
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "observed_at": "2026-12-11T10:58:14.458668Z"
+            },
+            {
+              "fact_id": "fact_00c604e416d74eab8e9367f7b3b8864a",
+              "field": "present_illness.relieving_factors",
+              "key": "Nghỉ ngơi",
+              "value": "giúp dễ chịu",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Nghỉ ngơi giúp dễ chịu."
+              },
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "observed_at": "2026-12-11T10:58:14.458668Z"
+            },
+            {
+              "fact_id": "fact_c49eb65511b94fa88771e21d62991a0c",
+              "field": "present_illness.location",
+              "key": "location",
+              "value": "quanh rốn",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_002",
+                "source_text": "quanh rốn"
+              },
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "observed_at": "2026-12-11T10:58:54.664310Z"
+            }
+          ],
+          "conflicts": [],
+          "pending": [],
+          "risk_by_case": {},
+          "unbound_risk": null,
+          "latest_risk": {
+            "assessment_source": "LLM_SCREENING",
+            "evidence_ids": [],
+            "assessment_status": "ASSESSED",
+            "result": "SAFE",
+            "reason": "The patient reports mild periumbilical cramping when needing to defecate, with no increase in frequency and no reported danger signs.",
+            "signals": [],
+            "emergency": false,
+            "error": null
+          },
+          "pending_question": null,
+          "pending_question_for": null,
+          "pending_question_risk": null,
+          "pending_question_case": null,
+          "question_attempts": 0,
+          "doctor_summary_mode": false
+        },
+        "output": {
+          "status": "COMPLETED",
+          "case_result": {
+            "resolution": "OLD_CASE",
+            "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+            "new_problem": null
+          },
+          "risk": {
+            "assessment_source": "LLM_SCREENING",
+            "evidence_ids": [],
+            "assessment_status": "ASSESSED",
+            "result": "SAFE",
+            "reason": "The patient reports mild periumbilical cramping when needing to defecate, with no increase in frequency and no reported danger signs.",
+            "signals": [],
+            "emergency": false,
+            "error": null
+          },
+          "requirements": [
+            {
+              "key": "course",
+              "target": "present_illness.course",
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: course",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 2,
+              "evidence_ids": []
+            }
+          ],
+          "unresolved_conflict_count": 0,
+          "chief_complaint_known": false,
+          "next_action": "ASK_MORE",
+          "response_text": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Từ lúc bị đến nay, tình trạng của bạn có đỡ hơn, nặng lên hay vẫn như vậy?",
+          "risk_warning": null,
+          "error": null
+        },
+        "processing_errors": [],
+        "rag": null,
+        "rag_skip_reason": "not_requested",
+        "user_notice": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/conversations/conv_8bb7a5871dc44e379735622620a4a89c",
+      "input": null,
+      "http_status": 200,
+      "started_at": "2026-12-11T10:59:06.963025+00:00",
+      "elapsed_seconds": 0.09,
+      "response": {
+        "conversation": {
+          "conversation_id": "conv_8bb7a5871dc44e379735622620a4a89c",
+          "patient_id": "codex_live_vi_d2d8e7eab2f5",
+          "messages": [
+            {
+              "message_id": "msg_001",
+              "role": "USER",
+              "content": "Tôi 30 tuổi. Tôi đi ngoài phân lỏng. Bắt đầu sáng hôm qua. Khoảng một ngày. Số lần chưa tăng thêm. Có cảm giác quặn nhẹ quanh rốn khi muốn đi ngoài. Không có triệu chứng khác, không nôn, không phân máu hoặc phân đen. Chưa nhận thấy yếu tố làm nặng. Nghỉ ngơi giúp dễ chịu.",
+              "timestamp": "2026-12-11T10:58:14.458668Z",
+              "case_ids": [
+                "case_7cdba68a001f4295ac26d5062f43b836"
+              ],
+              "asked_requirements": []
+            },
+            {
+              "message_id": "ai_7b5ed5be6e9c4fce985fd7dee082970d",
+              "role": "AI",
+              "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Bạn thấy tình trạng này từ lúc bắt đầu đến giờ có đỡ hơn, nặng lên hay vẫn vậy, và vị trí cảm giác khó chịu rõ nhất ở đâu ạ?",
+              "timestamp": "2026-12-11T10:58:48.021401Z",
+              "case_ids": [
+                "case_7cdba68a001f4295ac26d5062f43b836"
+              ],
+              "asked_requirements": [
+                {
+                  "key": "course",
+                  "target": "present_illness.course",
+                  "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+                  "priority": "HIGH",
+                  "source": "CORE",
+                  "reason": "Initial intake: course",
+                  "applicable": true,
+                  "blocking": true,
+                  "status": "MISSING",
+                  "asked_count": 0,
+                  "evidence_ids": []
+                },
+                {
+                  "key": "location",
+                  "target": "present_illness.location",
+                  "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+                  "priority": "HIGH",
+                  "source": "CORE",
+                  "reason": "Initial intake: location",
+                  "applicable": true,
+                  "blocking": true,
+                  "status": "MISSING",
+                  "asked_count": 0,
+                  "evidence_ids": []
+                }
+              ]
+            },
+            {
+              "message_id": "msg_002",
+              "role": "USER",
+              "content": "Số lần chưa tăng thêm. Có cảm giác quặn nhẹ quanh rốn khi muốn đi ngoài.",
+              "timestamp": "2026-12-11T10:58:54.664310Z",
+              "case_ids": [
+                "case_7cdba68a001f4295ac26d5062f43b836"
+              ],
+              "asked_requirements": []
+            },
+            {
+              "message_id": "ai_7e7ca43fa8284d0984ccd8c281454a40",
+              "role": "AI",
+              "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Từ lúc bị đến nay, tình trạng của bạn có đỡ hơn, nặng lên hay vẫn như vậy?",
+              "timestamp": "2026-12-11T10:59:05.629730Z",
+              "case_ids": [
+                "case_7cdba68a001f4295ac26d5062f43b836"
+              ],
+              "asked_requirements": [
+                {
+                  "key": "course",
+                  "target": "present_illness.course",
+                  "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+                  "priority": "HIGH",
+                  "source": "CORE",
+                  "reason": "Initial intake: course",
+                  "applicable": true,
+                  "blocking": true,
+                  "status": "MISSING",
+                  "asked_count": 1,
+                  "evidence_ids": []
+                }
+              ]
+            }
+          ],
+          "clinical_state": {
+            "patient_info": {
+              "age": 30,
+              "sex": null,
+              "pregnancy_status": null
+            },
+            "medical_history": {
+              "conditions": [],
+              "surgical_history": [],
+              "current_medications": [],
+              "allergies": [],
+              "family_history": []
+            },
+            "current_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+            "cases": [
+              {
+                "case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+                "chief_complaint": "đi ngoài phân lỏng",
+                "status": "ACTIVE",
+                "response_mode": "AI_ACTIVE",
+                "present_illness": {
+                  "onset": "sáng hôm qua",
+                  "duration": "khoảng một ngày",
+                  "episode_duration": null,
+                  "frequency": "Số lần chưa tăng thêm",
+                  "course": null,
+                  "location": "quanh rốn",
+                  "character": "quặn nhẹ quanh rốn khi muốn đi ngoài",
+                  "severity": null,
+                  "associated_symptoms": [],
+                  "aggravating_factors": [],
+                  "relieving_factors": [
+                    "giúp dễ chịu"
+                  ]
+                },
+                "clinical_data": {
+                  "vitals": {},
+                  "lab_results": [],
+                  "imaging": [],
+                  "other": []
+                },
+                "progress_history": [],
+                "risk_assessment": {
+                  "level": "NOT_ASSESSED",
+                  "danger_signs": [],
+                  "requires_emergency_care": false,
+                  "requires_in_person_evaluation": false
+                },
+                "missing_information": [
+                  {
+                    "key": "course",
+                    "target": "present_illness.course",
+                    "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: course",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 2,
+                    "evidence_ids": []
+                  }
+                ],
+                "workflow": {
+                  "status": "COLLECTING",
+                  "next_action": "ASK_MORE"
+                },
+                "doctor_handoff": null
+              }
+            ]
+          }
+        },
+        "facts": [
+          {
+            "fact_id": "fact_5092cf09f54148678a9515c28d4ad4cd",
+            "field": "patient_info.age",
+            "key": "age",
+            "value": 30,
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Tôi 30 tuổi."
+            },
+            "target_case_id": null,
+            "observed_at": "2026-12-11T10:58:14.458668Z"
+          },
+          {
+            "fact_id": "fact_69bcd36abdad4477a2aa2a5f6304fbca",
+            "field": "chief_complaint",
+            "key": "chief_complaint",
+            "value": "đi ngoài phân lỏng",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Tôi đi ngoài phân lỏng."
+            },
+            "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+            "observed_at": "2026-12-11T10:58:14.458668Z"
+          },
+          {
+            "fact_id": "fact_77cbaa27cfd244cc9b3eb9f70ba81288",
+            "field": "present_illness.onset",
+            "key": "onset",
+            "value": "sáng hôm qua",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Bắt đầu sáng hôm qua."
+            },
+            "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+            "observed_at": "2026-12-11T10:58:14.458668Z"
+          },
+          {
+            "fact_id": "fact_5a4ce250667b46258e2d810da2a0825d",
+            "field": "present_illness.duration",
+            "key": "duration",
+            "value": "khoảng một ngày",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Khoảng một ngày."
+            },
+            "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+            "observed_at": "2026-12-11T10:58:14.458668Z"
+          },
+          {
+            "fact_id": "fact_1762b0c6e05b439e8bc28365f19a6b23",
+            "field": "present_illness.frequency",
+            "key": "frequency",
+            "value": "Số lần chưa tăng thêm",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Số lần chưa tăng thêm."
+            },
+            "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+            "observed_at": "2026-12-11T10:58:14.458668Z"
+          },
+          {
+            "fact_id": "fact_ea2e43f05cf24816bcfd1554978e078e",
+            "field": "present_illness.character",
+            "key": "character",
+            "value": "quặn nhẹ quanh rốn khi muốn đi ngoài",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Có cảm giác quặn nhẹ quanh rốn khi muốn đi ngoài."
+            },
+            "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+            "observed_at": "2026-12-11T10:58:14.458668Z"
+          },
+          {
+            "fact_id": "fact_3aeec858a90b4f05bc5a8cc14b2a799d",
+            "field": "present_illness.associated_symptoms",
+            "key": "associated_symptoms",
+            "value": null,
+            "status": "ABSENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Không có triệu chứng khác"
+            },
+            "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+            "observed_at": "2026-12-11T10:58:14.458668Z"
+          },
+          {
+            "fact_id": "fact_5dcd3dc875c84766a414044f1995f770",
+            "field": "present_illness.associated_symptoms",
+            "key": "nôn",
+            "value": null,
+            "status": "ABSENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "không nôn"
+            },
+            "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+            "observed_at": "2026-12-11T10:58:14.458668Z"
+          },
+          {
+            "fact_id": "fact_ab00e5c0c9e942fa98fade608585567f",
+            "field": "present_illness.associated_symptoms",
+            "key": "phân máu hoặc phân đen",
+            "value": null,
+            "status": "ABSENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "không phân máu hoặc phân đen."
+            },
+            "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+            "observed_at": "2026-12-11T10:58:14.458668Z"
+          },
+          {
+            "fact_id": "fact_98ff549f06c743459ee1d919f3c01dfe",
+            "field": "present_illness.aggravating_factors",
+            "key": "aggravating_factors",
+            "value": null,
+            "status": "ABSENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Chưa nhận thấy yếu tố làm nặng."
+            },
+            "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+            "observed_at": "2026-12-11T10:58:14.458668Z"
+          },
+          {
+            "fact_id": "fact_00c604e416d74eab8e9367f7b3b8864a",
+            "field": "present_illness.relieving_factors",
+            "key": "Nghỉ ngơi",
+            "value": "giúp dễ chịu",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Nghỉ ngơi giúp dễ chịu."
+            },
+            "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+            "observed_at": "2026-12-11T10:58:14.458668Z"
+          },
+          {
+            "fact_id": "fact_c49eb65511b94fa88771e21d62991a0c",
+            "field": "present_illness.location",
+            "key": "location",
+            "value": "quanh rốn",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_002",
+              "source_text": "quanh rốn"
+            },
+            "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+            "observed_at": "2026-12-11T10:58:54.664310Z"
+          }
+        ],
+        "conflicts": [],
+        "pending": [],
+        "risk_by_case": {},
+        "unbound_risk": null,
+        "latest_risk": {
+          "assessment_source": "LLM_SCREENING",
+          "evidence_ids": [],
+          "assessment_status": "ASSESSED",
+          "result": "SAFE",
+          "reason": "The patient reports mild periumbilical cramping when needing to defecate, with no increase in frequency and no reported danger signs.",
+          "signals": [],
+          "emergency": false,
+          "error": null
+        },
+        "pending_question": null,
+        "pending_question_for": null,
+        "pending_question_risk": null,
+        "pending_question_case": null,
+        "question_attempts": 0,
+        "doctor_summary_mode": false
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/conversations/conv_8bb7a5871dc44e379735622620a4a89c/messages",
+      "input": {
+        "message_id": "msg_003",
+        "content": "Tôi không biết mô tả rõ hơn cho câu hỏi này; tôi không xác định thêm được."
+      },
+      "http_status": 200,
+      "started_at": "2026-12-11T10:59:11.971552+00:00",
+      "elapsed_seconds": 7.99,
+      "response": {
+        "session": {
+          "conversation": {
+            "conversation_id": "conv_8bb7a5871dc44e379735622620a4a89c",
+            "patient_id": "codex_live_vi_d2d8e7eab2f5",
+            "messages": [
+              {
+                "message_id": "msg_001",
+                "role": "USER",
+                "content": "Tôi 30 tuổi. Tôi đi ngoài phân lỏng. Bắt đầu sáng hôm qua. Khoảng một ngày. Số lần chưa tăng thêm. Có cảm giác quặn nhẹ quanh rốn khi muốn đi ngoài. Không có triệu chứng khác, không nôn, không phân máu hoặc phân đen. Chưa nhận thấy yếu tố làm nặng. Nghỉ ngơi giúp dễ chịu.",
+                "timestamp": "2026-12-11T10:58:14.458668Z",
+                "case_ids": [
+                  "case_7cdba68a001f4295ac26d5062f43b836"
+                ],
+                "asked_requirements": []
+              },
+              {
+                "message_id": "ai_7b5ed5be6e9c4fce985fd7dee082970d",
+                "role": "AI",
+                "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Bạn thấy tình trạng này từ lúc bắt đầu đến giờ có đỡ hơn, nặng lên hay vẫn vậy, và vị trí cảm giác khó chịu rõ nhất ở đâu ạ?",
+                "timestamp": "2026-12-11T10:58:48.021401Z",
+                "case_ids": [
+                  "case_7cdba68a001f4295ac26d5062f43b836"
+                ],
+                "asked_requirements": [
+                  {
+                    "key": "course",
+                    "target": "present_illness.course",
+                    "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: course",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 0,
+                    "evidence_ids": []
+                  },
+                  {
+                    "key": "location",
+                    "target": "present_illness.location",
+                    "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: location",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 0,
+                    "evidence_ids": []
+                  }
+                ]
+              },
+              {
+                "message_id": "msg_002",
+                "role": "USER",
+                "content": "Số lần chưa tăng thêm. Có cảm giác quặn nhẹ quanh rốn khi muốn đi ngoài.",
+                "timestamp": "2026-12-11T10:58:54.664310Z",
+                "case_ids": [
+                  "case_7cdba68a001f4295ac26d5062f43b836"
+                ],
+                "asked_requirements": []
+              },
+              {
+                "message_id": "ai_7e7ca43fa8284d0984ccd8c281454a40",
+                "role": "AI",
+                "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Từ lúc bị đến nay, tình trạng của bạn có đỡ hơn, nặng lên hay vẫn như vậy?",
+                "timestamp": "2026-12-11T10:59:05.629730Z",
+                "case_ids": [
+                  "case_7cdba68a001f4295ac26d5062f43b836"
+                ],
+                "asked_requirements": [
+                  {
+                    "key": "course",
+                    "target": "present_illness.course",
+                    "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: course",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 1,
+                    "evidence_ids": []
+                  }
+                ]
+              },
+              {
+                "message_id": "msg_003",
+                "role": "USER",
+                "content": "Tôi không biết mô tả rõ hơn cho câu hỏi này; tôi không xác định thêm được.",
+                "timestamp": "2026-12-11T10:59:12.096261Z",
+                "case_ids": [
+                  "case_7cdba68a001f4295ac26d5062f43b836"
+                ],
+                "asked_requirements": []
+              },
+              {
+                "message_id": "ai_6e3921ba35d94c8a85faff05e68037e9",
+                "role": "AI",
+                "content": "Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.",
+                "timestamp": "2026-12-11T10:59:18.548406Z",
+                "case_ids": [
+                  "case_7cdba68a001f4295ac26d5062f43b836"
+                ],
+                "asked_requirements": []
+              }
+            ],
+            "clinical_state": {
+              "patient_info": {
+                "age": 30,
+                "sex": null,
+                "pregnancy_status": null
+              },
+              "medical_history": {
+                "conditions": [],
+                "surgical_history": [],
+                "current_medications": [],
+                "allergies": [],
+                "family_history": []
+              },
+              "current_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "cases": [
+                {
+                  "case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+                  "chief_complaint": "đi ngoài phân lỏng",
+                  "status": "ACTIVE",
+                  "response_mode": "AI_ACTIVE",
+                  "present_illness": {
+                    "onset": "sáng hôm qua",
+                    "duration": "khoảng một ngày",
+                    "episode_duration": null,
+                    "frequency": "Số lần chưa tăng thêm",
+                    "course": null,
+                    "location": "quanh rốn",
+                    "character": "quặn nhẹ quanh rốn khi muốn đi ngoài",
+                    "severity": null,
+                    "associated_symptoms": [],
+                    "aggravating_factors": [],
+                    "relieving_factors": [
+                      "giúp dễ chịu"
+                    ]
+                  },
+                  "clinical_data": {
+                    "vitals": {},
+                    "lab_results": [],
+                    "imaging": [],
+                    "other": []
+                  },
+                  "progress_history": [],
+                  "risk_assessment": {
+                    "level": "NOT_ASSESSED",
+                    "danger_signs": [],
+                    "requires_emergency_care": false,
+                    "requires_in_person_evaluation": false
+                  },
+                  "missing_information": [
+                    {
+                      "key": "course",
+                      "target": "present_illness.course",
+                      "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+                      "priority": "HIGH",
+                      "source": "CORE",
+                      "reason": "Initial intake: course",
+                      "applicable": true,
+                      "blocking": true,
+                      "status": "UNKNOWN",
+                      "asked_count": 2,
+                      "evidence_ids": []
+                    }
+                  ],
+                  "workflow": {
+                    "status": "WAITING_AGENT_2",
+                    "next_action": "PASS_TO_AGENT_2"
+                  },
+                  "doctor_handoff": null
+                }
+              ]
+            }
+          },
+          "facts": [
+            {
+              "fact_id": "fact_5092cf09f54148678a9515c28d4ad4cd",
+              "field": "patient_info.age",
+              "key": "age",
+              "value": 30,
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Tôi 30 tuổi."
+              },
+              "target_case_id": null,
+              "observed_at": "2026-12-11T10:58:14.458668Z"
+            },
+            {
+              "fact_id": "fact_69bcd36abdad4477a2aa2a5f6304fbca",
+              "field": "chief_complaint",
+              "key": "chief_complaint",
+              "value": "đi ngoài phân lỏng",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Tôi đi ngoài phân lỏng."
+              },
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "observed_at": "2026-12-11T10:58:14.458668Z"
+            },
+            {
+              "fact_id": "fact_77cbaa27cfd244cc9b3eb9f70ba81288",
+              "field": "present_illness.onset",
+              "key": "onset",
+              "value": "sáng hôm qua",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Bắt đầu sáng hôm qua."
+              },
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "observed_at": "2026-12-11T10:58:14.458668Z"
+            },
+            {
+              "fact_id": "fact_5a4ce250667b46258e2d810da2a0825d",
+              "field": "present_illness.duration",
+              "key": "duration",
+              "value": "khoảng một ngày",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Khoảng một ngày."
+              },
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "observed_at": "2026-12-11T10:58:14.458668Z"
+            },
+            {
+              "fact_id": "fact_1762b0c6e05b439e8bc28365f19a6b23",
+              "field": "present_illness.frequency",
+              "key": "frequency",
+              "value": "Số lần chưa tăng thêm",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Số lần chưa tăng thêm."
+              },
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "observed_at": "2026-12-11T10:58:14.458668Z"
+            },
+            {
+              "fact_id": "fact_ea2e43f05cf24816bcfd1554978e078e",
+              "field": "present_illness.character",
+              "key": "character",
+              "value": "quặn nhẹ quanh rốn khi muốn đi ngoài",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Có cảm giác quặn nhẹ quanh rốn khi muốn đi ngoài."
+              },
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "observed_at": "2026-12-11T10:58:14.458668Z"
+            },
+            {
+              "fact_id": "fact_3aeec858a90b4f05bc5a8cc14b2a799d",
+              "field": "present_illness.associated_symptoms",
+              "key": "associated_symptoms",
+              "value": null,
+              "status": "ABSENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Không có triệu chứng khác"
+              },
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "observed_at": "2026-12-11T10:58:14.458668Z"
+            },
+            {
+              "fact_id": "fact_5dcd3dc875c84766a414044f1995f770",
+              "field": "present_illness.associated_symptoms",
+              "key": "nôn",
+              "value": null,
+              "status": "ABSENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "không nôn"
+              },
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "observed_at": "2026-12-11T10:58:14.458668Z"
+            },
+            {
+              "fact_id": "fact_ab00e5c0c9e942fa98fade608585567f",
+              "field": "present_illness.associated_symptoms",
+              "key": "phân máu hoặc phân đen",
+              "value": null,
+              "status": "ABSENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "không phân máu hoặc phân đen."
+              },
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "observed_at": "2026-12-11T10:58:14.458668Z"
+            },
+            {
+              "fact_id": "fact_98ff549f06c743459ee1d919f3c01dfe",
+              "field": "present_illness.aggravating_factors",
+              "key": "aggravating_factors",
+              "value": null,
+              "status": "ABSENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Chưa nhận thấy yếu tố làm nặng."
+              },
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "observed_at": "2026-12-11T10:58:14.458668Z"
+            },
+            {
+              "fact_id": "fact_00c604e416d74eab8e9367f7b3b8864a",
+              "field": "present_illness.relieving_factors",
+              "key": "Nghỉ ngơi",
+              "value": "giúp dễ chịu",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Nghỉ ngơi giúp dễ chịu."
+              },
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "observed_at": "2026-12-11T10:58:14.458668Z"
+            },
+            {
+              "fact_id": "fact_c49eb65511b94fa88771e21d62991a0c",
+              "field": "present_illness.location",
+              "key": "location",
+              "value": "quanh rốn",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_002",
+                "source_text": "quanh rốn"
+              },
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "observed_at": "2026-12-11T10:58:54.664310Z"
+            }
+          ],
+          "conflicts": [],
+          "pending": [],
+          "risk_by_case": {},
+          "unbound_risk": null,
+          "latest_risk": {
+            "assessment_source": "LLM_SCREENING",
+            "evidence_ids": [],
+            "assessment_status": "ASSESSED",
+            "result": "SAFE",
+            "reason": "The patient reports mild loose stools without any red flags or emergency signs mentioned.",
+            "signals": [],
+            "emergency": false,
+            "error": null
+          },
+          "pending_question": null,
+          "pending_question_for": null,
+          "pending_question_risk": null,
+          "pending_question_case": null,
+          "question_attempts": 0,
+          "doctor_summary_mode": false
+        },
+        "output": {
+          "status": "COMPLETED",
+          "case_result": {
+            "resolution": "OLD_CASE",
+            "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+            "new_problem": null
+          },
+          "risk": {
+            "assessment_source": "LLM_SCREENING",
+            "evidence_ids": [],
+            "assessment_status": "ASSESSED",
+            "result": "SAFE",
+            "reason": "The patient reports mild loose stools without any red flags or emergency signs mentioned.",
+            "signals": [],
+            "emergency": false,
+            "error": null
+          },
+          "requirements": [
+            {
+              "key": "course",
+              "target": "present_illness.course",
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: course",
+              "applicable": true,
+              "blocking": true,
+              "status": "UNKNOWN",
+              "asked_count": 2,
+              "evidence_ids": []
+            }
+          ],
+          "unresolved_conflict_count": 0,
+          "chief_complaint_known": true,
+          "next_action": "PASS_TO_AGENT_2",
+          "response_text": "Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.",
+          "risk_warning": null,
+          "error": null
+        },
+        "processing_errors": [],
+        "rag": null,
+        "rag_skip_reason": "not_requested",
+        "user_notice": null
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/conversations/conv_8bb7a5871dc44e379735622620a4a89c/consultation",
+      "input": null,
+      "http_status": 200,
+      "started_at": "2026-12-11T10:59:24.951032+00:00",
+      "elapsed_seconds": 132.23,
+      "response": {
+        "status": "FAILED",
+        "purpose": "USER_CONCLUSION",
+        "summary": "Chưa hoàn tất đánh giá. Vui lòng thử lại để tiếp tục xử lý thông tin đã cung cấp.",
+        "problem_statement": null,
+        "working_assessment": null,
+        "leading_explanation": null,
+        "leading_explanation_reason": null,
+        "possible_explanations": [],
+        "explanation_details": [],
+        "risk_level": null,
+        "risk_rationale": null,
+        "diagnosis_status": null,
+        "urgency": null,
+        "findings": [],
+        "confirmed_findings": [],
+        "preliminary_assessment": null,
+        "uncertainties": [],
+        "recommendations": [],
+        "danger_signs": [],
+        "safety_net": [],
+        "follow_up_plan": null,
+        "doctor_handoff": false,
+        "requirements": [],
+        "draft_response": null,
+        "evidence_ids": [],
+        "recommendation_evidence": {},
+        "rag_sources": [
+          {
+            "chunk_id": "web_90cefb53fb31ab917ecb88f8",
+            "source": "https://pubmed.ncbi.nlm.nih.gov/35839362",
+            "pages": [],
+            "heading_path": [
+              "Acute Diarrhea in Adults."
+            ]
+          }
+        ],
+        "doctor_reason": null,
+        "error": {
+          "stage": "conclusion_review",
+          "code": "VALIDATION",
+          "message": "Response failed source, case or answer consistency checks",
+          "retryable": true
+        },
+        "safety_check": null,
+        "evidence_review": {
+          "action": "READY_FOR_REVIEW",
+          "search_web_required": false,
+          "web_query": null,
+          "evidence_type": "CLINICAL_GUIDELINE",
+          "supported_claims": [
+            "Acute diarrhea in adults can be inflammatory or noninflammatory with infectious or noninflammatory causes.",
+            "Initial evaluation should cover onset, frequency, stool character, associated symptoms like fever, and exposure history.",
+            "Management begins with replacing water, electrolytes, and nutrients, favoring oral rehydration.",
+            "Additional diagnostic evaluation and management are warranted when diarrhea is bloody, mucoid, or risk factors are present."
+          ],
+          "assessment_support": [
+            {
+              "chunk_id": "web_90cefb53fb31ab917ecb88f8",
+              "statement": "History for acute diarrhea includes symptom onset and frequency, stool character, review of systems such as fever, and risk factors."
+            }
+          ],
+          "management_support": [
+            {
+              "chunk_id": "web_90cefb53fb31ab917ecb88f8",
+              "statement": "Management begins with replacing water, electrolytes, and nutrients, using oral rehydration preferentially."
+            }
+          ],
+          "decision_criteria": [
+            {
+              "key": "onset",
+              "target": "present_illness.onset",
+              "priority": "HIGH",
+              "reason": "Cần biết thời điểm bắt đầu triệu chứng tiêu chảy cấp.",
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ]
+            },
+            {
+              "key": "frequency",
+              "target": "present_illness.frequency",
+              "priority": "HIGH",
+              "reason": "Cần đánh giá tần suất đi ngoài phân lỏng.",
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ]
+            },
+            {
+              "key": "character",
+              "target": "present_illness.character",
+              "priority": "HIGH",
+              "reason": "Cần khai thác tính chất phân (có máu, nhầy hay nước).",
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ]
+            },
+            {
+              "key": "associated_symptoms",
+              "target": "present_illness.associated_symptoms",
+              "priority": "HIGH",
+              "reason": "Cần đánh giá các triệu chứng đi kèm như sốt.",
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ]
+            }
+          ],
+          "requirements": [],
+          "missing_fields": [],
+          "evidence_ids": [
+            "web_90cefb53fb31ab917ecb88f8"
+          ],
+          "reason": "Đủ bằng chứng hướng dẫn lâm sàng về tiêu chảy cấp để đánh giá và định hướng khai thác thông tin bệnh sử."
+        },
+        "conclusion_review": {
+          "decision": "REVISE",
+          "reason": "Phần draft_response liệt kê toàn bộ các trường cấu trúc và trích dẫn chưa đúng cách (dùng tên trường cấu trúc làm nhãn và đưa nguyên nội dung thô vào), dẫn đến lỗi định dạng và lặp thông tin không cần thiết đối với bệnh nhân.",
+          "issues": [
+            "Draft response includes structured labels and raw internal sections instead of natural, patient-facing prose."
+          ],
+          "requirements": [],
+          "checks": [
+            {
+              "claim_id": "assessment",
+              "supported": true,
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ],
+              "reason": "Đánh giá tiêu chảy cấp không biến chứng phù hợp với tài liệu y văn."
+            },
+            {
+              "claim_id": "risk",
+              "supported": true,
+              "evidence_ids": [
+                "fact_1762b0c6e05b439e8bc28365f19a6b23",
+                "fact_3aeec858a90b4f05bc5a8cc14b2a799d",
+                "fact_5dcd3dc875c84766a414044f1995f770",
+                "fact_ab00e5c0c9e942fa98fade608585567f"
+              ],
+              "reason": "Đánh giá nguy cơ dựa trên các triệu chứng bệnh nhân đã cung cấp."
+            },
+            {
+              "claim_id": "diagnosis_status",
+              "supported": true,
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ],
+              "reason": "Ghi nhận chưa xác định chắc chắn nguyên nhân cụ thể là hợp lý."
+            },
+            {
+              "claim_id": "follow_up",
+              "supported": true,
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ],
+              "reason": "Kế hoạch theo dõi bám sát hướng dẫn y văn."
+            },
+            {
+              "claim_id": "draft_response",
+              "supported": false,
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ],
+              "reason": "Bản trả lời hiển thị cho bệnh nhân giữ nguyên các nhãn trường cấu trúc và thông tin kỹ thuật, cần được biên tập lại cho tự nhiên và phù hợp."
+            },
+            {
+              "claim_id": "recommendations:0",
+              "supported": true,
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ],
+              "reason": "Bù nước và điện giải bằng oresol được hỗ trợ bởi y văn."
+            },
+            {
+              "claim_id": "recommendations:1",
+              "supported": true,
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ],
+              "reason": "Ăn thức ăn lỏng dễ tiêu hóa được hỗ trợ."
+            },
+            {
+              "claim_id": "recommendations:2",
+              "supported": true,
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ],
+              "reason": "Nghỉ ngơi và tránh thực phẩm kích thích phù hợp."
+            },
+            {
+              "claim_id": "safety_net:0",
+              "supported": true,
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ],
+              "reason": "Cảnh báo đi khám khi có dấu hiệu nặng được hỗ trợ."
+            },
+            {
+              "claim_id": "safety_net:1",
+              "supported": true,
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ],
+              "reason": "Tránh lạm dụng thuốc cầm tiêu chảy hoặc kháng sinh tự ý."
+            },
+            {
+              "claim_id": "danger_signs:0",
+              "supported": true,
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ],
+              "reason": "Đau bụng dữ dội là dấu hiệu cần lưu ý."
+            },
+            {
+              "claim_id": "danger_signs:1",
+              "supported": true,
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ],
+              "reason": "Phân máu hoặc phân đen là dấu hiệu cần đánh giá thêm."
+            },
+            {
+              "claim_id": "danger_signs:2",
+              "supported": true,
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ],
+              "reason": "Sốt cao là triệu chứng cảnh báo."
+            },
+            {
+              "claim_id": "danger_signs:3",
+              "supported": true,
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ],
+              "reason": "Dấu hiệu mất nước nặng cần được theo dõi."
+            },
+            {
+              "claim_id": "danger_signs:4",
+              "supported": true,
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ],
+              "reason": "Nôn mửa liên tục ngăn cản bù nước."
+            },
+            {
+              "claim_id": "quality:patient_findings",
+              "supported": true,
+              "evidence_ids": [
+                "fact_5092cf09f54148678a9515c28d4ad4cd",
+                "fact_69bcd36abdad4477a2aa2a5f6304fbca",
+                "fact_77cbaa27cfd244cc9b3eb9f70ba81288",
+                "fact_5a4ce250667b46258e2d810da2a0825d",
+                "fact_1762b0c6e05b439e8bc28365f19a6b23",
+                "fact_ea2e43f05cf24816bcfd1554978e078e",
+                "fact_3aeec858a90b4f05bc5a8cc14b2a799d",
+                "fact_5dcd3dc875c84766a414044f1995f770",
+                "fact_ab00e5c0c9e942fa98fade608585567f",
+                "fact_98ff549f06c743459ee1d919f3c01dfe",
+                "fact_00c604e416d74eab8e9367f7b3b8864a",
+                "fact_c49eb65511b94fa88771e21d62991a0c"
+              ],
+              "reason": "Các triệu chứng do bệnh nhân khai báo được duy trì chính xác."
+            },
+            {
+              "claim_id": "quality:explanation",
+              "supported": true,
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ],
+              "reason": "Đánh giá sơ bộ hợp lý."
+            },
+            {
+              "claim_id": "quality:actions",
+              "supported": true,
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ],
+              "reason": "Hành động cụ thể được cung cấp."
+            },
+            {
+              "claim_id": "quality:follow_up",
+              "supported": true,
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ],
+              "reason": "Kế hoạch theo dõi rõ ràng."
+            },
+            {
+              "claim_id": "quality:consistency",
+              "supported": false,
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ],
+              "reason": "Bản thân draft_response chứa các nhãn hệ thống chưa được chuyển hóa thành văn phong giao tiếp bệnh nhân tối ưu."
+            }
+          ],
+          "draft_hash": "45719ca5e791fe008d4c07a6ca8078a84ec27934f504dbc3d951856d2bf718a3",
+          "search_web_required": false,
+          "web_query": null
+        },
+        "search_web_required": false
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/conversations/conv_8bb7a5871dc44e379735622620a4a89c/consultation",
+      "input": null,
+      "http_status": 200,
+      "started_at": "2026-12-11T11:01:42.178864+00:00",
+      "elapsed_seconds": 159.78,
+      "response": {
+        "status": "FAILED",
+        "purpose": "USER_CONCLUSION",
+        "summary": "Chưa hoàn tất đánh giá. Vui lòng thử lại để tiếp tục xử lý thông tin đã cung cấp.",
+        "problem_statement": null,
+        "working_assessment": null,
+        "leading_explanation": null,
+        "leading_explanation_reason": null,
+        "possible_explanations": [],
+        "explanation_details": [],
+        "risk_level": null,
+        "risk_rationale": null,
+        "diagnosis_status": null,
+        "urgency": null,
+        "findings": [],
+        "confirmed_findings": [],
+        "preliminary_assessment": null,
+        "uncertainties": [],
+        "recommendations": [],
+        "danger_signs": [],
+        "safety_net": [],
+        "follow_up_plan": null,
+        "doctor_handoff": false,
+        "requirements": [],
+        "draft_response": null,
+        "evidence_ids": [],
+        "recommendation_evidence": {},
+        "rag_sources": [
+          {
+            "chunk_id": "web_90cefb53fb31ab917ecb88f8",
+            "source": "https://pubmed.ncbi.nlm.nih.gov/35839362",
+            "pages": [],
+            "heading_path": [
+              "Acute Diarrhea in Adults."
+            ]
+          }
+        ],
+        "doctor_reason": null,
+        "error": {
+          "stage": "conclusion_review",
+          "code": "PROVIDER",
+          "message": "Gemini request failed (HTTP 503)",
+          "retryable": true
+        },
+        "safety_check": null,
+        "evidence_review": {
+          "action": "READY_FOR_REVIEW",
+          "search_web_required": false,
+          "web_query": null,
+          "evidence_type": "CLINICAL_GUIDELINE",
+          "supported_claims": [
+            "Acute diarrhea in adults can be inflammatory or noninflammatory, often infectious and self-limited.",
+            "History for acute diarrhea should include onset, frequency, stool character, fever, and exposures.",
+            "Management begins with replacing water, electrolytes, and nutrients, preferably via oral rehydration."
+          ],
+          "assessment_support": [
+            {
+              "chunk_id": "web_90cefb53fb31ab917ecb88f8",
+              "statement": "Hỗ trợ đánh giá tiêu chảy cấp, phân loại viêm và không viêm, khai thác tiền sử và triệu chứng đi kèm."
+            }
+          ],
+          "management_support": [
+            {
+              "chunk_id": "web_90cefb53fb31ab917ecb88f8",
+              "statement": "Bắt đầu điều trị bằng cách bù nước, điện giải và dinh dưỡng; ưu tiên bù nước đường uống."
+            }
+          ],
+          "decision_criteria": [
+            {
+              "key": "onset",
+              "target": "present_illness.onset",
+              "priority": "HIGH",
+              "reason": "Thời điểm khởi phát giúp xác định tính chất cấp tính của triệu chứng tiêu chảy.",
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ]
+            },
+            {
+              "key": "frequency",
+              "target": "present_illness.frequency",
+              "priority": "HIGH",
+              "reason": "Tần suất đi ngoài giúp đánh giá mức độ nặng và nguy cơ mất nước.",
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ]
+            },
+            {
+              "key": "phân máu hoặc phân đen",
+              "target": "present_illness.associated_symptoms",
+              "priority": "CRITICAL",
+              "reason": "Đặc điểm phân máu hoặc nhầy đòi hỏi đánh giá và xử trí bổ sung.",
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ]
+            },
+            {
+              "key": "associated_symptoms",
+              "target": "present_illness.associated_symptoms",
+              "priority": "HIGH",
+              "reason": "Đánh giá các triệu chứng đi kèm như sốt để sàng lọc nguyên nhân viêm hoặc nhiễm trùng.",
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ]
+            }
+          ],
+          "requirements": [],
+          "missing_fields": [],
+          "evidence_ids": [
+            "web_90cefb53fb31ab917ecb88f8"
+          ],
+          "reason": "Tài liệu cung cấp hướng dẫn đánh giá và xử trí tiêu chảy cấp ở người lớn."
+        },
+        "conclusion_review": {
+          "decision": "REVISE",
+          "reason": "Một số nhận định và khuyến nghị chưa gắn đúng nguồn chứng cứ y khoa hoặc sử dụng ID thực tế của người bệnh (ví dụ recommendations:2 sử dụng fact của người bệnh thay vì chunk y tế, và diagnosis_status thiếu ID chứng cứ).",
+          "issues": [
+            "Claim diagnosis_status has no supporting evidence IDs",
+            "Claim recommendations:2 cites unavailable or patient evidence IDs instead of medical document evidence",
+            "Claim quality:patient_findings needs proper patient evidence citation linkage"
+          ],
+          "requirements": [],
+          "checks": [
+            {
+              "claim_id": "assessment",
+              "supported": true,
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ],
+              "reason": "Nhận định sơ bộ phù hợp với tiêu chảy cấp tự giới hạn."
+            },
+            {
+              "claim_id": "risk",
+              "supported": true,
+              "evidence_ids": [
+                "fact_3aeec858a90b4f05bc5a8cc14b2a799d",
+                "fact_5dcd3dc875c84766a414044f1995f770",
+                "fact_ab00e5c0c9e942fa98fade608585567f"
+              ],
+              "reason": "Đánh giá nguy cơ dựa trên thực tế người bệnh không có triệu chứng nặng."
+            },
+            {
+              "claim_id": "diagnosis_status",
+              "supported": false,
+              "evidence_ids": [],
+              "reason": "Thiếu evidence_ids hỗ trợ cho nhận định trạng thái chẩn đoán."
+            },
+            {
+              "claim_id": "follow_up",
+              "supported": true,
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ],
+              "reason": "Kế hoạch theo dõi bám sát khuyến nghị y tế."
+            },
+            {
+              "claim_id": "draft_response",
+              "supported": true,
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ],
+              "reason": "Nội dung phản hồi hoàn chỉnh, đúng chuyên môn."
+            },
+            {
+              "claim_id": "recommendations:0",
+              "supported": true,
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ],
+              "reason": "Khuyến nghị bù nước đường uống đúng tài liệu."
+            },
+            {
+              "claim_id": "recommendations:1",
+              "supported": true,
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ],
+              "reason": "Khuyến nghị ăn uống nhẹ nhàng, dễ tiêu."
+            },
+            {
+              "claim_id": "recommendations:2",
+              "supported": false,
+              "evidence_ids": [
+                "fact_00c604e416d74eab8e9367f7b3b8864a"
+              ],
+              "reason": "Sử dụng fact người bệnh làm evidence cho khuyến nghị y tế thay vì chunk y khoa."
+            },
+            {
+              "claim_id": "safety_net:0",
+              "supported": true,
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ],
+              "reason": "Cảnh báo an toàn và hướng dẫn tìm kiếm cơ sở y tế rõ ràng."
+            },
+            {
+              "claim_id": "danger_signs:0",
+              "supported": true,
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ],
+              "reason": "Dấu hiệu đau bụng dữ dội phù hợp tài liệu."
+            },
+            {
+              "claim_id": "danger_signs:1",
+              "supported": true,
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ],
+              "reason": "Dấu hiệu phân máu hoặc phân đen phù hợp tài liệu."
+            },
+            {
+              "claim_id": "danger_signs:2",
+              "supported": true,
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ],
+              "reason": "Dấu hiệu sốt cao phù hợp tài liệu."
+            },
+            {
+              "claim_id": "danger_signs:3",
+              "supported": true,
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ],
+              "reason": "Dấu hiệu mất nước nặng phù hợp tài liệu."
+            },
+            {
+              "claim_id": "quality:patient_findings",
+              "supported": true,
+              "evidence_ids": [
+                "fact_69bcd36abdad4477a2aa2a5f6304fbca",
+                "fact_77cbaa27cfd244cc9b3eb9f70ba81288",
+                "fact_5a4ce250667b46258e2d810da2a0825d",
+                "fact_1762b0c6e05b439e8bc28365f19a6b23",
+                "fact_ea2e43f05cf24816bcfd1554978e078e",
+                "fact_3aeec858a90b4f05bc5a8cc14b2a799d",
+                "fact_5dcd3dc875c84766a414044f1995f770",
+                "fact_ab00e5c0c9e942fa98fade608585567f",
+                "fact_00c604e416d74eab8e9367f7b3b8864a"
+              ],
+              "reason": "Bảo toàn chính xác các thông tin triệu chứng từ người bệnh dựa trên các fact tương ứng."
+            },
+            {
+              "claim_id": "quality:explanation",
+              "supported": true,
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ],
+              "reason": "Giải thích rõ ràng nguyên nhân sơ bộ và điểm chưa rõ."
+            },
+            {
+              "claim_id": "quality:actions",
+              "supported": true,
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ],
+              "reason": "Đưa ra hành động cụ thể: Oresol, thực phẩm lỏng, nghỉ ngơi."
+            },
+            {
+              "claim_id": "quality:follow_up",
+              "supported": true,
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ],
+              "reason": "Phân biệt rõ theo dõi triệu chứng và các dấu hiệu cảnh báo cần đi khám."
+            },
+            {
+              "claim_id": "quality:consistency",
+              "supported": true,
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ],
+              "reason": "Nhất quán giữa các trường cấu trúc và câu trả lời cuối cùng."
+            }
+          ],
+          "draft_hash": "ba483cdfc9cd0fa7877f8dd1285da81bb5182772c438d454672be468fe04cb90",
+          "search_web_required": false,
+          "web_query": null
+        },
+        "search_web_required": false
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/conversations/conv_8bb7a5871dc44e379735622620a4a89c/consultation",
+      "input": null,
+      "http_status": 200,
+      "started_at": "2026-12-11T11:04:26.968918+00:00",
+      "elapsed_seconds": 71.47,
+      "response": {
+        "status": "FAILED",
+        "purpose": "USER_CONCLUSION",
+        "summary": "Chưa hoàn tất đánh giá. Vui lòng thử lại để tiếp tục xử lý thông tin đã cung cấp.",
+        "problem_statement": null,
+        "working_assessment": null,
+        "leading_explanation": null,
+        "leading_explanation_reason": null,
+        "possible_explanations": [],
+        "explanation_details": [],
+        "risk_level": null,
+        "risk_rationale": null,
+        "diagnosis_status": null,
+        "urgency": null,
+        "findings": [],
+        "confirmed_findings": [],
+        "preliminary_assessment": null,
+        "uncertainties": [],
+        "recommendations": [],
+        "danger_signs": [],
+        "safety_net": [],
+        "follow_up_plan": null,
+        "doctor_handoff": false,
+        "requirements": [],
+        "draft_response": null,
+        "evidence_ids": [],
+        "recommendation_evidence": {},
+        "rag_sources": [
+          {
+            "chunk_id": "web_90cefb53fb31ab917ecb88f8",
+            "source": "https://pubmed.ncbi.nlm.nih.gov/35839362",
+            "pages": [],
+            "heading_path": [
+              "Acute Diarrhea in Adults."
+            ]
+          }
+        ],
+        "doctor_reason": null,
+        "error": {
+          "stage": "conclusion_review",
+          "code": "VALIDATION",
+          "message": "Response rule failed: conclusion_review_metadata_invalid: Claim draft_response cites unavailable evidence IDs",
+          "retryable": true
+        },
+        "safety_check": null,
+        "evidence_review": {
+          "action": "READY_FOR_REVIEW",
+          "search_web_required": false,
+          "web_query": null,
+          "evidence_type": "CLINICAL_GUIDELINE",
+          "supported_claims": [
+            "Acute diarrhea can be categorized as inflammatory or noninflammatory, with infectious and noninfectious causes.",
+            "History for acute diarrhea should include onset, frequency, stool character, associated symptoms like fever, and risk factors.",
+            "Management begins with replacing water, electrolytes, and nutrients, using oral rehydration when possible.",
+            "Antidiarrheal agents provide symptomatic therapy for acute watery diarrhea."
+          ],
+          "assessment_support": [
+            {
+              "chunk_id": "web_90cefb53fb31ab917ecb88f8",
+              "statement": "Đánh giá bệnh nhân tiêu chảy cấp bao gồm thời điểm khởi phát, tần suất, tính chất phân, các triệu chứng đi kèm như sốt và các yếu tố nguy cơ."
+            }
+          ],
+          "management_support": [
+            {
+              "chunk_id": "web_90cefb53fb31ab917ecb88f8",
+              "statement": "Điều trị bắt đầu bằng bù nước, điện giải và dinh dưỡng, ưu tiên bù dịch đường uống trừ khi có dấu hiệu mất nước nặng hoặc nhiễm trùng huyết."
+            }
+          ],
+          "decision_criteria": [
+            {
+              "key": "onset",
+              "target": "present_illness.onset",
+              "priority": "HIGH",
+              "reason": "Cần biết thời điểm khởi phát triệu chứng tiêu chảy cấp.",
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ]
+            },
+            {
+              "key": "frequency",
+              "target": "present_illness.frequency",
+              "priority": "HIGH",
+              "reason": "Cần biết tần suất đi ngoài để đánh giá mức độ.",
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ]
+            },
+            {
+              "key": "character",
+              "target": "present_illness.character",
+              "priority": "HIGH",
+              "reason": "Cần biết tính chất phân (phân lỏng, có máu hoặc nhầy) để định hướng nguyên nhân.",
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ]
+            },
+            {
+              "key": "associated_symptoms",
+              "target": "present_illness.associated_symptoms",
+              "priority": "HIGH",
+              "reason": "Cần tìm các triệu chứng đi kèm như sốt để đánh giá viêm hoặc nhiễm trùng.",
+              "evidence_ids": [
+                "web_90cefb53fb31ab917ecb88f8"
+              ]
+            }
+          ],
+          "requirements": [],
+          "missing_fields": [],
+          "evidence_ids": [
+            "web_90cefb53fb31ab917ecb88f8"
+          ],
+          "reason": "Đã có tài liệu hướng dẫn lâm sàng về tiêu chảy cấp để đánh giá và định hướng xử trí ban đầu."
+        },
+        "conclusion_review": null,
+        "search_web_required": false
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/conversations/conv_8bb7a5871dc44e379735622620a4a89c",
+      "input": null,
+      "http_status": 200,
+      "started_at": "2026-12-11T11:05:38.437120+00:00",
+      "elapsed_seconds": 0.09,
+      "response": {
+        "conversation": {
+          "conversation_id": "conv_8bb7a5871dc44e379735622620a4a89c",
+          "patient_id": "codex_live_vi_d2d8e7eab2f5",
+          "messages": [
+            {
+              "message_id": "msg_001",
+              "role": "USER",
+              "content": "Tôi 30 tuổi. Tôi đi ngoài phân lỏng. Bắt đầu sáng hôm qua. Khoảng một ngày. Số lần chưa tăng thêm. Có cảm giác quặn nhẹ quanh rốn khi muốn đi ngoài. Không có triệu chứng khác, không nôn, không phân máu hoặc phân đen. Chưa nhận thấy yếu tố làm nặng. Nghỉ ngơi giúp dễ chịu.",
+              "timestamp": "2026-12-11T10:58:14.458668Z",
+              "case_ids": [
+                "case_7cdba68a001f4295ac26d5062f43b836"
+              ],
+              "asked_requirements": []
+            },
+            {
+              "message_id": "ai_7b5ed5be6e9c4fce985fd7dee082970d",
+              "role": "AI",
+              "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Bạn thấy tình trạng này từ lúc bắt đầu đến giờ có đỡ hơn, nặng lên hay vẫn vậy, và vị trí cảm giác khó chịu rõ nhất ở đâu ạ?",
+              "timestamp": "2026-12-11T10:58:48.021401Z",
+              "case_ids": [
+                "case_7cdba68a001f4295ac26d5062f43b836"
+              ],
+              "asked_requirements": [
+                {
+                  "key": "course",
+                  "target": "present_illness.course",
+                  "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+                  "priority": "HIGH",
+                  "source": "CORE",
+                  "reason": "Initial intake: course",
+                  "applicable": true,
+                  "blocking": true,
+                  "status": "MISSING",
+                  "asked_count": 0,
+                  "evidence_ids": []
+                },
+                {
+                  "key": "location",
+                  "target": "present_illness.location",
+                  "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+                  "priority": "HIGH",
+                  "source": "CORE",
+                  "reason": "Initial intake: location",
+                  "applicable": true,
+                  "blocking": true,
+                  "status": "MISSING",
+                  "asked_count": 0,
+                  "evidence_ids": []
+                }
+              ]
+            },
+            {
+              "message_id": "msg_002",
+              "role": "USER",
+              "content": "Số lần chưa tăng thêm. Có cảm giác quặn nhẹ quanh rốn khi muốn đi ngoài.",
+              "timestamp": "2026-12-11T10:58:54.664310Z",
+              "case_ids": [
+                "case_7cdba68a001f4295ac26d5062f43b836"
+              ],
+              "asked_requirements": []
+            },
+            {
+              "message_id": "ai_7e7ca43fa8284d0984ccd8c281454a40",
+              "role": "AI",
+              "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Từ lúc bị đến nay, tình trạng của bạn có đỡ hơn, nặng lên hay vẫn như vậy?",
+              "timestamp": "2026-12-11T10:59:05.629730Z",
+              "case_ids": [
+                "case_7cdba68a001f4295ac26d5062f43b836"
+              ],
+              "asked_requirements": [
+                {
+                  "key": "course",
+                  "target": "present_illness.course",
+                  "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+                  "priority": "HIGH",
+                  "source": "CORE",
+                  "reason": "Initial intake: course",
+                  "applicable": true,
+                  "blocking": true,
+                  "status": "MISSING",
+                  "asked_count": 1,
+                  "evidence_ids": []
+                }
+              ]
+            },
+            {
+              "message_id": "msg_003",
+              "role": "USER",
+              "content": "Tôi không biết mô tả rõ hơn cho câu hỏi này; tôi không xác định thêm được.",
+              "timestamp": "2026-12-11T10:59:12.096261Z",
+              "case_ids": [
+                "case_7cdba68a001f4295ac26d5062f43b836"
+              ],
+              "asked_requirements": []
+            },
+            {
+              "message_id": "ai_6e3921ba35d94c8a85faff05e68037e9",
+              "role": "AI",
+              "content": "Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.",
+              "timestamp": "2026-12-11T10:59:18.548406Z",
+              "case_ids": [
+                "case_7cdba68a001f4295ac26d5062f43b836"
+              ],
+              "asked_requirements": []
+            }
+          ],
+          "clinical_state": {
+            "patient_info": {
+              "age": 30,
+              "sex": null,
+              "pregnancy_status": null
+            },
+            "medical_history": {
+              "conditions": [],
+              "surgical_history": [],
+              "current_medications": [],
+              "allergies": [],
+              "family_history": []
+            },
+            "current_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+            "cases": [
+              {
+                "case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+                "chief_complaint": "đi ngoài phân lỏng",
+                "status": "ACTIVE",
+                "response_mode": "AI_ACTIVE",
+                "present_illness": {
+                  "onset": "sáng hôm qua",
+                  "duration": "khoảng một ngày",
+                  "episode_duration": null,
+                  "frequency": "Số lần chưa tăng thêm",
+                  "course": null,
+                  "location": "quanh rốn",
+                  "character": "quặn nhẹ quanh rốn khi muốn đi ngoài",
+                  "severity": null,
+                  "associated_symptoms": [],
+                  "aggravating_factors": [],
+                  "relieving_factors": [
+                    "giúp dễ chịu"
+                  ]
+                },
+                "clinical_data": {
+                  "vitals": {},
+                  "lab_results": [],
+                  "imaging": [],
+                  "other": []
+                },
+                "progress_history": [],
+                "risk_assessment": {
+                  "level": "NOT_ASSESSED",
+                  "danger_signs": [],
+                  "requires_emergency_care": false,
+                  "requires_in_person_evaluation": false
+                },
+                "missing_information": [
+                  {
+                    "key": "course",
+                    "target": "present_illness.course",
+                    "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: course",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "UNKNOWN",
+                    "asked_count": 2,
+                    "evidence_ids": []
+                  }
+                ],
+                "workflow": {
+                  "status": "WAITING_AGENT_2",
+                  "next_action": "PASS_TO_AGENT_2"
+                },
+                "doctor_handoff": null
+              }
+            ]
+          }
+        },
+        "facts": [
+          {
+            "fact_id": "fact_5092cf09f54148678a9515c28d4ad4cd",
+            "field": "patient_info.age",
+            "key": "age",
+            "value": 30,
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Tôi 30 tuổi."
+            },
+            "target_case_id": null,
+            "observed_at": "2026-12-11T10:58:14.458668Z"
+          },
+          {
+            "fact_id": "fact_69bcd36abdad4477a2aa2a5f6304fbca",
+            "field": "chief_complaint",
+            "key": "chief_complaint",
+            "value": "đi ngoài phân lỏng",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Tôi đi ngoài phân lỏng."
+            },
+            "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+            "observed_at": "2026-12-11T10:58:14.458668Z"
+          },
+          {
+            "fact_id": "fact_77cbaa27cfd244cc9b3eb9f70ba81288",
+            "field": "present_illness.onset",
+            "key": "onset",
+            "value": "sáng hôm qua",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Bắt đầu sáng hôm qua."
+            },
+            "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+            "observed_at": "2026-12-11T10:58:14.458668Z"
+          },
+          {
+            "fact_id": "fact_5a4ce250667b46258e2d810da2a0825d",
+            "field": "present_illness.duration",
+            "key": "duration",
+            "value": "khoảng một ngày",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Khoảng một ngày."
+            },
+            "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+            "observed_at": "2026-12-11T10:58:14.458668Z"
+          },
+          {
+            "fact_id": "fact_1762b0c6e05b439e8bc28365f19a6b23",
+            "field": "present_illness.frequency",
+            "key": "frequency",
+            "value": "Số lần chưa tăng thêm",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Số lần chưa tăng thêm."
+            },
+            "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+            "observed_at": "2026-12-11T10:58:14.458668Z"
+          },
+          {
+            "fact_id": "fact_ea2e43f05cf24816bcfd1554978e078e",
+            "field": "present_illness.character",
+            "key": "character",
+            "value": "quặn nhẹ quanh rốn khi muốn đi ngoài",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Có cảm giác quặn nhẹ quanh rốn khi muốn đi ngoài."
+            },
+            "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+            "observed_at": "2026-12-11T10:58:14.458668Z"
+          },
+          {
+            "fact_id": "fact_3aeec858a90b4f05bc5a8cc14b2a799d",
+            "field": "present_illness.associated_symptoms",
+            "key": "associated_symptoms",
+            "value": null,
+            "status": "ABSENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Không có triệu chứng khác"
+            },
+            "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+            "observed_at": "2026-12-11T10:58:14.458668Z"
+          },
+          {
+            "fact_id": "fact_5dcd3dc875c84766a414044f1995f770",
+            "field": "present_illness.associated_symptoms",
+            "key": "nôn",
+            "value": null,
+            "status": "ABSENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "không nôn"
+            },
+            "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+            "observed_at": "2026-12-11T10:58:14.458668Z"
+          },
+          {
+            "fact_id": "fact_ab00e5c0c9e942fa98fade608585567f",
+            "field": "present_illness.associated_symptoms",
+            "key": "phân máu hoặc phân đen",
+            "value": null,
+            "status": "ABSENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "không phân máu hoặc phân đen."
+            },
+            "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+            "observed_at": "2026-12-11T10:58:14.458668Z"
+          },
+          {
+            "fact_id": "fact_98ff549f06c743459ee1d919f3c01dfe",
+            "field": "present_illness.aggravating_factors",
+            "key": "aggravating_factors",
+            "value": null,
+            "status": "ABSENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Chưa nhận thấy yếu tố làm nặng."
+            },
+            "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+            "observed_at": "2026-12-11T10:58:14.458668Z"
+          },
+          {
+            "fact_id": "fact_00c604e416d74eab8e9367f7b3b8864a",
+            "field": "present_illness.relieving_factors",
+            "key": "Nghỉ ngơi",
+            "value": "giúp dễ chịu",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Nghỉ ngơi giúp dễ chịu."
+            },
+            "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+            "observed_at": "2026-12-11T10:58:14.458668Z"
+          },
+          {
+            "fact_id": "fact_c49eb65511b94fa88771e21d62991a0c",
+            "field": "present_illness.location",
+            "key": "location",
+            "value": "quanh rốn",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_002",
+              "source_text": "quanh rốn"
+            },
+            "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+            "observed_at": "2026-12-11T10:58:54.664310Z"
+          }
+        ],
+        "conflicts": [],
+        "pending": [],
+        "risk_by_case": {},
+        "unbound_risk": null,
+        "latest_risk": {
+          "assessment_source": "LLM_SCREENING",
+          "evidence_ids": [],
+          "assessment_status": "ASSESSED",
+          "result": "SAFE",
+          "reason": "The patient reports mild loose stools without any red flags or emergency signs mentioned.",
+          "signals": [],
+          "emergency": false,
+          "error": null
+        },
+        "pending_question": null,
+        "pending_question_for": null,
+        "pending_question_risk": null,
+        "pending_question_case": null,
+        "question_attempts": 0,
+        "doctor_summary_mode": false
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/conversations/conv_8bb7a5871dc44e379735622620a4a89c/messages?limit=200",
+      "input": null,
+      "http_status": 200,
+      "started_at": "2026-12-11T11:05:38.534709+00:00",
+      "elapsed_seconds": 0.06,
+      "response": [
+        {
+          "message_id": "msg_001",
+          "role": "USER",
+          "content": "Tôi 30 tuổi. Tôi đi ngoài phân lỏng. Bắt đầu sáng hôm qua. Khoảng một ngày. Số lần chưa tăng thêm. Có cảm giác quặn nhẹ quanh rốn khi muốn đi ngoài. Không có triệu chứng khác, không nôn, không phân máu hoặc phân đen. Chưa nhận thấy yếu tố làm nặng. Nghỉ ngơi giúp dễ chịu.",
+          "timestamp": "2026-12-11T10:58:14.458668Z",
+          "case_ids": [
+            "case_7cdba68a001f4295ac26d5062f43b836"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "ai_7b5ed5be6e9c4fce985fd7dee082970d",
+          "role": "AI",
+          "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Bạn thấy tình trạng này từ lúc bắt đầu đến giờ có đỡ hơn, nặng lên hay vẫn vậy, và vị trí cảm giác khó chịu rõ nhất ở đâu ạ?",
+          "timestamp": "2026-12-11T10:58:48.021401Z",
+          "case_ids": [
+            "case_7cdba68a001f4295ac26d5062f43b836"
+          ],
+          "asked_requirements": [
+            {
+              "key": "course",
+              "target": "present_illness.course",
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: course",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 0,
+              "evidence_ids": []
+            },
+            {
+              "key": "location",
+              "target": "present_illness.location",
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: location",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 0,
+              "evidence_ids": []
+            }
+          ]
+        },
+        {
+          "message_id": "msg_002",
+          "role": "USER",
+          "content": "Số lần chưa tăng thêm. Có cảm giác quặn nhẹ quanh rốn khi muốn đi ngoài.",
+          "timestamp": "2026-12-11T10:58:54.664310Z",
+          "case_ids": [
+            "case_7cdba68a001f4295ac26d5062f43b836"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "ai_7e7ca43fa8284d0984ccd8c281454a40",
+          "role": "AI",
+          "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Từ lúc bị đến nay, tình trạng của bạn có đỡ hơn, nặng lên hay vẫn như vậy?",
+          "timestamp": "2026-12-11T10:59:05.629730Z",
+          "case_ids": [
+            "case_7cdba68a001f4295ac26d5062f43b836"
+          ],
+          "asked_requirements": [
+            {
+              "key": "course",
+              "target": "present_illness.course",
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: course",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 1,
+              "evidence_ids": []
+            }
+          ]
+        },
+        {
+          "message_id": "msg_003",
+          "role": "USER",
+          "content": "Tôi không biết mô tả rõ hơn cho câu hỏi này; tôi không xác định thêm được.",
+          "timestamp": "2026-12-11T10:59:12.096261Z",
+          "case_ids": [
+            "case_7cdba68a001f4295ac26d5062f43b836"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "ai_6e3921ba35d94c8a85faff05e68037e9",
+          "role": "AI",
+          "content": "Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.",
+          "timestamp": "2026-12-11T10:59:18.548406Z",
+          "case_ids": [
+            "case_7cdba68a001f4295ac26d5062f43b836"
+          ],
+          "asked_requirements": []
+        }
+      ]
+    }
+  ],
+  "completed": false,
+  "health": {
+    "status": "ok",
+    "storage": "mongodb",
+    "clinical_validation": false,
+    "rag": true,
+    "rag_backend": "atlas",
+    "rag_corpus_configured": true,
+    "agent_2": true,
+    "agent_3": true
+  },
+  "conversation_id": "conv_8bb7a5871dc44e379735622620a4a89c",
+  "final_agent2": {
+    "status": "FAILED",
+    "purpose": "USER_CONCLUSION",
+    "summary": "Chưa hoàn tất đánh giá. Vui lòng thử lại để tiếp tục xử lý thông tin đã cung cấp.",
+    "problem_statement": null,
+    "working_assessment": null,
+    "leading_explanation": null,
+    "leading_explanation_reason": null,
+    "possible_explanations": [],
+    "explanation_details": [],
+    "risk_level": null,
+    "risk_rationale": null,
+    "diagnosis_status": null,
+    "urgency": null,
+    "findings": [],
+    "confirmed_findings": [],
+    "preliminary_assessment": null,
+    "uncertainties": [],
+    "recommendations": [],
+    "danger_signs": [],
+    "safety_net": [],
+    "follow_up_plan": null,
+    "doctor_handoff": false,
+    "requirements": [],
+    "draft_response": null,
+    "evidence_ids": [],
+    "recommendation_evidence": {},
+    "rag_sources": [
+      {
+        "chunk_id": "web_90cefb53fb31ab917ecb88f8",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/35839362",
+        "pages": [],
+        "heading_path": [
+          "Acute Diarrhea in Adults."
+        ]
+      }
+    ],
+    "doctor_reason": null,
+    "error": {
+      "stage": "conclusion_review",
+      "code": "VALIDATION",
+      "message": "Response rule failed: conclusion_review_metadata_invalid: Claim draft_response cites unavailable evidence IDs",
+      "retryable": true
+    },
+    "safety_check": null,
+    "evidence_review": {
+      "action": "READY_FOR_REVIEW",
+      "search_web_required": false,
+      "web_query": null,
+      "evidence_type": "CLINICAL_GUIDELINE",
+      "supported_claims": [
+        "Acute diarrhea can be categorized as inflammatory or noninflammatory, with infectious and noninfectious causes.",
+        "History for acute diarrhea should include onset, frequency, stool character, associated symptoms like fever, and risk factors.",
+        "Management begins with replacing water, electrolytes, and nutrients, using oral rehydration when possible.",
+        "Antidiarrheal agents provide symptomatic therapy for acute watery diarrhea."
+      ],
+      "assessment_support": [
+        {
+          "chunk_id": "web_90cefb53fb31ab917ecb88f8",
+          "statement": "Đánh giá bệnh nhân tiêu chảy cấp bao gồm thời điểm khởi phát, tần suất, tính chất phân, các triệu chứng đi kèm như sốt và các yếu tố nguy cơ."
+        }
+      ],
+      "management_support": [
+        {
+          "chunk_id": "web_90cefb53fb31ab917ecb88f8",
+          "statement": "Điều trị bắt đầu bằng bù nước, điện giải và dinh dưỡng, ưu tiên bù dịch đường uống trừ khi có dấu hiệu mất nước nặng hoặc nhiễm trùng huyết."
+        }
+      ],
+      "decision_criteria": [
+        {
+          "key": "onset",
+          "target": "present_illness.onset",
+          "priority": "HIGH",
+          "reason": "Cần biết thời điểm khởi phát triệu chứng tiêu chảy cấp.",
+          "evidence_ids": [
+            "web_90cefb53fb31ab917ecb88f8"
+          ]
+        },
+        {
+          "key": "frequency",
+          "target": "present_illness.frequency",
+          "priority": "HIGH",
+          "reason": "Cần biết tần suất đi ngoài để đánh giá mức độ.",
+          "evidence_ids": [
+            "web_90cefb53fb31ab917ecb88f8"
+          ]
+        },
+        {
+          "key": "character",
+          "target": "present_illness.character",
+          "priority": "HIGH",
+          "reason": "Cần biết tính chất phân (phân lỏng, có máu hoặc nhầy) để định hướng nguyên nhân.",
+          "evidence_ids": [
+            "web_90cefb53fb31ab917ecb88f8"
+          ]
+        },
+        {
+          "key": "associated_symptoms",
+          "target": "present_illness.associated_symptoms",
+          "priority": "HIGH",
+          "reason": "Cần tìm các triệu chứng đi kèm như sốt để đánh giá viêm hoặc nhiễm trùng.",
+          "evidence_ids": [
+            "web_90cefb53fb31ab917ecb88f8"
+          ]
+        }
+      ],
+      "requirements": [],
+      "missing_fields": [],
+      "evidence_ids": [
+        "web_90cefb53fb31ab917ecb88f8"
+      ],
+      "reason": "Đã có tài liệu hướng dẫn lâm sàng về tiêu chảy cấp để đánh giá và định hướng xử trí ban đầu."
+    },
+    "conclusion_review": null,
+    "search_web_required": false
+  },
+  "final_session": {
+    "conversation": {
+      "conversation_id": "conv_8bb7a5871dc44e379735622620a4a89c",
+      "patient_id": "codex_live_vi_d2d8e7eab2f5",
+      "messages": [
+        {
+          "message_id": "msg_001",
+          "role": "USER",
+          "content": "Tôi 30 tuổi. Tôi đi ngoài phân lỏng. Bắt đầu sáng hôm qua. Khoảng một ngày. Số lần chưa tăng thêm. Có cảm giác quặn nhẹ quanh rốn khi muốn đi ngoài. Không có triệu chứng khác, không nôn, không phân máu hoặc phân đen. Chưa nhận thấy yếu tố làm nặng. Nghỉ ngơi giúp dễ chịu.",
+          "timestamp": "2026-12-11T10:58:14.458668Z",
+          "case_ids": [
+            "case_7cdba68a001f4295ac26d5062f43b836"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "ai_7b5ed5be6e9c4fce985fd7dee082970d",
+          "role": "AI",
+          "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Bạn thấy tình trạng này từ lúc bắt đầu đến giờ có đỡ hơn, nặng lên hay vẫn vậy, và vị trí cảm giác khó chịu rõ nhất ở đâu ạ?",
+          "timestamp": "2026-12-11T10:58:48.021401Z",
+          "case_ids": [
+            "case_7cdba68a001f4295ac26d5062f43b836"
+          ],
+          "asked_requirements": [
+            {
+              "key": "course",
+              "target": "present_illness.course",
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: course",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 0,
+              "evidence_ids": []
+            },
+            {
+              "key": "location",
+              "target": "present_illness.location",
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: location",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 0,
+              "evidence_ids": []
+            }
+          ]
+        },
+        {
+          "message_id": "msg_002",
+          "role": "USER",
+          "content": "Số lần chưa tăng thêm. Có cảm giác quặn nhẹ quanh rốn khi muốn đi ngoài.",
+          "timestamp": "2026-12-11T10:58:54.664310Z",
+          "case_ids": [
+            "case_7cdba68a001f4295ac26d5062f43b836"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "ai_7e7ca43fa8284d0984ccd8c281454a40",
+          "role": "AI",
+          "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Từ lúc bị đến nay, tình trạng của bạn có đỡ hơn, nặng lên hay vẫn như vậy?",
+          "timestamp": "2026-12-11T10:59:05.629730Z",
+          "case_ids": [
+            "case_7cdba68a001f4295ac26d5062f43b836"
+          ],
+          "asked_requirements": [
+            {
+              "key": "course",
+              "target": "present_illness.course",
+              "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: course",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 1,
+              "evidence_ids": []
+            }
+          ]
+        },
+        {
+          "message_id": "msg_003",
+          "role": "USER",
+          "content": "Tôi không biết mô tả rõ hơn cho câu hỏi này; tôi không xác định thêm được.",
+          "timestamp": "2026-12-11T10:59:12.096261Z",
+          "case_ids": [
+            "case_7cdba68a001f4295ac26d5062f43b836"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "ai_6e3921ba35d94c8a85faff05e68037e9",
+          "role": "AI",
+          "content": "Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.",
+          "timestamp": "2026-12-11T10:59:18.548406Z",
+          "case_ids": [
+            "case_7cdba68a001f4295ac26d5062f43b836"
+          ],
+          "asked_requirements": []
+        }
+      ],
+      "clinical_state": {
+        "patient_info": {
+          "age": 30,
+          "sex": null,
+          "pregnancy_status": null
+        },
+        "medical_history": {
+          "conditions": [],
+          "surgical_history": [],
+          "current_medications": [],
+          "allergies": [],
+          "family_history": []
+        },
+        "current_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+        "cases": [
+          {
+            "case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+            "chief_complaint": "đi ngoài phân lỏng",
+            "status": "ACTIVE",
+            "response_mode": "AI_ACTIVE",
+            "present_illness": {
+              "onset": "sáng hôm qua",
+              "duration": "khoảng một ngày",
+              "episode_duration": null,
+              "frequency": "Số lần chưa tăng thêm",
+              "course": null,
+              "location": "quanh rốn",
+              "character": "quặn nhẹ quanh rốn khi muốn đi ngoài",
+              "severity": null,
+              "associated_symptoms": [],
+              "aggravating_factors": [],
+              "relieving_factors": [
+                "giúp dễ chịu"
+              ]
+            },
+            "clinical_data": {
+              "vitals": {},
+              "lab_results": [],
+              "imaging": [],
+              "other": []
+            },
+            "progress_history": [],
+            "risk_assessment": {
+              "level": "NOT_ASSESSED",
+              "danger_signs": [],
+              "requires_emergency_care": false,
+              "requires_in_person_evaluation": false
+            },
+            "missing_information": [
+              {
+                "key": "course",
+                "target": "present_illness.course",
+                "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+                "priority": "HIGH",
+                "source": "CORE",
+                "reason": "Initial intake: course",
+                "applicable": true,
+                "blocking": true,
+                "status": "UNKNOWN",
+                "asked_count": 2,
+                "evidence_ids": []
+              }
+            ],
+            "workflow": {
+              "status": "WAITING_AGENT_2",
+              "next_action": "PASS_TO_AGENT_2"
+            },
+            "doctor_handoff": null
+          }
+        ]
+      }
+    },
+    "facts": [
+      {
+        "fact_id": "fact_5092cf09f54148678a9515c28d4ad4cd",
+        "field": "patient_info.age",
+        "key": "age",
+        "value": 30,
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_001",
+          "source_text": "Tôi 30 tuổi."
+        },
+        "target_case_id": null,
+        "observed_at": "2026-12-11T10:58:14.458668Z"
+      },
+      {
+        "fact_id": "fact_69bcd36abdad4477a2aa2a5f6304fbca",
+        "field": "chief_complaint",
+        "key": "chief_complaint",
+        "value": "đi ngoài phân lỏng",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_001",
+          "source_text": "Tôi đi ngoài phân lỏng."
+        },
+        "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+        "observed_at": "2026-12-11T10:58:14.458668Z"
+      },
+      {
+        "fact_id": "fact_77cbaa27cfd244cc9b3eb9f70ba81288",
+        "field": "present_illness.onset",
+        "key": "onset",
+        "value": "sáng hôm qua",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_001",
+          "source_text": "Bắt đầu sáng hôm qua."
+        },
+        "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+        "observed_at": "2026-12-11T10:58:14.458668Z"
+      },
+      {
+        "fact_id": "fact_5a4ce250667b46258e2d810da2a0825d",
+        "field": "present_illness.duration",
+        "key": "duration",
+        "value": "khoảng một ngày",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_001",
+          "source_text": "Khoảng một ngày."
+        },
+        "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+        "observed_at": "2026-12-11T10:58:14.458668Z"
+      },
+      {
+        "fact_id": "fact_1762b0c6e05b439e8bc28365f19a6b23",
+        "field": "present_illness.frequency",
+        "key": "frequency",
+        "value": "Số lần chưa tăng thêm",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_001",
+          "source_text": "Số lần chưa tăng thêm."
+        },
+        "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+        "observed_at": "2026-12-11T10:58:14.458668Z"
+      },
+      {
+        "fact_id": "fact_ea2e43f05cf24816bcfd1554978e078e",
+        "field": "present_illness.character",
+        "key": "character",
+        "value": "quặn nhẹ quanh rốn khi muốn đi ngoài",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_001",
+          "source_text": "Có cảm giác quặn nhẹ quanh rốn khi muốn đi ngoài."
+        },
+        "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+        "observed_at": "2026-12-11T10:58:14.458668Z"
+      },
+      {
+        "fact_id": "fact_3aeec858a90b4f05bc5a8cc14b2a799d",
+        "field": "present_illness.associated_symptoms",
+        "key": "associated_symptoms",
+        "value": null,
+        "status": "ABSENT",
+        "source": {
+          "message_id": "msg_001",
+          "source_text": "Không có triệu chứng khác"
+        },
+        "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+        "observed_at": "2026-12-11T10:58:14.458668Z"
+      },
+      {
+        "fact_id": "fact_5dcd3dc875c84766a414044f1995f770",
+        "field": "present_illness.associated_symptoms",
+        "key": "nôn",
+        "value": null,
+        "status": "ABSENT",
+        "source": {
+          "message_id": "msg_001",
+          "source_text": "không nôn"
+        },
+        "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+        "observed_at": "2026-12-11T10:58:14.458668Z"
+      },
+      {
+        "fact_id": "fact_ab00e5c0c9e942fa98fade608585567f",
+        "field": "present_illness.associated_symptoms",
+        "key": "phân máu hoặc phân đen",
+        "value": null,
+        "status": "ABSENT",
+        "source": {
+          "message_id": "msg_001",
+          "source_text": "không phân máu hoặc phân đen."
+        },
+        "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+        "observed_at": "2026-12-11T10:58:14.458668Z"
+      },
+      {
+        "fact_id": "fact_98ff549f06c743459ee1d919f3c01dfe",
+        "field": "present_illness.aggravating_factors",
+        "key": "aggravating_factors",
+        "value": null,
+        "status": "ABSENT",
+        "source": {
+          "message_id": "msg_001",
+          "source_text": "Chưa nhận thấy yếu tố làm nặng."
+        },
+        "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+        "observed_at": "2026-12-11T10:58:14.458668Z"
+      },
+      {
+        "fact_id": "fact_00c604e416d74eab8e9367f7b3b8864a",
+        "field": "present_illness.relieving_factors",
+        "key": "Nghỉ ngơi",
+        "value": "giúp dễ chịu",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_001",
+          "source_text": "Nghỉ ngơi giúp dễ chịu."
+        },
+        "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+        "observed_at": "2026-12-11T10:58:14.458668Z"
+      },
+      {
+        "fact_id": "fact_c49eb65511b94fa88771e21d62991a0c",
+        "field": "present_illness.location",
+        "key": "location",
+        "value": "quanh rốn",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_002",
+          "source_text": "quanh rốn"
+        },
+        "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+        "observed_at": "2026-12-11T10:58:54.664310Z"
+      }
+    ],
+    "conflicts": [],
+    "pending": [],
+    "risk_by_case": {},
+    "unbound_risk": null,
+    "latest_risk": {
+      "assessment_source": "LLM_SCREENING",
+      "evidence_ids": [],
+      "assessment_status": "ASSESSED",
+      "result": "SAFE",
+      "reason": "The patient reports mild loose stools without any red flags or emergency signs mentioned.",
+      "signals": [],
+      "emergency": false,
+      "error": null
+    },
+    "pending_question": null,
+    "pending_question_for": null,
+    "pending_question_risk": null,
+    "pending_question_case": null,
+    "question_attempts": 0,
+    "doctor_summary_mode": false
+  },
+  "saved_history": [
+    {
+      "message_id": "msg_001",
+      "role": "USER",
+      "content": "Tôi 30 tuổi. Tôi đi ngoài phân lỏng. Bắt đầu sáng hôm qua. Khoảng một ngày. Số lần chưa tăng thêm. Có cảm giác quặn nhẹ quanh rốn khi muốn đi ngoài. Không có triệu chứng khác, không nôn, không phân máu hoặc phân đen. Chưa nhận thấy yếu tố làm nặng. Nghỉ ngơi giúp dễ chịu.",
+      "timestamp": "2026-12-11T10:58:14.458668Z",
+      "case_ids": [
+        "case_7cdba68a001f4295ac26d5062f43b836"
+      ],
+      "asked_requirements": []
+    },
+    {
+      "message_id": "ai_7b5ed5be6e9c4fce985fd7dee082970d",
+      "role": "AI",
+      "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Bạn thấy tình trạng này từ lúc bắt đầu đến giờ có đỡ hơn, nặng lên hay vẫn vậy, và vị trí cảm giác khó chịu rõ nhất ở đâu ạ?",
+      "timestamp": "2026-12-11T10:58:48.021401Z",
+      "case_ids": [
+        "case_7cdba68a001f4295ac26d5062f43b836"
+      ],
+      "asked_requirements": [
+        {
+          "key": "course",
+          "target": "present_illness.course",
+          "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+          "priority": "HIGH",
+          "source": "CORE",
+          "reason": "Initial intake: course",
+          "applicable": true,
+          "blocking": true,
+          "status": "MISSING",
+          "asked_count": 0,
+          "evidence_ids": []
+        },
+        {
+          "key": "location",
+          "target": "present_illness.location",
+          "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+          "priority": "HIGH",
+          "source": "CORE",
+          "reason": "Initial intake: location",
+          "applicable": true,
+          "blocking": true,
+          "status": "MISSING",
+          "asked_count": 0,
+          "evidence_ids": []
+        }
+      ]
+    },
+    {
+      "message_id": "msg_002",
+      "role": "USER",
+      "content": "Số lần chưa tăng thêm. Có cảm giác quặn nhẹ quanh rốn khi muốn đi ngoài.",
+      "timestamp": "2026-12-11T10:58:54.664310Z",
+      "case_ids": [
+        "case_7cdba68a001f4295ac26d5062f43b836"
+      ],
+      "asked_requirements": []
+    },
+    {
+      "message_id": "ai_7e7ca43fa8284d0984ccd8c281454a40",
+      "role": "AI",
+      "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Từ lúc bị đến nay, tình trạng của bạn có đỡ hơn, nặng lên hay vẫn như vậy?",
+      "timestamp": "2026-12-11T10:59:05.629730Z",
+      "case_ids": [
+        "case_7cdba68a001f4295ac26d5062f43b836"
+      ],
+      "asked_requirements": [
+        {
+          "key": "course",
+          "target": "present_illness.course",
+          "target_case_id": "case_7cdba68a001f4295ac26d5062f43b836",
+          "priority": "HIGH",
+          "source": "CORE",
+          "reason": "Initial intake: course",
+          "applicable": true,
+          "blocking": true,
+          "status": "MISSING",
+          "asked_count": 1,
+          "evidence_ids": []
+        }
+      ]
+    },
+    {
+      "message_id": "msg_003",
+      "role": "USER",
+      "content": "Tôi không biết mô tả rõ hơn cho câu hỏi này; tôi không xác định thêm được.",
+      "timestamp": "2026-12-11T10:59:12.096261Z",
+      "case_ids": [
+        "case_7cdba68a001f4295ac26d5062f43b836"
+      ],
+      "asked_requirements": []
+    },
+    {
+      "message_id": "ai_6e3921ba35d94c8a85faff05e68037e9",
+      "role": "AI",
+      "content": "Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.",
+      "timestamp": "2026-12-11T10:59:18.548406Z",
+      "case_ids": [
+        "case_7cdba68a001f4295ac26d5062f43b836"
+      ],
+      "asked_requirements": []
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+KẾT QUẢ KIỂM THỬ LẠI — 2026-12-11
+
+CHỐT ĐƯỢC TRONG PHẠM VI ĐÃ KIỂM TRA
+- 537 test tự động đạt; 14 test tích hợp tùy chọn bỏ qua trong lượt pytest mặc định.
+- 5/5 test MongoDB Atlas thật đạt khi có quyền mạng: restart/history/idempotency, retry/snapshot, rollback, concurrent writers, không nhân đôi lịch sử.
+- 4/4 lần gọi HTTP /consultation trên hội thoại giả lập cũ đã chờ bác sĩ đạt. Hai USER_REQUEST có tóm tắt READY_FOR_REVIEW; hai DANGER có tóm tắt HANDOFF_DOCTOR. Không gọi Agent 3 hoặc RAG ở chế độ tóm tắt, không thêm lời khuyên, không thay lịch sử/fact/conflict/nguy cơ.
+- Đọc lại Atlas: lưu đủ 4 bản tóm tắt và 4 thông báo PENDING, mỗi hội thoại một thông báo, 2 USER_REQUEST/2 DANGER. PENDING chỉ là bản ghi nội bộ, không chứng minh đã gửi push/email.
+- Các test tự động bao phủ: A1 hỏi thêm, câu trả lời lạc đề, UNKNOWN/DECLINED/UNAVAILABLE, conflict và sửa đổi theo thời gian, case mơ hồ, gọi RAG/không gọi RAG, chuyển bác sĩ, nguy hiểm giữ qua lượt sau, bác sĩ tắt nguy hiểm, NEED_MORE_INFO quay về A1, A2 tổng hợp/A3 kiểm tra, lỗi provider/validation, retry/idempotency/rollback/concurrency và xác thực tài khoản. Đây là kiểm tra hợp đồng/routing bằng provider giả lập, không phải đánh giá độ chính xác y khoa cho mọi bệnh.
+
+API GEMINI THẬT — HỘI THOẠI MỚI
+Model: models/gemini-flash-lite-latest; API request giãn ít nhất 5 giây; cấu hình khoảng cách model 5 giây. SDK có retry nội bộ riêng.
+- msg_001: 'Tôi 30 tuổi, bị đau đầu.' -> AI hỏi thời điểm bắt đầu và tổng thời gian.
+- msg_002: trả lời bắt đầu từ sáng hôm qua, kéo dài một ngày -> AI hỏi vị trí và diễn tiến.
+- msg_003: diễn tiến không đổi, hai bên trán, không lan -> trích xuất/merge thành công nhưng tạo câu hỏi tiếp gặp Gemini HTTP 429.
+- Đã giãn nhịp và retry riêng câu hỏi một lần; vẫn HTTP 429, sau đó dừng toàn bộ request model.
+- Có 3 USER, 2 AI trong lịch sử; lượt lỗi có user_notice, không tạo câu hỏi AI giả. Đọc lại HTTP và Atlas giữ 6 facts, đúng nguồn và không trùng ID; msg_003 chỉ lưu một lần, còn pending_question_for để thử lại.
+- HTTP 200 của endpoint không có nghĩa Gemini thành công: phải đọc output.status=FAILED và output.error.
+- Chưa đến Agent 2/3 trong hội thoại mới. Chưa chạy lại đủ nhóm bệnh sau bản sửa. Không biết giới hạn là RPM/TPM hay ngày chỉ từ log lỗi đã được ẩn chi tiết.
+
+CÔNG CỤ TRUY XUẤT THẬT, KIỂM TRA RIÊNG
+- Atlas: query tiếng Việt do chính build_search_query tạo từ ca đau đầu trả 5 đoạn; hai đoạn đầu đúng chủ đề đau đầu/hướng dẫn khai thác. Các đoạn sau có nội dung giáp/đột quỵ/vùng cổ; không thể coi cả top 5 đều đủ hoặc phù hợp để kết luận.
+- Truy vấn tiêu chảy trả đoạn định nghĩa/nguyên nhân và khai thác bệnh sử liên quan, cùng các đoạn ít phù hợp hơn.
+- Query đối chứng tiếng Anh về tension headache trả các đoạn ít liên quan, rerank thấp; kết quả nhạy với query và ngôn ngữ. Không dùng kết quả này để kết luận toàn bộ RAG lỗi hoặc toàn bộ corpus đều tốt.
+- Tavily advanced trả 5 kết quả NHS, gồm nội dung PDF và trang web. Có các URL/nội dung gần trùng nhau. Chưa chứng minh API Agent 2 đã thực hiện web fallback trong lượt mới, vì Gemini bị chặn trước bước đó.
+
+VẤN ĐỀ LOGIC TÁI HIỆN THÊM
+- Khi có conflict thời gian và người dùng nói không biết giá trị nào đúng, ba lượt liên tiếp vẫn ASK_MORE, conflict giữ nguyên và asked_requirements=[].
+- Đây là quan sát bằng provider giả lập, không phải Gemini thật. Bản sửa trước tránh được lỗi validation/mất fact, nhưng chưa có cách ghi nhận việc không thể xác nhận conflict để tránh hỏi lại. Bằng chứng: conflict_unknown_observation.json.
+- Không được tự chọn một giá trị hoặc xóa conflict. Cần bổ sung theo dõi câu hỏi làm rõ và câu trả lời không thể xác nhận; giữ dữ liệu chưa xác minh, cho thu thập thông tin khác, và yêu cầu bác sĩ nếu mâu thuẫn ảnh hưởng quyết định y khoa.
+
+CHƯA CHỐT
+1. Hỏi lặp khi người dùng không xác nhận được conflict.
+2. Hoàn thành hội thoại Gemini thật tới kết luận Agent 2 và PASS Agent 3 trên bản sửa hiện tại; cần quota/rate limit cho phép chạy tiếp.
+3. RAG/Web -> review tài liệu -> requirements -> A1 hỏi bổ sung -> kết luận, kiểm chứng end-to-end bằng model thật ở nhiều nhóm triệu chứng.
+4. Vòng HTTP bác sĩ tiếp nhận/gửi tin/duyệt bàn giao lại AI chưa có endpoint tương ứng trong API hiện tại; unit test lớp logic không thay thế được vòng này.
+
+TÀI LIỆU
+- summary.json: số liệu và trạng thái phạm vi.
+- headache.txt và headache.json: input/AI từng lượt của hội thoại mới, gồm 429 và retry.
+- *_existing.txt/json: bốn lần tạo lại tóm tắt trên hội thoại cũ, không phải chạy lại toàn hội thoại từ đầu.
+- doctor_storage_checks.json: đọc lại tóm tắt/thông báo trên Atlas.
+- atlas_application_query.json và retrieval_tools.json: query, nguồn, trang và toàn bộ text truy xuất.
+- conflict_unknown_observation.json: ba lượt tái hiện hỏi lặp conflict bằng provider giả lập.
+- ../test_matrix_20261211_recheck.xml và ../test_matrix_20261211_recheck_atlas_network.xml: kết quả pytest.
+
+KẾT LUẬN
+Chốt được các cơ chế kỹ thuật đã xác minh ở trên; chưa chốt toàn bộ hệ thống hội thoại là ổn định.
+Ưu tiên xử lý hỏi lặp conflict, sau đó chạy nốt ma trận Gemini thật khi quota cho phép.
+Không thay đổi prompt/logic để bỏ kiểm tra nguồn hoặc tự mặc định SAFE nhằm làm test thành công.

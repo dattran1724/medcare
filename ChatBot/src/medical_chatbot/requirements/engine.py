@@ -5,7 +5,7 @@ from typing import Literal
 from pydantic import Field
 
 from medical_chatbot.clinical.state_merger import PendingConflict
-from medical_chatbot.schemas.base import Schema
+from medical_chatbot.schemas.base import NonEmpty, Schema
 from medical_chatbot.schemas.clinical_state import ClinicalState
 from medical_chatbot.schemas.facts import Fact
 from medical_chatbot.schemas.requirements import Requirement
@@ -21,6 +21,7 @@ class RequirementResult(Schema):
                     "HANDOFF_DOCTOR", "READY_FOR_REVIEW", "NO_REPLY"]
     selected: list[Requirement] = Field(default_factory=list)
     question: str | None = None
+    conflict_ids: list[NonEmpty] = Field(default_factory=list)
 
 
 def record_unavailable_answer(state: ClinicalState, case_id: str, key: str, status: str) -> ClinicalState:
@@ -63,8 +64,11 @@ def evaluate_requirements(
         return RequirementResult(state=updated, status="HANDOFF_DOCTOR")
     if case_uncertain or case is None:
         return RequirementResult(state=updated, status="CLARIFY_CASE")
-    if any(c.proposed.target_case_id in (None, case.case_id) for c in conflicts):
-        return RequirementResult(state=updated, status="CLARIFY_CONFLICT")
+    to_clarify = next((c for c in conflicts if c.proposed.target_case_id in (None, case.case_id)
+                       and c.clarification_status == "MISSING"), None)
+    if to_clarify:
+        return RequirementResult(state=updated, status="CLARIFY_CONFLICT",
+                                 conflict_ids=[to_clarify.proposed.fact_id])
     requirements = [Requirement(key=key, target=target, target_case_id=case.case_id,
         priority="HIGH", source="CORE", reason=f"Initial intake: {key}", blocking=True)
         for key, target in CORE_FIELDS.items()]
@@ -91,7 +95,13 @@ def evaluate_requirements(
         item = item.model_copy(deep=True)
         item.asked_count = old.asked_count if old else 0
         item.status = old.status if old else "MISSING"
-        if is_satisfied(updated, item, facts):
+        disputed = next((c for c in conflicts if c.proposed.target_case_id == item.target_case_id
+                         and c.proposed.field == item.target
+                         and (item.target.is_scalar or c.proposed.key == item.key)), None)
+        if disputed:
+            # An accepted value under dispute is not a newly satisfied answer.
+            item.status = disputed.clarification_status
+        elif is_satisfied(updated, item, facts):
             item.status = "SATISFIED"
         elif item.status == "SATISFIED":
             item.status = "MISSING"
@@ -134,4 +144,5 @@ def make_question_message(result: RequirementResult, question: str, *,
     case_id = result.state.current_case_id
     return Message(message_id=message_id, role="AI", content=question, timestamp=timestamp,
                    case_ids=[case_id] if case_id else [],
-                   asked_requirements=[r.model_copy(deep=True) for r in result.selected])
+                   asked_requirements=[r.model_copy(deep=True) for r in result.selected],
+                   asked_conflicts=list(result.conflict_ids))

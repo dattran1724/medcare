@@ -1,0 +1,15 @@
+[
+  "/auth/accounts",
+  "/auth/admin-access",
+  "/auth/doctor-access",
+  "/auth/login",
+  "/auth/logout",
+  "/auth/register",
+  "/auth/session",
+  "/conversations",
+  "/conversations/{conversation_id}",
+  "/conversations/{conversation_id}/consultation",
+  "/conversations/{conversation_id}/messages",
+  "/conversations/{conversation_id}/messages/{message_id}/retry",
+  "/health"
+]

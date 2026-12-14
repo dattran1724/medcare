@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import {
   CalendarDays,
@@ -7,35 +7,94 @@ import {
   Save,
   UserRound,
 } from "lucide-react";
-import { DemoNote, PageHeading } from "../../components/ui";
-import { readSession, writeSession } from "../../lib/storage";
+import { PageHeading } from "../../components/ui";
+import { api, ApiError } from "../../lib/api-client";
+import { useAuth } from "../auth/AuthProvider";
+import HealthHistory, {
+  type HealthInformation,
+  type HealthVisit,
+} from "./HealthHistory";
 
-type Profile = {
-  name: string;
+type Profile = HealthInformation & {
   phone: string;
   email: string;
-  birthDate: string;
-  sex: string;
-  conditions: string;
-  allergies: string;
-  medications: string;
+  revision: number;
 };
+type History = { visits: HealthVisit[]; total_conversations: number };
+const pageSize = 10;
+
 export default function ProfilePage() {
-  const [profile, setProfile] = useState(() =>
-    readSession<Partial<Profile>>("profile", {}),
-  );
+  const { user } = useAuth();
+  const [profile, setProfile] = useState<Profile>();
+  const [history, setHistory] = useState<History>();
+  const [offset, setOffset] = useState(0);
+  const [reload, setReload] = useState(0);
+  const [saving, setSaving] = useState(false);
+  const [profileError, setProfileError] = useState("");
+  const [historyError, setHistoryError] = useState("");
   const [notice, setNotice] = useState("");
-  function save(event: FormEvent<HTMLFormElement>) {
+  useEffect(() => {
+    const controller = new AbortController();
+    setProfileError("");
+    setNotice("");
+    api<Profile>("/health-profile", undefined, controller.signal)
+      .then((value) => {
+        if (!controller.signal.aborted) setProfile(value);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setProfileError("Chưa tải được hồ sơ.");
+      });
+    return () => controller.abort();
+  }, [user?.id, reload]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setHistory(undefined);
+    setHistoryError("");
+    api<History>(
+      `/health-profile/history?offset=${offset}&limit=${pageSize}`,
+      undefined,
+      controller.signal,
+    )
+      .then((value) => {
+        if (!controller.signal.aborted) setHistory(value);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted)
+          setHistoryError("Chưa tải được lịch sử tư vấn.");
+      });
+    return () => controller.abort();
+  }, [user?.id, offset, reload]);
+
+  async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const data = Object.fromEntries(
-      new FormData(event.currentTarget),
-    ) as Profile;
+    if (!profile || saving) return;
+    const data = Object.fromEntries(new FormData(event.currentTarget));
+    setSaving(true);
+    setProfileError("");
+    setNotice("");
     try {
-      writeSession("profile", data);
-      setProfile(data);
-      setNotice("Đã lưu hồ sơ demo trong tab này.");
+      const saved = await api<Profile>(
+        "/health-profile",
+        {
+          ...data,
+          birth_date: data.birth_date || null,
+          sex: data.sex || null,
+          revision: profile.revision,
+        },
+        undefined,
+        "PUT",
+      );
+      setProfile(saved);
+      setNotice("Đã lưu hồ sơ sức khỏe.");
     } catch (error) {
-      setNotice((error as Error).message);
+      setProfileError(
+        error instanceof ApiError && error.status === 409
+          ? "Hồ sơ đã thay đổi ở nơi khác. Tải lại để xem bản mới nhất."
+          : "Chưa lưu được hồ sơ. Kiểm tra lại thông tin và thử lại.",
+      );
+    } finally {
+      setSaving(false);
     }
   }
   return (
@@ -49,9 +108,8 @@ export default function ProfilePage() {
           <span className="profile-avatar">
             <UserRound size={35} aria-hidden="true" />
           </span>
-          <h2>{profile.name || "Hồ sơ của bạn"}</h2>
-          <p>{profile.email || "Chưa cập nhật email"}</p>
-          <span className="badge">Phiên trải nghiệm</span>
+          <h2>{profile?.name || user?.name}</h2>
+          <p>{profile?.email || user?.email}</p>
           <nav aria-label="Tiện ích cá nhân">
             <Link to="/lich-hen">
               <CalendarDays size={18} aria-hidden="true" /> Lịch hẹn của tôi
@@ -64,100 +122,153 @@ export default function ProfilePage() {
             </Link>
           </nav>
         </aside>
-        <form className="panel profile-form" onSubmit={save}>
-          <h2>Thông tin cá nhân</h2>
-          <div className="form-grid">
-            <label>
-              Họ và tên
-              <input
-                name="name"
-                autoComplete="name"
-                defaultValue={profile.name}
-                required
-                maxLength={100}
-              />
-            </label>
-            <label>
-              Ngày sinh
-              <input
-                name="birthDate"
-                type="date"
-                max={new Date().toLocaleDateString("sv-SE")}
-                defaultValue={profile.birthDate}
-              />
-            </label>
-            <label>
-              Số điện thoại
-              <input
-                name="phone"
-                type="tel"
-                autoComplete="tel"
-                defaultValue={profile.phone}
-                maxLength={15}
-              />
-            </label>
-            <label>
-              Email
-              <input
-                name="email"
-                type="email"
-                autoComplete="email"
-                defaultValue={profile.email}
-              />
-            </label>
-            <label>
-              Giới tính
-              <select name="sex" defaultValue={profile.sex || ""}>
-                <option value="">Chưa cung cấp</option>
-                <option value="female">Nữ</option>
-                <option value="male">Nam</option>
-                <option value="other">Khác</option>
-              </select>
-            </label>
-          </div>
-          <h2>Thông tin sức khỏe tự khai</h2>
-          <label>
-            Bệnh đã được chẩn đoán
-            <textarea
-              name="conditions"
-              defaultValue={profile.conditions}
-              rows={2}
-              placeholder="Ghi tên bệnh nếu đã được bác sĩ chẩn đoán…"
-              maxLength={2000}
-            />
-          </label>
-          <label>
-            Dị ứng đã biết
-            <textarea
-              name="allergies"
-              defaultValue={profile.allergies}
-              rows={2}
-              placeholder="Thuốc, thực phẩm hoặc tác nhân đã biết…"
-              maxLength={2000}
-            />
-          </label>
-          <label>
-            Thuốc đang dùng
-            <textarea
-              name="medications"
-              defaultValue={profile.medications}
-              rows={2}
-              placeholder="Tên thuốc và thông tin trên đơn của bác sĩ…"
-              maxLength={2000}
-            />
-          </label>
-          <button className="button button-primary" type="submit">
-            <Save size={17} aria-hidden="true" /> Lưu hồ sơ demo
-          </button>
-          <p className="save-notice" role="status">
-            {notice}
-          </p>
-          <DemoNote>
-            Hồ sơ chỉ lưu trong tab trình duyệt, chưa đồng bộ MongoDB và chưa tự
-            đưa vào clinical state của chatbot. Chỉ dùng thông tin giả để trải
-            nghiệm.
-          </DemoNote>
-        </form>
+        <div className="profile-content">
+          {profileError && (
+            <div className="panel profile-form">
+              <p role="alert">{profileError}</p>
+              <button
+                type="button"
+                className="button button-outline"
+                onClick={() => setReload((v) => v + 1)}
+              >
+                Tải lại hồ sơ
+              </button>
+            </div>
+          )}
+          {!profile && !profileError && <p role="status">Đang tải hồ sơ…</p>}
+          {profile && (
+            <form
+              className="panel profile-form"
+              key={profile.revision}
+              onSubmit={save}
+            >
+              <h2>Thông tin cá nhân</h2>
+              <div className="form-grid">
+                <label>
+                  Họ và tên
+                  <input
+                    name="name"
+                    autoComplete="name"
+                    defaultValue={profile.name}
+                    required
+                    maxLength={100}
+                  />
+                </label>
+                <label>
+                  Ngày sinh
+                  <input
+                    name="birth_date"
+                    type="date"
+                    max={new Date().toLocaleDateString("sv-SE")}
+                    defaultValue={profile.birth_date || ""}
+                  />
+                </label>
+                <label>
+                  Số điện thoại
+                  <input
+                    name="phone"
+                    type="tel"
+                    autoComplete="tel"
+                    defaultValue={profile.phone}
+                    maxLength={25}
+                  />
+                </label>
+                <label>
+                  Email
+                  <input type="email" value={profile.email} readOnly />
+                </label>
+                <label>
+                  Giới tính
+                  <select name="sex" defaultValue={profile.sex || ""}>
+                    <option value="">Chưa cung cấp</option>
+                    <option value="female">Nữ</option>
+                    <option value="male">Nam</option>
+                    <option value="other">Khác</option>
+                  </select>
+                </label>
+              </div>
+              <h2>Thông tin sức khỏe tự khai</h2>
+              <label>
+                Bệnh đã được chẩn đoán
+                <textarea
+                  name="conditions"
+                  defaultValue={profile.conditions}
+                  rows={2}
+                  placeholder="Ghi tên bệnh nếu đã được bác sĩ chẩn đoán…"
+                  maxLength={2000}
+                />
+              </label>
+              <label>
+                Dị ứng đã biết
+                <textarea
+                  name="allergies"
+                  defaultValue={profile.allergies}
+                  rows={2}
+                  placeholder="Thuốc, thực phẩm hoặc tác nhân đã biết…"
+                  maxLength={2000}
+                />
+              </label>
+              <label>
+                Thuốc đang dùng
+                <textarea
+                  name="medications"
+                  defaultValue={profile.medications}
+                  rows={2}
+                  placeholder="Tên thuốc và thông tin trên đơn của bác sĩ…"
+                  maxLength={2000}
+                />
+              </label>
+              <button
+                className="button button-primary"
+                type="submit"
+                disabled={saving}
+              >
+                <Save size={17} aria-hidden="true" />{" "}
+                {saving ? "Đang lưu…" : "Lưu hồ sơ"}
+              </button>
+              <p className="save-notice" role="status">
+                {notice}
+              </p>
+            </form>
+          )}
+          <section
+            className="panel profile-form"
+            aria-labelledby="health-history"
+          >
+            <h2 id="health-history">Lịch sử tư vấn</h2>
+            {historyError && <p role="alert">{historyError}</p>}
+            {!history && !historyError && (
+              <p role="status">Đang tải lịch sử tư vấn…</p>
+            )}
+            {history && (
+              <>
+                <HealthHistory visits={history.visits} patient />
+                {history.total_conversations > pageSize && (
+                  <div className="button-row">
+                    <button
+                      type="button"
+                      className="button button-outline"
+                      disabled={offset === 0}
+                      onClick={() => setOffset(offset - pageSize)}
+                    >
+                      Trang trước
+                    </button>
+                    <button
+                      type="button"
+                      className="button button-outline"
+                      disabled={
+                        offset + pageSize >= history.total_conversations
+                      }
+                      onClick={() => setOffset(offset + pageSize)}
+                    >
+                      Trang sau
+                    </button>
+                  </div>
+                )}
+              </>
+            )}
+          </section>
+        </div>
       </div>
     </div>
   );

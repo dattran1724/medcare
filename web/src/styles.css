@@ -254,15 +254,6 @@ summary:focus-visible {
   border-radius: 50%;
   flex-shrink: 0;
 }
-.demo-note {
-  font-size: 11px;
-  line-height: 1.8;
-  color: #526b71;
-  background: #f6f9f9;
-  border-left: 2px solid #afcbd0;
-  padding: 12px 16px;
-  margin-block: 24px;
-}
 .panel {
   background: #fff;
   border: 1px solid var(--line);
@@ -302,30 +293,6 @@ summary:focus-visible {
   color: var(--teal-dark);
 }
 /* Public clinic layout */
-.utility-bar {
-  background: #edf7f6;
-  color: #4b6c70;
-  font-size: 10px;
-}
-.utility-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  min-height: 34px;
-}
-.utility-inner > span,
-.utility-inner a {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
-.utility-inner > a {
-  margin-left: auto;
-}
-.utility-inner > span:nth-child(2) {
-  margin-left: 28px;
-}
 .site-header {
   background: #fffffffa;
   border-bottom: 1px solid #f1f4f4;
@@ -404,13 +371,6 @@ summary:focus-visible {
   display: flex;
   gap: 18px;
   align-items: center;
-}
-.account-link {
-  display: inline-flex;
-  gap: 6px;
-  align-items: center;
-  font-size: 10px;
-  white-space: nowrap;
 }
 .menu-toggle {
   display: none;
@@ -854,11 +814,21 @@ summary:focus-visible {
   position: relative;
   overflow: hidden;
 }
+.doctor-image-placeholder {
+  display: grid;
+  place-items: center;
+  min-height: 11rem;
+  background: #e5f3ee;
+  color: var(--teal);
+}
 .doctor-image > img {
   width: 100%;
   height: 100%;
   object-position: 50% 25%;
   transition: transform 0.3s;
+}
+.doctor-image > .doctor-image-placeholder {
+  height: 100%;
 }
 .doctor-image:hover > img {
   transform: scale(1.025);
@@ -969,6 +939,23 @@ summary:focus-visible {
   width: 100%;
   height: 205px;
 }
+.guide-cover[data-tone] {
+  display: grid;
+  place-items: center;
+  color: #286653;
+  background: #e5f2e9;
+}
+.guide-cover[data-tone="blue"] {
+  color: #285976;
+  background: #e5f0f6;
+}
+.guide-cover[data-tone="amber"] {
+  color: #79512c;
+  background: #f7ead9;
+}
+.article-card > .guide-cover[data-tone] {
+  height: 205px;
+}
 .article-card > div {
   padding: 22px;
 }
@@ -1072,64 +1059,6 @@ summary:focus-visible {
   background: var(--teal-dark);
 }
 /* Directory and forms */
-.filter-bar {
-  display: flex;
-  gap: 14px;
-  margin-bottom: 28px;
-}
-.filter-bar > select {
-  width: 250px;
-}
-.search-field {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  padding: 0 14px;
-  max-width: 440px;
-  flex: 1;
-  color: var(--muted);
-  background: #fff;
-}
-.search-field input {
-  border: 0;
-  background: transparent;
-  width: 100%;
-  height: 46px;
-  min-width: 0;
-}
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 23px;
-}
-.service-card {
-  padding: 29px;
-}
-.service-card h2 {
-  font-size: 21px;
-  margin-top: 20px;
-}
-.service-card > p {
-  font-size: 13px;
-  color: var(--muted);
-  margin-block: 12px;
-}
-.service-price {
-  display: block;
-  font-size: 20px;
-  margin: 23px 0;
-}
-.service-price small {
-  font-size: 11px;
-  font-weight: 400;
-  color: var(--muted);
-}
-.service-card .button {
-  width: 100%;
-  margin-top: 6px;
-}
 .doctor-detail {
   display: grid;
   grid-template-columns: 350px 1fr;
@@ -1178,6 +1107,14 @@ summary:focus-visible {
   border-radius: 15px;
   margin-block: 25px;
 }
+.article-detail > .guide-cover[data-tone] {
+  min-height: clamp(120px, 24vw, 225px);
+  border-radius: 15px;
+  margin-block: 25px;
+}
+.guide-source {
+  font-size: 14px;
+}
 .article-detail > p {
   margin-block: 20px;
   font-size: 15px;
@@ -1191,6 +1128,13 @@ summary:focus-visible {
   grid-template-columns: minmax(0, 1fr) 330px;
   gap: 28px;
   align-items: start;
+}
+.booking-demo-note {
+  padding: 10px 12px;
+  border: 1px solid #d6e7e2;
+  border-radius: 8px;
+  background: #edf7f3;
+  color: var(--teal-dark);
 }
 .booking-form {
   padding: 32px;
@@ -1434,7 +1378,7 @@ textarea:disabled {
 }
 .tabs > button.active {
   border-bottom-color: var(--teal);
-  color: var(--teal);
+  color: var(--teal-dark);
   font-weight: 600;
 }
 .appointment-list {
@@ -1551,6 +1495,65 @@ textarea:disabled {
 .profile-form {
   padding: 32px;
 }
+.profile-form fieldset {
+  border: 0;
+  min-width: 0;
+  padding: 0;
+  margin: 1rem 0;
+}
+.profile-form legend {
+  padding: 0;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+.profile-content,
+.health-visits {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+.health-visits details {
+  border: 1px solid #d9e6e2;
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  overflow-wrap: anywhere;
+}
+.health-visits summary {
+  cursor: pointer;
+}
+.health-visits summary span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+.health-visits h3,
+.health-panel h3 {
+  font-size: 1rem;
+  margin: 1rem 0 0.4rem;
+}
+.health-text,
+.health-fields dd {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.health-sources {
+  padding-inline-start: 1.4rem;
+}
+.health-panel {
+  margin-top: 1rem;
+}
+.health-fields {
+  display: grid;
+  grid-template-columns: minmax(7rem, 1fr) 2fr;
+  gap: 0.4rem 1rem;
+}
+.health-fields dt {
+  font-weight: 600;
+}
+.health-fields dd {
+  margin: 0;
+}
 .profile-form h2 {
   font-size: 19px;
   margin-block: 0 25px;
@@ -1598,41 +1601,6 @@ textarea:disabled {
 .inline-cta .button {
   margin-left: auto;
 }
-.staff-stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 25px;
-  margin-bottom: 30px;
-}
-.stat-item {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  padding: 25px;
-}
-.stat-item > svg {
-  color: var(--teal);
-}
-.stat-item span {
-  font-size: 12px;
-  color: var(--muted);
-}
-.stat-item strong {
-  display: block;
-  font-size: 30px;
-  margin-top: 7px;
-  font-variant-numeric: tabular-nums;
-}
-.staff-table {
-  padding: 28px;
-}
-.staff-table h2 {
-  font-size: 20px;
-}
-.table-scroll {
-  overflow: auto;
-  margin-top: 22px;
-}
 table {
   border-collapse: collapse;
   width: 100%;
@@ -1654,19 +1622,6 @@ td small {
   display: block;
   color: var(--muted);
   margin-top: 7px;
-}
-.integration-note {
-  padding: 28px;
-  margin-top: 25px;
-  background: #f5f9f8;
-}
-.integration-note h2 {
-  font-size: 19px;
-}
-.integration-note p {
-  font-size: 13px;
-  color: var(--muted);
-  margin-top: 12px;
 }
 .route-loading {
   padding: 90px;
@@ -2051,9 +2006,6 @@ body:has(.chat-page) .floating-chat {
   .header-actions {
     gap: 14px;
   }
-  .account-link {
-    display: none;
-  }
   .hero-copy h1 {
     font-size: 53px;
   }
@@ -2105,14 +2057,8 @@ body:has(.chat-page) .floating-chat {
   .menu-toggle {
     display: inline-flex;
   }
-  .account-link {
-    display: inline-flex;
-  }
   .header-inner {
     min-height: 80px;
-  }
-  .utility-inner > span:nth-child(2) {
-    display: none;
   }
   .hero-grid {
     min-height: 470px;
@@ -2295,9 +2241,6 @@ body:has(.chat-page) .floating-chat {
   .booking-help {
     margin-top: 0;
   }
-  .services-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
   .doctor-detail {
     grid-template-columns: 260px 1fr;
     gap: 25px;
@@ -2343,28 +2286,10 @@ body:has(.chat-page) .floating-chat {
   .chat-feedback {
     padding-inline: 18px;
   }
-  .staff-stats {
-    gap: 15px;
-  }
-  .stat-item {
-    padding: 18px;
-    gap: 12px;
-  }
-  .stat-item span {
-    font-size: 10px;
-  }
 }
 @media (max-width: 600px) {
   .container {
     width: calc(100% - 36px);
-  }
-  .utility-inner {
-    min-height: 29px;
-    font-size: 8px;
-    gap: 8px;
-  }
-  .utility-inner > span {
-    font-size: 8px;
   }
   .header-inner {
     min-height: 74px;
@@ -2382,9 +2307,6 @@ body:has(.chat-page) .floating-chat {
   }
   .header-actions {
     gap: 10px;
-  }
-  .account-link {
-    display: none;
   }
   .header-actions > .button {
     font-size: 10px;
@@ -2697,23 +2619,6 @@ body:has(.chat-page) .floating-chat {
   .page-heading p {
     font-size: 12px;
   }
-  .filter-bar {
-    flex-direction: column;
-    gap: 10px;
-  }
-  .filter-bar > select {
-    width: 100%;
-  }
-  .search-field {
-    max-width: none;
-    flex-basis: 46px;
-  }
-  .services-grid {
-    grid-template-columns: 1fr;
-  }
-  .service-card {
-    padding: 26px;
-  }
   .doctor-detail {
     grid-template-columns: 1fr;
     padding: 21px;
@@ -2831,31 +2736,6 @@ body:has(.chat-page) .floating-chat {
   .inline-cta h3 {
     font-size: 16px;
   }
-  .staff-stats {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-  .stat-item {
-    padding: 20px;
-  }
-  .stat-item strong {
-    font-size: 25px;
-  }
-  .stat-item > div {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex: 1;
-  }
-  .stat-item strong {
-    margin: 0;
-  }
-  .staff-table {
-    padding: 20px;
-  }
-  .integration-note {
-    padding: 22px;
-  }
   .chat-page {
     width: 100%;
     padding: 22px 0;
@@ -2967,6 +2847,15 @@ body:has(.chat-page) .floating-chat {
   }
   .error-note {
     font-size: 11px;
+  }
+}
+@media (max-width: 359px) {
+  .header-actions > .header-booking {
+    width: 36px;
+    padding: 0;
+  }
+  .header-booking > span {
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -351,24 +351,23 @@ may bind them to a selected case, as described below.
 Install and start locally:
 
 ```powershell
-uv pip install --python .venv\Scripts\python.exe -e ".[dev,api,gemini]"
+uv pip install --python .venv\Scripts\python.exe -e ".[dev,gemini]" -e ../backend
 # Configure GEMINI_API_KEY in .env using .env.example. Do not commit .env.
 $env:PYTHONPATH = "src"
-.venv\Scripts\python.exe -m uvicorn medical_chatbot.api:app --host 127.0.0.1 --port 8000
+.venv\Scripts\python.exe -m uvicorn medcare_backend.api:app --host 127.0.0.1 --port 8000
 ```
 
 Thunder Client steps (Content-Type: application/json):
 
 1. GET `http://127.0.0.1:8000/health`.
-2. POST `http://127.0.0.1:8000/conversations`:
+2. Register a test patient with `POST /auth/register` (`name`, `email`, `password`),
+   or sign in with `POST /auth/login` (`email`, `password`). Keep the session cookie.
+3. POST `http://127.0.0.1:8000/conversations` with an empty body and copy
+   `conversation.conversation_id`. The server takes the patient identity from the
+   signed-in account. Unauthenticated access returns 401. Another patient's
+   conversation or a legacy conversation with no verified owner returns 404.
 
-```json
-{"patient_id": "test_patient_001"}
-```
-
-Copy `conversation.conversation_id` from the response.
-
-3. POST `http://127.0.0.1:8000/conversations/CONVERSATION_ID/messages`:
+4. POST `http://127.0.0.1:8000/conversations/CONVERSATION_ID/messages`:
 
 ```json
 {"message_id": "msg_001", "content": "Tôi đau đầu hai ngày rồi"}
@@ -426,16 +425,18 @@ POST `/conversations/CONVERSATION_ID/messages/msg_001/retry`:
 
 RiskResult now exposes assessment_source. Gemini screening is LLM_SCREENING,
 including its SAFE result; it is not a document-grounded clinical conclusion.
-Screening signals remain in session metadata and can conservatively trigger
-review/emergency messaging. They do not write official case SAFE/DANGEROUS fields.
+Screening signals remain in session metadata and can trigger review/emergency
+messaging. DANGEROUS is latched in the case as a warning until a doctor clears it;
+screening SAFE never establishes an official case-level safety conclusion.
 The PASS output contract indicates intake completion and does not require SAFE.
 Only RAG/DOCTOR assessments update official case risk conclusions.
 Do not expose a screening SAFE as a guarantee that the patient is safe.
 
-An authenticated doctor's confirmed handoff supersedes older provisional screening
-signals whose source messages predate that review. New danger and official
-RAG/doctor findings are not cleared by this rule. Case handoff functions still
-operate through trusted backend calls; no doctor authentication/UI is added here.
+Only an authenticated doctor's explicit CLEAR_DANGER handoff clears reviewed case
+signals. RETURN_TO_AI and CLOSE_CASE preserve danger, regardless of its source.
+New danger after confirmation is never suppressed by the earlier clearance.
+The doctor API below connects these functions to persisted account sessions;
+the doctor interface remains separate frontend work.
 
 ### Reviewed edge cases
 
@@ -526,7 +527,7 @@ records may remain and can be identified by its synthetic patient/conversation I
 ```powershell
 $env:MEDCARE_DB_PATH = '.\agent1.sqlite3'
 $env:PYTHONPATH = 'src'
-.venv\Scripts\python.exe -m uvicorn medical_chatbot.api:app --host 127.0.0.1 --port 8000
+.venv\Scripts\python.exe -m uvicorn medcare_backend.api:app --host 127.0.0.1 --port 8000
 ```
 
 Set MEDCARE_DB_PATH in the shell before startup, not just in .env (the API reads
@@ -935,7 +936,7 @@ with `chunk_id`, `text`, `source`, `pages` and `heading_path`.
 Start the API:
 
 ```powershell
-.venv\Scripts\python.exe -m uvicorn medical_chatbot.api:app --host 127.0.0.1 --port 8000
+.venv\Scripts\python.exe -m uvicorn medcare_backend.api:app --host 127.0.0.1 --port 8000
 ```
 
 `/health` reports the configured Atlas backend and available agents. Its
@@ -944,6 +945,15 @@ or vector-index readiness. Agent 1 calls Atlas for specialist intake questions;
 Agent 2 retrieves assessment/care evidence and may request one targeted Tavily
 fallback. Web search is restricted to Agent 2. Retrieval failures do not authorize
 invented specialist questions or clinical advice.
+
+Tavily searches only the domains in `TAVILY_SEARCH_DOMAINS`. With no override it
+uses the Ministry of Health and its [clinical guidelines library](https://kcb.vn/van-ban/thu-vien-huong-dan-chan-doan-dieu-tri.html?categoryId=101795266),
+WHO, CDC, NHS, NICE, NIH, MedlinePlus, the [Australian Department of Health](https://www.health.gov.au/topics/covid-19/clinical-guidance-about-covid-19?language=en),
+and [IDSA](https://www.idsociety.org/practice-guideline/). When setting an override,
+include every domain you want to search. Agent 2 still reviews each retrieved
+document for the patient's age group, clinical topic and care setting.
+CDC's archival hosts, `stacks.cdc.gov` and `archive.cdc.gov`, are excluded from
+clinical web searches. Current CDC pages on `www.cdc.gov` remain eligible.
 
 When `rag` is null, `rag_skip_reason` explains why: `extraction_failed`,
 `risk_failed`, `case_unbound`, `doctor_mode`, `direct_escalation`, or `not_requested`.
@@ -990,7 +1000,15 @@ requirements to Agent 1 when an answer
 could change assessment or urgency. Extra details without a dedicated field use
 `clinical_data.other` with a stable key (for example `onset_pattern`); a known onset
 date does not answer sudden versus gradual onset. Unavailable answers are not asked
-indefinitely. Missing clinical knowledge can trigger one targeted Tavily search after
+indefinitely and do not automatically cause a doctor handoff. Their statuses remain
+UNKNOWN/DECLINED/UNAVAILABLE, not SATISFIED. Once no answerable blocking question
+remains, Agent 2 must assess the impact of missing information: provide a bounded
+assessment, adapt the advice, or explain why essential missing data requires direct
+evaluation. Qualitative severity and approximate times are accepted without invented
+scores, exact durations or vital signs. A missing thermometer is not a normal temperature.
+Measurements are optional unless the medical source establishes their necessity
+for a concrete decision; a patient may still report them unavailable.
+Missing clinical knowledge can trigger one targeted Tavily search after
 Atlas; patient information must still come from the patient.
 
 Model-written clinical fields include a provisional assessment, ranked explanations,
@@ -999,18 +1017,50 @@ For USER_CONCLUSION, Agent 2 assembles the patient message verbatim from these
 fields with presentation labels before review, so a second free-form summary cannot
 omit or alter the care plan. No diagnosis, treatment or deadline is inserted by code.
 Repairs update the deficient fields and rebuild the answer; the reviewer and Agent 3
-check the resulting text and its hash. DOCTOR_SUMMARY retains its internal model text.
+check the resulting text and its hash. Section headings are presentation labels;
+the reviewer checks the claims underneath them.
+DOCTOR_SUMMARY uses saved clinical data directly: known findings, explicit denials,
+recorded changes, doctor messages, risk status, unavailable information and conflicts.
+It needs no RAG/Web or clinical conclusion review, adds no diagnosis or advice,
+and stays internal while the conversation waits for the doctor. Answerable tracked
+intake requirements are still collected first; unknown data never becomes normal.
+Conflict clarification is scoped to `Message.asked_conflicts` (pending fact IDs).
+The extractor returns `conflict_answers` with an action and an exact USER excerpt.
+Only those asked conflicts can be confirmed, corrected, or marked as a temporal
+change. A correction/change needs one matching fact with the same source; accepting
+the existing value retains its original fact source and time. Confirmation metadata
+is saved on the USER message. Generic words such as "unchanged" do not clear conflicts.
+UNKNOWN/DECLINED/UNAVAILABLE keeps the conflict and its answer source, stops repeating
+that clarification, and lets Agent 1 collect other information. Agent 1 reports both
+unresolved and unavailable counts when passing the data for Agent 2 evaluation;
+this is not a clinical conclusion. Agent 2 retrieves evidence and evaluates each
+unavailable conflict's impact on assessment, urgency and safe management. A nonessential
+unknown permits a bounded conclusion with explicit limits; an essential unknown that
+prevents a necessary decision requires doctor review. The disputed field and its
+accepted facts are masked in model context, without changing persisted history.
+The draft records `conflict_impacts` with medical source IDs. Clinical review checks
+each impact; Agent 3 rejects incomplete, blocking or stale assessments before publication.
+Disputed values remain uncertainties, not confirmed findings. A new doctor
+review request records one PENDING `CLINICAL_REVIEW` notification, separate from
+USER_REQUEST and DANGER; these are internal records, not proof of push/email delivery.
 A second model check reviews each supplied claim ID against the actual patient data
 and cited documents. It must cover the assessment, risk, each recommendation,
-follow-up, warnings and final text. Four additional `quality:` checks evaluate the
-actual patient-facing answer: explanation, actionable care, follow-up decisions,
+follow-up, warnings and final text. Five additional `quality:` checks evaluate the
+actual patient-facing answer: patient findings, explanation, actionable care, follow-up decisions,
 and consistency with the structured conclusion. The writer and reviewer share
 these criteria. An overall `PASS` cannot override a missing or failed quality check.
 Writer/reviewer context retains USER and DOCTOR messages, state and accepted facts;
 prior AI conclusions are excluded to avoid recycling unsupported old answers.
 The persisted conversation history is unchanged.
-These are prose-quality checks; their source-ID lists may be empty, while the
-existing medical-claim evidence requirements remain mandatory. Quality checks may
+The final answer may cite both patient evidence and medical chunks because it contains
+both reported history and advice; it must still have medical support. Individual
+assessment and treatment claims continue to require medical chunks.
+`quality:patient_findings` must cite nonempty accepted fact IDs or USER/DOCTOR message
+IDs, not medical documents or earlier AI text. It checks the original assertions:
+denied symptoms are reported history, unavailable measurements remain unknown,
+and an actual clinician report may support an attributed examination result.
+The other quality checks may have empty source-ID lists; the existing medical-claim
+evidence requirements remain mandatory. Quality checks may
 reference accepted patient facts for consistency; facts cannot replace medical
 documents as evidence for treatment recommendations.
 It may request patient information, targeted
@@ -1023,6 +1073,8 @@ or an automatic medical handoff. Doctor-summary mode does not require patient ad
 Risk-history checks may cite accepted patient fact IDs; treatment/action checks
 must cite medical documents. Invalid review metadata gets one correction against
 the same draft and sources, without rewriting a valid clinical draft to fix metadata.
+Missing claim IDs are reported explicitly. If review metadata remains invalid,
+the result is a retryable processing failure; it does not trigger a clinical draft rewrite.
 `evidence_review` and `conclusion_review` in the output expose these decisions.
 The evidence review names what each selected chunk supports for assessment and
 management. Paraphrases are allowed; the final review checks their meaning against
@@ -1063,7 +1115,7 @@ in one terminal with conservative Gemini spacing:
 $env:LLM_PROVIDER = 'gemini'
 $env:GEMINI_MIN_INTERVAL_MS = '20000'
 $env:GEMINI_TIMEOUT_MS = '60000'
-.venv\Scripts\python.exe -m uvicorn medical_chatbot.api:app --host 127.0.0.1 --port 8767
+.venv\Scripts\python.exe -m uvicorn medcare_backend.api:app --host 127.0.0.1 --port 8767
 ```
 
 Then run in another terminal:
@@ -1076,3 +1128,96 @@ This creates a synthetic test conversation in the configured database and record
 each real HTTP input/output. Answers come from one fixed test profile; providers
 and clinical state are not replaced. `completed=true` requires an Agent 2 conclusion
 and Agent 3 `PASS`; it does not certify clinical accuracy.
+The script creates a synthetic patient account if credentials are absent. To
+resume a conversation, supply the owning test account in `MEDCARE_TEST_PATIENT_EMAIL`
+and `MEDCARE_TEST_PATIENT_PASSWORD`. Authentication requests are omitted from the report.
+
+### Doctor API
+
+Doctor endpoints use the existing HttpOnly login cookie. Provision a DOCTOR account
+through the admin API (`POST /auth/accounts`) or `python -m medcare_backend.create_account --role DOCTOR`,
+then log in with `POST /auth/login`. Thunder Client must retain that cookie.
+The server rechecks the stored role on every doctor operation; request bodies cannot
+choose a doctor ID, role, timestamp or trusted snapshot. No case allowlist is needed.
+
+Use `P = /doctor/conversations/{conversation_id}/cases/{case_id}` below:
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| GET | `/doctor/notifications` | Pending inbox; filters `status`, `conversation_id`, `offset`, `limit` |
+| GET | `/doctor/conversations/{conversation_id}` | Current clinical state and full history |
+| POST | `P/accept` | Take over the case; set DOCTOR_ACTIVE/CONSULTING |
+| POST | `P/messages` | Save an authenticated doctor message without calling a model |
+| POST | `P/handoff-draft` | Prepare a review draft with messages and current clinical state |
+| POST | `P/handoff` | Save edited, confirmed content and return to AI or close the case |
+
+Send a doctor message:
+
+```json
+{
+  "message_id": "doctor_msg_001",
+  "content": "Nội dung bác sĩ trao đổi với người dùng."
+}
+```
+
+Reuse that message ID only to retry the identical message; changing its author,
+case or content returns 409. Patient endpoints cannot submit a DOCTOR role.
+During waiting, AI can continue intake, retaining danger warnings. Once a doctor
+accepts, patient messages are saved and bot replies stop. A newly detected danger
+creates a DANGER inbox notification even while the doctor is already responding.
+Only one doctor controls a case at a time; another doctor's takeover returns 409.
+An explicit accept may reopen a closed case without clearing its danger marker.
+Use `GET P/summary` to read the current factual summary for a pending or assigned
+case. The patient consultation API returns a status or intake question during
+handoff. Internal findings and approved handoff drafts stay in the doctor view.
+
+After exchanging messages, call `P/handoff-draft`. Its initial content quotes saved
+findings and doctor messages, without generating clinical advice. Show this content,
+the history and `clinical_state` for doctor review. Opening or editing the draft
+does not approve or change the official clinical state. Submit the returned draft ID:
+
+```json
+{
+  "draft_id": "COPY_DRAFT_ID",
+  "action": "RETURN_TO_AI",
+  "content": {
+    "summary": "Tóm tắt đã được bác sĩ kiểm tra và sửa.",
+    "conclusion": "Nhận định do bác sĩ xác nhận.",
+    "instructions": "Hướng dẫn đã thống nhất với người dùng.",
+    "follow_up": "Kế hoạch theo dõi của bác sĩ."
+  }
+}
+```
+
+- `RETURN_TO_AI`: save the approved handoff and resume AI; retain active danger.
+- `CLEAR_DANGER`: explicitly clear the reviewed case's danger and resume AI with
+  risk NOT_ASSESSED, not automatically SAFE. Other cases and unbound signals remain.
+- `CLOSE_CASE`: mark the case resolved; this does not implicitly clear danger.
+
+The server stores drafts and binds them to the doctor, case and full session snapshot.
+New messages, clinical changes or risk changes require refreshing the draft (409).
+A confirmed draft cannot be replayed. Confirmation, session state and notification
+updates commit atomically; storage failure leaves the earlier state intact.
+The approved content stays in `case.doctor_handoff`, including doctor ID, source
+message IDs and confirmation time. Later AI processing receives this context.
+Patient facts are not rewritten from unreviewed doctor messages.
+
+Inbox statuses are PENDING, ACCEPTED and RESOLVED. They describe request handling,
+not clinical risk clearance. The inbox supports polling; push/email delivery and
+the doctor UI are not implemented here. Legacy patient conversation endpoints still
+have their existing ownership/authentication boundary; these doctor endpoints do
+not make the whole deployment ready for production medical data.
+
+```powershell
+.venv\Scripts\python.exe -m pytest tests/unit/test_doctor_api.py -q -p no:cacheprovider
+```
+
+These tests exercise actual FastAPI/auth/storage/agent code with synthetic intake
+model responses. The opt-in MongoDB suite additionally checks doctor messages,
+notifications, approved handoff, replay prevention and restart against Atlas:
+
+```powershell
+$env:MEDCARE_TEST_MONGODB = '1'
+.venv\Scripts\python.exe -m pytest tests/integration/test_mongodb.py -q -p no:cacheprovider
+Remove-Item Env:\MEDCARE_TEST_MONGODB
+```

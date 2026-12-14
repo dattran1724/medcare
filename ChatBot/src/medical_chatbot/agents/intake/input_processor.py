@@ -1,17 +1,33 @@
 """Gemini proposes facts; code validates message provenance and case ownership."""
 from collections.abc import Callable, Sequence
 import json
+import re
 
-from pydantic import Field, StrictFloat, StrictInt, ValidationError, model_validator
+from pydantic import Field, StrictFloat, StrictInt, ValidationError, ValidationInfo, model_validator
+from pydantic_core import PydanticCustomError
 
 from medical_chatbot.schemas.conversation import Conversation, Message
 from medical_chatbot.schemas.facts import FactField, INTAKE_FIELD_GUIDANCE
 from medical_chatbot.schemas.base import NonEmpty, Schema
 from medical_chatbot.schemas.outputs import (
-    Agent1Input, CaseResolution, FactProposal, InputProcessorOutput, PendingBinding, UnavailableAnswer,
+    Agent1Input, CaseResolution, FactProposal, InputProcessorOutput, PendingBinding, UnavailableAnswer, ConflictAnswer,
 )
 from medical_chatbot.schemas.risk import processing_error, ResponseRuleError
+from medical_chatbot.clinical.state_merger import PendingConflict, validate_conflict_answers
 from .question_generator import gemini_generate
+
+
+_MEASURED_TEMPERATURE = re.compile(
+    r"(?:(?:tôi |mình )?(?:đã |vừa |mới )?"
+    r"(?:nhiệt độ(?: cơ thể)?(?: đo(?: được)?| là)?|đo(?: nhiệt độ)?(?: được)?)\s*[:=]?\s*)?"
+    r"(?P<reading>[0-9]{2,3}(?:[,.][0-9]+)?\s*(?:°\s*[CF]|độ\s*[CF]))[.!]?",
+    re.IGNORECASE,
+)
+_PAIN_SCORE_CHANGE = re.compile(
+    r"\b(?:ban đầu|lúc đầu)\s+đau\b.{0,70}?(?P<old>\b(?:10|[0-9])/10\b)"
+    r".{0,10}?\b(?:bây giờ|giờ|hiện tại)\s+đau\b.{0,85}?(?P<new>\b(?:10|[0-9])/10\b)",
+    re.IGNORECASE,
+)
 
 
 class InputProcessingError(RuntimeError):
@@ -48,6 +64,7 @@ class ExtractionOutput(Schema):
     rag_reason: NonEmpty | None = None
     unavailable_answers: list[UnavailableAnswer] = Field(default_factory=list)
     pending_bindings: list[PendingBinding] = Field(default_factory=list)
+    conflict_answers: list[ConflictAnswer] = Field(default_factory=list)
 
     @model_validator(mode="before")
     @classmethod
@@ -56,17 +73,17 @@ class ExtractionOutput(Schema):
         # The schema sent to Gemini exposes only facts; both formats retain all validation.
         if isinstance(value, dict) and ("patient_facts" in value or "case_facts" in value):
             if "facts" in value:
-                raise ValueError("Mixed extraction fact formats")
+                raise PydanticCustomError("mixed_extraction_formats", "Use facts or legacy lists, not both")
             value = dict(value)
             patient = value.pop("patient_facts", [])
             case = value.pop("case_facts", [])
             if not isinstance(patient, list) or not isinstance(case, list):
-                raise ValueError("Fact collections must be lists")
+                raise PydanticCustomError("fact_collection_not_list", "Fact collections must be lists")
             value["facts"] = patient + case
         return value
 
     @model_validator(mode="after")
-    def reject_opposite_scalar_statuses(self):
+    def check_scalar_values(self):
         grouped = {}
         for fact in self.facts:
             if fact.field.is_scalar:
@@ -74,9 +91,32 @@ class ExtractionOutput(Schema):
         for facts in grouped.values():
             if ({f.status for f in facts} >= {"PRESENT", "ABSENT"}
                     and not any(f.change_type in {"CORRECTION", "TEMPORAL_CHANGE"} for f in facts)):
-                raise ValueError("A scalar field cannot be both PRESENT and ABSENT in the same message "
-                                 "without explicit correction or temporal evidence; negated modifiers "
-                                 "belong in the PRESENT value, not an ABSENT whole-field fact")
+                raise PydanticCustomError("scalar_status_conflict",
+                    "scalar {field} cannot be PRESENT and ABSENT without explicit correction or temporal evidence; "
+                    "keep negated modifiers in the PRESENT value", {"field": facts[0].field.value})
+            if (len({(f.status, f.value) for f in facts}) > 1
+                    and not any(f.change_type in {"CORRECTION", "TEMPORAL_CHANGE"} for f in facts)):
+                raise PydanticCustomError("multiple_scalar_values",
+                    "scalar {field} needs one combined value per message; preserve modifiers in that value "
+                    "or explicitly identify a real correction/temporal change", {"field": facts[0].field.value})
+        return self
+
+    @model_validator(mode="after")
+    def check_unavailable_scope(self, info: ValidationInfo):
+        if info.context is not None:
+            asked = info.context["asked_requirements"]
+            for answer in self.unavailable_answers:
+                if (answer.target_case_id, answer.key) not in asked:
+                    matches = [r.key for r in asked.values() if r.target_case_id == answer.target_case_id
+                               and r.target.canonical_key(answer.key) == r.key]
+                    if len(matches) == 1:
+                        answer.key = matches[0]
+            if any((answer.target_case_id, answer.key) not in asked for answer in self.unavailable_answers):
+                raise PydanticCustomError("unasked_unavailable_answer",
+                    "Unavailable answers must reference an explicitly asked requirement; "
+                    "a conflict clarification without asked_requirements must remain unresolved")
+            validate_conflict_answers(self.to_internal(), info.context["message"],
+                                      info.context["conflicts"], info.context["asked_conflicts"])
         return self
 
     def to_internal(self) -> InputProcessorOutput:
@@ -86,11 +126,42 @@ class ExtractionOutput(Schema):
                  if p.field == FactField.ONSET and p.status == "PRESENT"}
         facts = [p for p in self.facts if not (p.field == FactField.DURATION and p.status == "PRESENT"
                  and (p.value, p.source.message_id, p.source.source_text) in onset)]
+        if not self.conflict_answers and not any(a.key == "temperature" for a in self.unavailable_answers):
+            facts = _keep_temperature_reading(facts)
         return InputProcessorOutput.model_validate({
             **self.model_dump(exclude={"facts"}),
             "patient_facts": [p.model_dump() for p in facts if not p.field.is_case_field],
             "case_facts": [p.model_dump() for p in facts if p.field.is_case_field],
         })
+
+
+def _keep_temperature_reading(facts: list[ExtractedFact]) -> list[ExtractedFact]:
+    """A sourced, explicit reading should survive classification as a symptom."""
+    vitals = {i for i, fact in enumerate(facts) if fact.field == FactField.VITALS and fact.key == "temperature"}
+    measured = {}
+    for i, fact in enumerate(facts):
+        if fact.status != "PRESENT" or (i not in vitals and fact.field != FactField.ASSOCIATED_SYMPTOMS):
+            continue
+        match = _MEASURED_TEMPERATURE.fullmatch(fact.source.source_text.strip())
+        if match and (i in vitals or re.search(r"\b(?:nhiệt độ|đo)\b", fact.source.source_text, re.IGNORECASE)):
+            measured[i] = match["reading"]
+    if vitals:
+        recorded = {(facts[i].source.message_id, measured[i]) for i in vitals & measured.keys()}
+        kept = []
+        for i, fact in enumerate(facts):
+            reading = measured.get(i)
+            if i in vitals and reading:
+                fact = fact.model_copy(update={"value": reading})
+            elif reading and (fact.source.message_id, reading) in recorded:
+                continue
+            kept.append(fact)
+        return kept
+    if len(measured) == 1:
+        index, value = next(iter(measured.items()))
+        facts[index] = facts[index].model_copy(update={
+            "field": FactField.VITALS, "key": "temperature", "value": value,
+        })
+    return facts
 
 
 def _missing_present_fact_indexes(error: ValidationError) -> set[int] | None:
@@ -129,9 +200,9 @@ def _discard_invalid_sources(result: InputProcessorOutput, message: Message) -> 
 
 
 EXTRACTION_INSTRUCTION = """You are a medical intake information extractor, not a doctor.
-Interpret the new USER message independently from the last AI question. First
-extract every explicit patient fact in the new message that matches an allowed
-field; then separately determine which asked requirements it answers. One message
+Interpret the new USER message independently from the last AI question. Extract
+explicit patient facts matching allowed fields; for a disputed field follow the
+conflict_answers rules below. Separately determine which asked requirements are answered. One message
 can answer multiple requirements, answer only part, change topic or provide
 unrelated patient information. Keep unrelated facts and leave unanswered
 requirements missing; never force all content into the last question. History is
@@ -147,12 +218,36 @@ Do not copy doctor conclusions as user facts. Do not infer age, severity scores,
 units or absent symptoms. Every fact must include the value field. PRESENT requires
 a non-null value; ABSENT uses value=null and a key naming the denied item; UNCERTAIN
 can use null. No mention is not denial.
+Preserve qualitative symptom descriptions and approximate time phrases as stated.
+'Không chấm điểm được nhưng vẫn làm việc bình thường' supplies severity through
+functional impact; do not invent a pain score or mark severity unavailable solely
+because no number was supplied. 'Không phải cơn đau nặng nhất từng có' answers a
+specific worst-ever question when asked. It does not supply a new general severity
+and must not replace an earlier report of mild pain. If an asked measurement has not been taken or no
+device is available, record UNAVAILABLE for that scope. Do not invent a measured
+value, mark the measurement ABSENT, or infer a normal result. Keep any separately
+reported feeling/symptom as subjective patient history, not as a measured vital.
+Extract a reported reading even when the message gives other symptoms or a test
+result. 'nhiệt độ đo 37,8 độ C' is a PRESENT clinical_data.vitals fact with key
+temperature, value '37,8 độ C', and its exact source excerpt. Do not turn the
+reading into a symptom 'sốt'. A separately reported feeling of fever can be
+recorded as a symptom. Preserve the stated unit and never invent a missing unit.
 Use allowed field paths only; one item per list fact, one key/value per vital.
 For scalar fields, key is the field's final path component (e.g. duration/onset).
 Emit one combined scalar fact per field unless the user explicitly describes a
 correction or temporal change. A negated modifier is not absence of the whole field:
 'đau âm ỉ, không giật theo nhịp mạch' is one PRESENT character value containing both
 descriptions, not PRESENT character plus ABSENT character. Preserve its exact source.
+'Đau vùng trán, không lan ra nơi khác' is one PRESENT location; no radiation is
+not absence of location. Keep both the site and the non-radiation description in
+that location value and source_text; do not omit the negated modifier.
+When the same pain shifts from an earlier location to a current location, return
+the current location with TEMPORAL_CHANGE and quote the full before/after wording.
+If both earlier and current pain scores are stated, preserve both in a single
+severity fact with the current score first. A change in severity is part of course.
+'Mức độ không thay đổi' is PRESENT course, not ABSENT course.
+Equivalent wording or more precise detail for the same onset is not an explicit
+correction or temporal change. Preserve the time phrase and the same case.
 Use field_guidance consistently. Never replace onset with duration. A message can
 provide onset and an explicitly stated overall duration, but do not calculate dates
 or durations from relative phrases. Put intermittent frequency in frequency, not course.
@@ -170,11 +265,32 @@ denying fever alone does not. Do not treat 'no other symptoms' as a blanket deni
 when the user has reported an associated symptom that is still present.
 One known aggravating/relieving factor answers the general list question; do not
 mark the whole answer unknown just because the user does not know additional factors.
+Use the actual factor as part of the value, for example 'ngủ đủ giúp giảm đau',
+not 'giúp giảm đau' without the factor. 'Đau tăng khi căng thẳng' supplies an
+aggravating factor. 'Đau bắt đầu sau một ngày căng thẳng' supplies timing alone
+unless the user links stress to worsening. For lab_results, use the actual test name
+as the key and the reported result as the value.
 change_type belongs to each fact. Only mark CORRECTION or TEMPORAL_CHANGE with
 explicit evidence; include the wording expressing the change in source_text.
 Unknown/refused/unavailable answers go in unavailable_answers only when explicitly
 linked to a supplied asked requirement. Do not mark unanswered parts as refused.
 Do not also emit a fact for the same unavailable answer.
+When the last AI question clarifies a conflict but has no asked_requirements,
+use last_question.asked_conflicts and unresolved_conflicts to interpret its answer.
+Return conflict_answers only for those exact conflict IDs, copying the NEW user's
+confirmation excerpt exactly. KEEP_EXISTING means the user explicitly confirms the
+accepted old value; emit no fact for that disputed field. UNKNOWN, DECLINED or
+UNAVAILABLE means the user explicitly cannot confirm; emit no disputed-field fact
+and do not resolve the conflict. These belong in conflict_answers, not unavailable_answers.
+Not remembering the value is not case ambiguity: retain the existing case selected
+by the clarification question unless the user explicitly introduces another problem.
+For an explicit correction, combined description (e.g. both locations), or temporal
+change, return CORRECTION or TEMPORAL_CHANGE and exactly one final fact for the
+disputed field with the SAME source excerpt and matching change_type. A direct
+answer to this question need not repeat words such as 'correction' or 'now'.
+Unrelated answers and ambiguous replies do not confirm any value: leave conflict_answers
+empty, keep other explicit facts, and let the next question clarify what is missing.
+Never interpret 'unchanged' about the illness course as confirmation of another field.
 When the new USER message explicitly says they do not know the answer to the
 single requirement in last_question.asked_requirements, return that requirement
 in unavailable_answers with status UNKNOWN instead of an UNCERTAIN fact.
@@ -198,6 +314,7 @@ pending values in case_facts with a fabricated new-message source.
 def process_input(
     conversation: Conversation, message: Message, *,
     pending: Sequence[FactProposal] = (),
+    conflicts: Sequence[PendingConflict] = (),
     generate_json: Callable[[dict], str] | None = None,
 ) -> InputProcessorOutput:
     """Extract without modifying input. Tests inject a JSON function, never an API.
@@ -212,6 +329,10 @@ def process_input(
     history = [m for m in conversation.messages if m.message_id != message.message_id]
     # Do not use an old AI question after a doctor/system/other user turn.
     last_question = history[-1] if history and history[-1].role == "AI" else None
+    asked = {(r.target_case_id, r.key): r for r in last_question.asked_requirements} if last_question else {}
+    asked_conflicts = last_question.asked_conflicts if last_question else []
+    validation_context = {"asked_requirements": asked, "asked_conflicts": asked_conflicts,
+                          "message": message, "conflicts": conflicts}
     payload = {
         "new_message": message.model_dump(mode="json"),
         "clinical_state": conversation.clinical_state.model_dump(mode="json"),
@@ -220,6 +341,7 @@ def process_input(
         "allowed_fields": [f.value for f in FactField],
         "field_guidance": INTAKE_FIELD_GUIDANCE,
         "pending_facts": [p.model_dump(mode="json") for p in pending],
+        "unresolved_conflicts": [c.model_dump(mode="json") for c in conflicts],
     }
     validating = False
     try:
@@ -231,34 +353,43 @@ def process_input(
                                   response_schema=response_schema)
         validating = True
         try:
-            extracted = ExtractionOutput.model_validate_json(raw)
+            extracted = ExtractionOutput.model_validate_json(raw, context=validation_context)
+            result = extracted.to_internal()
         except ValidationError as error:
             if generate_json:
                 raise
-            correction = (EXTRACTION_INSTRUCTION + "\nThe previous response failed schema validation. "
-                         "Return a corrected complete response. Every PRESENT fact must have a clear, "
-                         "non-null value stated in the new message; otherwise omit it or mark it UNCERTAIN. "
-                         "Every fact must include the value field; use null only for ABSENT or UNCERTAIN. "
-                         "Do not guess or invent a value.")
+            correction = (EXTRACTION_INSTRUCTION + "\nFix the specific rules in validation_errors and return "
+                         "the complete corrected response. Preserve valid unrelated facts and exact sources. "
+                         "Do not invent values, case IDs or evidence to pass validation.")
             repair_payload = {**payload, "previous_response": raw,
                 "validation_errors": error.errors(include_input=False, include_context=False, include_url=False)}
             raw = gemini_generate(repair_payload, system_instruction=correction, response_schema=response_schema)
             try:
-                extracted = ExtractionOutput.model_validate_json(raw)
+                extracted = ExtractionOutput.model_validate_json(raw, context=validation_context)
+                result = extracted.to_internal()
             except ValidationError as retry_error:
-                # A malformed optional fact must not discard the other valid facts
-                # from the message. Drop only PRESENT facts with no value.
+                # Recover only the explicitly identified optional item defect;
+                # unrelated clinical validation errors must still fail.
                 data = json.loads(raw)
-                indexes = _missing_present_fact_indexes(retry_error)
-                facts = data.get("facts") if isinstance(data, dict) else None
-                if (indexes is None or not isinstance(facts, list)
-                        or any(index >= len(facts) or not isinstance(facts[index], dict)
-                               or facts[index].get("status") != "PRESENT" for index in indexes)):
-                    raise
-                data["facts"] = [fact for index, fact in enumerate(facts)
-                                 if index not in indexes]
-                extracted = ExtractionOutput.model_validate(data)
-        result = extracted.to_internal()
+                if (isinstance(data, dict) and all(item["type"] == "unasked_unavailable_answer"
+                                                  for item in retry_error.errors())):
+                    # Invalid question metadata must not lose unrelated sourced facts.
+                    # The user's original unknown answer remains in message history;
+                    # no accepted value or unresolved conflict is changed here.
+                    data["unavailable_answers"] = [item for item in data.get("unavailable_answers", [])
+                        if (item.get("target_case_id"), item.get("key")) in asked]
+                    extracted = ExtractionOutput.model_validate(data, context=validation_context)
+                    result = extracted.to_internal()
+                else:
+                    indexes = _missing_present_fact_indexes(retry_error)
+                    facts = data.get("facts") if isinstance(data, dict) else None
+                    if (indexes is None or not isinstance(facts, list)
+                            or any(index >= len(facts) or not isinstance(facts[index], dict)
+                                   or facts[index].get("status") != "PRESENT" for index in indexes)):
+                        raise
+                    data["facts"] = [fact for index, fact in enumerate(facts) if index not in indexes]
+                    extracted = ExtractionOutput.model_validate(data, context=validation_context)
+                    result = extracted.to_internal()
         if _has_invalid_source(result, message) and generate_json is None:
             original_result = result
             correction = (EXTRACTION_INSTRUCTION + "\nThe previous JSON included a source excerpt "
@@ -270,7 +401,7 @@ def process_input(
                 repair_payload = {**payload, "previous_response": raw}
                 raw = gemini_generate(repair_payload, system_instruction=correction,
                                       response_schema=response_schema)
-                extracted = ExtractionOutput.model_validate_json(raw)
+                extracted = ExtractionOutput.model_validate_json(raw, context=validation_context)
                 result = extracted.to_internal()
             except Exception:
                 result = original_result
@@ -338,7 +469,6 @@ def process_input(
         for item in result.patient_facts + result.case_facts + result.unavailable_answers:
             if item.source.message_id != message.message_id or item.source.source_text not in message.content:
                 raise ResponseRuleError("fact_source_not_current_message_or_exact_excerpt")
-        asked = {(r.target_case_id, r.key): r for r in last_question.asked_requirements} if last_question else {}
         answers = set()
         for answer in result.unavailable_answers:
             identity = (answer.target_case_id, answer.key)
@@ -350,6 +480,15 @@ def process_input(
             if any(f.field == requirement.target and f.key == answer.key for f in result.case_facts + result.patient_facts):
                 raise ValueError("Fact conflicts with unavailable answer")
             answers.add(identity)
+        if (resolution.resolution == "OLD_CASE" and not result.conflict_answers
+                and not any(f.field == FactField.SEVERITY for f in result.case_facts)
+                and not any(a.key == "severity" for a in result.unavailable_answers)):
+            scores = _PAIN_SCORE_CHANGE.search(message.content)
+            if scores and scores["old"] != scores["new"]:
+                result.case_facts.append(FactProposal(field=FactField.SEVERITY, key="severity",
+                    status="PRESENT", value=f"{scores['new']} (ban đầu {scores['old']})",
+                    change_type="TEMPORAL_CHANGE",
+                    source={"message_id": message.message_id, "source_text": scores[0]}))
     except Exception as error:
         raise InputProcessingError(processing_error("extraction", error, validating=validating)) from None
     return result

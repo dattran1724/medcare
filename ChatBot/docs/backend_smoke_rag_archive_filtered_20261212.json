@@ -1,0 +1,287 @@
+{
+  "model": "models/gemini-flash-lite-latest",
+  "provider_interval_seconds": 20,
+  "api": "FastAPI TestClient with actual agents, local in-memory SQLite",
+  "retrieval": "Live Atlas and Tavily when requested",
+  "cases": {
+    "covid_web": {
+      "fixture": "covid_web",
+      "conversation_id": "conv_backend_smoke_ca2e71f8221949579ef87a613c051e53",
+      "inputs_from_prior_synthetic_session": [
+        "Tôi 30 tuổi, nam, test nhanh COVID-19 dương tính sáng nay. Từ hôm qua hơi ho khan và rát họng, nhiệt độ đo 37,8 độ C. Tôi muốn biết cách chăm sóc theo hướng dẫn y khoa cập nhật mới nhất.",
+        "Khoảng một ngày. Mức độ chưa thay đổi.",
+        "Tôi hơi rát ở vùng cổ họng. Nói nhiều làm ho tăng nhẹ.",
+        "Uống nước thấy cổ họng dễ chịu hơn."
+      ],
+      "searches": [
+        {
+          "provider": "ATLAS",
+          "query": "test nhanh COVID-19: dương tính sáng nay Từ hôm qua hơi ho khan và rát họng, nhiệt độ đo 37,8 độ C. người lớn vùng cổ họng đánh giá và hướng xử trí dấu hiệu nguy hiểm",
+          "hits": [
+            {
+              "chunk_id": "68d7f97df1aef035d353d6de",
+              "source": "Sach-huong-dan-chan-doan-va-dieu-tri-benh-tre-em-cap-nhat-nam-2020.md",
+              "pages": [
+                219
+              ],
+              "heading_path": [
+                "3. CHẨN ĐOÁN",
+                "3.2. Biểu hiện lâm sàng"
+              ]
+            },
+            {
+              "chunk_id": "70e68945a3a08e0167de7993",
+              "source": "Sach-huong-dan-chan-doan-va-dieu-tri-benh-tre-em-cap-nhat-nam-2020.md",
+              "pages": [
+                29
+              ],
+              "heading_path": [
+                "3.CHẨN ĐOÁN",
+                "3.1. Lâm sàng"
+              ]
+            },
+            {
+              "chunk_id": "f5a554b6f10e4a6a5c29d00e",
+              "source": "Sach-huong-dan-chan-doan-va-dieu-tri-benh-tre-em-cap-nhat-nam-2020.md",
+              "pages": [
+                259
+              ],
+              "heading_path": [
+                "2. LÂM SÀNG",
+                "2.1 Bạch hầu họng",
+                "2.1.2. Thời kỳ khởi phát"
+              ]
+            },
+            {
+              "chunk_id": "511298e08c8579a4d3b02745",
+              "source": "3375_QD-BYT_679213.md",
+              "pages": [
+                248
+              ],
+              "heading_path": [
+                "4. THẬN TRỌNG"
+              ]
+            },
+            {
+              "chunk_id": "3e8e197b9c44352138089c3f",
+              "source": "Sach-huong-dan-chan-doan-va-dieu-tri-benh-tre-em-cap-nhat-nam-2020.md",
+              "pages": [
+                259
+              ],
+              "heading_path": [
+                "2. LÂM SÀNG",
+                "2.1 Bạch hầu họng",
+                "2.1.3. Thời kỳ toàn phát"
+              ]
+            }
+          ]
+        },
+        {
+          "provider": "WEB",
+          "query": "COVID-19 outpatient management and self-care guidelines for mild symptoms",
+          "hits": [
+            {
+              "chunk_id": "web_2d588bd10b0cd0e82b1f9d34",
+              "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8400346",
+              "pages": [],
+              "heading_path": [
+                "Outpatient Management of COVID-19 Disease: A Holistic Patient-Centered Proposal Based on the Greek Experience"
+              ]
+            },
+            {
+              "chunk_id": "web_0c7a5d781ec921cb48cf300f",
+              "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7932514",
+              "pages": [],
+              "heading_path": [
+                "Novel outpatient management of mild to moderate COVID-19 spares hospital capacity and safeguards patient outcome: The Geneva PneumoCoV-Ambu study"
+              ]
+            },
+            {
+              "chunk_id": "web_8f1ccab21a2141bf8cb2ab33",
+              "source": "https://www.nnuh.nhs.uk/publication/download/clinical-guideline-for-the-management-of-covid-19-in-pregnancy-1",
+              "pages": [],
+              "heading_path": [
+                "Clinical Guideline for the management of COVID-19 in pregnancy"
+              ]
+            },
+            {
+              "chunk_id": "web_c7355d0af367864c1c463b5d",
+              "source": "https://www.cdc.gov/covid/hcp/clinical-care/management-and-treatment.html",
+              "pages": [],
+              "heading_path": [
+                "Clinical Course: Progression, Management, and Treatment | Covid | CDC"
+              ]
+            },
+            {
+              "chunk_id": "web_19f4c3dddfd934fbc4b6e976",
+              "source": "https://www.cdc.gov/covid/hcp/clinical-care/outpatient-treatment.html",
+              "pages": [],
+              "heading_path": [
+                "COVID-19 Treatment Clinical Care for Outpatients | Covid | CDC"
+              ]
+            }
+          ]
+        }
+      ],
+      "state": "DONE",
+      "elapsed_seconds": 92.36,
+      "http_status": 200,
+      "response": {
+        "status": "NEED_MORE_INFO",
+        "purpose": "USER_CONCLUSION",
+        "summary": "Đã có đủ hướng dẫn chuyên môn và triệu chứng ban đầu của bệnh nhân COVID-19 thể nhẹ để tiến hành đánh giá và chăm sóc ngoại trú.",
+        "problem_statement": null,
+        "working_assessment": null,
+        "leading_explanation": null,
+        "leading_explanation_reason": null,
+        "possible_explanations": [],
+        "explanation_details": [],
+        "risk_level": null,
+        "risk_rationale": null,
+        "diagnosis_status": null,
+        "urgency": null,
+        "findings": [],
+        "confirmed_findings": [],
+        "preliminary_assessment": null,
+        "uncertainties": [],
+        "recommendations": [],
+        "danger_signs": [],
+        "safety_net": [],
+        "follow_up_plan": null,
+        "doctor_handoff": false,
+        "requirements": [
+          {
+            "key": "khó thở",
+            "target": "present_illness.associated_symptoms",
+            "target_case_id": "case_98f07c03170341b6a56eb98a1caadd94",
+            "priority": "CRITICAL",
+            "source": "AGENT_2",
+            "reason": "Tầm soát triệu chứng chuyển nặng hoặc suy hô hấp.",
+            "applicable": true,
+            "blocking": true,
+            "status": "MISSING",
+            "asked_count": 1,
+            "evidence_ids": [
+              "web_2d588bd10b0cd0e82b1f9d34"
+            ]
+          },
+          {
+            "key": "nhiệt độ",
+            "target": "clinical_data.vitals",
+            "target_case_id": "case_98f07c03170341b6a56eb98a1caadd94",
+            "priority": "HIGH",
+            "source": "AGENT_2",
+            "reason": "Đánh giá mức độ sốt để phân loại mức độ nhẹ hay trung bình.",
+            "applicable": true,
+            "blocking": true,
+            "status": "MISSING",
+            "asked_count": 1,
+            "evidence_ids": [
+              "web_2d588bd10b0cd0e82b1f9d34"
+            ]
+          }
+        ],
+        "draft_response": "Bạn có cảm thấy khó thở không và hiện tại bạn đã đo lại nhiệt độ cơ thể chưa?",
+        "evidence_ids": [
+          "web_2d588bd10b0cd0e82b1f9d34",
+          "web_c7355d0af367864c1c463b5d"
+        ],
+        "recommendation_evidence": {},
+        "rag_sources": [
+          {
+            "chunk_id": "web_2d588bd10b0cd0e82b1f9d34",
+            "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8400346",
+            "pages": [],
+            "heading_path": [
+              "Outpatient Management of COVID-19 Disease: A Holistic Patient-Centered Proposal Based on the Greek Experience"
+            ]
+          },
+          {
+            "chunk_id": "web_c7355d0af367864c1c463b5d",
+            "source": "https://www.cdc.gov/covid/hcp/clinical-care/management-and-treatment.html",
+            "pages": [],
+            "heading_path": [
+              "Clinical Course: Progression, Management, and Treatment | Covid | CDC"
+            ]
+          }
+        ],
+        "doctor_reason": null,
+        "error": null,
+        "safety_check": null,
+        "evidence_review": {
+          "action": "NEED_MORE_INFO",
+          "search_web_required": false,
+          "web_query": null,
+          "evidence_type": "CLINICAL_GUIDELINE",
+          "supported_claims": [
+            "Most patients with mild or moderate COVID-19 can be managed in an outpatient setting with supportive care or authorized antivirals for those at risk.",
+            "Antiviral treatment like ritonavir-boosted nirmatrelvir should be started as soon as possible and within 5 days of symptom onset.",
+            "Severe illness from COVID-19 is defined by oxygen saturation <94% on room air, respiratory rate >30 breaths/min, or lung infiltrates >50%."
+          ],
+          "assessment_support": [
+            {
+              "chunk_id": "web_2d588bd10b0cd0e82b1f9d34",
+              "statement": "Outpatient management is appropriate for most patients with mild COVID-19 illness."
+            }
+          ],
+          "management_support": [
+            {
+              "chunk_id": "web_c7355d0af367864c1c463b5d",
+              "statement": "Patients with mild or moderate COVID-19 without risk factors may benefit from supportive care and symptomatic treatment."
+            }
+          ],
+          "decision_criteria": [
+            {
+              "key": "nhiệt độ",
+              "target": "clinical_data.vitals",
+              "priority": "HIGH",
+              "reason": "Đánh giá mức độ sốt để phân loại mức độ nhẹ hay trung bình.",
+              "evidence_ids": [
+                "web_2d588bd10b0cd0e82b1f9d34"
+              ]
+            },
+            {
+              "key": "khó thở",
+              "target": "present_illness.associated_symptoms",
+              "priority": "CRITICAL",
+              "reason": "Tầm soát triệu chứng chuyển nặng hoặc suy hô hấp.",
+              "evidence_ids": [
+                "web_2d588bd10b0cd0e82b1f9d34"
+              ]
+            }
+          ],
+          "requirements": [
+            {
+              "key": "khó thở",
+              "target": "present_illness.associated_symptoms",
+              "priority": "CRITICAL",
+              "reason": "Tầm soát triệu chứng chuyển nặng hoặc suy hô hấp.",
+              "evidence_ids": [
+                "web_2d588bd10b0cd0e82b1f9d34"
+              ]
+            },
+            {
+              "key": "nhiệt độ",
+              "target": "clinical_data.vitals",
+              "priority": "HIGH",
+              "reason": "Đánh giá mức độ sốt để phân loại mức độ nhẹ hay trung bình.",
+              "evidence_ids": [
+                "web_2d588bd10b0cd0e82b1f9d34"
+              ]
+            }
+          ],
+          "missing_fields": [],
+          "evidence_ids": [
+            "web_2d588bd10b0cd0e82b1f9d34",
+            "web_c7355d0af367864c1c463b5d"
+          ],
+          "reason": "Đã có đủ hướng dẫn chuyên môn và triệu chứng ban đầu của bệnh nhân COVID-19 thể nhẹ để tiến hành đánh giá và chăm sóc ngoại trú."
+        },
+        "conclusion_review": null,
+        "search_web_required": false,
+        "conflict_impacts": [],
+        "conflict_input_hash": null
+      }
+    }
+  }
+}

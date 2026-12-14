@@ -1,0 +1,94 @@
+LIVE GEMINI API - patient findings review update - 2026-12-11
+Conversation: conv_ffb8be8c0cd34b33bf01c384265b490a
+Completed: True
+
+/conversations
+HTTP: 201; seconds: 0.23
+STATUS: None
+
+/conversations/conv_ffb8be8c0cd34b33bf01c384265b490a/messages
+HTTP: 200; seconds: 12.5
+USER: Tôi 30 tuổi, bị đau đầu.
+AI: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Tình trạng đau đầu của bạn đã bắt đầu từ khi nào và bạn bị tình trạng này kéo dài trong bao lâu rồi?
+STATUS: COMPLETED
+
+/conversations/conv_ffb8be8c0cd34b33bf01c384265b490a/messages
+HTTP: 200; seconds: 12.52
+USER: Cơn đau hiện tại bắt đầu từ sáng hôm qua. Cơn đau hiện tại kéo dài khoảng một ngày.
+AI: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Cơn đau đầu của bạn xuất hiện ở vị trí nào và tình trạng đau có thuyên giảm, nặng hơn hay vẫn giữ nguyên kể từ khi bắt đầu?
+STATUS: COMPLETED
+
+/conversations/conv_ffb8be8c0cd34b33bf01c384265b490a/messages
+HTTP: 200; seconds: 13.7
+USER: Từ lúc bắt đầu đến nay mức độ đau nhìn chung không thay đổi. Đau ở cả hai bên vùng trán, không lan ra nơi khác.
+ERROR: {"stage": "extraction", "code": "VALIDATION", "message": "Invalid structured response: response: value_error", "retryable": true}
+STATUS: FAILED
+
+/conversations/conv_ffb8be8c0cd34b33bf01c384265b490a/messages/msg_003/retry
+HTTP: 200; seconds: 18.84
+AI: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Ngoài đau đầu, bạn có gặp thêm triệu chứng nào khác không và điều gì làm cơn đau trở nên nặng hơn?
+STATUS: COMPLETED
+
+/conversations/conv_ffb8be8c0cd34b33bf01c384265b490a/messages
+HTTP: 200; seconds: 16.41
+USER: Ngoài đau đầu tôi không có triệu chứng nào khác kèm theo. Tôi không sốt, không cứng cổ, không yếu liệt hoặc tê, không nói khó, không lú lẫn hay co giật. Không nhìn mờ, nhìn đôi, buồn nôn, nôn, sợ ánh sáng hoặc tiếng động. Không nghẹt mũi hay chảy mũi. Thường xuất hiện sau khi làm việc căng thẳng và ngủ ít. Không tăng đau khi đi lại, ho, gắng sức, cúi người hoặc đổi tư thế.
+AI: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Điều gì giúp cơn đau đầu của bạn thuyên giảm hơn không?
+STATUS: COMPLETED
+
+/conversations/conv_ffb8be8c0cd34b33bf01c384265b490a/messages
+HTTP: 200; seconds: 10.02
+USER: Nghỉ ngơi và ngủ giúp giảm đau phần nào; tôi chưa dùng thuốc giảm đau.
+AI: Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+STATUS: COMPLETED
+
+/conversations/conv_ffb8be8c0cd34b33bf01c384265b490a/consultation
+HTTP: 200; seconds: 42.52
+AI: Khi cơn đau đầu xuất hiện, nó đến đột ngột hay từ từ? Cảm giác đau như thế nào (ví dụ: ê ẩm, căng tức, nhói) và mức độ đau ảnh hưởng ra sao đến giấc ngủ hoặc các hoạt động hàng ngày của bạn?
+STATUS: NEED_MORE_INFO
+
+/conversations/conv_ffb8be8c0cd34b33bf01c384265b490a/messages
+HTTP: 200; seconds: 10.8
+USER: Đau tăng từ từ, tôi không nhớ chính xác bao nhiêu phút, không đột ngột dữ dội. Đau âm ỉ kiểu siết nhẹ hai bên trán, không giật theo nhịp mạch. Tôi không biết chấm mấy điểm, nhưng đau nhẹ và vẫn làm việc được.
+AI: Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+STATUS: COMPLETED
+
+/conversations/conv_ffb8be8c0cd34b33bf01c384265b490a/consultation
+HTTP: 200; seconds: 54.05
+ERROR: {"stage": "conclusion_review", "code": "VALIDATION", "message": "Response failed source, case or answer consistency checks", "retryable": true}
+STATUS: FAILED
+
+/conversations/conv_ffb8be8c0cd34b33bf01c384265b490a/consultation
+HTTP: 200; seconds: 30.62
+AI: Nhận định sơ bộ:
+- Đau đầu căng cơ (Tension-type headache)
+- Đau đầu căng cơ (Tension-type headache) dạng nguyên phát.
+
+Căn cứ từ thông tin bạn cung cấp:
+- Người bệnh có các đặc điểm điển hình của đau đầu căng cơ gồm đau âm ỉ, kiểu siết chặt, ở cả hai bên trán, mức độ nhẹ, không tăng nặng khi vận động thể chất thông thường, không kèm theo buồn nôn, sợ ánh sáng hay tiếng động.
+
+Mức độ chắc chắn và giới hạn đánh giá:
+- Chẩn đoán dựa trên triệu chứng lâm sàng điển hình; qua những dấu hiệu đã hỏi, chưa ghi nhận yếu tố nghi ngờ nguyên nhân thứ phát nguy hiểm.
+- Chưa có thông tin về tiền sử bệnh lý toàn thân hoặc các lần đau đầu tương tự trước đây.
+- Chưa ghi nhận điểm đau cơ quanh sọ, tuy nhiên triệu chứng hoàn toàn phù hợp với thể đau đầu căng cơ thông thường.
+
+Đánh giá nguy cơ theo thông tin đã khai thác:
+- Qua những dấu hiệu đã hỏi, chưa ghi nhận dấu hiệu báo động nguy hiểm cấp tính hay triệu chứng thần kinh khu trú.
+
+Hướng xử trí:
+- Áp dụng các biện pháp thư giãn, nghỉ ngơi hợp lý và đảm bảo giấc ngủ đầy đủ vì đây là yếu tố giúp giảm đau hiệu quả đã được ghi nhận.
+- Nếu cần thiết sử dụng thuốc giảm đau thông thường (như paracetamol hoặc NSAIDs), cần tham khảo ý kiến bác sĩ hoặc dược sĩ để chọn loại phù hợp với tình trạng sức khỏe cá nhân và tránh lạm dụng thuốc gây đau đầu do dùng thuốc quá mức.
+
+Theo dõi và tái khám:
+- Theo dõi tiến triển của cơn đau đầu, ghi chép lại tần suất, mức độ và các yếu tố khởi phát (như căng thẳng, thiếu ngủ) trong nhật ký đau đầu nếu cần thiết để trao đổi khi tái khám định kỳ hoặc khi triệu chứng không cải thiện.
+
+Dấu hiệu cảnh báo cần lưu ý:
+- Đau đầu dữ dội khởi phát đột ngột (đau sét đánh)
+- Sốt cao kèm cứng cổ
+- Yếu liệt tay chân, tê bì đột ngột, nói khó hoặc mất ngôn ngữ
+- Lú lẫn, co giật hoặc thay đổi ý thức
+- Nhìn mờ hoặc nhìn đôi đột ngột
+
+Dấu hiệu cảnh báo và hành động cần thực hiện:
+- Nếu xuất hiện bất kỳ dấu hiệu nguy hiểm nào kể trên, cần đến ngay cơ sở y tế gần nhất để được đánh giá cấp cứu.
+- Nếu cơn đau đầu kéo dài không dỡ, tăng tần suất hoặc không đáp ứng với nghỉ ngơi, hãy đi khám tại cơ sở y tế chuyên khoa ngoại thần kinh hoặc nội thần kinh.
+STATUS: READY_FOR_REVIEW

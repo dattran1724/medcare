@@ -58,8 +58,14 @@ class EvidenceReview(Schema):
     decision_criteria: list[EvidenceRequirement] = Field(max_length=8)
     requirements: list[EvidenceRequirement] = Field(max_length=5)
     missing_fields: list[FactField] = Field(max_length=5)
-    evidence_ids: list[NonEmpty] = Field(min_length=1)
+    evidence_ids: list[NonEmpty]
     reason: NonEmpty = Field(max_length=1000)
+
+    @model_validator(mode="after")
+    def check_selected_sources(self):
+        if not self.evidence_ids and (self.action != "HANDOFF_DOCTOR" or self.evidence_type != "INSUFFICIENT"):
+            raise ValueError("Only an insufficient evidence review may select no sources")
+        return self
 
 
 class ExplanationDetail(Schema):
@@ -76,6 +82,13 @@ class GroundingCheck(Schema):
     supported: bool
     evidence_ids: list[NonEmpty]
     reason: NonEmpty = Field(max_length=300)
+
+
+class ConflictImpact(Schema):
+    conflict_id: NonEmpty
+    blocks_conclusion: bool
+    reason: NonEmpty = Field(max_length=700)
+    evidence_ids: list[NonEmpty] = Field(min_length=1)
 
 
 class ConclusionReview(Schema):
@@ -129,6 +142,7 @@ class ConsultationAnswer(Schema):
     evidence_ids: list[NonEmpty] = Field(default_factory=list)
     recommendation_evidence: dict[str, list[NonEmpty]] = Field(default_factory=dict)
     doctor_reason: NonEmpty | None = None
+    conflict_impacts: list[ConflictImpact] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def check_status(self):
@@ -175,3 +189,5 @@ class ConsultationOutput(Schema):
     evidence_review: EvidenceReview | None = None
     conclusion_review: ConclusionReview | None = None
     search_web_required: bool = False
+    conflict_impacts: list[ConflictImpact] = Field(default_factory=list)
+    conflict_input_hash: NonEmpty | None = None

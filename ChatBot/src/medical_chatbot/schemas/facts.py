@@ -49,6 +49,10 @@ class FactField(StrEnum):
                     key = key[len(prefix):]
                     break
             else:
+                if self == self.VITALS and key.casefold().strip().replace("_", " ") in {
+                        "temperature", "body temperature", "nhiệt độ", "nhiet do",
+                        "nhiệt độ cơ thể", "nhiet do co the"}:
+                    return "temperature"
                 return key
 
     @property
@@ -73,6 +77,7 @@ INTAKE_FIELD_GUIDANCE = {
     "present_illness.character": "What it feels like, e.g. pressing, tightening or pulsating; not pain intensity.",
     "present_illness.severity": "Intensity and effect on normal activity, in the patient's words or their reported score.",
     "clinical_data.other": "Additional named history items. Sudden/gradual onset is key onset_pattern here, never present_illness.onset. A reported symptom is not an examination finding.",
+    "clinical_data.vitals": "Reported measurements. Use key temperature for body temperature. Keep the measured value and its stated unit, e.g. '37,8 độ C'. A feeling of fever or no measurement is not a reading.",
     "present_illness.associated_symptoms": "Other symptoms occurring with the main complaint; accept an explicit denial as ABSENT.",
     "present_illness.aggravating_factors": "What makes the symptom worse; accept an explicit denial as ABSENT.",
     "present_illness.relieving_factors": "What makes the symptom better; accept an explicit denial as ABSENT.",

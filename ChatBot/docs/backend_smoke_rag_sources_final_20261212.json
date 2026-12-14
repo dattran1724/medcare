@@ -1,0 +1,503 @@
+{
+  "model": "models/gemini-flash-lite-latest",
+  "provider_interval_seconds": 20,
+  "api": "FastAPI TestClient with actual agents, local in-memory SQLite",
+  "retrieval": "Live Atlas and Tavily when requested",
+  "cases": {
+    "covid_web": {
+      "fixture": "covid_web",
+      "conversation_id": "conv_backend_smoke_3cc16669bfdd4d9d93947f499e653fd5",
+      "inputs_from_prior_synthetic_session": [
+        "Tôi 30 tuổi, nam, test nhanh COVID-19 dương tính sáng nay. Từ hôm qua hơi ho khan và rát họng, nhiệt độ đo 37,8 độ C. Tôi muốn biết cách chăm sóc theo hướng dẫn y khoa cập nhật mới nhất.",
+        "Khoảng một ngày. Mức độ chưa thay đổi.",
+        "Tôi hơi rát ở vùng cổ họng. Nói nhiều làm ho tăng nhẹ.",
+        "Uống nước thấy cổ họng dễ chịu hơn."
+      ],
+      "searches": [
+        {
+          "provider": "ATLAS",
+          "query": "test nhanh COVID-19: dương tính sáng nay Từ hôm qua hơi ho khan và rát họng, nhiệt độ đo 37,8 độ C. người lớn vùng cổ họng đánh giá và hướng xử trí dấu hiệu nguy hiểm",
+          "hits": [
+            {
+              "chunk_id": "68d7f97df1aef035d353d6de",
+              "source": "Sach-huong-dan-chan-doan-va-dieu-tri-benh-tre-em-cap-nhat-nam-2020.md",
+              "pages": [
+                219
+              ],
+              "heading_path": [
+                "3. CHẨN ĐOÁN",
+                "3.2. Biểu hiện lâm sàng"
+              ]
+            },
+            {
+              "chunk_id": "70e68945a3a08e0167de7993",
+              "source": "Sach-huong-dan-chan-doan-va-dieu-tri-benh-tre-em-cap-nhat-nam-2020.md",
+              "pages": [
+                29
+              ],
+              "heading_path": [
+                "3.CHẨN ĐOÁN",
+                "3.1. Lâm sàng"
+              ]
+            },
+            {
+              "chunk_id": "f5a554b6f10e4a6a5c29d00e",
+              "source": "Sach-huong-dan-chan-doan-va-dieu-tri-benh-tre-em-cap-nhat-nam-2020.md",
+              "pages": [
+                259
+              ],
+              "heading_path": [
+                "2. LÂM SÀNG",
+                "2.1 Bạch hầu họng",
+                "2.1.2. Thời kỳ khởi phát"
+              ]
+            },
+            {
+              "chunk_id": "511298e08c8579a4d3b02745",
+              "source": "3375_QD-BYT_679213.md",
+              "pages": [
+                248
+              ],
+              "heading_path": [
+                "4. THẬN TRỌNG"
+              ]
+            },
+            {
+              "chunk_id": "3e8e197b9c44352138089c3f",
+              "source": "Sach-huong-dan-chan-doan-va-dieu-tri-benh-tre-em-cap-nhat-nam-2020.md",
+              "pages": [
+                259
+              ],
+              "heading_path": [
+                "2. LÂM SÀNG",
+                "2.1 Bạch hầu họng",
+                "2.1.3. Thời kỳ toàn phát"
+              ]
+            }
+          ]
+        },
+        {
+          "provider": "WEB",
+          "query": "outpatient COVID-19 treatment management guidelines mild symptoms",
+          "hits": [
+            {
+              "chunk_id": "web_b24229df4ccbd593a137fe68",
+              "source": "https://www.idsociety.org/globalassets/idsa/practice-guidelines/covid-19/treatment/antiviral-treatment-for-mild-to-moderate-covid-19-in-adults.pdf",
+              "pages": [],
+              "heading_path": [
+                "2025 Clinical Practice Guideline Update by the Infectious Diseases Society of America"
+              ]
+            },
+            {
+              "chunk_id": "web_19f4c3dddfd934fbc4b6e976",
+              "source": "https://www.cdc.gov/covid/hcp/clinical-care/outpatient-treatment.html",
+              "pages": [],
+              "heading_path": [
+                "COVID-19 Treatment Clinical Care for Outpatients | Covid | CDC"
+              ]
+            },
+            {
+              "chunk_id": "web_c153237fdb2c36e3f724c737",
+              "source": "https://archive.cdc.gov/www_cdc_gov/coronavirus/2019-ncov/hcp/clinical-care/outpatient-treatment-overview.html",
+              "pages": [],
+              "heading_path": [
+                "Interim Clinical Considerations for COVID-19 Treatment in Outpatients | CDC"
+              ]
+            },
+            {
+              "chunk_id": "web_c7355d0af367864c1c463b5d",
+              "source": "https://www.cdc.gov/covid/hcp/clinical-care/management-and-treatment.html",
+              "pages": [],
+              "heading_path": [
+                "Clinical Course: Progression, Management, and Treatment | Covid | CDC"
+              ]
+            },
+            {
+              "chunk_id": "web_286d478b049560175d17c661",
+              "source": "https://www.idsociety.org/practice-guideline/covid-19-guideline-treatment-and-management",
+              "pages": [],
+              "heading_path": [
+                "IDSA Guidelines on the Treatment and Management of Patients with COVID-19"
+              ]
+            }
+          ]
+        }
+      ],
+      "state": "DONE",
+      "elapsed_seconds": 249.69,
+      "http_status": 200,
+      "response": {
+        "status": "READY_FOR_REVIEW",
+        "purpose": "USER_CONCLUSION",
+        "summary": "Bệnh nhân nam 30 tuổi, test nhanh COVID-19 dương tính, xuất hiện ho khan, rát họng và sốt nhẹ (37,8°C) từ hôm qua, hiện tại mức độ ổn định và chưa ghi nhận yếu tố nguy cơ nặng.",
+        "problem_statement": "Ho khan, rát họng kèm sốt nhẹ và xét nghiệm test nhanh COVID-19 dương tính trong thời gian khoảng 1 ngày.",
+        "working_assessment": "COVID-19 thể nhẹ ở người trưởng thành không có yếu tố nguy cơ cao tiến triển nặng.",
+        "leading_explanation": "Nhiễm SARS-CoV-2 (COVID-19) thể nhẹ với triệu chứng hô hấp trên và sốt nhẹ.",
+        "leading_explanation_reason": "Bệnh nhân có kết quả test nhanh COVID-19 dương tính, kèm theo các triệu chứng điển hình như ho khan, rát họng và sốt nhẹ bắt đầu từ hôm qua.",
+        "possible_explanations": [
+          "Nhiễm SARS-CoV-2 (COVID-19) thể nhẹ với triệu chứng hô hấp trên và sốt nhẹ."
+        ],
+        "explanation_details": [
+          {
+            "name": "Nhiễm SARS-CoV-2 (COVID-19) thể nhẹ với triệu chứng hô hấp trên và sốt nhẹ.",
+            "why_it_fits": "Bệnh nhân có test nhanh dương tính và các triệu chứng ho khan, rát họng, sốt nhẹ phù hợp với giai đoạn cấp tính của COVID-19 thể nhẹ.",
+            "what_is_missing_or_against": "Chưa ghi nhận các yếu tố nguy cơ cao tiến triển nặng hoặc triệu chứng suy hô hấp.",
+            "evidence_ids": [
+              "web_b24229df4ccbd593a137fe68",
+              "web_c7355d0af367864c1c463b5d"
+            ]
+          }
+        ],
+        "risk_level": "NOT_ESTABLISHED",
+        "risk_rationale": "Bệnh nhân 30 tuổi, không có yếu tố nguy cơ nặng, triệu chứng ở mức độ nhẹ và có yếu tố giảm nhẹ khi uống nước, chưa ghi nhận dấu hiệu nguy hiểm.",
+        "diagnosis_status": "Chẩn đoán COVID-19 thể nhẹ dựa trên xét nghiệm dương tính và triệu chứng lâm sàng; chưa đánh giá toàn diện tiền sử dùng thuốc chi tiết.",
+        "urgency": "MONITOR_AND_FOLLOW_UP",
+        "findings": [
+          "Test nhanh COVID-19 dương tính sáng nay",
+          "Ho khan và rát họng từ hôm qua",
+          "Nhiệt độ đo 37,8 độ C",
+          "Uống nước làm cổ họng dễ chịu hơn",
+          "Nói nhiều làm ho tăng nhẹ"
+        ],
+        "confirmed_findings": [
+          "Test nhanh COVID-19 dương tính",
+          "Ho khan",
+          "Rát họng",
+          "Nhiệt độ 37,8 độ C"
+        ],
+        "preliminary_assessment": "Qua những dấu hiệu đã hỏi, chưa ghi nhận các yếu tố nguy cơ cao hoặc dấu hiệu cảnh báo nặng; phù hợp theo dõi và điều trị triệu chứng tại nhà.",
+        "uncertainties": [
+          "Chưa có thông tin chi tiết về tiền sử dùng thuốc đầy đủ để sàng lọc tương tác thuốc tiềm ẩn."
+        ],
+        "recommendations": [
+          "Nghỉ ngơi và áp dụng biện pháp chăm sóc hỗ trợ triệu chứng như uống đủ nước ấm để làm dịu cổ họng.",
+          "Sử dụng các thuốc hạ sốt, giảm ho hoặc giảm đau không kê đơn khi cần thiết theo hướng dẫn của dược sĩ hoặc nhân viên y tế.",
+          "Thực hiện các biện pháp phòng ngừa lây nhiễm, đeo khẩu trang và ở nhà để tránh lây lan virus."
+        ],
+        "danger_signs": [
+          "Khó thở, thở gấp hoặc cảm giác hụt hơi",
+          "Đau tức ngực liên tục",
+          "Lú lẫn, mất định hướng hoặc tỉnh táo kém",
+          "Sốt cao kéo dài không đáp ứng với thuốc hạ sốt"
+        ],
+        "safety_net": [
+          "Nếu xuất hiện các dấu hiệu nguy hiểm như khó thở, đau tức ngực hoặc lú lẫn, cần liên hệ ngay cơ sở y tế gần nhất hoặc gọi cấp cứu để được đánh giá trực tiếp."
+        ],
+        "follow_up_plan": "Theo dõi sát diễn biến triệu chứng hàng ngày, đo thân nhiệt và đánh giá mức độ ho, rát họng; tái khám hoặc liên hệ y tế nếu các triệu chứng trở nên nặng hơn hoặc không cải thiện.",
+        "doctor_handoff": false,
+        "requirements": [],
+        "draft_response": "Vấn đề bạn đang gặp:\n- Ho khan, rát họng kèm sốt nhẹ và xét nghiệm test nhanh COVID-19 dương tính trong thời gian khoảng 1 ngày.\n\nNhận định sơ bộ:\n- Nhiễm SARS-CoV-2 (COVID-19) thể nhẹ với triệu chứng hô hấp trên và sốt nhẹ.\n- COVID-19 thể nhẹ ở người trưởng thành không có yếu tố nguy cơ cao tiến triển nặng.\n\nCăn cứ từ thông tin bạn cung cấp:\n- Bệnh nhân có kết quả test nhanh COVID-19 dương tính, kèm theo các triệu chứng điển hình như ho khan, rát họng và sốt nhẹ bắt đầu từ hôm qua.\n\nMức độ chắc chắn và giới hạn đánh giá:\n- Chẩn đoán COVID-19 thể nhẹ dựa trên xét nghiệm dương tính và triệu chứng lâm sàng; chưa đánh giá toàn diện tiền sử dùng thuốc chi tiết.\n- Chưa có thông tin chi tiết về tiền sử dùng thuốc đầy đủ để sàng lọc tương tác thuốc tiềm ẩn.\n- Chưa ghi nhận các yếu tố nguy cơ cao tiến triển nặng hoặc triệu chứng suy hô hấp.\n\nĐánh giá nguy cơ theo thông tin đã khai thác:\n- Bệnh nhân 30 tuổi, không có yếu tố nguy cơ nặng, triệu chứng ở mức độ nhẹ và có yếu tố giảm nhẹ khi uống nước, chưa ghi nhận dấu hiệu nguy hiểm.\n\nHướng xử trí:\n- Nghỉ ngơi và áp dụng biện pháp chăm sóc hỗ trợ triệu chứng như uống đủ nước ấm để làm dịu cổ họng.\n- Sử dụng các thuốc hạ sốt, giảm ho hoặc giảm đau không kê đơn khi cần thiết theo hướng dẫn của dược sĩ hoặc nhân viên y tế.\n- Thực hiện các biện pháp phòng ngừa lây nhiễm, đeo khẩu trang và ở nhà để tránh lây lan virus.\n\nTheo dõi và tái khám:\n- Theo dõi sát diễn biến triệu chứng hàng ngày, đo thân nhiệt và đánh giá mức độ ho, rát họng; tái khám hoặc liên hệ y tế nếu các triệu chứng trở nên nặng hơn hoặc không cải thiện.\n\nDấu hiệu cảnh báo cần lưu ý:\n- Khó thở, thở gấp hoặc cảm giác hụt hơi\n- Đau tức ngực liên tục\n- Lú lẫn, mất định hướng hoặc tỉnh táo kém\n- Sốt cao kéo dài không đáp ứng với thuốc hạ sốt\n\nDấu hiệu cảnh báo và hành động cần thực hiện:\n- Nếu xuất hiện các dấu hiệu nguy hiểm như khó thở, đau tức ngực hoặc lú lẫn, cần liên hệ ngay cơ sở y tế gần nhất hoặc gọi cấp cứu để được đánh giá trực tiếp.",
+        "evidence_ids": [
+          "web_19f4c3dddfd934fbc4b6e976",
+          "web_c153237fdb2c36e3f724c737",
+          "web_c7355d0af367864c1c463b5d"
+        ],
+        "recommendation_evidence": {
+          "Nghỉ ngơi và áp dụng biện pháp chăm sóc hỗ trợ triệu chứng như uống đủ nước ấm để làm dịu cổ họng.": [
+            "web_c153237fdb2c36e3f724c737",
+            "web_c7355d0af367864c1c463b5d"
+          ],
+          "Sử dụng các thuốc hạ sốt, giảm ho hoặc giảm đau không kê đơn khi cần thiết theo hướng dẫn của dược sĩ hoặc nhân viên y tế.": [
+            "web_c153237fdb2c36e3f724c737",
+            "web_c7355d0af367864c1c463b5d"
+          ],
+          "Thực hiện các biện pháp phòng ngừa lây nhiễm, đeo khẩu trang và ở nhà để tránh lây lan virus.": [
+            "web_19f4c3dddfd934fbc4b6e976",
+            "web_c7355d0af367864c1c463b5d"
+          ]
+        },
+        "rag_sources": [
+          {
+            "chunk_id": "web_b24229df4ccbd593a137fe68",
+            "source": "https://www.idsociety.org/globalassets/idsa/practice-guidelines/covid-19/treatment/antiviral-treatment-for-mild-to-moderate-covid-19-in-adults.pdf",
+            "pages": [],
+            "heading_path": [
+              "2025 Clinical Practice Guideline Update by the Infectious Diseases Society of America"
+            ]
+          },
+          {
+            "chunk_id": "web_19f4c3dddfd934fbc4b6e976",
+            "source": "https://www.cdc.gov/covid/hcp/clinical-care/outpatient-treatment.html",
+            "pages": [],
+            "heading_path": [
+              "COVID-19 Treatment Clinical Care for Outpatients | Covid | CDC"
+            ]
+          },
+          {
+            "chunk_id": "web_c153237fdb2c36e3f724c737",
+            "source": "https://archive.cdc.gov/www_cdc_gov/coronavirus/2019-ncov/hcp/clinical-care/outpatient-treatment-overview.html",
+            "pages": [],
+            "heading_path": [
+              "Interim Clinical Considerations for COVID-19 Treatment in Outpatients | CDC"
+            ]
+          },
+          {
+            "chunk_id": "web_c7355d0af367864c1c463b5d",
+            "source": "https://www.cdc.gov/covid/hcp/clinical-care/management-and-treatment.html",
+            "pages": [],
+            "heading_path": [
+              "Clinical Course: Progression, Management, and Treatment | Covid | CDC"
+            ]
+          },
+          {
+            "chunk_id": "web_286d478b049560175d17c661",
+            "source": "https://www.idsociety.org/practice-guideline/covid-19-guideline-treatment-and-management",
+            "pages": [],
+            "heading_path": [
+              "IDSA Guidelines on the Treatment and Management of Patients with COVID-19"
+            ]
+          }
+        ],
+        "doctor_reason": null,
+        "error": null,
+        "safety_check": {
+          "decision": "PASS",
+          "reason": "Fields, source IDs and claim-level review passed",
+          "failed_checks": [],
+          "evidence_ids": [
+            "web_19f4c3dddfd934fbc4b6e976",
+            "web_c153237fdb2c36e3f724c737",
+            "web_c7355d0af367864c1c463b5d"
+          ],
+          "requires_doctor": false
+        },
+        "evidence_review": {
+          "action": "READY_FOR_REVIEW",
+          "search_web_required": false,
+          "web_query": null,
+          "evidence_type": "CLINICAL_GUIDELINE",
+          "supported_claims": [
+            "Antiviral treatment in outpatients at risk for severe COVID-19 reduces their risk of hospitalization and death.",
+            "Nirmatrelvir with ritonavir (Paxlovid) and remdesivir (Veklury) are the preferred treatments for eligible patients at high risk for progression to severe COVID-19.",
+            "Antiviral treatment must be started as soon as possible and within 5 to 7 days of symptom onset.",
+            "Patients with mild or moderate COVID-19 without risk factors may benefit from supportive care and symptomatic treatment.",
+            "Clinicians should screen patient medications for serious drug interactions prior to prescribing nirmatrelvir/ritonavir."
+          ],
+          "assessment_support": [
+            {
+              "chunk_id": "web_c7355d0af367864c1c463b5d",
+              "statement": "Helps recognize severity stages and management strategies for mild or moderate COVID-19 in outpatients."
+            }
+          ],
+          "management_support": [
+            {
+              "chunk_id": "web_19f4c3dddfd934fbc4b6e976",
+              "statement": "Outlines outpatient treatment options including nirmatrelvir-ritonavir and remdesivir for eligible patients within specified symptom onset windows."
+            }
+          ],
+          "decision_criteria": [
+            {
+              "key": "ho khan",
+              "target": "present_illness.associated_symptoms",
+              "priority": "HIGH",
+              "reason": "Evaluates associated respiratory symptoms of COVID-19.",
+              "evidence_ids": [
+                "web_c7355d0af367864c1c463b5d"
+              ]
+            },
+            {
+              "key": "rát họng",
+              "target": "present_illness.associated_symptoms",
+              "priority": "HIGH",
+              "reason": "Evaluates upper respiratory symptoms.",
+              "evidence_ids": [
+                "web_c7355d0af367864c1c463b5d"
+              ]
+            },
+            {
+              "key": "sốt",
+              "target": "present_illness.associated_symptoms",
+              "priority": "HIGH",
+              "reason": "Documents associated fever for symptomatic management.",
+              "evidence_ids": [
+                "web_c153237fdb2c36e3f724c737"
+              ]
+            },
+            {
+              "key": "test nhanh COVID-19",
+              "target": "clinical_data.lab_results",
+              "priority": "CRITICAL",
+              "reason": "Confirms SARS-CoV-2 infection status required for specific COVID-19 antiviral therapy.",
+              "evidence_ids": [
+                "web_19f4c3dddfd934fbc4b6e976"
+              ]
+            }
+          ],
+          "requirements": [],
+          "missing_fields": [],
+          "evidence_ids": [
+            "web_19f4c3dddfd934fbc4b6e976",
+            "web_286d478b049560175d17c661",
+            "web_b24229df4ccbd593a137fe68",
+            "web_c153237fdb2c36e3f724c737",
+            "web_c7355d0af367864c1c463b5d"
+          ],
+          "reason": "Đánh giá các triệu chứng và xét nghiệm dương tính với COVID-19 dựa trên hướng dẫn điều trị ngoại trú hiện hành."
+        },
+        "conclusion_review": {
+          "decision": "PASS",
+          "reason": "Tất cả các nhận định, khuyến nghị và đánh giá chất lượng đều hoàn toàn chính xác, tuân thủ đúng chứng cứ lâm sàng và thông tin từ người bệnh.",
+          "issues": [],
+          "requirements": [],
+          "checks": [
+            {
+              "claim_id": "assessment",
+              "supported": true,
+              "evidence_ids": [
+                "fact_029476ebe16a4fee95bdea65579e96e3",
+                "fact_67e9472f70684c38b6ff972228831181",
+                "fact_2fa02e4b59e644b5a8047e7f5e9369cc",
+                "fact_d6374b57440844a0a5bdb7f9b4f507aa",
+                "web_b24229df4ccbd593a137fe68",
+                "web_c7355d0af367864c1c463b5d"
+              ],
+              "reason": "Nhận định sơ bộ phù hợp với triệu chứng và kết quả xét nghiệm của bệnh nhân."
+            },
+            {
+              "claim_id": "risk",
+              "supported": true,
+              "evidence_ids": [
+                "fact_ce8b8268c7f149538176e4c61d65acef",
+                "fact_f1d5aeb56cbd497eb1e44242548d5d23",
+                "web_c7355d0af367864c1c463b5d"
+              ],
+              "reason": "Đánh giá nguy cơ phù hợp với độ tuổi và tình trạng triệu chứng nhẹ."
+            },
+            {
+              "claim_id": "diagnosis_status",
+              "supported": true,
+              "evidence_ids": [],
+              "reason": "Trạng thái chẩn đoán mang tính tạm thời và ghi nhận rõ giới hạn thông tin."
+            },
+            {
+              "claim_id": "follow_up",
+              "supported": true,
+              "evidence_ids": [
+                "web_c7355d0af367864c1c463b5d"
+              ],
+              "reason": "Kế hoạch theo dõi bám sát hướng dẫn y tế cho bệnh nhân ngoại trú."
+            },
+            {
+              "claim_id": "draft_response",
+              "supported": true,
+              "evidence_ids": [
+                "web_19f4c3dddfd934fbc4b6e976",
+                "web_c153237fdb2c36e3f724c737",
+                "web_c7355d0af367864c1c463b5d"
+              ],
+              "reason": "Nội dung phản hồi hoàn toàn nhất quán với các trường dữ liệu."
+            },
+            {
+              "claim_id": "recommendations:0",
+              "supported": true,
+              "evidence_ids": [
+                "web_c153237fdb2c36e3f724c737",
+                "web_c7355d0af367864c1c463b5d"
+              ],
+              "reason": "Khuyến nghị chăm sóc hỗ trợ dựa trên y văn CDC."
+            },
+            {
+              "claim_id": "recommendations:1",
+              "supported": true,
+              "evidence_ids": [
+                "web_c153237fdb2c36e3f724c737",
+                "web_c7355d0af367864c1c463b5d"
+              ],
+              "reason": "Khuyến nghị thuốc triệu chứng phù hợp với hướng dẫn."
+            },
+            {
+              "claim_id": "recommendations:2",
+              "supported": true,
+              "evidence_ids": [
+                "web_19f4c3dddfd934fbc4b6e976",
+                "web_c7355d0af367864c1c463b5d"
+              ],
+              "reason": "Biện pháp phòng ngừa lây nhiễm chuẩn xác."
+            },
+            {
+              "claim_id": "safety_net:0",
+              "supported": true,
+              "evidence_ids": [
+                "web_c7355d0af367864c1c463b5d"
+              ],
+              "reason": "Cảnh báo an toàn đúng với các dấu hiệu nguy hiểm."
+            },
+            {
+              "claim_id": "danger_signs:0",
+              "supported": true,
+              "evidence_ids": [
+                "web_c7355d0af367864c1c463b5d"
+              ],
+              "reason": "Dấu hiệu nguy hiểm hô hấp được hỗ trợ từ y văn."
+            },
+            {
+              "claim_id": "danger_signs:1",
+              "supported": true,
+              "evidence_ids": [
+                "web_c7355d0af367864c1c463b5d"
+              ],
+              "reason": "Dấu hiệu đau ngực là triệu chứng cảnh báo chuẩn."
+            },
+            {
+              "claim_id": "danger_signs:2",
+              "supported": true,
+              "evidence_ids": [
+                "web_c7355d0af367864c1c463b5d"
+              ],
+              "reason": "Dấu hiệu thần kinh lú lẫn được hỗ trợ từ y văn."
+            },
+            {
+              "claim_id": "danger_signs:3",
+              "supported": true,
+              "evidence_ids": [
+                "web_c7355d0af367864c1c463b5d"
+              ],
+              "reason": "Sốt cao kéo dài là dấu hiệu cảnh báo phù hợp."
+            },
+            {
+              "claim_id": "quality:patient_findings",
+              "supported": true,
+              "evidence_ids": [
+                "fact_029476ebe16a4fee95bdea65579e96e3",
+                "fact_2fa02e4b59e644b5a8047e7f5e9369cc",
+                "fact_67e9472f70684c38b6ff972228831181",
+                "fact_d6374b57440844a0a5bdb7f9b4f507aa"
+              ],
+              "reason": "Bảo tồn chính xác nguồn và mức độ chắc chắn của các triệu chứng bệnh nhân."
+            },
+            {
+              "claim_id": "quality:explanation",
+              "supported": true,
+              "evidence_ids": [],
+              "reason": "Giải thích rõ ràng tình trạng bệnh dựa trên dữ liệu người bệnh."
+            },
+            {
+              "claim_id": "quality:actions",
+              "supported": true,
+              "evidence_ids": [],
+              "reason": "Hành động xử trí cụ thể, có căn cứ từ tài liệu hướng dẫn."
+            },
+            {
+              "claim_id": "quality:follow_up",
+              "supported": true,
+              "evidence_ids": [],
+              "reason": "Phân định rõ ràng giữa theo dõi thường quy và chăm sóc cấp cứu."
+            },
+            {
+              "claim_id": "quality:consistency",
+              "supported": true,
+              "evidence_ids": [],
+              "reason": "Bản thảo duy trì tính nhất quán hoàn toàn với các cấu trúc thông tin."
+            }
+          ],
+          "draft_hash": "eca4b341d1c3a53234d4f4fb7c93bac23370d6f1fefa9976a9750b895a455e78",
+          "search_web_required": false,
+          "web_query": null
+        },
+        "search_web_required": false,
+        "conflict_impacts": [],
+        "conflict_input_hash": null
+      }
+    }
+  }
+}

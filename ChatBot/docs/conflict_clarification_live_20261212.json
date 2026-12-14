@@ -1,0 +1,28 @@
+[
+  {
+    "scope": "Real configured model, direct extraction/merge, not full HTTP flow",
+    "input": "Về vị trí đau vừa hỏi, tôi không nhớ chính xác. Tôi 30 tuổi.",
+    "expected": "UNKNOWN",
+    "question": {
+      "message_id": "q1",
+      "role": "AI",
+      "content": "Đau cả hai nơi, chuyển vị trí hay muốn sửa lại?",
+      "timestamp": "2026-11-02T10:00:00+07:00",
+      "case_ids": [
+        "c1"
+      ],
+      "asked_requirements": [],
+      "asked_conflicts": [
+        "fact_72eca40396b24f82a2f64eacc6778c81"
+      ],
+      "conflict_answers": []
+    },
+    "passed": false,
+    "error": {
+      "stage": "extraction",
+      "code": "PROVIDER",
+      "message": "Gemini request failed (HTTP 429)",
+      "retryable": true
+    }
+  }
+]

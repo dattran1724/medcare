@@ -136,7 +136,10 @@ def main():
         question_json=question_provider,
     )
     with TestClient(create_app(graph, database_path=":memory:")) as client:
-        created = client.post("/conversations", json={"patient_id": "test_vi_full_flow"}).json()
+        account = client.post("/auth/register", json={"name": "Synthetic Patient",
+            "email": "synthetic@example.invalid", "password": "SyntheticPatient123!"})
+        account.raise_for_status()
+        created = client.post("/conversations").json()
         base = f"/conversations/{created['conversation']['conversation_id']}"
         turns = [
             ("msg_001", "Tôi bị đau đầu khoảng hai ngày."),

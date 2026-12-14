@@ -1,0 +1,1783 @@
+{
+  "name": "doctor_back_existing",
+  "conversation_id": "conv_20005551278c4292a8a6590601d01ce1",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/conversations/conv_20005551278c4292a8a6590601d01ce1",
+      "input": null,
+      "http_status": 200,
+      "elapsed_seconds": 0.14,
+      "response": {
+        "conversation": {
+          "conversation_id": "conv_20005551278c4292a8a6590601d01ce1",
+          "patient_id": "matrix_doctor_back_e1d2bcd7",
+          "messages": [
+            {
+              "message_id": "msg_001",
+              "role": "USER",
+              "content": "Tôi 30 tuổi, đau lưng dưới từ hôm qua và muốn gặp bác sĩ.",
+              "timestamp": "2026-12-11T11:22:51.995100Z",
+              "case_ids": [
+                "case_11f27b37091945f8ae9dd578e351ef27"
+              ],
+              "asked_requirements": []
+            },
+            {
+              "message_id": "ai_414d28909b70491a9c905777b8568ec7",
+              "role": "AI",
+              "content": "Đã ghi nhận yêu cầu gặp bác sĩ của bạn; chưa có xác nhận bác sĩ tiếp nhận.",
+              "timestamp": "2026-12-11T11:22:58.802771Z",
+              "case_ids": [
+                "case_11f27b37091945f8ae9dd578e351ef27"
+              ],
+              "asked_requirements": []
+            },
+            {
+              "message_id": "msg_002",
+              "role": "USER",
+              "content": "Đau nhẹ, không đổi, ở thắt lưng, không lan, không có triệu chứng kèm. Cúi làm đau tăng, nghỉ giúp giảm.",
+              "timestamp": "2026-12-11T11:23:05.178688Z",
+              "case_ids": [
+                "case_11f27b37091945f8ae9dd578e351ef27"
+              ],
+              "asked_requirements": []
+            },
+            {
+              "message_id": "ai_0932fe7640f54d2fbb48e3855a070137",
+              "role": "AI",
+              "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Bạn bị đau lưng này tính đến nay là khoảng bao lâu rồi?",
+              "timestamp": "2026-12-11T11:23:16.528846Z",
+              "case_ids": [
+                "case_11f27b37091945f8ae9dd578e351ef27"
+              ],
+              "asked_requirements": [
+                {
+                  "key": "duration",
+                  "target": "present_illness.duration",
+                  "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+                  "priority": "HIGH",
+                  "source": "CORE",
+                  "reason": "Initial intake: duration",
+                  "applicable": true,
+                  "blocking": true,
+                  "status": "MISSING",
+                  "asked_count": 0,
+                  "evidence_ids": []
+                }
+              ]
+            },
+            {
+              "message_id": "msg_003",
+              "role": "USER",
+              "content": "Trong lúc chờ bác sĩ tôi vẫn muốn trao đổi thêm với AI.",
+              "timestamp": "2026-12-11T11:23:23.603907Z",
+              "case_ids": [
+                "case_11f27b37091945f8ae9dd578e351ef27"
+              ],
+              "asked_requirements": []
+            },
+            {
+              "message_id": "ai_3ab22b6cca0b4c978fd2cd4a7ce9f025",
+              "role": "AI",
+              "content": "Bạn đã bị đau lưng này trong bao lâu rồi?",
+              "timestamp": "2026-12-11T11:23:37.694432Z",
+              "case_ids": [
+                "case_11f27b37091945f8ae9dd578e351ef27"
+              ],
+              "asked_requirements": [
+                {
+                  "key": "duration",
+                  "target": "present_illness.duration",
+                  "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+                  "priority": "HIGH",
+                  "source": "CORE",
+                  "reason": "Initial intake: duration",
+                  "applicable": true,
+                  "blocking": true,
+                  "status": "MISSING",
+                  "asked_count": 1,
+                  "evidence_ids": []
+                }
+              ]
+            },
+            {
+              "message_id": "ai_6f3a209073014ea9b84a714e94904b95",
+              "role": "AI",
+              "content": "Dạ, bạn bị tình trạng đau lưng này từ khoảng khi nào hoặc đã được mấy hôm rồi ạ?",
+              "timestamp": "2026-12-11T11:23:48.247874Z",
+              "case_ids": [
+                "case_11f27b37091945f8ae9dd578e351ef27"
+              ],
+              "asked_requirements": [
+                {
+                  "key": "duration",
+                  "target": "present_illness.duration",
+                  "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+                  "priority": "HIGH",
+                  "source": "CORE",
+                  "reason": "Initial intake: duration",
+                  "applicable": true,
+                  "blocking": true,
+                  "status": "MISSING",
+                  "asked_count": 3,
+                  "evidence_ids": []
+                }
+              ]
+            },
+            {
+              "message_id": "msg_004",
+              "role": "USER",
+              "content": "Khoảng một ngày rồi.",
+              "timestamp": "2026-12-11T11:28:37.803745Z",
+              "case_ids": [
+                "case_11f27b37091945f8ae9dd578e351ef27"
+              ],
+              "asked_requirements": []
+            },
+            {
+              "message_id": "ai_e3665572fcf243fb94ae0e07bfbc9406",
+              "role": "AI",
+              "content": "Mình đã ghi nhận thông tin bổ sung. Hội thoại vẫn đang chờ bác sĩ tiếp nhận.",
+              "timestamp": "2026-12-11T11:28:44.763213Z",
+              "case_ids": [
+                "case_11f27b37091945f8ae9dd578e351ef27"
+              ],
+              "asked_requirements": []
+            },
+            {
+              "message_id": "ai_517119c9872443a186171c7799a8e616",
+              "role": "AI",
+              "content": "Cơn đau của bạn bắt đầu một cách đột ngột hay diễn ra từ từ ạ?",
+              "timestamp": "2026-12-11T11:28:59.550606Z",
+              "case_ids": [
+                "case_11f27b37091945f8ae9dd578e351ef27"
+              ],
+              "asked_requirements": [
+                {
+                  "key": "onset_pattern",
+                  "target": "clinical_data.other",
+                  "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+                  "priority": "HIGH",
+                  "source": "AGENT_2",
+                  "reason": "Phân biệt khởi phát đột ngột do chấn thương/thoát vị/vỡ phình với khởi phát từ từ.",
+                  "applicable": true,
+                  "blocking": true,
+                  "status": "MISSING",
+                  "asked_count": 1,
+                  "evidence_ids": [
+                    "f0e76e15abc7978650221687",
+                    "dc714ebaa8b8796dc4f2e214"
+                  ]
+                }
+              ]
+            },
+            {
+              "message_id": "msg_005",
+              "role": "USER",
+              "content": "Tôi không biết thông tin này.",
+              "timestamp": "2026-12-11T11:29:06.044040Z",
+              "case_ids": [
+                "case_11f27b37091945f8ae9dd578e351ef27"
+              ],
+              "asked_requirements": []
+            },
+            {
+              "message_id": "ai_5ebd8b2a8f834d2fb8484d3f63d3ce53",
+              "role": "AI",
+              "content": "Mình đã ghi nhận thông tin bổ sung. Hội thoại vẫn đang chờ bác sĩ tiếp nhận.",
+              "timestamp": "2026-12-11T11:29:12.430398Z",
+              "case_ids": [
+                "case_11f27b37091945f8ae9dd578e351ef27"
+              ],
+              "asked_requirements": []
+            }
+          ],
+          "clinical_state": {
+            "patient_info": {
+              "age": 30,
+              "sex": null,
+              "pregnancy_status": null
+            },
+            "medical_history": {
+              "conditions": [],
+              "surgical_history": [],
+              "current_medications": [],
+              "allergies": [],
+              "family_history": []
+            },
+            "current_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+            "cases": [
+              {
+                "case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+                "chief_complaint": "đau lưng dưới",
+                "status": "ACTIVE",
+                "response_mode": "AI_ACTIVE",
+                "present_illness": {
+                  "onset": "hôm qua",
+                  "duration": "Khoảng một ngày rồi.",
+                  "episode_duration": null,
+                  "frequency": null,
+                  "course": "không đổi",
+                  "location": "ở thắt lưng, không lan",
+                  "character": null,
+                  "severity": "Đau nhẹ",
+                  "associated_symptoms": [],
+                  "aggravating_factors": [
+                    "Cúi làm đau tăng"
+                  ],
+                  "relieving_factors": [
+                    "nghỉ giúp giảm"
+                  ]
+                },
+                "clinical_data": {
+                  "vitals": {},
+                  "lab_results": [],
+                  "imaging": [],
+                  "other": []
+                },
+                "progress_history": [],
+                "risk_assessment": {
+                  "level": "NOT_ASSESSED",
+                  "danger_signs": [],
+                  "requires_emergency_care": false,
+                  "requires_in_person_evaluation": false
+                },
+                "missing_information": [
+                  {
+                    "key": "onset_pattern",
+                    "target": "clinical_data.other",
+                    "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+                    "priority": "HIGH",
+                    "source": "AGENT_2",
+                    "reason": "Phân biệt khởi phát đột ngột do chấn thương/thoát vị/vỡ phình với khởi phát từ từ.",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "UNKNOWN",
+                    "asked_count": 1,
+                    "evidence_ids": [
+                      "f0e76e15abc7978650221687",
+                      "dc714ebaa8b8796dc4f2e214"
+                    ]
+                  }
+                ],
+                "workflow": {
+                  "status": "WAITING_DOCTOR",
+                  "next_action": "HANDOFF_DOCTOR"
+                },
+                "doctor_handoff": null
+              }
+            ]
+          }
+        },
+        "facts": [
+          {
+            "fact_id": "fact_d7b60be67fb74314a2a47addee13825c",
+            "field": "patient_info.age",
+            "key": "age",
+            "value": 30,
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Tôi 30 tuổi"
+            },
+            "target_case_id": null,
+            "observed_at": "2026-12-11T11:22:51.995100Z"
+          },
+          {
+            "fact_id": "fact_3ea270e9906a49528b61d7004fbc4cba",
+            "field": "chief_complaint",
+            "key": "chief_complaint",
+            "value": "đau lưng dưới",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "đau lưng dưới"
+            },
+            "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+            "observed_at": "2026-12-11T11:22:51.995100Z"
+          },
+          {
+            "fact_id": "fact_026dc5819efc49d0a0c1853d2150292c",
+            "field": "present_illness.onset",
+            "key": "onset",
+            "value": "hôm qua",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "từ hôm qua"
+            },
+            "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+            "observed_at": "2026-12-11T11:22:51.995100Z"
+          },
+          {
+            "fact_id": "fact_345e96d273ec4813bc4c074657f3b678",
+            "field": "present_illness.severity",
+            "key": "severity",
+            "value": "Đau nhẹ",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_002",
+              "source_text": "Đau nhẹ"
+            },
+            "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+            "observed_at": "2026-12-11T11:23:05.178688Z"
+          },
+          {
+            "fact_id": "fact_d0245ea77d8c4fd19d5dde8e378e2794",
+            "field": "present_illness.course",
+            "key": "course",
+            "value": "không đổi",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_002",
+              "source_text": "không đổi"
+            },
+            "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+            "observed_at": "2026-12-11T11:23:05.178688Z"
+          },
+          {
+            "fact_id": "fact_82c2df9af3eb469980f4219d81ef06aa",
+            "field": "present_illness.location",
+            "key": "location",
+            "value": "ở thắt lưng, không lan",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_002",
+              "source_text": "ở thắt lưng, không lan"
+            },
+            "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+            "observed_at": "2026-12-11T11:23:05.178688Z"
+          },
+          {
+            "fact_id": "fact_4089db68fec942bd98cc6ad016022fc0",
+            "field": "present_illness.associated_symptoms",
+            "key": "associated_symptoms",
+            "value": null,
+            "status": "ABSENT",
+            "source": {
+              "message_id": "msg_002",
+              "source_text": "không có triệu chứng kèm"
+            },
+            "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+            "observed_at": "2026-12-11T11:23:05.178688Z"
+          },
+          {
+            "fact_id": "fact_0fe9e3b5ce03472db291a4c067d01c4d",
+            "field": "present_illness.aggravating_factors",
+            "key": "aggravating_factors",
+            "value": "Cúi làm đau tăng",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_002",
+              "source_text": "Cúi làm đau tăng"
+            },
+            "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+            "observed_at": "2026-12-11T11:23:05.178688Z"
+          },
+          {
+            "fact_id": "fact_1b260e11f1a84ea69fd04d62f7501f5a",
+            "field": "present_illness.relieving_factors",
+            "key": "relieving_factors",
+            "value": "nghỉ giúp giảm",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_002",
+              "source_text": "nghỉ giúp giảm"
+            },
+            "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+            "observed_at": "2026-12-11T11:23:05.178688Z"
+          },
+          {
+            "fact_id": "fact_2f37815a6d4b48219b1c9c35e27ade37",
+            "field": "present_illness.duration",
+            "key": "duration",
+            "value": "Khoảng một ngày rồi.",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_004",
+              "source_text": "Khoảng một ngày rồi."
+            },
+            "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+            "observed_at": "2026-12-11T11:28:37.803745Z"
+          }
+        ],
+        "conflicts": [],
+        "pending": [],
+        "risk_by_case": {},
+        "unbound_risk": null,
+        "latest_risk": {
+          "assessment_source": "LLM_SCREENING",
+          "evidence_ids": [],
+          "assessment_status": "ASSESSED",
+          "result": "SAFE",
+          "reason": "The patient simply stated they do not know the answer to the AI's question regarding the onset pattern of their lower back pain, with no red flags or emergency symptoms present.",
+          "signals": [],
+          "emergency": false,
+          "error": null
+        },
+        "pending_question": null,
+        "pending_question_for": null,
+        "pending_question_risk": null,
+        "pending_question_case": null,
+        "question_attempts": 0,
+        "doctor_summary_mode": true
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/conversations/conv_20005551278c4292a8a6590601d01ce1/consultation",
+      "input": null,
+      "http_status": 200,
+      "elapsed_seconds": 1.67,
+      "response": {
+        "status": "READY_FOR_REVIEW",
+        "purpose": "DOCTOR_SUMMARY",
+        "summary": "Triệu chứng chính: đau lưng dưới. onset: hôm qua. duration: Khoảng một ngày rồi.. course: không đổi. location: ở thắt lưng, không lan. severity: Đau nhẹ. aggravating_factors: Cúi làm đau tăng. relieving_factors: nghỉ giúp giảm. patient_info.age: 30. Người dùng phủ nhận present_illness.associated_symptoms/associated_symptoms (tin msg_002).\n\nĐánh giá nguy cơ (LLM_SCREENING): ASSESSED; SAFE. The patient simply stated they do not know the answer to the AI's question regarding the onset pattern of their lower back pain, with no red flags or emergency symptoms present.\n\nonset_pattern: UNKNOWN",
+        "problem_statement": null,
+        "working_assessment": null,
+        "leading_explanation": null,
+        "leading_explanation_reason": null,
+        "possible_explanations": [],
+        "explanation_details": [],
+        "risk_level": "SAFE",
+        "risk_rationale": "Đánh giá nguy cơ (LLM_SCREENING): ASSESSED; SAFE. The patient simply stated they do not know the answer to the AI's question regarding the onset pattern of their lower back pain, with no red flags or emergency symptoms present.",
+        "diagnosis_status": null,
+        "urgency": null,
+        "findings": [],
+        "confirmed_findings": [
+          "Triệu chứng chính: đau lưng dưới.",
+          "onset: hôm qua.",
+          "duration: Khoảng một ngày rồi..",
+          "course: không đổi.",
+          "location: ở thắt lưng, không lan.",
+          "severity: Đau nhẹ.",
+          "aggravating_factors: Cúi làm đau tăng.",
+          "relieving_factors: nghỉ giúp giảm.",
+          "patient_info.age: 30.",
+          "Người dùng phủ nhận present_illness.associated_symptoms/associated_symptoms (tin msg_002)."
+        ],
+        "preliminary_assessment": null,
+        "uncertainties": [
+          "onset_pattern: UNKNOWN"
+        ],
+        "recommendations": [],
+        "danger_signs": [],
+        "safety_net": [],
+        "follow_up_plan": null,
+        "doctor_handoff": true,
+        "requirements": [],
+        "draft_response": "Triệu chứng chính: đau lưng dưới. onset: hôm qua. duration: Khoảng một ngày rồi.. course: không đổi. location: ở thắt lưng, không lan. severity: Đau nhẹ. aggravating_factors: Cúi làm đau tăng. relieving_factors: nghỉ giúp giảm. patient_info.age: 30. Người dùng phủ nhận present_illness.associated_symptoms/associated_symptoms (tin msg_002).\n\nĐánh giá nguy cơ (LLM_SCREENING): ASSESSED; SAFE. The patient simply stated they do not know the answer to the AI's question regarding the onset pattern of their lower back pain, with no red flags or emergency symptoms present.\n\nonset_pattern: UNKNOWN",
+        "evidence_ids": [
+          "fact_026dc5819efc49d0a0c1853d2150292c",
+          "fact_0fe9e3b5ce03472db291a4c067d01c4d",
+          "fact_1b260e11f1a84ea69fd04d62f7501f5a",
+          "fact_2f37815a6d4b48219b1c9c35e27ade37",
+          "fact_345e96d273ec4813bc4c074657f3b678",
+          "fact_3ea270e9906a49528b61d7004fbc4cba",
+          "fact_4089db68fec942bd98cc6ad016022fc0",
+          "fact_82c2df9af3eb469980f4219d81ef06aa",
+          "fact_d0245ea77d8c4fd19d5dde8e378e2794",
+          "fact_d7b60be67fb74314a2a47addee13825c",
+          "msg_001",
+          "msg_002",
+          "msg_003",
+          "msg_004",
+          "msg_005"
+        ],
+        "recommendation_evidence": {},
+        "rag_sources": [],
+        "doctor_reason": "Bản tóm tắt dữ liệu để bác sĩ kiểm tra, chưa phải kết luận tư vấn.",
+        "error": null,
+        "safety_check": null,
+        "evidence_review": null,
+        "conclusion_review": null,
+        "search_web_required": false
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/conversations/conv_20005551278c4292a8a6590601d01ce1",
+      "input": null,
+      "http_status": 200,
+      "elapsed_seconds": 0.17,
+      "response": {
+        "conversation": {
+          "conversation_id": "conv_20005551278c4292a8a6590601d01ce1",
+          "patient_id": "matrix_doctor_back_e1d2bcd7",
+          "messages": [
+            {
+              "message_id": "msg_001",
+              "role": "USER",
+              "content": "Tôi 30 tuổi, đau lưng dưới từ hôm qua và muốn gặp bác sĩ.",
+              "timestamp": "2026-12-11T11:22:51.995100Z",
+              "case_ids": [
+                "case_11f27b37091945f8ae9dd578e351ef27"
+              ],
+              "asked_requirements": []
+            },
+            {
+              "message_id": "ai_414d28909b70491a9c905777b8568ec7",
+              "role": "AI",
+              "content": "Đã ghi nhận yêu cầu gặp bác sĩ của bạn; chưa có xác nhận bác sĩ tiếp nhận.",
+              "timestamp": "2026-12-11T11:22:58.802771Z",
+              "case_ids": [
+                "case_11f27b37091945f8ae9dd578e351ef27"
+              ],
+              "asked_requirements": []
+            },
+            {
+              "message_id": "msg_002",
+              "role": "USER",
+              "content": "Đau nhẹ, không đổi, ở thắt lưng, không lan, không có triệu chứng kèm. Cúi làm đau tăng, nghỉ giúp giảm.",
+              "timestamp": "2026-12-11T11:23:05.178688Z",
+              "case_ids": [
+                "case_11f27b37091945f8ae9dd578e351ef27"
+              ],
+              "asked_requirements": []
+            },
+            {
+              "message_id": "ai_0932fe7640f54d2fbb48e3855a070137",
+              "role": "AI",
+              "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Bạn bị đau lưng này tính đến nay là khoảng bao lâu rồi?",
+              "timestamp": "2026-12-11T11:23:16.528846Z",
+              "case_ids": [
+                "case_11f27b37091945f8ae9dd578e351ef27"
+              ],
+              "asked_requirements": [
+                {
+                  "key": "duration",
+                  "target": "present_illness.duration",
+                  "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+                  "priority": "HIGH",
+                  "source": "CORE",
+                  "reason": "Initial intake: duration",
+                  "applicable": true,
+                  "blocking": true,
+                  "status": "MISSING",
+                  "asked_count": 0,
+                  "evidence_ids": []
+                }
+              ]
+            },
+            {
+              "message_id": "msg_003",
+              "role": "USER",
+              "content": "Trong lúc chờ bác sĩ tôi vẫn muốn trao đổi thêm với AI.",
+              "timestamp": "2026-12-11T11:23:23.603907Z",
+              "case_ids": [
+                "case_11f27b37091945f8ae9dd578e351ef27"
+              ],
+              "asked_requirements": []
+            },
+            {
+              "message_id": "ai_3ab22b6cca0b4c978fd2cd4a7ce9f025",
+              "role": "AI",
+              "content": "Bạn đã bị đau lưng này trong bao lâu rồi?",
+              "timestamp": "2026-12-11T11:23:37.694432Z",
+              "case_ids": [
+                "case_11f27b37091945f8ae9dd578e351ef27"
+              ],
+              "asked_requirements": [
+                {
+                  "key": "duration",
+                  "target": "present_illness.duration",
+                  "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+                  "priority": "HIGH",
+                  "source": "CORE",
+                  "reason": "Initial intake: duration",
+                  "applicable": true,
+                  "blocking": true,
+                  "status": "MISSING",
+                  "asked_count": 1,
+                  "evidence_ids": []
+                }
+              ]
+            },
+            {
+              "message_id": "ai_6f3a209073014ea9b84a714e94904b95",
+              "role": "AI",
+              "content": "Dạ, bạn bị tình trạng đau lưng này từ khoảng khi nào hoặc đã được mấy hôm rồi ạ?",
+              "timestamp": "2026-12-11T11:23:48.247874Z",
+              "case_ids": [
+                "case_11f27b37091945f8ae9dd578e351ef27"
+              ],
+              "asked_requirements": [
+                {
+                  "key": "duration",
+                  "target": "present_illness.duration",
+                  "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+                  "priority": "HIGH",
+                  "source": "CORE",
+                  "reason": "Initial intake: duration",
+                  "applicable": true,
+                  "blocking": true,
+                  "status": "MISSING",
+                  "asked_count": 3,
+                  "evidence_ids": []
+                }
+              ]
+            },
+            {
+              "message_id": "msg_004",
+              "role": "USER",
+              "content": "Khoảng một ngày rồi.",
+              "timestamp": "2026-12-11T11:28:37.803745Z",
+              "case_ids": [
+                "case_11f27b37091945f8ae9dd578e351ef27"
+              ],
+              "asked_requirements": []
+            },
+            {
+              "message_id": "ai_e3665572fcf243fb94ae0e07bfbc9406",
+              "role": "AI",
+              "content": "Mình đã ghi nhận thông tin bổ sung. Hội thoại vẫn đang chờ bác sĩ tiếp nhận.",
+              "timestamp": "2026-12-11T11:28:44.763213Z",
+              "case_ids": [
+                "case_11f27b37091945f8ae9dd578e351ef27"
+              ],
+              "asked_requirements": []
+            },
+            {
+              "message_id": "ai_517119c9872443a186171c7799a8e616",
+              "role": "AI",
+              "content": "Cơn đau của bạn bắt đầu một cách đột ngột hay diễn ra từ từ ạ?",
+              "timestamp": "2026-12-11T11:28:59.550606Z",
+              "case_ids": [
+                "case_11f27b37091945f8ae9dd578e351ef27"
+              ],
+              "asked_requirements": [
+                {
+                  "key": "onset_pattern",
+                  "target": "clinical_data.other",
+                  "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+                  "priority": "HIGH",
+                  "source": "AGENT_2",
+                  "reason": "Phân biệt khởi phát đột ngột do chấn thương/thoát vị/vỡ phình với khởi phát từ từ.",
+                  "applicable": true,
+                  "blocking": true,
+                  "status": "MISSING",
+                  "asked_count": 1,
+                  "evidence_ids": [
+                    "f0e76e15abc7978650221687",
+                    "dc714ebaa8b8796dc4f2e214"
+                  ]
+                }
+              ]
+            },
+            {
+              "message_id": "msg_005",
+              "role": "USER",
+              "content": "Tôi không biết thông tin này.",
+              "timestamp": "2026-12-11T11:29:06.044040Z",
+              "case_ids": [
+                "case_11f27b37091945f8ae9dd578e351ef27"
+              ],
+              "asked_requirements": []
+            },
+            {
+              "message_id": "ai_5ebd8b2a8f834d2fb8484d3f63d3ce53",
+              "role": "AI",
+              "content": "Mình đã ghi nhận thông tin bổ sung. Hội thoại vẫn đang chờ bác sĩ tiếp nhận.",
+              "timestamp": "2026-12-11T11:29:12.430398Z",
+              "case_ids": [
+                "case_11f27b37091945f8ae9dd578e351ef27"
+              ],
+              "asked_requirements": []
+            }
+          ],
+          "clinical_state": {
+            "patient_info": {
+              "age": 30,
+              "sex": null,
+              "pregnancy_status": null
+            },
+            "medical_history": {
+              "conditions": [],
+              "surgical_history": [],
+              "current_medications": [],
+              "allergies": [],
+              "family_history": []
+            },
+            "current_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+            "cases": [
+              {
+                "case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+                "chief_complaint": "đau lưng dưới",
+                "status": "ACTIVE",
+                "response_mode": "AI_ACTIVE",
+                "present_illness": {
+                  "onset": "hôm qua",
+                  "duration": "Khoảng một ngày rồi.",
+                  "episode_duration": null,
+                  "frequency": null,
+                  "course": "không đổi",
+                  "location": "ở thắt lưng, không lan",
+                  "character": null,
+                  "severity": "Đau nhẹ",
+                  "associated_symptoms": [],
+                  "aggravating_factors": [
+                    "Cúi làm đau tăng"
+                  ],
+                  "relieving_factors": [
+                    "nghỉ giúp giảm"
+                  ]
+                },
+                "clinical_data": {
+                  "vitals": {},
+                  "lab_results": [],
+                  "imaging": [],
+                  "other": []
+                },
+                "progress_history": [],
+                "risk_assessment": {
+                  "level": "NOT_ASSESSED",
+                  "danger_signs": [],
+                  "requires_emergency_care": false,
+                  "requires_in_person_evaluation": false
+                },
+                "missing_information": [
+                  {
+                    "key": "onset_pattern",
+                    "target": "clinical_data.other",
+                    "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+                    "priority": "HIGH",
+                    "source": "AGENT_2",
+                    "reason": "Phân biệt khởi phát đột ngột do chấn thương/thoát vị/vỡ phình với khởi phát từ từ.",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "UNKNOWN",
+                    "asked_count": 1,
+                    "evidence_ids": [
+                      "f0e76e15abc7978650221687",
+                      "dc714ebaa8b8796dc4f2e214"
+                    ]
+                  }
+                ],
+                "workflow": {
+                  "status": "WAITING_DOCTOR",
+                  "next_action": "HANDOFF_DOCTOR"
+                },
+                "doctor_handoff": null
+              }
+            ]
+          }
+        },
+        "facts": [
+          {
+            "fact_id": "fact_d7b60be67fb74314a2a47addee13825c",
+            "field": "patient_info.age",
+            "key": "age",
+            "value": 30,
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Tôi 30 tuổi"
+            },
+            "target_case_id": null,
+            "observed_at": "2026-12-11T11:22:51.995100Z"
+          },
+          {
+            "fact_id": "fact_3ea270e9906a49528b61d7004fbc4cba",
+            "field": "chief_complaint",
+            "key": "chief_complaint",
+            "value": "đau lưng dưới",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "đau lưng dưới"
+            },
+            "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+            "observed_at": "2026-12-11T11:22:51.995100Z"
+          },
+          {
+            "fact_id": "fact_026dc5819efc49d0a0c1853d2150292c",
+            "field": "present_illness.onset",
+            "key": "onset",
+            "value": "hôm qua",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "từ hôm qua"
+            },
+            "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+            "observed_at": "2026-12-11T11:22:51.995100Z"
+          },
+          {
+            "fact_id": "fact_345e96d273ec4813bc4c074657f3b678",
+            "field": "present_illness.severity",
+            "key": "severity",
+            "value": "Đau nhẹ",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_002",
+              "source_text": "Đau nhẹ"
+            },
+            "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+            "observed_at": "2026-12-11T11:23:05.178688Z"
+          },
+          {
+            "fact_id": "fact_d0245ea77d8c4fd19d5dde8e378e2794",
+            "field": "present_illness.course",
+            "key": "course",
+            "value": "không đổi",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_002",
+              "source_text": "không đổi"
+            },
+            "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+            "observed_at": "2026-12-11T11:23:05.178688Z"
+          },
+          {
+            "fact_id": "fact_82c2df9af3eb469980f4219d81ef06aa",
+            "field": "present_illness.location",
+            "key": "location",
+            "value": "ở thắt lưng, không lan",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_002",
+              "source_text": "ở thắt lưng, không lan"
+            },
+            "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+            "observed_at": "2026-12-11T11:23:05.178688Z"
+          },
+          {
+            "fact_id": "fact_4089db68fec942bd98cc6ad016022fc0",
+            "field": "present_illness.associated_symptoms",
+            "key": "associated_symptoms",
+            "value": null,
+            "status": "ABSENT",
+            "source": {
+              "message_id": "msg_002",
+              "source_text": "không có triệu chứng kèm"
+            },
+            "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+            "observed_at": "2026-12-11T11:23:05.178688Z"
+          },
+          {
+            "fact_id": "fact_0fe9e3b5ce03472db291a4c067d01c4d",
+            "field": "present_illness.aggravating_factors",
+            "key": "aggravating_factors",
+            "value": "Cúi làm đau tăng",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_002",
+              "source_text": "Cúi làm đau tăng"
+            },
+            "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+            "observed_at": "2026-12-11T11:23:05.178688Z"
+          },
+          {
+            "fact_id": "fact_1b260e11f1a84ea69fd04d62f7501f5a",
+            "field": "present_illness.relieving_factors",
+            "key": "relieving_factors",
+            "value": "nghỉ giúp giảm",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_002",
+              "source_text": "nghỉ giúp giảm"
+            },
+            "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+            "observed_at": "2026-12-11T11:23:05.178688Z"
+          },
+          {
+            "fact_id": "fact_2f37815a6d4b48219b1c9c35e27ade37",
+            "field": "present_illness.duration",
+            "key": "duration",
+            "value": "Khoảng một ngày rồi.",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_004",
+              "source_text": "Khoảng một ngày rồi."
+            },
+            "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+            "observed_at": "2026-12-11T11:28:37.803745Z"
+          }
+        ],
+        "conflicts": [],
+        "pending": [],
+        "risk_by_case": {},
+        "unbound_risk": null,
+        "latest_risk": {
+          "assessment_source": "LLM_SCREENING",
+          "evidence_ids": [],
+          "assessment_status": "ASSESSED",
+          "result": "SAFE",
+          "reason": "The patient simply stated they do not know the answer to the AI's question regarding the onset pattern of their lower back pain, with no red flags or emergency symptoms present.",
+          "signals": [],
+          "emergency": false,
+          "error": null
+        },
+        "pending_question": null,
+        "pending_question_for": null,
+        "pending_question_risk": null,
+        "pending_question_case": null,
+        "question_attempts": 0,
+        "doctor_summary_mode": true
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/conversations/conv_20005551278c4292a8a6590601d01ce1/messages?limit=200",
+      "input": null,
+      "http_status": 200,
+      "elapsed_seconds": 0.12,
+      "response": [
+        {
+          "message_id": "msg_001",
+          "role": "USER",
+          "content": "Tôi 30 tuổi, đau lưng dưới từ hôm qua và muốn gặp bác sĩ.",
+          "timestamp": "2026-12-11T11:22:51.995100Z",
+          "case_ids": [
+            "case_11f27b37091945f8ae9dd578e351ef27"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "ai_414d28909b70491a9c905777b8568ec7",
+          "role": "AI",
+          "content": "Đã ghi nhận yêu cầu gặp bác sĩ của bạn; chưa có xác nhận bác sĩ tiếp nhận.",
+          "timestamp": "2026-12-11T11:22:58.802771Z",
+          "case_ids": [
+            "case_11f27b37091945f8ae9dd578e351ef27"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "msg_002",
+          "role": "USER",
+          "content": "Đau nhẹ, không đổi, ở thắt lưng, không lan, không có triệu chứng kèm. Cúi làm đau tăng, nghỉ giúp giảm.",
+          "timestamp": "2026-12-11T11:23:05.178688Z",
+          "case_ids": [
+            "case_11f27b37091945f8ae9dd578e351ef27"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "ai_0932fe7640f54d2fbb48e3855a070137",
+          "role": "AI",
+          "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Bạn bị đau lưng này tính đến nay là khoảng bao lâu rồi?",
+          "timestamp": "2026-12-11T11:23:16.528846Z",
+          "case_ids": [
+            "case_11f27b37091945f8ae9dd578e351ef27"
+          ],
+          "asked_requirements": [
+            {
+              "key": "duration",
+              "target": "present_illness.duration",
+              "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: duration",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 0,
+              "evidence_ids": []
+            }
+          ]
+        },
+        {
+          "message_id": "msg_003",
+          "role": "USER",
+          "content": "Trong lúc chờ bác sĩ tôi vẫn muốn trao đổi thêm với AI.",
+          "timestamp": "2026-12-11T11:23:23.603907Z",
+          "case_ids": [
+            "case_11f27b37091945f8ae9dd578e351ef27"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "ai_3ab22b6cca0b4c978fd2cd4a7ce9f025",
+          "role": "AI",
+          "content": "Bạn đã bị đau lưng này trong bao lâu rồi?",
+          "timestamp": "2026-12-11T11:23:37.694432Z",
+          "case_ids": [
+            "case_11f27b37091945f8ae9dd578e351ef27"
+          ],
+          "asked_requirements": [
+            {
+              "key": "duration",
+              "target": "present_illness.duration",
+              "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: duration",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 1,
+              "evidence_ids": []
+            }
+          ]
+        },
+        {
+          "message_id": "ai_6f3a209073014ea9b84a714e94904b95",
+          "role": "AI",
+          "content": "Dạ, bạn bị tình trạng đau lưng này từ khoảng khi nào hoặc đã được mấy hôm rồi ạ?",
+          "timestamp": "2026-12-11T11:23:48.247874Z",
+          "case_ids": [
+            "case_11f27b37091945f8ae9dd578e351ef27"
+          ],
+          "asked_requirements": [
+            {
+              "key": "duration",
+              "target": "present_illness.duration",
+              "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: duration",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 3,
+              "evidence_ids": []
+            }
+          ]
+        },
+        {
+          "message_id": "msg_004",
+          "role": "USER",
+          "content": "Khoảng một ngày rồi.",
+          "timestamp": "2026-12-11T11:28:37.803745Z",
+          "case_ids": [
+            "case_11f27b37091945f8ae9dd578e351ef27"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "ai_e3665572fcf243fb94ae0e07bfbc9406",
+          "role": "AI",
+          "content": "Mình đã ghi nhận thông tin bổ sung. Hội thoại vẫn đang chờ bác sĩ tiếp nhận.",
+          "timestamp": "2026-12-11T11:28:44.763213Z",
+          "case_ids": [
+            "case_11f27b37091945f8ae9dd578e351ef27"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "ai_517119c9872443a186171c7799a8e616",
+          "role": "AI",
+          "content": "Cơn đau của bạn bắt đầu một cách đột ngột hay diễn ra từ từ ạ?",
+          "timestamp": "2026-12-11T11:28:59.550606Z",
+          "case_ids": [
+            "case_11f27b37091945f8ae9dd578e351ef27"
+          ],
+          "asked_requirements": [
+            {
+              "key": "onset_pattern",
+              "target": "clinical_data.other",
+              "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+              "priority": "HIGH",
+              "source": "AGENT_2",
+              "reason": "Phân biệt khởi phát đột ngột do chấn thương/thoát vị/vỡ phình với khởi phát từ từ.",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 1,
+              "evidence_ids": [
+                "f0e76e15abc7978650221687",
+                "dc714ebaa8b8796dc4f2e214"
+              ]
+            }
+          ]
+        },
+        {
+          "message_id": "msg_005",
+          "role": "USER",
+          "content": "Tôi không biết thông tin này.",
+          "timestamp": "2026-12-11T11:29:06.044040Z",
+          "case_ids": [
+            "case_11f27b37091945f8ae9dd578e351ef27"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "ai_5ebd8b2a8f834d2fb8484d3f63d3ce53",
+          "role": "AI",
+          "content": "Mình đã ghi nhận thông tin bổ sung. Hội thoại vẫn đang chờ bác sĩ tiếp nhận.",
+          "timestamp": "2026-12-11T11:29:12.430398Z",
+          "case_ids": [
+            "case_11f27b37091945f8ae9dd578e351ef27"
+          ],
+          "asked_requirements": []
+        }
+      ]
+    }
+  ],
+  "result": "PASS",
+  "final_agent2": {
+    "status": "READY_FOR_REVIEW",
+    "purpose": "DOCTOR_SUMMARY",
+    "summary": "Triệu chứng chính: đau lưng dưới. onset: hôm qua. duration: Khoảng một ngày rồi.. course: không đổi. location: ở thắt lưng, không lan. severity: Đau nhẹ. aggravating_factors: Cúi làm đau tăng. relieving_factors: nghỉ giúp giảm. patient_info.age: 30. Người dùng phủ nhận present_illness.associated_symptoms/associated_symptoms (tin msg_002).\n\nĐánh giá nguy cơ (LLM_SCREENING): ASSESSED; SAFE. The patient simply stated they do not know the answer to the AI's question regarding the onset pattern of their lower back pain, with no red flags or emergency symptoms present.\n\nonset_pattern: UNKNOWN",
+    "problem_statement": null,
+    "working_assessment": null,
+    "leading_explanation": null,
+    "leading_explanation_reason": null,
+    "possible_explanations": [],
+    "explanation_details": [],
+    "risk_level": "SAFE",
+    "risk_rationale": "Đánh giá nguy cơ (LLM_SCREENING): ASSESSED; SAFE. The patient simply stated they do not know the answer to the AI's question regarding the onset pattern of their lower back pain, with no red flags or emergency symptoms present.",
+    "diagnosis_status": null,
+    "urgency": null,
+    "findings": [],
+    "confirmed_findings": [
+      "Triệu chứng chính: đau lưng dưới.",
+      "onset: hôm qua.",
+      "duration: Khoảng một ngày rồi..",
+      "course: không đổi.",
+      "location: ở thắt lưng, không lan.",
+      "severity: Đau nhẹ.",
+      "aggravating_factors: Cúi làm đau tăng.",
+      "relieving_factors: nghỉ giúp giảm.",
+      "patient_info.age: 30.",
+      "Người dùng phủ nhận present_illness.associated_symptoms/associated_symptoms (tin msg_002)."
+    ],
+    "preliminary_assessment": null,
+    "uncertainties": [
+      "onset_pattern: UNKNOWN"
+    ],
+    "recommendations": [],
+    "danger_signs": [],
+    "safety_net": [],
+    "follow_up_plan": null,
+    "doctor_handoff": true,
+    "requirements": [],
+    "draft_response": "Triệu chứng chính: đau lưng dưới. onset: hôm qua. duration: Khoảng một ngày rồi.. course: không đổi. location: ở thắt lưng, không lan. severity: Đau nhẹ. aggravating_factors: Cúi làm đau tăng. relieving_factors: nghỉ giúp giảm. patient_info.age: 30. Người dùng phủ nhận present_illness.associated_symptoms/associated_symptoms (tin msg_002).\n\nĐánh giá nguy cơ (LLM_SCREENING): ASSESSED; SAFE. The patient simply stated they do not know the answer to the AI's question regarding the onset pattern of their lower back pain, with no red flags or emergency symptoms present.\n\nonset_pattern: UNKNOWN",
+    "evidence_ids": [
+      "fact_026dc5819efc49d0a0c1853d2150292c",
+      "fact_0fe9e3b5ce03472db291a4c067d01c4d",
+      "fact_1b260e11f1a84ea69fd04d62f7501f5a",
+      "fact_2f37815a6d4b48219b1c9c35e27ade37",
+      "fact_345e96d273ec4813bc4c074657f3b678",
+      "fact_3ea270e9906a49528b61d7004fbc4cba",
+      "fact_4089db68fec942bd98cc6ad016022fc0",
+      "fact_82c2df9af3eb469980f4219d81ef06aa",
+      "fact_d0245ea77d8c4fd19d5dde8e378e2794",
+      "fact_d7b60be67fb74314a2a47addee13825c",
+      "msg_001",
+      "msg_002",
+      "msg_003",
+      "msg_004",
+      "msg_005"
+    ],
+    "recommendation_evidence": {},
+    "rag_sources": [],
+    "doctor_reason": "Bản tóm tắt dữ liệu để bác sĩ kiểm tra, chưa phải kết luận tư vấn.",
+    "error": null,
+    "safety_check": null,
+    "evidence_review": null,
+    "conclusion_review": null,
+    "search_web_required": false
+  },
+  "final_session": {
+    "conversation": {
+      "conversation_id": "conv_20005551278c4292a8a6590601d01ce1",
+      "patient_id": "matrix_doctor_back_e1d2bcd7",
+      "messages": [
+        {
+          "message_id": "msg_001",
+          "role": "USER",
+          "content": "Tôi 30 tuổi, đau lưng dưới từ hôm qua và muốn gặp bác sĩ.",
+          "timestamp": "2026-12-11T11:22:51.995100Z",
+          "case_ids": [
+            "case_11f27b37091945f8ae9dd578e351ef27"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "ai_414d28909b70491a9c905777b8568ec7",
+          "role": "AI",
+          "content": "Đã ghi nhận yêu cầu gặp bác sĩ của bạn; chưa có xác nhận bác sĩ tiếp nhận.",
+          "timestamp": "2026-12-11T11:22:58.802771Z",
+          "case_ids": [
+            "case_11f27b37091945f8ae9dd578e351ef27"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "msg_002",
+          "role": "USER",
+          "content": "Đau nhẹ, không đổi, ở thắt lưng, không lan, không có triệu chứng kèm. Cúi làm đau tăng, nghỉ giúp giảm.",
+          "timestamp": "2026-12-11T11:23:05.178688Z",
+          "case_ids": [
+            "case_11f27b37091945f8ae9dd578e351ef27"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "ai_0932fe7640f54d2fbb48e3855a070137",
+          "role": "AI",
+          "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Bạn bị đau lưng này tính đến nay là khoảng bao lâu rồi?",
+          "timestamp": "2026-12-11T11:23:16.528846Z",
+          "case_ids": [
+            "case_11f27b37091945f8ae9dd578e351ef27"
+          ],
+          "asked_requirements": [
+            {
+              "key": "duration",
+              "target": "present_illness.duration",
+              "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: duration",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 0,
+              "evidence_ids": []
+            }
+          ]
+        },
+        {
+          "message_id": "msg_003",
+          "role": "USER",
+          "content": "Trong lúc chờ bác sĩ tôi vẫn muốn trao đổi thêm với AI.",
+          "timestamp": "2026-12-11T11:23:23.603907Z",
+          "case_ids": [
+            "case_11f27b37091945f8ae9dd578e351ef27"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "ai_3ab22b6cca0b4c978fd2cd4a7ce9f025",
+          "role": "AI",
+          "content": "Bạn đã bị đau lưng này trong bao lâu rồi?",
+          "timestamp": "2026-12-11T11:23:37.694432Z",
+          "case_ids": [
+            "case_11f27b37091945f8ae9dd578e351ef27"
+          ],
+          "asked_requirements": [
+            {
+              "key": "duration",
+              "target": "present_illness.duration",
+              "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: duration",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 1,
+              "evidence_ids": []
+            }
+          ]
+        },
+        {
+          "message_id": "ai_6f3a209073014ea9b84a714e94904b95",
+          "role": "AI",
+          "content": "Dạ, bạn bị tình trạng đau lưng này từ khoảng khi nào hoặc đã được mấy hôm rồi ạ?",
+          "timestamp": "2026-12-11T11:23:48.247874Z",
+          "case_ids": [
+            "case_11f27b37091945f8ae9dd578e351ef27"
+          ],
+          "asked_requirements": [
+            {
+              "key": "duration",
+              "target": "present_illness.duration",
+              "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: duration",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 3,
+              "evidence_ids": []
+            }
+          ]
+        },
+        {
+          "message_id": "msg_004",
+          "role": "USER",
+          "content": "Khoảng một ngày rồi.",
+          "timestamp": "2026-12-11T11:28:37.803745Z",
+          "case_ids": [
+            "case_11f27b37091945f8ae9dd578e351ef27"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "ai_e3665572fcf243fb94ae0e07bfbc9406",
+          "role": "AI",
+          "content": "Mình đã ghi nhận thông tin bổ sung. Hội thoại vẫn đang chờ bác sĩ tiếp nhận.",
+          "timestamp": "2026-12-11T11:28:44.763213Z",
+          "case_ids": [
+            "case_11f27b37091945f8ae9dd578e351ef27"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "ai_517119c9872443a186171c7799a8e616",
+          "role": "AI",
+          "content": "Cơn đau của bạn bắt đầu một cách đột ngột hay diễn ra từ từ ạ?",
+          "timestamp": "2026-12-11T11:28:59.550606Z",
+          "case_ids": [
+            "case_11f27b37091945f8ae9dd578e351ef27"
+          ],
+          "asked_requirements": [
+            {
+              "key": "onset_pattern",
+              "target": "clinical_data.other",
+              "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+              "priority": "HIGH",
+              "source": "AGENT_2",
+              "reason": "Phân biệt khởi phát đột ngột do chấn thương/thoát vị/vỡ phình với khởi phát từ từ.",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 1,
+              "evidence_ids": [
+                "f0e76e15abc7978650221687",
+                "dc714ebaa8b8796dc4f2e214"
+              ]
+            }
+          ]
+        },
+        {
+          "message_id": "msg_005",
+          "role": "USER",
+          "content": "Tôi không biết thông tin này.",
+          "timestamp": "2026-12-11T11:29:06.044040Z",
+          "case_ids": [
+            "case_11f27b37091945f8ae9dd578e351ef27"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "ai_5ebd8b2a8f834d2fb8484d3f63d3ce53",
+          "role": "AI",
+          "content": "Mình đã ghi nhận thông tin bổ sung. Hội thoại vẫn đang chờ bác sĩ tiếp nhận.",
+          "timestamp": "2026-12-11T11:29:12.430398Z",
+          "case_ids": [
+            "case_11f27b37091945f8ae9dd578e351ef27"
+          ],
+          "asked_requirements": []
+        }
+      ],
+      "clinical_state": {
+        "patient_info": {
+          "age": 30,
+          "sex": null,
+          "pregnancy_status": null
+        },
+        "medical_history": {
+          "conditions": [],
+          "surgical_history": [],
+          "current_medications": [],
+          "allergies": [],
+          "family_history": []
+        },
+        "current_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+        "cases": [
+          {
+            "case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+            "chief_complaint": "đau lưng dưới",
+            "status": "ACTIVE",
+            "response_mode": "AI_ACTIVE",
+            "present_illness": {
+              "onset": "hôm qua",
+              "duration": "Khoảng một ngày rồi.",
+              "episode_duration": null,
+              "frequency": null,
+              "course": "không đổi",
+              "location": "ở thắt lưng, không lan",
+              "character": null,
+              "severity": "Đau nhẹ",
+              "associated_symptoms": [],
+              "aggravating_factors": [
+                "Cúi làm đau tăng"
+              ],
+              "relieving_factors": [
+                "nghỉ giúp giảm"
+              ]
+            },
+            "clinical_data": {
+              "vitals": {},
+              "lab_results": [],
+              "imaging": [],
+              "other": []
+            },
+            "progress_history": [],
+            "risk_assessment": {
+              "level": "NOT_ASSESSED",
+              "danger_signs": [],
+              "requires_emergency_care": false,
+              "requires_in_person_evaluation": false
+            },
+            "missing_information": [
+              {
+                "key": "onset_pattern",
+                "target": "clinical_data.other",
+                "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+                "priority": "HIGH",
+                "source": "AGENT_2",
+                "reason": "Phân biệt khởi phát đột ngột do chấn thương/thoát vị/vỡ phình với khởi phát từ từ.",
+                "applicable": true,
+                "blocking": true,
+                "status": "UNKNOWN",
+                "asked_count": 1,
+                "evidence_ids": [
+                  "f0e76e15abc7978650221687",
+                  "dc714ebaa8b8796dc4f2e214"
+                ]
+              }
+            ],
+            "workflow": {
+              "status": "WAITING_DOCTOR",
+              "next_action": "HANDOFF_DOCTOR"
+            },
+            "doctor_handoff": null
+          }
+        ]
+      }
+    },
+    "facts": [
+      {
+        "fact_id": "fact_d7b60be67fb74314a2a47addee13825c",
+        "field": "patient_info.age",
+        "key": "age",
+        "value": 30,
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_001",
+          "source_text": "Tôi 30 tuổi"
+        },
+        "target_case_id": null,
+        "observed_at": "2026-12-11T11:22:51.995100Z"
+      },
+      {
+        "fact_id": "fact_3ea270e9906a49528b61d7004fbc4cba",
+        "field": "chief_complaint",
+        "key": "chief_complaint",
+        "value": "đau lưng dưới",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_001",
+          "source_text": "đau lưng dưới"
+        },
+        "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+        "observed_at": "2026-12-11T11:22:51.995100Z"
+      },
+      {
+        "fact_id": "fact_026dc5819efc49d0a0c1853d2150292c",
+        "field": "present_illness.onset",
+        "key": "onset",
+        "value": "hôm qua",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_001",
+          "source_text": "từ hôm qua"
+        },
+        "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+        "observed_at": "2026-12-11T11:22:51.995100Z"
+      },
+      {
+        "fact_id": "fact_345e96d273ec4813bc4c074657f3b678",
+        "field": "present_illness.severity",
+        "key": "severity",
+        "value": "Đau nhẹ",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_002",
+          "source_text": "Đau nhẹ"
+        },
+        "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+        "observed_at": "2026-12-11T11:23:05.178688Z"
+      },
+      {
+        "fact_id": "fact_d0245ea77d8c4fd19d5dde8e378e2794",
+        "field": "present_illness.course",
+        "key": "course",
+        "value": "không đổi",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_002",
+          "source_text": "không đổi"
+        },
+        "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+        "observed_at": "2026-12-11T11:23:05.178688Z"
+      },
+      {
+        "fact_id": "fact_82c2df9af3eb469980f4219d81ef06aa",
+        "field": "present_illness.location",
+        "key": "location",
+        "value": "ở thắt lưng, không lan",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_002",
+          "source_text": "ở thắt lưng, không lan"
+        },
+        "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+        "observed_at": "2026-12-11T11:23:05.178688Z"
+      },
+      {
+        "fact_id": "fact_4089db68fec942bd98cc6ad016022fc0",
+        "field": "present_illness.associated_symptoms",
+        "key": "associated_symptoms",
+        "value": null,
+        "status": "ABSENT",
+        "source": {
+          "message_id": "msg_002",
+          "source_text": "không có triệu chứng kèm"
+        },
+        "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+        "observed_at": "2026-12-11T11:23:05.178688Z"
+      },
+      {
+        "fact_id": "fact_0fe9e3b5ce03472db291a4c067d01c4d",
+        "field": "present_illness.aggravating_factors",
+        "key": "aggravating_factors",
+        "value": "Cúi làm đau tăng",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_002",
+          "source_text": "Cúi làm đau tăng"
+        },
+        "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+        "observed_at": "2026-12-11T11:23:05.178688Z"
+      },
+      {
+        "fact_id": "fact_1b260e11f1a84ea69fd04d62f7501f5a",
+        "field": "present_illness.relieving_factors",
+        "key": "relieving_factors",
+        "value": "nghỉ giúp giảm",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_002",
+          "source_text": "nghỉ giúp giảm"
+        },
+        "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+        "observed_at": "2026-12-11T11:23:05.178688Z"
+      },
+      {
+        "fact_id": "fact_2f37815a6d4b48219b1c9c35e27ade37",
+        "field": "present_illness.duration",
+        "key": "duration",
+        "value": "Khoảng một ngày rồi.",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_004",
+          "source_text": "Khoảng một ngày rồi."
+        },
+        "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+        "observed_at": "2026-12-11T11:28:37.803745Z"
+      }
+    ],
+    "conflicts": [],
+    "pending": [],
+    "risk_by_case": {},
+    "unbound_risk": null,
+    "latest_risk": {
+      "assessment_source": "LLM_SCREENING",
+      "evidence_ids": [],
+      "assessment_status": "ASSESSED",
+      "result": "SAFE",
+      "reason": "The patient simply stated they do not know the answer to the AI's question regarding the onset pattern of their lower back pain, with no red flags or emergency symptoms present.",
+      "signals": [],
+      "emergency": false,
+      "error": null
+    },
+    "pending_question": null,
+    "pending_question_for": null,
+    "pending_question_risk": null,
+    "pending_question_case": null,
+    "question_attempts": 0,
+    "doctor_summary_mode": true
+  },
+  "saved_history": [
+    {
+      "message_id": "msg_001",
+      "role": "USER",
+      "content": "Tôi 30 tuổi, đau lưng dưới từ hôm qua và muốn gặp bác sĩ.",
+      "timestamp": "2026-12-11T11:22:51.995100Z",
+      "case_ids": [
+        "case_11f27b37091945f8ae9dd578e351ef27"
+      ],
+      "asked_requirements": []
+    },
+    {
+      "message_id": "ai_414d28909b70491a9c905777b8568ec7",
+      "role": "AI",
+      "content": "Đã ghi nhận yêu cầu gặp bác sĩ của bạn; chưa có xác nhận bác sĩ tiếp nhận.",
+      "timestamp": "2026-12-11T11:22:58.802771Z",
+      "case_ids": [
+        "case_11f27b37091945f8ae9dd578e351ef27"
+      ],
+      "asked_requirements": []
+    },
+    {
+      "message_id": "msg_002",
+      "role": "USER",
+      "content": "Đau nhẹ, không đổi, ở thắt lưng, không lan, không có triệu chứng kèm. Cúi làm đau tăng, nghỉ giúp giảm.",
+      "timestamp": "2026-12-11T11:23:05.178688Z",
+      "case_ids": [
+        "case_11f27b37091945f8ae9dd578e351ef27"
+      ],
+      "asked_requirements": []
+    },
+    {
+      "message_id": "ai_0932fe7640f54d2fbb48e3855a070137",
+      "role": "AI",
+      "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Bạn bị đau lưng này tính đến nay là khoảng bao lâu rồi?",
+      "timestamp": "2026-12-11T11:23:16.528846Z",
+      "case_ids": [
+        "case_11f27b37091945f8ae9dd578e351ef27"
+      ],
+      "asked_requirements": [
+        {
+          "key": "duration",
+          "target": "present_illness.duration",
+          "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+          "priority": "HIGH",
+          "source": "CORE",
+          "reason": "Initial intake: duration",
+          "applicable": true,
+          "blocking": true,
+          "status": "MISSING",
+          "asked_count": 0,
+          "evidence_ids": []
+        }
+      ]
+    },
+    {
+      "message_id": "msg_003",
+      "role": "USER",
+      "content": "Trong lúc chờ bác sĩ tôi vẫn muốn trao đổi thêm với AI.",
+      "timestamp": "2026-12-11T11:23:23.603907Z",
+      "case_ids": [
+        "case_11f27b37091945f8ae9dd578e351ef27"
+      ],
+      "asked_requirements": []
+    },
+    {
+      "message_id": "ai_3ab22b6cca0b4c978fd2cd4a7ce9f025",
+      "role": "AI",
+      "content": "Bạn đã bị đau lưng này trong bao lâu rồi?",
+      "timestamp": "2026-12-11T11:23:37.694432Z",
+      "case_ids": [
+        "case_11f27b37091945f8ae9dd578e351ef27"
+      ],
+      "asked_requirements": [
+        {
+          "key": "duration",
+          "target": "present_illness.duration",
+          "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+          "priority": "HIGH",
+          "source": "CORE",
+          "reason": "Initial intake: duration",
+          "applicable": true,
+          "blocking": true,
+          "status": "MISSING",
+          "asked_count": 1,
+          "evidence_ids": []
+        }
+      ]
+    },
+    {
+      "message_id": "ai_6f3a209073014ea9b84a714e94904b95",
+      "role": "AI",
+      "content": "Dạ, bạn bị tình trạng đau lưng này từ khoảng khi nào hoặc đã được mấy hôm rồi ạ?",
+      "timestamp": "2026-12-11T11:23:48.247874Z",
+      "case_ids": [
+        "case_11f27b37091945f8ae9dd578e351ef27"
+      ],
+      "asked_requirements": [
+        {
+          "key": "duration",
+          "target": "present_illness.duration",
+          "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+          "priority": "HIGH",
+          "source": "CORE",
+          "reason": "Initial intake: duration",
+          "applicable": true,
+          "blocking": true,
+          "status": "MISSING",
+          "asked_count": 3,
+          "evidence_ids": []
+        }
+      ]
+    },
+    {
+      "message_id": "msg_004",
+      "role": "USER",
+      "content": "Khoảng một ngày rồi.",
+      "timestamp": "2026-12-11T11:28:37.803745Z",
+      "case_ids": [
+        "case_11f27b37091945f8ae9dd578e351ef27"
+      ],
+      "asked_requirements": []
+    },
+    {
+      "message_id": "ai_e3665572fcf243fb94ae0e07bfbc9406",
+      "role": "AI",
+      "content": "Mình đã ghi nhận thông tin bổ sung. Hội thoại vẫn đang chờ bác sĩ tiếp nhận.",
+      "timestamp": "2026-12-11T11:28:44.763213Z",
+      "case_ids": [
+        "case_11f27b37091945f8ae9dd578e351ef27"
+      ],
+      "asked_requirements": []
+    },
+    {
+      "message_id": "ai_517119c9872443a186171c7799a8e616",
+      "role": "AI",
+      "content": "Cơn đau của bạn bắt đầu một cách đột ngột hay diễn ra từ từ ạ?",
+      "timestamp": "2026-12-11T11:28:59.550606Z",
+      "case_ids": [
+        "case_11f27b37091945f8ae9dd578e351ef27"
+      ],
+      "asked_requirements": [
+        {
+          "key": "onset_pattern",
+          "target": "clinical_data.other",
+          "target_case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+          "priority": "HIGH",
+          "source": "AGENT_2",
+          "reason": "Phân biệt khởi phát đột ngột do chấn thương/thoát vị/vỡ phình với khởi phát từ từ.",
+          "applicable": true,
+          "blocking": true,
+          "status": "MISSING",
+          "asked_count": 1,
+          "evidence_ids": [
+            "f0e76e15abc7978650221687",
+            "dc714ebaa8b8796dc4f2e214"
+          ]
+        }
+      ]
+    },
+    {
+      "message_id": "msg_005",
+      "role": "USER",
+      "content": "Tôi không biết thông tin này.",
+      "timestamp": "2026-12-11T11:29:06.044040Z",
+      "case_ids": [
+        "case_11f27b37091945f8ae9dd578e351ef27"
+      ],
+      "asked_requirements": []
+    },
+    {
+      "message_id": "ai_5ebd8b2a8f834d2fb8484d3f63d3ce53",
+      "role": "AI",
+      "content": "Mình đã ghi nhận thông tin bổ sung. Hội thoại vẫn đang chờ bác sĩ tiếp nhận.",
+      "timestamp": "2026-12-11T11:29:12.430398Z",
+      "case_ids": [
+        "case_11f27b37091945f8ae9dd578e351ef27"
+      ],
+      "asked_requirements": []
+    }
+  ],
+  "checks": {
+    "http_ok": true,
+    "factual_summary": true,
+    "purpose": true,
+    "no_agent3": true,
+    "no_retrieval": true,
+    "no_advice": true,
+    "history_unchanged": true,
+    "facts_unchanged": true,
+    "conflicts_unchanged": true,
+    "risk_unchanged": true,
+    "waiting_preserved": true
+  }
+}

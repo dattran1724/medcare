@@ -129,6 +129,18 @@ def test_pass_guards():
             Agent1Output(**(data | changes))
 
 
+@pytest.mark.parametrize("unresolved,unavailable,valid", [(1, 1, True), (2, 1, False), (1, 0, False), (0, 1, False)])
+def test_only_already_unavailable_conflicts_can_be_passed_for_agent2_evaluation(unresolved, unavailable, valid):
+    data = dict(status="COMPLETED", next_action="PASS_TO_AGENT_2", chief_complaint_known=True,
+        case_result=CaseResolution(resolution="OLD_CASE", target_case_id="c1"),
+        unresolved_conflict_count=unresolved, unavailable_conflict_count=unavailable)
+    if valid:
+        assert Agent1Output(**data).unresolved_conflict_count == 1
+    else:
+        with pytest.raises(ValidationError):
+            Agent1Output(**data)
+
+
 def test_processor_scope_and_rag_reason():
     assert InputProcessorOutput(case_result=CaseResolution(resolution="NEW_CASE", new_problem="Đau đầu"))
     with pytest.raises(ValidationError):
@@ -188,7 +200,10 @@ def test_exact_state_shape_and_roundtrip():
     assert set(data) == {"patient_info", "medical_history", "current_case_id", "cases"}
     assert data["patient_info"] == {"age": None, "sex": None, "pregnancy_status": None}
     case = data["cases"][0]
-    assert set(case) == {"case_id", "chief_complaint", "status", "response_mode", "present_illness", "clinical_data", "progress_history", "risk_assessment", "missing_information", "workflow", "doctor_handoff"}
+    assert set(case) == {"case_id", "chief_complaint", "status", "response_mode", "active_doctor_id", "present_illness",
+                         "clinical_data", "progress_history", "risk_assessment", "missing_information",
+                         "workflow", "doctor_handoff", "danger_clearance"}
+    assert case["active_doctor_id"] is None
     assert case["present_illness"]["character"] is None
     assert case["risk_assessment"]["level"] == "NOT_ASSESSED"
     assert case["progress_history"] == []

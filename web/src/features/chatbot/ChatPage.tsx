@@ -22,7 +22,6 @@ import {
   type Session,
   type TurnResult,
 } from "./api";
-import { readSession, writeSession } from "../../lib/storage";
 
 type SavedChat = { id: string; title: string };
 type Pending = {
@@ -45,9 +44,11 @@ const timeLabel = (value: string) =>
 export default function ChatPage() {
   const [params, setParams] = useSearchParams();
   const id = params.get("id");
-  const [saved, setSaved] = useState(() =>
-    readSession<SavedChat[]>("chats", []),
-  );
+  const [saved, setSaved] = useState<SavedChat[]>([]);
+  const [historyOffset, setHistoryOffset] = useState(0);
+  const [historyTotal, setHistoryTotal] = useState(0);
+  const [historyRevision, setHistoryRevision] = useState(0);
+  const [historyError, setHistoryError] = useState(false);
   const [session, setSession] = useState<Session | null>(null);
   const [consultation, setConsultation] = useState<Consultation | null>(null);
   const [text, setText] = useState("");
@@ -65,20 +66,40 @@ export default function ChatPage() {
     (item) =>
       item.case_id === session?.conversation.clinical_state.current_case_id,
   );
+  const doctorActive = currentCase?.response_mode === "DOCTOR_ACTIVE";
   const danger =
-    riskActive ||
-    cases.some((item) => item.risk_assessment.level === "DANGEROUS") ||
-    Object.values(session?.risk_by_case || {}).some(
-      (item) => item.result === "DANGEROUS",
-    ) ||
-    session?.unbound_risk?.result === "DANGEROUS";
+    !doctorActive &&
+    (riskActive ||
+      cases.some((item) => item.risk_assessment.level === "DANGEROUS") ||
+      Object.values(session?.risk_by_case || {}).some(
+        (item) => item.result === "DANGEROUS",
+      ) ||
+      session?.unbound_risk?.result === "DANGEROUS");
   const doctorWaiting = cases.some(
     (item) => item.workflow.status === "WAITING_DOCTOR",
   );
-  const doctorActive = currentCase?.response_mode === "DOCTOR_ACTIVE";
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setHistoryError(false);
+    chatApi
+      .list(historyOffset, controller.signal)
+      .then((result) => {
+        if (!controller.signal.aborted) {
+          setSaved(result.items);
+          setHistoryTotal(result.total);
+        }
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setHistoryError(true);
+      });
+    return () => controller.abort();
+  }, [historyOffset, historyRevision]);
   const needsConsultation =
-    nextAction === "PASS_TO_AGENT_2" ||
-    currentCase?.workflow.status === "WAITING_AGENT_2";
+    !doctorActive &&
+    !doctorWaiting &&
+    (nextAction === "PASS_TO_AGENT_2" ||
+      currentCase?.workflow.status === "WAITING_AGENT_2");
 
   useEffect(() => {
     if (id && session?.conversation.conversation_id === id) return;
@@ -97,9 +118,16 @@ export default function ChatPage() {
     chatApi
       .load(id, controller.signal)
       .then((value) => {
+        if (controller.signal.aborted) return;
         setSession(value);
         const last = value.conversation.messages.at(-1);
-        if (last?.role === "USER") {
+        const state = value.conversation.clinical_state;
+        const activeDoctor = state.cases.some(
+          (item) =>
+            item.case_id === state.current_case_id &&
+            item.response_mode === "DOCTOR_ACTIVE",
+        );
+        if (last?.role === "USER" && !activeDoctor) {
           setPending({
             messageId: last.message_id,
             content: last.content,
@@ -120,23 +148,69 @@ export default function ChatPage() {
   }, [id]);
 
   useEffect(() => {
+    if (
+      !id ||
+      busy ||
+      loading ||
+      session?.conversation.conversation_id !== id ||
+      (!doctorWaiting && !doctorActive)
+    )
+      return;
+    const controller = new AbortController();
+    let running = false;
+    async function refresh() {
+      if (!id || running || lock.current || document.hidden) return;
+      running = true;
+      try {
+        const value = await chatApi.load(id, controller.signal);
+        if (controller.signal.aborted || lock.current) return;
+        const state = value.conversation.clinical_state;
+        const activeDoctor = state.cases.some(
+          (item) =>
+            item.case_id === state.current_case_id &&
+            item.response_mode === "DOCTOR_ACTIVE",
+        );
+        setSession(value);
+        setNextAction(null);
+        if (doctorActive && !activeDoctor) setRiskActive(false);
+        if (activeDoctor && !doctorActive) {
+          setPending(null);
+          setError("");
+        }
+      } catch {
+        // Keep the last confirmed state and retry on the next poll.
+      } finally {
+        running = false;
+      }
+    }
+    const timer = window.setInterval(refresh, 3000);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      controller.abort();
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, [
+    id,
+    session?.conversation.conversation_id,
+    busy,
+    loading,
+    doctorWaiting,
+    doctorActive,
+  ]);
+
+  useEffect(() => {
     bottom.current?.scrollIntoView({ block: "nearest" });
   }, [messages.length, busy, consultation]);
 
-  function remember(value: Session, title: string) {
-    const conversationId = value.conversation.conversation_id;
-    const next = [
-      ...saved.filter((item) => item.id !== conversationId),
-      { id: conversationId, title: title.slice(0, 60) },
-    ];
-    writeSession("chats", next);
-    setSaved(next);
-  }
   function accept(result: TurnResult, original: Pending) {
     setSession(result.session);
     setNextAction(result.output.next_action);
     if (result.output.risk?.result === "DANGEROUS") setRiskActive(true);
-    if (result.processing_errors.length || result.output.status === "FAILED") {
+    if (
+      result.output.status !== "NO_REPLY" &&
+      (result.processing_errors.length || result.output.status === "FAILED")
+    ) {
       setPending({ ...original, mode: "retry", retryId: undefined });
       setError(
         result.user_notice ||
@@ -154,7 +228,6 @@ export default function ChatPage() {
       pending ||
       !content.trim() ||
       loading ||
-      doctorActive ||
       needsConsultation
     )
       return;
@@ -169,19 +242,10 @@ export default function ChatPage() {
     };
     try {
       if (!active) {
-        const patientId =
-          readSession<string | null>("patient-id", null) ||
-          `web_demo_${crypto.randomUUID()}`;
-        writeSession("patient-id", patientId);
-        active = await chatApi.create(patientId);
+        active = await chatApi.create();
         // Replace the URL only after this request completes to avoid a parallel history load.
         setSession(active);
       }
-      remember(
-        active,
-        saved.find((item) => item.id === active!.conversation.conversation_id)
-          ?.title || original.content,
-      );
       setText("");
       const result = await chatApi.send(
         active.conversation.conversation_id,
@@ -189,6 +253,8 @@ export default function ChatPage() {
         original.content,
       );
       accept(result, original);
+      setHistoryOffset(0);
+      setHistoryRevision((value) => value + 1);
       if (!id)
         setParams(
           { id: active.conversation.conversation_id },
@@ -262,12 +328,7 @@ export default function ChatPage() {
     void send(text);
   }
   const blocked =
-    busy ||
-    loading ||
-    !!pending ||
-    !!doctorActive ||
-    !!needsConsultation ||
-    (!!id && !session);
+    busy || loading || !!pending || !!needsConsultation || (!!id && !session);
   return (
     <div className="container chat-page">
       <div className="chat-page-heading">
@@ -295,7 +356,7 @@ export default function ChatPage() {
           </button>
           <h2>Hội thoại trong phiên</h2>
           {saved.length ? (
-            saved.toReversed().map((item) => (
+            saved.map((item) => (
               <button
                 disabled={busy}
                 key={item.id}
@@ -311,15 +372,38 @@ export default function ChatPage() {
               Cuộc trò chuyện của bạn sẽ xuất hiện ở đây.
             </p>
           )}
+          {historyError && (
+            <button
+              type="button"
+              className="text-link"
+              onClick={() => setHistoryRevision((value) => value + 1)}
+            >
+              Tải lại danh sách hội thoại
+            </button>
+          )}
+          {historyTotal > 20 && (
+            <div className="button-row">
+              <button
+                type="button"
+                disabled={!historyOffset}
+                onClick={() => setHistoryOffset(historyOffset - 20)}
+              >
+                Trang trước
+              </button>
+              <button
+                type="button"
+                disabled={historyOffset + 20 >= historyTotal}
+                onClick={() => setHistoryOffset(historyOffset + 20)}
+              >
+                Trang sau
+              </button>
+            </div>
+          )}
           <div className="sidebar-bottom">
             <BookOpen size={20} aria-hidden="true" />
             <p>
               AI giúp ghi nhận và tổng hợp thông tin, không thay thế bác sĩ.
             </p>
-            <small>
-              API hiện dành cho test, chưa có xác thực người bệnh. Chỉ dùng dữ
-              liệu giả.
-            </small>
           </div>
         </aside>
         <section className="chat-main" aria-label="Hội thoại tư vấn">
@@ -328,7 +412,7 @@ export default function ChatPage() {
               <Sparkles size={23} aria-hidden="true" />
             </span>
             <div>
-              <strong>MedCare AI</strong>
+              <strong>Medcare AI</strong>
               <span>
                 {busy
                   ? "Đang xử lý thông tin…"
@@ -361,10 +445,15 @@ export default function ChatPage() {
               </div>
             </div>
           ) : null}
-          {doctorWaiting ? (
+          {doctorActive ? (
             <div className="waiting-banner">
-              Hệ thống ghi nhận ca đang chờ bác sĩ. Bạn vẫn có thể bổ sung thông
-              tin cho AI. Chưa có kênh thông báo bác sĩ trên giao diện này.
+              Bác sĩ đang phụ trách ca này. Bạn có thể nhắn trực tiếp cho bác sĩ
+              tại đây.
+            </div>
+          ) : doctorWaiting ? (
+            <div className="waiting-banner">
+              Yêu cầu đã vào hàng đợi của bác sĩ. Bạn vẫn có thể bổ sung thông
+              tin cho AI trong lúc chờ.
             </div>
           ) : null}
           <div
@@ -379,7 +468,7 @@ export default function ChatPage() {
                 <span className="welcome-symbol">
                   <HeartSymbol />
                 </span>
-                <h2>Chào bạn, MedCare có thể giúp gì?</h2>
+                <h2>Chào bạn, Medcare có thể giúp gì?</h2>
                 <p>
                   Chia sẻ điều bạn đang gặp phải. Trợ lý sẽ hỏi thêm để hiểu rõ
                   thông tin trước khi tổng hợp.
@@ -446,7 +535,7 @@ export default function ChatPage() {
             {busy ? (
               <p className="thinking" role="status">
                 <LoaderCircle size={17} className="spin" aria-hidden="true" />{" "}
-                MedCare đang xử lý, vui lòng chờ…
+                Medcare đang xử lý, vui lòng chờ…
               </p>
             ) : null}
             <div ref={bottom} />
@@ -487,7 +576,7 @@ export default function ChatPage() {
           </div>
           <form className="chat-composer" onSubmit={submit}>
             <label className="sr-only" htmlFor="chat-input">
-              Tin nhắn cho MedCare
+              Tin nhắn cho Medcare
             </label>
             <textarea
               id="chat-input"
@@ -499,7 +588,7 @@ export default function ChatPage() {
               maxLength={10000}
               placeholder={
                 doctorActive
-                  ? "Ca đang được bác sĩ tiếp nhận…"
+                  ? "Nhắn tin cho bác sĩ…"
                   : "Chia sẻ triệu chứng hoặc câu hỏi của bạn…"
               }
               onKeyDown={(event) => {
@@ -553,7 +642,9 @@ function ChatMessage({
             ? "Bạn"
             : message.role === "DOCTOR"
               ? "Bác sĩ"
-              : "MedCare AI"}
+              : message.role === "SYSTEM"
+                ? "Hệ thống"
+                : "Medcare AI"}
         </span>
         <time dateTime={message.timestamp}>{timeLabel(message.timestamp)}</time>
       </div>

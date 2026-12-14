@@ -1,0 +1,50 @@
+[
+  {
+    "conversation_id": "conv_0cff8b245575417ea39236bbfa454a3f",
+    "value": {
+      "conversation_id": "conv_0cff8b245575417ea39236bbfa454a3f",
+      "case_id": "case_09b6f45c7f3c4b7aa57f0cd73c4806b9",
+      "message_id": "msg_001",
+      "patient_id": "matrix_danger_neuro_6b5c575b",
+      "reason": "DANGER",
+      "status": "PENDING",
+      "created_at": "2026-12-11T11:26:09.937780+00:00"
+    }
+  },
+  {
+    "conversation_id": "conv_20005551278c4292a8a6590601d01ce1",
+    "value": {
+      "conversation_id": "conv_20005551278c4292a8a6590601d01ce1",
+      "case_id": "case_11f27b37091945f8ae9dd578e351ef27",
+      "message_id": "msg_001",
+      "patient_id": "matrix_doctor_back_e1d2bcd7",
+      "reason": "USER_REQUEST",
+      "status": "PENDING",
+      "created_at": "2026-12-11T11:22:58.848365+00:00"
+    }
+  },
+  {
+    "conversation_id": "conv_3a0102daf68a47c7b08d2114785c73a2",
+    "value": {
+      "conversation_id": "conv_3a0102daf68a47c7b08d2114785c73a2",
+      "case_id": "case_45c788ff31354fe68fff085ccc1570b8",
+      "message_id": "msg_001",
+      "patient_id": "matrix_danger_chest_9571dbf6",
+      "reason": "DANGER",
+      "status": "PENDING",
+      "created_at": "2026-12-11T11:25:10.796489+00:00"
+    }
+  },
+  {
+    "conversation_id": "conv_c06a2903939142e0be128a4bb177c9a8",
+    "value": {
+      "conversation_id": "conv_c06a2903939142e0be128a4bb177c9a8",
+      "case_id": "case_c91986ec5dbb44b28015174149642b76",
+      "message_id": "msg_001",
+      "patient_id": "matrix_doctor_rash_a2a9dae8",
+      "reason": "USER_REQUEST",
+      "status": "PENDING",
+      "created_at": "2026-12-11T11:24:03.142030+00:00"
+    }
+  }
+]

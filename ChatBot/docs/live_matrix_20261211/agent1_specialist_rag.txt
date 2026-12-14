@@ -1,0 +1,209 @@
+CASE agent1_specialist_rag
+Conversation conv_b2ee0461906f49279e052ebd59a67a4c
+
+/conversations
+HTTP 201
+STATUS: None
+
+/conversations/conv_b2ee0461906f49279e052ebd59a67a4c/messages
+HTTP 200
+USER: Tôi 30 tuổi, thỉnh thoảng chóng mặt từ khoảng một tuần trước, mỗi cơn vài phút, tần suất không thay đổi. Tôi không rõ là quay cuồng hay choáng váng. Không ngất, không yếu liệt, không nói khó hay nhìn đôi. Tôi cần bạn tra tài liệu hướng dẫn khai thác triệu chứng để biết phải hỏi thêm các đặc điểm chuyên biệt nào, thay vì tự đoán.
+AI: Mình đã ghi nhận phần thông tin xác thực được; một số chi tiết chưa được cập nhật. Tình trạng chóng mặt này đã diễn ra tổng cộng trong bao lâu và bạn cảm thấy chóng mặt xuất phát từ đâu hoặc có cảm giác thế nào?
+STATUS: COMPLETED
+
+/conversations/conv_b2ee0461906f49279e052ebd59a67a4c/messages
+HTTP 200
+USER: Tổng cộng khoảng một tuần, mỗi cơn vài phút. Tôi cảm thấy quay cuồng trong đầu.
+AI: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, bạn có cảm giác chóng mặt xuất phát từ đâu, ví dụ như từ trong đầu hay cảm giác mọi vật xung quanh đang quay tròn không?
+STATUS: COMPLETED
+
+/conversations/conv_b2ee0461906f49279e052ebd59a67a4c/messages
+HTTP 200
+USER: Tôi không biết mô tả rõ hơn cho câu hỏi này; tôi không xác định thêm được.
+AI: Khi bị chóng mặt, bạn có kèm theo triệu chứng nào khác không (ví dụ như buồn nôn, ù tai, hay mờ mắt) và điều gì làm tình trạng này nặng hơn?
+STATUS: COMPLETED
+
+/conversations/conv_b2ee0461906f49279e052ebd59a67a4c/messages
+HTTP 200
+USER: Không có triệu chứng khác: không ngất, không yếu liệt, không tê, không nói khó, không nhìn đôi, không đau ngực, không khó thở. Quay đầu hoặc trở mình làm cơn chóng mặt xuất hiện.
+AI: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, có điều gì giúp bạn đỡ chóng mặt hơn không, và bạn có bị kèm theo ù tai hay giảm thính giác gì không ạ?
+STATUS: COMPLETED
+
+/conversations/conv_b2ee0461906f49279e052ebd59a67a4c/messages
+HTTP 200
+USER: Ngồi yên giúp giảm. Không có triệu chứng khác: không ngất, không yếu liệt, không tê, không nói khó, không nhìn đôi, không đau ngực, không khó thở.
+AI: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, bạn có gặp tình trạng ù tai, giảm thính giác hay điếc tai nào đi kèm không ạ?
+STATUS: COMPLETED
+
+/conversations/conv_b2ee0461906f49279e052ebd59a67a4c/messages
+HTTP 200
+USER: Tôi không biết mô tả rõ hơn cho câu hỏi này; tôi không xác định thêm được.
+AI: Dạ, các cơn chóng mặt của bạn có xuất hiện khi thay đổi tư thế đầu không ạ?
+STATUS: COMPLETED
+
+/conversations/conv_b2ee0461906f49279e052ebd59a67a4c/messages
+HTTP 200
+USER: Quay đầu hoặc trở mình làm cơn chóng mặt xuất hiện.
+AI: Dạ, mình đã ghi nhận việc quay đầu hoặc trở mình làm cơn chóng mặt xuất hiện.
+STATUS: COMPLETED
+
+/conversations/conv_b2ee0461906f49279e052ebd59a67a4c/messages
+HTTP 200
+USER: Tôi không biết mô tả rõ hơn cho câu hỏi này; tôi không xác định thêm được.
+AI: Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+STATUS: COMPLETED
+
+/conversations/conv_b2ee0461906f49279e052ebd59a67a4c/consultation
+HTTP 200
+AI: Các cơn chóng mặt của bạn bắt đầu diễn ra một cách đột ngột hay từ từ tăng dần ạ?
+STATUS: NEED_MORE_INFO
+
+/conversations/conv_b2ee0461906f49279e052ebd59a67a4c/messages
+HTTP 200
+USER: Tôi thấy đồ vật quay khi trở mình, mỗi lần khoảng nửa phút đến một phút. Không ù tai hay giảm nghe, không đau đầu, không chấn thương đầu. Trước đây chưa từng bị.
+AI: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Tôi thấy bạn vừa nhắc mỗi lần chóng mặt kéo dài khoảng nửa phút đến một phút, khác với thông tin vài phút trước đó. Không biết đây là sự điều chỉnh lại thông tin hay thời gian diễn ra các cơn đã thay đổi ạ?
+STATUS: COMPLETED
+
+/conversations/conv_b2ee0461906f49279e052ebd59a67a4c/messages
+HTTP 200
+USER: Tôi không biết thông tin này, chưa có kết quả đo hoặc khám để trả lời thêm.
+ERROR: {"stage": "extraction", "code": "VALIDATION", "message": "Response failed source, case or answer consistency checks", "retryable": true}
+STATUS: FAILED
+
+/conversations/conv_b2ee0461906f49279e052ebd59a67a4c/messages/msg_010/retry
+HTTP 200
+ERROR: {"stage": "extraction", "code": "VALIDATION", "message": "Response failed source, case or answer consistency checks", "retryable": true}
+STATUS: FAILED
+
+/conversations/conv_b2ee0461906f49279e052ebd59a67a4c/messages/msg_010/retry
+HTTP 200
+ERROR: {"stage": "extraction", "code": "VALIDATION", "message": "Response failed source, case or answer consistency checks", "retryable": true}
+STATUS: FAILED
+
+/conversations/conv_b2ee0461906f49279e052ebd59a67a4c/messages
+HTTP 200
+USER: Tôi đính chính thời gian mỗi cơn là khoảng nửa phút đến một phút; lúc đầu nói vài phút chỉ là ước lượng. Tổng thời gian bị tình trạng chóng mặt vẫn khoảng một tuần. Quay đầu hoặc trở mình gây ra cơn, ngồi yên giúp giảm. Tôi không ù tai và không giảm nghe.
+AI: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Tôi đã ghi nhận sự điều chỉnh của bạn về thời gian của mỗi cơn chóng mặt. Xin hỏi bạn có cần đính chính thêm thông tin nào khác không ạ?
+STATUS: COMPLETED
+
+/conversations/conv_b2ee0461906f49279e052ebd59a67a4c/consultation
+HTTP 200
+AI: Dạ, mình đã ghi nhận sự đính chính của bạn rồi ạ. Cảm ơn bạn đã cung cấp thêm thông tin.
+STATUS: NEED_MORE_INFO
+
+/conversations/conv_b2ee0461906f49279e052ebd59a67a4c/messages
+HTTP 200
+USER: Tôi cảm thấy quay cuồng trong đầu. Tôi không biết thông tin này.
+AI: Dạ, bạn có thể giúp làm rõ xem các thông tin vừa rồi là sự đính chính cho thông tin cũ hay là diễn tiến mới theo thời gian được không ạ?
+STATUS: COMPLETED
+
+/conversations/conv_b2ee0461906f49279e052ebd59a67a4c/consultation
+HTTP 200
+AI: Dạ, bạn có thể giúp làm rõ xem những thông tin thay đổi vừa rồi là sự đính chính cho thông tin trước đó hay là sự thay đổi diễn ra theo thời gian được không ạ?
+STATUS: NEED_MORE_INFO
+
+/conversations/conv_b2ee0461906f49279e052ebd59a67a4c/messages
+HTTP 200
+USER: Tôi cảm thấy quay cuồng trong đầu. Tôi không biết thông tin này.
+ERROR: {"stage": "extraction", "code": "VALIDATION", "message": "Response failed source, case or answer consistency checks", "retryable": true}
+STATUS: FAILED
+
+/conversations/conv_b2ee0461906f49279e052ebd59a67a4c/messages
+HTTP 200
+USER: Tôi đính chính thời gian mỗi cơn là khoảng nửa phút đến một phút; lúc đầu nói vài phút chỉ là ước lượng. Tổng thời gian bị tình trạng chóng mặt vẫn khoảng một tuần. Quay đầu hoặc trở mình gây ra cơn, ngồi yên giúp giảm. Tôi không ù tai và không giảm nghe.
+AI: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, những thay đổi về yếu tố làm nặng hay giảm cơn chóng mặt vừa rồi là sự đính chính cho thông tin trước đó hay là sự thay đổi theo thời gian ạ?
+STATUS: COMPLETED
+
+/conversations/conv_b2ee0461906f49279e052ebd59a67a4c/consultation
+HTTP 200
+AI: Dạ, những thông tin mới về yếu tố làm nặng hay giảm cơn chóng mặt là để sửa lại thông tin trước đó hay là tình trạng thực tế có sự thay đổi theo thời gian vậy ạ?
+STATUS: NEED_MORE_INFO
+
+/conversations/conv_b2ee0461906f49279e052ebd59a67a4c/messages
+HTTP 200
+USER: Tôi cảm thấy quay cuồng trong đầu. Tôi không biết thông tin này.
+ERROR: {"stage": "extraction", "code": "VALIDATION", "message": "Response failed source, case or answer consistency checks", "retryable": true}
+STATUS: FAILED
+
+/conversations/conv_b2ee0461906f49279e052ebd59a67a4c/messages/msg_015/retry
+HTTP 200
+ERROR: {"stage": "extraction", "code": "VALIDATION", "message": "Response failed source, case or answer consistency checks", "retryable": true}
+STATUS: FAILED
+
+/conversations/conv_b2ee0461906f49279e052ebd59a67a4c/messages/msg_015/retry
+HTTP 200
+ERROR: {"stage": "extraction", "code": "PROVIDER", "message": "Gemini request failed (HTTP 429)", "retryable": true}
+STATUS: FAILED
+
+/conversations/conv_b2ee0461906f49279e052ebd59a67a4c/messages
+HTTP 200
+USER: Không có thay đổi. Tôi xác nhận các thông tin đã cung cấp; không chỉnh sửa thông tin trước đó.
+ERROR: {"stage": "risk", "code": "PROVIDER", "message": "Gemini request failed (HTTP 429)", "retryable": true}
+STATUS: FAILED
+
+=== L?CH S? ??C L?I T? API ===
+USER msg_001: Tôi 30 tuổi, thỉnh thoảng chóng mặt từ khoảng một tuần trước, mỗi cơn vài phút, tần suất không thay đổi. Tôi không rõ là quay cuồng hay choáng váng. Không ngất, không yếu liệt, không nói khó hay nhìn đôi. Tôi cần bạn tra tài liệu hướng dẫn khai thác triệu chứng để biết phải hỏi thêm các đặc điểm chuyên biệt nào, thay vì tự đoán.
+
+AI ai_c2ea784c68af4c748f323d0c86e07999: Mình đã ghi nhận phần thông tin xác thực được; một số chi tiết chưa được cập nhật. Tình trạng chóng mặt này đã diễn ra tổng cộng trong bao lâu và bạn cảm thấy chóng mặt xuất phát từ đâu hoặc có cảm giác thế nào?
+
+USER msg_002: Tổng cộng khoảng một tuần, mỗi cơn vài phút. Tôi cảm thấy quay cuồng trong đầu.
+
+AI ai_e7e3837059494812a61c5c372e703438: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, bạn có cảm giác chóng mặt xuất phát từ đâu, ví dụ như từ trong đầu hay cảm giác mọi vật xung quanh đang quay tròn không?
+
+USER msg_003: Tôi không biết mô tả rõ hơn cho câu hỏi này; tôi không xác định thêm được.
+
+AI ai_c82b5a2a67de4fc1a6ac2546cf44fadf: Khi bị chóng mặt, bạn có kèm theo triệu chứng nào khác không (ví dụ như buồn nôn, ù tai, hay mờ mắt) và điều gì làm tình trạng này nặng hơn?
+
+USER msg_004: Không có triệu chứng khác: không ngất, không yếu liệt, không tê, không nói khó, không nhìn đôi, không đau ngực, không khó thở. Quay đầu hoặc trở mình làm cơn chóng mặt xuất hiện.
+
+AI ai_e0141598073a4e9494d2a773f6ad086b: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, có điều gì giúp bạn đỡ chóng mặt hơn không, và bạn có bị kèm theo ù tai hay giảm thính giác gì không ạ?
+
+USER msg_005: Ngồi yên giúp giảm. Không có triệu chứng khác: không ngất, không yếu liệt, không tê, không nói khó, không nhìn đôi, không đau ngực, không khó thở.
+
+AI ai_b0ab3420d4fc45fba47ed440a52eb493: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, bạn có gặp tình trạng ù tai, giảm thính giác hay điếc tai nào đi kèm không ạ?
+
+USER msg_006: Tôi không biết mô tả rõ hơn cho câu hỏi này; tôi không xác định thêm được.
+
+AI ai_51d3df0801ae47b2a88e2364261c98e3: Dạ, các cơn chóng mặt của bạn có xuất hiện khi thay đổi tư thế đầu không ạ?
+
+USER msg_007: Quay đầu hoặc trở mình làm cơn chóng mặt xuất hiện.
+
+AI ai_4a0a3aa77df84d1ab8905859ce3f50b9: Dạ, mình đã ghi nhận việc quay đầu hoặc trở mình làm cơn chóng mặt xuất hiện.
+
+USER msg_008: Tôi không biết mô tả rõ hơn cho câu hỏi này; tôi không xác định thêm được.
+
+AI ai_9b8cd5caf98540378bbd8f2a72a77a3b: Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+
+AI ai_379568a05a324f40b65eff2597a3990e: Các cơn chóng mặt của bạn bắt đầu diễn ra một cách đột ngột hay từ từ tăng dần ạ?
+
+USER msg_009: Tôi thấy đồ vật quay khi trở mình, mỗi lần khoảng nửa phút đến một phút. Không ù tai hay giảm nghe, không đau đầu, không chấn thương đầu. Trước đây chưa từng bị.
+
+AI ai_d8dfcbc20b364570bd21e8edd73ca194: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Tôi thấy bạn vừa nhắc mỗi lần chóng mặt kéo dài khoảng nửa phút đến một phút, khác với thông tin vài phút trước đó. Không biết đây là sự điều chỉnh lại thông tin hay thời gian diễn ra các cơn đã thay đổi ạ?
+
+USER msg_010: Tôi không biết thông tin này, chưa có kết quả đo hoặc khám để trả lời thêm.
+
+USER msg_011: Tôi đính chính thời gian mỗi cơn là khoảng nửa phút đến một phút; lúc đầu nói vài phút chỉ là ước lượng. Tổng thời gian bị tình trạng chóng mặt vẫn khoảng một tuần. Quay đầu hoặc trở mình gây ra cơn, ngồi yên giúp giảm. Tôi không ù tai và không giảm nghe.
+
+AI ai_f019c7009d4c42089f14d5b9c4548003: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Tôi đã ghi nhận sự điều chỉnh của bạn về thời gian của mỗi cơn chóng mặt. Xin hỏi bạn có cần đính chính thêm thông tin nào khác không ạ?
+
+AI ai_565f7e159c3142ccbec18e2711bba997: Dạ, mình đã ghi nhận sự đính chính của bạn rồi ạ. Cảm ơn bạn đã cung cấp thêm thông tin.
+
+USER msg_012: Tôi cảm thấy quay cuồng trong đầu. Tôi không biết thông tin này.
+
+AI ai_a449817a48364ada97b1b515ae2db05f: Dạ, bạn có thể giúp làm rõ xem các thông tin vừa rồi là sự đính chính cho thông tin cũ hay là diễn tiến mới theo thời gian được không ạ?
+
+AI ai_4d42fdddd0bc4b10b91cb2b64a7b9828: Dạ, bạn có thể giúp làm rõ xem những thông tin thay đổi vừa rồi là sự đính chính cho thông tin trước đó hay là sự thay đổi diễn ra theo thời gian được không ạ?
+
+USER msg_013: Tôi cảm thấy quay cuồng trong đầu. Tôi không biết thông tin này.
+
+AI ai_fd6a7f040ab5446bb319ac927be8e6a5: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, bạn có thể giúp làm rõ xem các ý vừa chia sẻ là để sửa lại thông tin trước đó hay là triệu chứng thực tế có sự thay đổi theo thời gian không ạ?
+
+USER msg_014: Tôi đính chính thời gian mỗi cơn là khoảng nửa phút đến một phút; lúc đầu nói vài phút chỉ là ước lượng. Tổng thời gian bị tình trạng chóng mặt vẫn khoảng một tuần. Quay đầu hoặc trở mình gây ra cơn, ngồi yên giúp giảm. Tôi không ù tai và không giảm nghe.
+
+AI ai_1e74804624514946b0821ee048237c38: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, những thay đổi về yếu tố làm nặng hay giảm cơn chóng mặt vừa rồi là sự đính chính cho thông tin trước đó hay là sự thay đổi theo thời gian ạ?
+
+AI ai_8b68f88b337b4da8ac519dc55845bbe1: Dạ, những thông tin mới về yếu tố làm nặng hay giảm cơn chóng mặt là để sửa lại thông tin trước đó hay là tình trạng thực tế có sự thay đổi theo thời gian vậy ạ?
+
+USER msg_015: Tôi cảm thấy quay cuồng trong đầu. Tôi không biết thông tin này.
+
+USER msg_016: Không có thay đổi. Tôi xác nhận các thông tin đã cung cấp; không chỉnh sửa thông tin trước đó.

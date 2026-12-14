@@ -19,7 +19,7 @@ from medical_chatbot.requirements.satisfaction import CORE_FIELDS
 
 def run(state=None, text="headache for two days", field="present_illness.duration",
         value="two days", status="PRESENT", change="NONE", resolution="OLD_CASE",
-        facts=(), conflicts=(), source=None, key="duration"):
+        facts=(), conflicts=(), source=None, key="duration", timestamp="2026-10-30T10:00:00+07:00"):
     state = state if state is not None else ClinicalState(cases=[ClinicalCase(case_id="c1")])
     proposal = dict(field=field, key=key, value=value, status=status,
                     change_type=change, source=source or dict(message_id="m1", source_text=text))
@@ -30,7 +30,7 @@ def run(state=None, text="headache for two days", field="present_illness.duratio
         case_result["new_problem"] = "headache"
     output = InputProcessorOutput.model_validate(dict(case_result=case_result,
         **{"patient_facts" if field.startswith(("patient_info.", "medical_history.")) else "case_facts": [proposal]}))
-    message = Message(message_id="m1", role="USER", content=text, timestamp="2026-10-30T10:00:00+07:00")
+    message = Message(message_id="m1", role="USER", content=text, timestamp=timestamp)
     return update_clinical_state(state, message, output, facts=facts, conflicts=conflicts)
 
 
@@ -43,6 +43,38 @@ def test_update_is_pure_and_creates_new_case_with_source():
     assert case.present_illness.duration == "two days"
     assert result.state.current_case_id == case.case_id
     assert all(f.target_case_id == case.case_id for f in result.facts)
+
+
+def test_reported_pain_migration_and_scores_preserve_actual_temperature():
+    import json
+    from medical_chatbot.agents.intake.input_processor import process_input
+
+    old = run(field="present_illness.location", key="location", value="quanh rốn", text="Đau quanh rốn.")
+    old.state.cases[0].clinical_data.vitals = {"temperature": "37,8 °C"}
+    text = ("Ban đầu đau quanh rốn, khoảng 3/10. Giờ đau liên tục ở bụng dưới bên phải, khoảng 8/10. "
+            "Tôi chưa đo nhiệt độ lại.")
+    message = Message(message_id="new", role="USER", content=text, timestamp=datetime.fromisoformat("2026-10-30T11:00:00+07:00"))
+    output = process_input(Conversation(conversation_id="conv_test", patient_id="test", clinical_state=old.state),
+        message, generate_json=lambda _: json.dumps({
+            "case_result": {"resolution": "OLD_CASE", "target_case_id": "c1"},
+            "facts": [
+                {"field": "present_illness.location", "key": "location", "value": "bụng dưới bên phải", "status": "PRESENT",
+                 "source": {"message_id": "new", "source_text": "bụng dưới bên phải"}},
+                {"field": "clinical_data.vitals", "key": "temperature", "value": None, "status": "ABSENT",
+                 "source": {"message_id": "new", "source_text": "chưa đo nhiệt độ lại"}},
+            ],
+        }))
+    result = update_clinical_state(old.state, message, output, facts=old.facts)
+    case = result.state.cases[0]
+    assert not result.conflicts
+    assert case.present_illness.location == "bụng dưới bên phải"
+    assert case.present_illness.severity == "8/10 (ban đầu 3/10)"
+    assert case.progress_history[0].type == "TEMPORAL_CHANGE"
+    assert case.progress_history[0].old_value == "quanh rốn"
+    assert case.clinical_data.vitals["temperature"] == "37,8 °C"
+    contradicted = run(old.state, field="present_illness.location", key="location", value="bụng dưới bên phải",
+        text="Ban đầu đau quanh rốn. Giờ đau vùng ngực, không đau bụng dưới bên phải.", facts=old.facts)
+    assert len(contradicted.conflicts) == 1
 
 
 def test_unknown_case_does_not_receive_facts():
@@ -97,6 +129,43 @@ def test_ambiguous_change_keeps_value_and_can_be_clarified():
                    change="CORRECTION", facts=second.facts, conflicts=second.conflicts)
     assert resolved.state.cases[0].present_illness.duration == "three days"
     assert resolved.conflicts == []
+
+
+def test_equivalent_course_keeps_source_and_worsening_still_needs_clarification():
+    field = "present_illness.course"
+    earlier = "nhìn chung không thay đổi"
+    first = run(field=field, text=earlier, value=earlier)
+    restated = "Tình trạng hiện chưa thay đổi sau khi bác sĩ trao đổi."
+    second = run(first.state, field=field, text=restated, value=restated, facts=first.facts)
+    assert not second.conflicts and second.facts == first.facts
+    different = run(second.state, field=field, text="Đau nặng lên", value="Đau nặng lên", facts=second.facts)
+    assert different.state.cases[0].present_illness.course == earlier and len(different.conflicts) == 1
+
+
+def test_denial_of_worst_pain_does_not_replace_recorded_severity():
+    field = "present_illness.severity"
+    first = run(field=field, text="Đau nhẹ", value="nhẹ")
+    text = "không phải cơn đau nặng nhất từng có"
+    result = run(first.state, field=field, text=text, value=text, facts=first.facts)
+    assert not result.conflicts and result.facts == first.facts
+    assert result.state.cases[0].present_illness.severity == "nhẹ"
+
+
+@pytest.mark.parametrize("timestamp, compatible", [
+    ("2026-10-30T10:02:00+07:00", True),
+    ("2026-10-30T10:40:00+07:00", False),
+])
+def test_recent_onset_refinement_requires_compatible_message_times(timestamp, compatible):
+    field = "present_illness.onset"
+    first = run(field=field, text="Tôi vừa bị đau đầu", value="vừa bị")
+    detail = "cách đây khoảng mười phút"
+    result = run(first.state, field=field, text=detail, value=detail, facts=first.facts, timestamp=timestamp)
+    case = result.state.cases[0]
+    assert case.present_illness.onset == (detail if compatible else "vừa bị")
+    assert bool(result.conflicts) != compatible
+    assert not case.progress_history
+    if compatible:
+        assert result.facts[0] == first.facts[0] and result.facts[1].source.source_text == detail
 
 
 def test_change_flag_alone_is_not_evidence():
@@ -467,6 +536,183 @@ def test_conflict_clarification_precedes_requirements():
     assert result.selected == []
 
 
+def conflict_context():
+    accepted = run(field="present_illness.location", key="location", value="trán", text="đau ở trán")
+    changed = run(accepted.state, field="present_illness.location", key="location", value="gáy",
+                  text="đau ở gáy", facts=accepted.facts)
+    conversation, message = extraction_context()
+    conversation.clinical_state = changed.state
+    conversation.clinical_state.current_case_id = "c1"
+    conversation.clinical_state.cases[0].chief_complaint = "đau đầu"
+    intake = evaluate_requirements(changed.state, conflicts=changed.conflicts)
+    conversation.messages = [
+        Message(message_id="m1", role="USER", content="đau ở trán; đau ở gáy", case_ids=["c1"],
+                timestamp=accepted.facts[0].observed_at),
+        make_question_message(intake, "Đau cả hai nơi, chuyển vị trí hay muốn sửa lại?",
+            message_id="q1", timestamp=conversation.messages[0].timestamp)]
+    return conversation, message, changed
+
+
+@pytest.mark.parametrize("action,text,value", [
+    ("KEEP_EXISTING", "Thông tin đầu tiên đúng, đau ở trán.", None),
+    ("CORRECTION", "Ý tôi là đau ở gáy.", "gáy"),
+    ("CORRECTION", "Tôi đau ở cả trán và gáy.", "trán và gáy"),
+    ("TEMPORAL_CHANGE", "Cơn đau đã chuyển từ trán sang gáy.", "gáy"),
+    ("UNKNOWN", "Tôi không nhớ rõ.", None),
+    ("DECLINED", "Tôi không muốn xác nhận thông tin đó.", None),
+    ("UNAVAILABLE", "Tôi chưa thể kiểm tra lại thông tin này.", None),
+])
+def test_scoped_conflict_answer_updates_only_confirmed_information(action, text, value):
+    conversation, message, prior = conflict_context()
+    message.content = text + " Tôi 30 tuổi."
+    before = conversation.model_dump()
+    source = dict(message_id=message.message_id, source_text=text)
+    raw = dict(case_result=dict(resolution="OLD_CASE", target_case_id="c1"), facts=[
+        dict(field="patient_info.age", key="age", status="PRESENT", value=30,
+             source=dict(message_id=message.message_id, source_text="Tôi 30 tuổi"))],
+        conflict_answers=[dict(conflict_id=prior.conflicts[0].proposed.fact_id, action=action, source=source)])
+    if value:
+        raw["facts"].append(dict(field="present_illness.location", key="location", status="PRESENT",
+                                 value=value, source=source, change_type=action))
+    extracted = process_input(conversation, message, conflicts=prior.conflicts, generate_json=lambda _: json.dumps(raw))
+    merged = update_clinical_state(conversation.clinical_state, message, extracted,
+        facts=prior.facts, conflicts=prior.conflicts, asked_conflicts=conversation.messages[-1].asked_conflicts)
+    assert conversation.model_dump() == before and merged.state.patient_info.age == 30
+    assert merged.facts[0] == prior.facts[0]
+    assert merged.state.cases[0].present_illness.location == (value or "trán")
+    if action in {"UNKNOWN", "DECLINED", "UNAVAILABLE"}:
+        assert merged.conflicts[0].clarification_status == action
+        assert merged.conflicts[0].answer_source.source_text == text
+        next_question = evaluate_requirements(merged.state, facts=merged.facts, conflicts=merged.conflicts)
+        assert next_question.status == "ASK_MORE" and not next_question.conflict_ids
+        assert all(r.target.value != "present_illness.location" for r in next_question.selected)
+        assert next(r for r in next_question.state.cases[0].missing_information if r.key == "location").status == action
+    else:
+        assert not merged.conflicts
+        if value:
+            event = merged.state.cases[0].progress_history[-1]
+            assert (event.old_value, event.new_value, event.type) == ("trán", value, action)
+            assert merged.facts[-1].source.source_text == text
+        else:
+            assert not merged.state.cases[0].progress_history
+
+
+@pytest.mark.parametrize("defect", ["unasked", "duplicate", "source_id", "source_text", "wrong_case",
+                                     "missing_fact", "wrong_fact", "different_source"])
+def test_conflict_confirmation_rejects_unrelated_or_forged_metadata(defect):
+    conversation, message, prior = conflict_context()
+    message.content = "Ý tôi là đau ở gáy. Tôi đau nhẹ."
+    source = dict(message_id=message.message_id, source_text=message.content)
+    answer = dict(conflict_id=prior.conflicts[0].proposed.fact_id, action="CORRECTION", source=source.copy())
+    fact = dict(field="present_illness.location", key="location", value="gáy", status="PRESENT",
+                source=source.copy(), change_type="CORRECTION")
+    raw = dict(case_result=dict(resolution="OLD_CASE", target_case_id="c1"), facts=[fact], conflict_answers=[answer])
+    if defect == "unasked":
+        conversation.messages[-1].asked_conflicts = []
+    elif defect == "duplicate":
+        raw["conflict_answers"].append(answer.copy())
+    elif defect == "source_id":
+        answer["source"]["message_id"] = "q1"
+    elif defect == "source_text":
+        answer["source"]["source_text"] = "invented confirmation"
+    elif defect == "wrong_case":
+        raw["case_result"]["target_case_id"] = "another_case"
+    elif defect == "missing_fact":
+        raw["facts"] = []
+    elif defect == "wrong_fact":
+        fact.update(field="present_illness.severity", key="severity", value="nhẹ")
+    elif defect == "different_source":
+        fact["source"]["source_text"] = "đau ở gáy"
+    before = conversation.model_dump()
+    with pytest.raises(InputProcessingError):
+        process_input(conversation, message, conflicts=prior.conflicts, generate_json=lambda _: json.dumps(raw))
+    assert conversation.model_dump() == before
+
+
+def test_keep_existing_resolves_only_the_asked_conflict_and_rejects_stale_state():
+    conversation, message, prior = conflict_context()
+    second = prior.conflicts[0].model_copy(deep=True)
+    second.proposed.fact_id = "another_proposal"
+    second.proposed.value = "thái dương"
+    conflicts = [*prior.conflicts, second]
+    message.content = "Thông tin đầu tiên đúng."
+    extracted = InputProcessorOutput(case_result=dict(resolution="OLD_CASE", target_case_id="c1"),
+        conflict_answers=[dict(conflict_id=prior.conflicts[0].proposed.fact_id, action="KEEP_EXISTING",
+            source=dict(message_id=message.message_id, source_text=message.content))])
+    result = update_clinical_state(conversation.clinical_state, message, extracted,
+        conflicts=conflicts, facts=prior.facts, asked_conflicts=conversation.messages[-1].asked_conflicts)
+    assert result.conflicts == [second] and result.facts == prior.facts
+    conversation.clinical_state.cases[0].present_illness.location = "bụng"
+    with pytest.raises(ValueError, match="stale"):
+        update_clinical_state(conversation.clinical_state, message, extracted,
+            conflicts=conflicts, facts=prior.facts, asked_conflicts=conversation.messages[-1].asked_conflicts)
+
+
+def test_conflict_answer_format_is_repaired_with_the_same_question_context(monkeypatch):
+    from medical_chatbot.agents.intake import input_processor
+    conversation, message, prior = conflict_context()
+    message.content = "Ý tôi là đau ở gáy."
+    source = dict(message_id=message.message_id, source_text=message.content)
+    response = dict(case_result=dict(resolution="OLD_CASE", target_case_id="c1"), facts=[dict(
+        field="present_illness.location", key="location", value="gáy", status="PRESENT",
+        change_type="CORRECTION", source=source)], conflict_answers=[dict(
+            conflict_id="not_asked", action="CORRECTION", source=source)])
+    calls = []
+    def provider(payload, **kwargs):
+        calls.append(payload)
+        asked = payload["last_question"]["asked_conflicts"]
+        assert asked == [prior.conflicts[0].proposed.fact_id]
+        if len(calls) > 1:
+            assert payload["validation_errors"][0]["type"] == "unasked_conflict_answer"
+            response["conflict_answers"][0]["conflict_id"] = asked[0]
+        return json.dumps(response)
+    monkeypatch.setattr(input_processor, "gemini_generate", provider)
+    result = process_input(conversation, message, conflicts=prior.conflicts)
+    assert len(calls) == 2 and result.conflict_answers[0].conflict_id == prior.conflicts[0].proposed.fact_id
+
+
+def test_conflict_metadata_is_optional_for_old_sessions_and_role_and_source_scoped():
+    conversation, message, prior = conflict_context()
+    old = prior.conflicts[0].model_dump(exclude={"clarification_status", "answer_source"})
+    from medical_chatbot.clinical.state_merger import PendingConflict
+    assert PendingConflict.model_validate(old).clarification_status == "MISSING"
+    with pytest.raises(ValidationError):
+        PendingConflict.model_validate(old | {"clarification_status": "UNKNOWN"})
+    assert Message.model_validate(message.model_dump(exclude={"asked_conflicts", "conflict_answers"})).asked_conflicts == []
+    with pytest.raises(ValidationError):
+        Message.model_validate(message.model_dump() | {"asked_conflicts": ["id"]})
+    answer = dict(conflict_id="id", action="UNKNOWN", source=dict(message_id="different", source_text="two days"))
+    with pytest.raises(ValidationError):
+        Message.model_validate(message.model_dump() | {"conflict_answers": [answer]})
+    question = conversation.messages[-1]
+    with pytest.raises(ValidationError):
+        Message.model_validate(question.model_dump() | {"asked_conflicts": ["id", "id"]})
+
+
+@pytest.mark.parametrize("field,key,old,new,action", [
+    ("patient_info.age", "age", 30, 31, "CORRECTION"),
+    ("clinical_data.vitals", "temperature", 38, 39, "TEMPORAL_CHANGE"),
+])
+def test_scoped_clarification_preserves_patient_and_vital_provenance(field, key, old, new, action):
+    accepted = run(field=field, key=key, value=old, text=str(old))
+    pending = run(accepted.state, field=field, key=key, value=new, text=str(new), facts=accepted.facts)
+    conversation, message = extraction_context()
+    message.content = (f"Lần đo sau là {new}." if action == "TEMPORAL_CHANGE" else f"Ý tôi là {new} tuổi.")
+    source = dict(message_id=message.message_id, source_text=message.content)
+    cid = pending.conflicts[0].proposed.fact_id
+    raw = InputProcessorOutput(case_result=dict(resolution="OLD_CASE", target_case_id="c1"),
+        **{"patient_facts" if field.startswith("patient_info") else "case_facts": [dict(
+            field=field, key=key, value=new, status="PRESENT", source=source, change_type=action)]},
+        conflict_answers=[dict(conflict_id=cid, action=action, source=source)])
+    merged = update_clinical_state(pending.state, message, raw, facts=pending.facts,
+                                  conflicts=pending.conflicts, asked_conflicts=[cid])
+    assert not merged.conflicts and merged.facts[0] == accepted.facts[0]
+    assert merged.facts[-1].value == new and merged.facts[-1].source.message_id == message.message_id
+    if field.endswith("vitals"):
+        event = merged.state.cases[0].progress_history[-1]
+        assert (event.old_value, event.new_value, event.type) == (38, 39, "TEMPORAL_CHANGE")
+
+
 def test_duplicate_requirements_deduplicate_or_reject_conflicting_policy():
     result = evaluate_requirements(intake_state(True), additional=[extra(), extra()])
     assert len(result.selected) == 1
@@ -645,6 +891,83 @@ def extracted_duration():
                 "status": "PRESENT", "source": {"message_id": "u1", "source_text": "two days"}}]}
 
 
+@pytest.mark.parametrize("content,value", [
+    ("Đau nhẹ, tôi vẫn làm việc bình thường.", "Đau nhẹ, tôi vẫn làm việc bình thường."),
+    ("Tôi không biết chấm mấy điểm, nhưng vẫn đi làm được.", "vẫn đi làm được"),
+])
+def test_qualitative_severity_answers_without_inventing_a_score(content, value):
+    from medical_chatbot.requirements.satisfaction import is_satisfied
+    conversation, message = extraction_context()
+    requirement = Requirement(key="severity", target="present_illness.severity", target_case_id="c1",
+        priority="HIGH", blocking=True, source="AGENT_2", reason="Mức độ ảnh hưởng sinh hoạt?")
+    conversation.messages[-1].asked_requirements = [requirement]
+    conversation.clinical_state.cases[0].missing_information = [requirement]
+    message.content = content
+    raw = {"case_result": {"resolution": "OLD_CASE", "target_case_id": "c1"}, "facts": [
+        dict(field="present_illness.severity", key="severity", value=value, status="PRESENT",
+             source={"message_id": "u1", "source_text": value})]}
+    extracted = process_input(conversation, message, generate_json=lambda _: json.dumps(raw))
+    merged = update_clinical_state(conversation.clinical_state, message, extracted)
+    assert not extracted.unavailable_answers and not merged.conflicts
+    assert merged.state.cases[0].present_illness.severity == value
+    assert is_satisfied(merged.state, requirement, merged.facts)
+
+
+def test_no_thermometer_preserves_subjective_feeling_without_measured_temperature():
+    conversation, message = extraction_context()
+    requirement = Requirement(key="temperature", target="clinical_data.vitals", target_case_id="c1",
+        priority="HIGH", blocking=True, source="AGENT_2", reason="Đã đo nhiệt độ chưa?")
+    conversation.messages[-1].asked_requirements = [requirement]
+    conversation.clinical_state.cases[0].missing_information = [requirement]
+    message.content = "Tôi không có nhiệt kế, chỉ thấy hơi nóng."
+    raw = {"case_result": {"resolution": "OLD_CASE", "target_case_id": "c1"}, "facts": [
+        dict(field="clinical_data.other", key="subjective_warmth", value="thấy hơi nóng", status="PRESENT",
+             source={"message_id": "u1", "source_text": "thấy hơi nóng"})],
+        "unavailable_answers": [dict(key="nhiệt độ", target_case_id="c1", status="UNAVAILABLE",
+            source={"message_id": "u1", "source_text": "không có nhiệt kế"})]}
+    extracted = process_input(conversation, message, generate_json=lambda _: json.dumps(raw))
+    merged = update_clinical_state(conversation.clinical_state, message, extracted)
+    case = merged.state.cases[0]
+    assert not merged.conflicts and case.clinical_data.vitals == {}
+    assert "thấy hơi nóng" in case.clinical_data.other
+    assert next(r for r in case.missing_information if r.key == "temperature").status == "UNAVAILABLE"
+    assert not any(f.field.value == "clinical_data.vitals" for f in merged.facts)
+
+
+@pytest.mark.parametrize("provider_field, key, value", [
+    ("present_illness.associated_symptoms", "sốt", "nhiệt độ đo 37,8 độ C"),
+    ("clinical_data.vitals", "nhiệt độ", 37.8),
+])
+def test_measured_temperature_keeps_its_unit_and_source(provider_field, key, value):
+    conversation, message = extraction_context()
+    source_text = "nhiệt độ đo 37,8 độ C"
+    message.content = f"Tôi thấy hơi nóng, {source_text}."
+    raw = {"case_result": {"resolution": "OLD_CASE", "target_case_id": "c1"}, "facts": [
+        dict(field=provider_field, key=key, value=value, status="PRESENT",
+             source={"message_id": "u1", "source_text": source_text}),
+        dict(field="present_illness.associated_symptoms", key="thấy nóng", value="thấy hơi nóng",
+             status="PRESENT", source={"message_id": "u1", "source_text": "thấy hơi nóng"}),
+    ]}
+    extracted = process_input(conversation, message, generate_json=lambda _: json.dumps(raw))
+    merged = update_clinical_state(conversation.clinical_state, message, extracted)
+    case = merged.state.cases[0]
+    assert case.clinical_data.vitals == {"temperature": "37,8 độ C"}
+    assert case.present_illness.associated_symptoms == ["thấy hơi nóng"]
+    assert len(merged.facts) == 2 and merged.facts[0].source.source_text == source_text
+
+
+def test_new_temperature_does_not_silently_overwrite_a_saved_alias():
+    state = intake_state()
+    state.cases[0].clinical_data.vitals = {"nhiet_do": "37,8 độ C", "pulse": 80}
+    conflict = run(state, field="clinical_data.vitals", key="nhiệt độ", value="38,5 độ C",
+                   text="Nhiệt độ 38,5 độ C.")
+    assert len(conflict.conflicts) == 1 and conflict.conflicts[0].old_value == "37,8 độ C"
+    updated = run(state, field="clinical_data.vitals", key="nhiệt độ", value="38,5 độ C",
+                  text="Bây giờ nhiệt độ 38,5 độ C.", change="TEMPORAL_CHANGE")
+    assert updated.state.cases[0].clinical_data.vitals == {"temperature": "38,5 độ C", "pulse": 80}
+    assert updated.state.cases[0].progress_history[-1].old_value == "37,8 độ C"
+
+
 def test_extract_short_answer_uses_question_context_and_merges_partial_answer():
     conversation, message = extraction_context()
     before = conversation.model_dump()
@@ -737,6 +1060,72 @@ def test_unasked_refusal_cannot_mark_another_requirement_unavailable():
         process_input(conversation, message, generate_json=lambda _: json.dumps(raw))
 
 
+@pytest.mark.parametrize("persistent", [False, True])
+def test_multiple_scalar_modifiers_are_repaired_not_merged_as_a_conflict(monkeypatch, persistent):
+    from medical_chatbot.agents.intake import input_processor
+    conversation, message = extraction_context()
+    message.content = "Đau vùng trên rốn, không lan. Tôi 30 tuổi."
+    source = dict(message_id=message.message_id, source_text="Đau vùng trên rốn, không lan.")
+    location = dict(field="present_illness.location", key="location", value="vùng trên rốn",
+                    status="PRESENT", source=source)
+    raw = dict(case_result=dict(resolution="OLD_CASE", target_case_id="c1"), facts=[
+        location, dict(location, value="không lan"),
+        dict(field="patient_info.age", key="age", value=30, status="PRESENT",
+             source=dict(message_id=message.message_id, source_text="Tôi 30 tuổi"))])
+    calls = []
+    def provider(payload, **kwargs):
+        calls.append(payload)
+        if len(calls) == 1 or persistent:
+            return json.dumps(raw)
+        assert payload["validation_errors"][0]["type"] == "multiple_scalar_values"
+        return json.dumps(raw | {"facts": [dict(location, value="vùng trên rốn, không lan"), raw["facts"][-1]]})
+    monkeypatch.setattr(input_processor, "gemini_generate", provider)
+    original = conversation.model_dump()
+    if persistent:
+        with pytest.raises(InputProcessingError, match="multiple_scalar_values"):
+            process_input(conversation, message)
+    else:
+        extracted = process_input(conversation, message)
+        merged = update_clinical_state(conversation.clinical_state, message, extracted)
+        assert not merged.conflicts
+        assert merged.state.cases[0].present_illness.location == "vùng trên rốn, không lan"
+        assert merged.state.patient_info.age == 30
+    assert len(calls) == 2 and conversation.model_dump() == original
+
+
+@pytest.mark.parametrize("persistent", [False, True])
+def test_unknown_conflict_clarification_keeps_other_facts_and_unresolved_values(monkeypatch, persistent):
+    from medical_chatbot.agents.intake import input_processor
+    first = run(value="two days")
+    conflict = run(first.state, value="three days", text="three days", facts=first.facts)
+    assert len(conflict.conflicts) == 1
+    conversation, message = extraction_context()
+    conversation.clinical_state = conflict.state
+    conversation.messages[-1].asked_requirements = []
+    message.content = "Tôi không rõ. Tôi 30 tuổi."
+    raw = dict(case_result=dict(resolution="OLD_CASE", target_case_id="c1"), facts=[
+        dict(field="patient_info.age", key="age", value=30, status="PRESENT",
+             source=dict(message_id=message.message_id, source_text="Tôi 30 tuổi"))],
+        unavailable_answers=[dict(key="duration", target_case_id="c1", status="UNKNOWN",
+            source=dict(message_id=message.message_id, source_text="Tôi không rõ"))])
+    calls = []
+    def provider(payload, **kwargs):
+        calls.append(payload)
+        assert payload["unresolved_conflicts"]
+        if len(calls) == 1 or persistent:
+            return json.dumps(raw)
+        assert payload["validation_errors"][0]["type"] == "unasked_unavailable_answer"
+        return json.dumps(raw | {"unavailable_answers": []})
+    monkeypatch.setattr(input_processor, "gemini_generate", provider)
+    extracted = process_input(conversation, message, conflicts=conflict.conflicts)
+    merged = update_clinical_state(conversation.clinical_state, message, extracted,
+                                  facts=conflict.facts, conflicts=conflict.conflicts)
+    assert len(calls) == 2 and not extracted.unavailable_answers
+    assert merged.state.patient_info.age == 30
+    assert merged.state.cases[0].present_illness.duration == "two days"
+    assert merged.conflicts == conflict.conflicts
+
+
 def test_new_case_extraction_and_ambiguous_case_keep_routing_in_code():
     conversation = Conversation(conversation_id="conv", patient_id="p")
     message = Message(message_id="u1", role="USER", content="headache",
@@ -814,6 +1203,74 @@ def test_explicit_temporal_scalar_presence_change_is_not_discarded():
     assert len(ExtractionOutput.model_validate(data).facts) == 2
 
 
+@pytest.mark.parametrize("conflicting_field", ["course", "location"])
+def test_scalar_modifier_repair_keeps_other_facts_and_does_not_mutate_input(monkeypatch, conflicting_field):
+    from medical_chatbot.agents.intake import input_processor
+    conversation, message = extraction_context()
+    message.content = "Mức độ đau không thay đổi. Đau hai bên vùng trán, không lan ra nơi khác."
+    original = conversation.model_dump()
+    course = dict(field="present_illness.course", key="course", value="không thay đổi", status="PRESENT",
+                  source={"message_id": "u1", "source_text": "không thay đổi"})
+    location = dict(field="present_illness.location", key="location", value="hai bên vùng trán, không lan ra nơi khác", status="PRESENT",
+                    source={"message_id": "u1", "source_text": "hai bên vùng trán, không lan ra nơi khác"})
+    conflict = course if conflicting_field == "course" else location
+    invalid = {"case_result": {"resolution": "OLD_CASE", "target_case_id": "c1"},
+               "facts": [course, dict(conflict, status="ABSENT", value=None), location]}
+    calls = []
+    def provider(payload, **kwargs):
+        calls.append(payload)
+        if len(calls) == 1:
+            return json.dumps(invalid)
+        assert payload["validation_errors"][0]["type"] == "scalar_status_conflict"
+        assert f"present_illness.{conflicting_field}" in payload["validation_errors"][0]["msg"]
+        return json.dumps(invalid | {"facts": [course, location]})
+    monkeypatch.setattr(input_processor, "gemini_generate", provider)
+    result = process_input(conversation, message)
+    assert len(calls) == 2 and conversation.model_dump() == original
+    merged = update_clinical_state(conversation.clinical_state, message, result)
+    assert not merged.conflicts and len(merged.facts) == 2
+    assert merged.state.cases[0].present_illness.course == "không thay đổi"
+    assert merged.state.cases[0].present_illness.location == location["value"]
+
+
+@pytest.mark.parametrize("persistent", [False, True])
+def test_internal_extraction_rule_is_repaired_before_returning(monkeypatch, persistent):
+    from medical_chatbot.agents.intake import input_processor
+    conversation, message = extraction_context()
+    original = conversation.model_dump()
+    data = extracted_duration()
+    data["facts"] = data.pop("case_facts")
+    calls = []
+    def provider(payload, **kwargs):
+        calls.append(payload)
+        if len(calls) == 2:
+            assert payload["validation_errors"][0]["type"] == "rag_reason_mismatch"
+        return json.dumps(data | {"rag_reason": "unused reason" if persistent or len(calls) == 1 else None})
+    monkeypatch.setattr(input_processor, "gemini_generate", provider)
+    if persistent:
+        with pytest.raises(InputProcessingError, match="rag_reason_mismatch"):
+            process_input(conversation, message)
+    else:
+        result = process_input(conversation, message)
+        assert [f.value for f in result.case_facts] == ["two days"]
+        assert not result.need_medical_rag and result.rag_reason is None
+    assert len(calls) == 2 and conversation.model_dump() == original
+
+
+def test_scalar_validation_rule_is_logged_without_patient_values(caplog):
+    conversation, message = extraction_context()
+    message.content = "PRIVATE_PATIENT_TEXT"
+    fact = dict(field="present_illness.course", key="course", value=message.content, status="PRESENT",
+                source={"message_id": "u1", "source_text": message.content})
+    raw = {"case_result": {"resolution": "OLD_CASE", "target_case_id": "c1"},
+           "facts": [fact, dict(fact, status="ABSENT", value=None)]}
+    with pytest.raises(InputProcessingError, match="scalar_status_conflict") as caught:
+        process_input(conversation, message, generate_json=lambda _: json.dumps(raw))
+    assert "scalar_status_conflict" in caplog.text
+    assert "present_illness.course: scalar_status_conflict" in str(caught.value)
+    assert message.content not in caplog.text + str(caught.value)
+
+
 def test_invalid_present_fact_is_omitted_after_one_corrective_extraction(monkeypatch):
     from medical_chatbot.agents.intake import input_processor
     conversation, message = extraction_context()
@@ -831,7 +1288,6 @@ def test_invalid_present_fact_is_omitted_after_one_corrective_extraction(monkeyp
     result = process_input(conversation, message)
 
     assert len(calls) == 2
-    assert "previous response failed schema validation" in calls[1]
     assert [fact.field.value for fact in result.case_facts] == ["present_illness.duration"]
     assert result.case_facts[0].value == "two days"
     merged = update_clinical_state(conversation.clinical_state, message, result)
@@ -951,6 +1407,24 @@ def test_unknown_word_does_not_count_as_now_temporal_evidence():
                  text="unknown temperature 39", change="TEMPORAL_CHANGE", facts=first.facts)
     assert second.conflicts
     assert second.state.cases[0].clinical_data.vitals["temperature"] == 38
+
+
+@pytest.mark.parametrize("text,accepted", [
+    ("Tôi đính chính vị trí là hai cẳng tay.", True),
+    ("Xin đính chính vị trí là hai cẳng tay.", True),
+    ("Tôi không đính chính vị trí.", False),
+    ("Tôi chỉ hỏi về việc đính chính vị trí.", False),
+])
+def test_explicit_vietnamese_correction_resolves_pending_location(text, accepted):
+    first = run(field="present_illness.location", key="location", value="da tay")
+    pending = run(first.state, field="present_illness.location", key="location", value="hai cẳng tay",
+                  facts=first.facts)
+    assert pending.conflicts
+    result = run(pending.state, text=text, field="present_illness.location", key="location",
+                 value="hai cẳng tay", change="CORRECTION", facts=pending.facts, conflicts=pending.conflicts)
+    assert result.state.cases[0].present_illness.location == ("hai cẳng tay" if accepted else "da tay")
+    assert bool(result.conflicts) is not accepted
+    assert first.state.cases[0].present_illness.location == "da tay"
 
 
 def test_older_message_cannot_replace_latest_value_with_temporal_cue():

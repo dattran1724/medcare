@@ -18,6 +18,7 @@
       "chief_complaint": null,
       "status": "ACTIVE",
       "response_mode": "AI_ACTIVE",
+      "active_doctor_id": null,
       "present_illness": {
         "onset": null,
         "duration": null,

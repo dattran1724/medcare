@@ -1,0 +1,253 @@
+{
+  "model": "models/gemini-flash-lite-latest",
+  "provider_interval_seconds": 20,
+  "api": "FastAPI TestClient with actual agents, local in-memory SQLite",
+  "retrieval": "Live Atlas and Tavily when requested",
+  "cases": {
+    "covid_web": {
+      "fixture": "covid_web",
+      "conversation_id": "conv_backend_smoke_1a8188ff89284a98b9cddd218db3f21c",
+      "inputs_from_prior_synthetic_session": [
+        "Tôi 30 tuổi, nam, test nhanh COVID-19 dương tính sáng nay. Từ hôm qua hơi ho khan và rát họng, nhiệt độ đo 37,8 độ C. Tôi muốn biết cách chăm sóc theo hướng dẫn y khoa cập nhật mới nhất.",
+        "Khoảng một ngày. Mức độ chưa thay đổi.",
+        "Tôi hơi rát ở vùng cổ họng. Nói nhiều làm ho tăng nhẹ.",
+        "Uống nước thấy cổ họng dễ chịu hơn."
+      ],
+      "searches": [
+        {
+          "provider": "ATLAS",
+          "query": "test nhanh COVID-19: dương tính sáng nay Từ hôm qua hơi ho khan và rát họng, nhiệt độ đo 37,8 độ C. người lớn vùng cổ họng đánh giá và hướng xử trí dấu hiệu nguy hiểm",
+          "hits": [
+            {
+              "chunk_id": "68d7f97df1aef035d353d6de",
+              "source": "Sach-huong-dan-chan-doan-va-dieu-tri-benh-tre-em-cap-nhat-nam-2020.md",
+              "pages": [
+                219
+              ],
+              "heading_path": [
+                "3. CHẨN ĐOÁN",
+                "3.2. Biểu hiện lâm sàng"
+              ]
+            },
+            {
+              "chunk_id": "70e68945a3a08e0167de7993",
+              "source": "Sach-huong-dan-chan-doan-va-dieu-tri-benh-tre-em-cap-nhat-nam-2020.md",
+              "pages": [
+                29
+              ],
+              "heading_path": [
+                "3.CHẨN ĐOÁN",
+                "3.1. Lâm sàng"
+              ]
+            },
+            {
+              "chunk_id": "f5a554b6f10e4a6a5c29d00e",
+              "source": "Sach-huong-dan-chan-doan-va-dieu-tri-benh-tre-em-cap-nhat-nam-2020.md",
+              "pages": [
+                259
+              ],
+              "heading_path": [
+                "2. LÂM SÀNG",
+                "2.1 Bạch hầu họng",
+                "2.1.2. Thời kỳ khởi phát"
+              ]
+            },
+            {
+              "chunk_id": "511298e08c8579a4d3b02745",
+              "source": "3375_QD-BYT_679213.md",
+              "pages": [
+                248
+              ],
+              "heading_path": [
+                "4. THẬN TRỌNG"
+              ]
+            },
+            {
+              "chunk_id": "3e8e197b9c44352138089c3f",
+              "source": "Sach-huong-dan-chan-doan-va-dieu-tri-benh-tre-em-cap-nhat-nam-2020.md",
+              "pages": [
+                259
+              ],
+              "heading_path": [
+                "2. LÂM SÀNG",
+                "2.1 Bạch hầu họng",
+                "2.1.3. Thời kỳ toàn phát"
+              ]
+            }
+          ]
+        },
+        {
+          "provider": "WEB",
+          "query": "outpatient management guidelines for mild COVID-19 sore throat and dry cough",
+          "hits": [
+            {
+              "chunk_id": "web_df32035d1be82f843c6b4777",
+              "source": "https://stacks.cdc.gov/view/cdc/118364/cdc_118364_DS1.pdf",
+              "pages": [],
+              "heading_path": [
+                "Outpatient Treatments for COVID-19"
+              ]
+            },
+            {
+              "chunk_id": "web_9d82061cf3a70b0a40ffd745",
+              "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10379023",
+              "pages": [],
+              "heading_path": [
+                "The treatment of mild upper respiratory tract infections – a position paper with recommendations for best practice"
+              ]
+            },
+            {
+              "chunk_id": "web_dee2cf19f97bfb803d71cc90",
+              "source": "https://www.rdash.nhs.uk/services/long-covid/cough-control-after-covid",
+              "pages": [],
+              "heading_path": [
+                "Cough control after COVID – Rotherham Doncaster and South Humber NHS Foundation Trust (RDaSH)"
+              ]
+            },
+            {
+              "chunk_id": "web_2d588bd10b0cd0e82b1f9d34",
+              "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8400346",
+              "pages": [],
+              "heading_path": [
+                "Outpatient Management of COVID-19 Disease: A Holistic Patient-Centered Proposal Based on the Greek Experience"
+              ]
+            },
+            {
+              "chunk_id": "web_286d478b049560175d17c661",
+              "source": "https://www.idsociety.org/practice-guideline/covid-19-guideline-treatment-and-management",
+              "pages": [],
+              "heading_path": [
+                "IDSA Guidelines on the Treatment and Management of Patients with COVID-19"
+              ]
+            }
+          ]
+        }
+      ],
+      "state": "DONE",
+      "elapsed_seconds": 95.67,
+      "http_status": 200,
+      "response": {
+        "status": "NEED_MORE_INFO",
+        "purpose": "USER_CONCLUSION",
+        "summary": "The retrieved guidelines address mild COVID-19 outpatient management, symptom care, and antiviral eligibility criteria.",
+        "problem_statement": null,
+        "working_assessment": null,
+        "leading_explanation": null,
+        "leading_explanation_reason": null,
+        "possible_explanations": [],
+        "explanation_details": [],
+        "risk_level": null,
+        "risk_rationale": null,
+        "diagnosis_status": null,
+        "urgency": null,
+        "findings": [],
+        "confirmed_findings": [],
+        "preliminary_assessment": null,
+        "uncertainties": [],
+        "recommendations": [],
+        "danger_signs": [],
+        "safety_net": [],
+        "follow_up_plan": null,
+        "doctor_handoff": false,
+        "requirements": [
+          {
+            "key": "conditions",
+            "target": "medical_history.conditions",
+            "target_case_id": null,
+            "priority": "HIGH",
+            "source": "AGENT_2",
+            "reason": "Identifies underlying high-risk conditions for severe COVID-19 progression.",
+            "applicable": true,
+            "blocking": true,
+            "status": "MISSING",
+            "asked_count": 1,
+            "evidence_ids": [
+              "web_df32035d1be82f843c6b4777"
+            ]
+          }
+        ],
+        "draft_response": "Bạn có đang mắc bệnh lý mạn tính nào hoặc có tình trạng sức khỏe nào cần lưu ý không?",
+        "evidence_ids": [
+          "web_df32035d1be82f843c6b4777"
+        ],
+        "recommendation_evidence": {},
+        "rag_sources": [
+          {
+            "chunk_id": "web_df32035d1be82f843c6b4777",
+            "source": "https://stacks.cdc.gov/view/cdc/118364/cdc_118364_DS1.pdf",
+            "pages": [],
+            "heading_path": [
+              "Outpatient Treatments for COVID-19"
+            ]
+          }
+        ],
+        "doctor_reason": null,
+        "error": null,
+        "safety_check": null,
+        "evidence_review": {
+          "action": "NEED_MORE_INFO",
+          "search_web_required": false,
+          "web_query": null,
+          "evidence_type": "CLINICAL_GUIDELINE",
+          "supported_claims": [
+            "Mild COVID-19 presents with symptoms like fever, sore throat, or cough that do not affect the lungs and breathing.",
+            "Patients with symptomatic COVID-19 should be offered symptom management with over-the-counter antipyretics, analgesics, or antitussives.",
+            "Antiviral treatment in outpatients is considered for those with positive SARS-CoV-2 testing who are within 5 days of symptom onset and have risk factors for severe disease."
+          ],
+          "assessment_support": [
+            {
+              "chunk_id": "web_df32035d1be82f843c6b4777",
+              "statement": "Helps recognize mild COVID-19 symptoms such as fever, cough, and sore throat, and outlines evaluation criteria for outpatient treatment."
+            }
+          ],
+          "management_support": [
+            {
+              "chunk_id": "web_df32035d1be82f843c6b4777",
+              "statement": "Recommends symptomatic management with over-the-counter antipyretics, analgesics, or antitussives for mild COVID-19."
+            }
+          ],
+          "decision_criteria": [
+            {
+              "key": "onset",
+              "target": "present_illness.onset",
+              "priority": "HIGH",
+              "reason": "Needed to determine if the patient is within the 5-day window for potential antiviral eligibility.",
+              "evidence_ids": [
+                "web_df32035d1be82f843c6b4777"
+              ]
+            },
+            {
+              "key": "medical_history.conditions",
+              "target": "medical_history.conditions",
+              "priority": "HIGH",
+              "reason": "Identifies underlying high-risk conditions for severe COVID-19 progression.",
+              "evidence_ids": [
+                "web_df32035d1be82f843c6b4777"
+              ]
+            }
+          ],
+          "requirements": [
+            {
+              "key": "conditions",
+              "target": "medical_history.conditions",
+              "priority": "HIGH",
+              "reason": "Identifies underlying high-risk conditions for severe COVID-19 progression.",
+              "evidence_ids": [
+                "web_df32035d1be82f843c6b4777"
+              ]
+            }
+          ],
+          "missing_fields": [],
+          "evidence_ids": [
+            "web_df32035d1be82f843c6b4777"
+          ],
+          "reason": "The retrieved guidelines address mild COVID-19 outpatient management, symptom care, and antiviral eligibility criteria."
+        },
+        "conclusion_review": null,
+        "search_web_required": false,
+        "conflict_impacts": [],
+        "conflict_input_hash": null
+      }
+    }
+  }
+}

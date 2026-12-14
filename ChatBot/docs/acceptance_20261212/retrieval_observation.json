@@ -1,0 +1,13 @@
+{
+  "scope": "Observed live retrieval process; includes startup and competing test load; not a stage benchmark",
+  "process_id": 23944,
+  "elapsed_seconds": 582.98,
+  "completed_records": 1,
+  "last_result_ready_after_process_start_seconds": 313.93,
+  "cpu_seconds": 902.78,
+  "gpu_memory_total_mib": 4096,
+  "observed_gpu_memory_used_mib": 3747,
+  "observed_gpu_utilization_percent": 100,
+  "probe_stopped": true,
+  "note": "Read-only probe stopped after at least 582.98 s; second query had no recorded result. This is an observation bound, not an application timeout. GPU remained at 100%/2982 MiB after our process exited."
+}

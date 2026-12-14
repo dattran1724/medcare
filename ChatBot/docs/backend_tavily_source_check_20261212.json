@@ -1,0 +1,31 @@
+{
+  "query": "outpatient COVID-19 treatment management guidelines mild symptoms",
+  "excluded_domains": [
+    "archive.cdc.gov",
+    "stacks.cdc.gov"
+  ],
+  "results": [
+    {
+      "source": "https://www.idsociety.org/globalassets/idsa/practice-guidelines/covid-19/treatment/antiviral-treatment-for-mild-to-moderate-covid-19-in-adults.pdf",
+      "heading_path": [
+        "2025 Clinical Practice Guideline Update by the Infectious Diseases Society of America"
+      ],
+      "score": 0.7577944
+    },
+    {
+      "source": "https://www.cdc.gov/covid/hcp/clinical-care/outpatient-treatment.html",
+      "heading_path": [
+        "COVID-19 Treatment Clinical Care for Outpatients | Covid | CDC"
+      ],
+      "score": 0.7512182804409182
+    },
+    {
+      "source": "https://www.cdc.gov/covid/hcp/clinical-care/management-and-treatment.html",
+      "heading_path": [
+        "Clinical Course: Progression, Management, and Treatment | Covid | CDC"
+      ],
+      "score": 0.6932129076432381
+    }
+  ],
+  "archival_hits": []
+}

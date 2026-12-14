@@ -7,7 +7,11 @@ from langgraph.graph import END, START, StateGraph
 
 from medical_chatbot.rag import RagResult
 from medical_chatbot.schemas.consultation import ConsultationInput, ConsultationOutput
-from .evaluator import doctor_summary_fallback, evaluate_consultation, failed_consultation
+from .evaluator import (
+    _patient_context, consultation_lab_findings, doctor_summary_fallback,
+    evaluate_consultation, failed_consultation,
+)
+from medical_chatbot.schemas.conversation import Conversation
 
 logger = logging.getLogger(__name__)
 
@@ -48,24 +52,33 @@ def build_consultation_graph(*, generate_json=None):
 
 def run_consultation(input_data: ConsultationInput, *, rag=None, rag_service=None,
                      generate_json=None) -> ConsultationOutput:
-    user_message = next((m for m in reversed(input_data.conversation.messages)
-                         if m.role == "USER"), None)
-    if rag is None and rag_service is not None and input_data.clinical_state.current_case_id:
+    case_id = input_data.clinical_state.current_case_id
+    user_messages = [m for m in reversed(input_data.conversation.messages) if m.role == "USER"]
+    user_message = next((m for m in user_messages if case_id in m.case_ids),
+                        user_messages[0] if user_messages else None)
+    lab_findings = consultation_lab_findings(input_data)
+    if (input_data.purpose == "USER_CONCLUSION" and rag is None and rag_service is not None
+            and input_data.risk.result != "DANGEROUS"
+            and input_data.clinical_state.current_case_id and not any(
+                c.proposed.target_case_id in (None, input_data.clinical_state.current_case_id)
+                and c.clarification_status == "MISSING"
+                for c in input_data.conflicts)):
         if user_message is not None:
-            rag = rag_service.assess(input_data.conversation, user_message,
+            conversation = Conversation.model_validate(_patient_context(input_data)["conversation"])
+            rag = rag_service.assess(conversation, user_message,
                                      input_data.clinical_state.current_case_id,
-                                     purpose="CONSULTATION")
+                                     purpose="CONSULTATION", lab_findings=lab_findings)
             _pause_after_rag()
     graph = build_consultation_graph(generate_json=generate_json)
     result = graph.invoke({"input": input_data, "rag": rag})["output"]
     if (result.search_web_required and input_data.purpose == "USER_CONCLUSION"
             and input_data.risk.result != "DANGEROUS" and rag is not None
-            and rag.status == "READY" and rag.retrieval_source != "WEB" and result.evidence_ids
+            and rag.status == "READY" and rag.retrieval_source != "WEB"
             and rag_service is not None and user_message is not None):
         web_rag = rag_service.assess(
-            input_data.conversation, user_message,
+            Conversation.model_validate(_patient_context(input_data)["conversation"]), user_message,
             input_data.clinical_state.current_case_id,
-            purpose="CONSULTATION", force_web=True,
+            purpose="CONSULTATION", force_web=True, lab_findings=lab_findings,
             query_override=(result.evidence_review.web_query
                             if result.evidence_review else None))
         _pause_after_rag()

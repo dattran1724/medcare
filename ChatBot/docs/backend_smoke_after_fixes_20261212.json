@@ -1,0 +1,726 @@
+{
+  "model": "models/gemini-flash-lite-latest",
+  "provider_interval_seconds": 20,
+  "api": "FastAPI TestClient with actual agents, local in-memory SQLite",
+  "retrieval": "Live Atlas and Tavily when requested",
+  "cases": {
+    "headache": {
+      "fixture": "headache",
+      "conversation_id": "conv_backend_smoke_ef5dea7b843c473ab3a012cca4d81ef2",
+      "inputs_from_prior_synthetic_session": [
+        "Tôi 30 tuổi, bị đau đầu.",
+        "Cơn đau hiện tại bắt đầu từ sáng hôm qua. Cơn đau hiện tại kéo dài khoảng một ngày.",
+        "Từ lúc bắt đầu đến nay mức độ đau nhìn chung không thay đổi. Đau ở cả hai bên vùng trán, không lan ra nơi khác.",
+        "Ngoài đau đầu tôi không có triệu chứng nào khác kèm theo. Tôi không sốt, không cứng cổ, không yếu liệt hoặc tê, không nói khó, không lú lẫn hay co giật. Không nhìn mờ, nhìn đôi, buồn nôn, nôn, sợ ánh sáng hoặc tiếng động. Không nghẹt mũi hay chảy mũi. Thường xuất hiện sau khi làm việc căng thẳng và ngủ ít. Không tăng đau khi đi lại, ho, gắng sức, cúi người hoặc đổi tư thế.",
+        "Nghỉ ngơi và ngủ giúp giảm đau phần nào; tôi chưa dùng thuốc giảm đau.",
+        "Đau tăng từ từ trong khoảng 20 phút, không đột ngột dữ dội, không phải cơn đau nặng nhất từng có. Đau âm ỉ kiểu siết nhẹ hai bên trán, không giật theo nhịp mạch. Đau nhẹ, khoảng 3 trên 10, tôi vẫn sinh hoạt bình thường."
+      ],
+      "searches": [
+        {
+          "provider": "ATLAS",
+          "query": "đau đầu người lớn cả hai bên vùng trán, không lan ra nơi khác đánh giá và hướng xử trí dấu hiệu nguy hiểm",
+          "hits": [
+            {
+              "chunk_id": "ee9e6667ce55d3914e815820",
+              "source": "[YhocData.com] Tham Kham Lam Sang.md",
+              "pages": [
+                595,
+                596
+              ],
+              "heading_path": [
+                "BỆNH SỬ BỆNH LÝ",
+                "31.1.1. Triệu chứng đau đầu và đau vùng mặt",
+                "Questions box 31.3. Những câu hỏi để hỏi BN bị đau đầu."
+              ]
+            },
+            {
+              "chunk_id": "c6cf299becddb55702970b88",
+              "source": "[YhocData.com] Tham Kham Lam Sang.md",
+              "pages": [
+                594,
+                595
+              ],
+              "heading_path": [
+                "BỆNH SỬ BỆNH LÝ",
+                "31.1.1. Triệu chứng đau đầu và đau vùng mặt"
+              ]
+            },
+            {
+              "chunk_id": "57753411000db9dd479ebc73",
+              "source": "3hdnititchuynha.md",
+              "pages": [
+                16
+              ],
+              "heading_path": [
+                "III. CHẨN ĐOÁN",
+                "1. Lâm sàng",
+                "1.1. Triệu chứng chủ quan của người bệnh"
+              ]
+            },
+            {
+              "chunk_id": "0d0b30c2c890ac435a2012fb",
+              "source": "HDĐT-Cơ-Xương-Khớp.md",
+              "pages": [
+                150
+              ],
+              "heading_path": [
+                "3. CHẨN ĐOÁN",
+                "HỘI CHỨNG CỔ VAI CÁNH TAY",
+                "− Hội chứng rễ thần kinh:"
+              ]
+            },
+            {
+              "chunk_id": "346a6490727dd6099a238be9",
+              "source": "HDĐT-Cơ-Xương-Khớp.md",
+              "pages": [
+                153
+              ],
+              "heading_path": [
+                "6. PHÒNG BỆNH"
+              ]
+            }
+          ]
+        },
+        {
+          "provider": "WEB",
+          "query": "tension headache management and self care guidelines",
+          "hits": [
+            {
+              "chunk_id": "web_ebfaf7c33e2f0cfce2403338",
+              "source": "https://medlineplus.gov/ency/patientinstructions/000421.htm",
+              "pages": [],
+              "heading_path": [
+                "Managing tension headaches at home: MedlinePlus Medical Encyclopedia"
+              ]
+            },
+            {
+              "chunk_id": "web_60cc6e23b78ad670244168f1",
+              "source": "https://www.nhs.uk/conditions/tension-headaches",
+              "pages": [],
+              "heading_path": [
+                "Tension headaches - NHS"
+              ]
+            },
+            {
+              "chunk_id": "web_5625c0644450cf7a6ace5659",
+              "source": "https://medlineplus.gov/ency/article/000797.htm",
+              "pages": [],
+              "heading_path": [
+                "Tension headache: MedlinePlus Medical Encyclopedia"
+              ]
+            },
+            {
+              "chunk_id": "web_c2ff97f9232d928aaca1b143",
+              "source": "https://southwest.devonformularyguidance.nhs.uk/formulary/chapters/4-central-nervous-system/tension-headache",
+              "pages": [],
+              "heading_path": [
+                "Adult tension headache treatment guidance - South & West"
+              ]
+            },
+            {
+              "chunk_id": "web_cae151e6f767aef9bb2f8e03",
+              "source": "https://www.nice.org.uk/guidance/cg150/ifp/chapter/treatments-for-tensiontype-headache",
+              "pages": [],
+              "heading_path": [
+                "Treatments for tension‑type headache | Information for the public | Headaches in over 12s: diagnosis and management | Guidance | NICE"
+              ]
+            }
+          ]
+        }
+      ],
+      "state": "DONE",
+      "elapsed_seconds": 121.45,
+      "http_status": 200,
+      "response": {
+        "status": "READY_FOR_REVIEW",
+        "purpose": "USER_CONCLUSION",
+        "summary": "Bệnh nhân nam/nữ 30 tuổi bị đau đầu âm ỉ hai bên trán khoảng 1 ngày, mức độ nhẹ (3/10), tăng từ từ sau khi làm việc căng thẳng và ngủ ít, không có dấu hiệu cảnh báo nguy hiểm hay triệu chứng thần kinh kèm theo.",
+        "problem_statement": "Đau đầu âm ỉ hai bên trán kéo dài khoảng một ngày, khởi phát từ từ, mức độ nhẹ và không thay đổi từ lúc bắt đầu.",
+        "working_assessment": "Đau đầu căng cơ (Tension-type headache)",
+        "leading_explanation": "Đau đầu căng cơ",
+        "leading_explanation_reason": "Triệu chứng của bệnh nhân rất phù hợp với đau đầu căng cơ: đau âm ỉ hai bên trán, cảm giác siết nhẹ, mức độ nhẹ (3/10), không kèm theo buồn nôn, sợ ánh sáng hay tiếng động, và không nặng lên khi vận động thể lực thông thường.",
+        "possible_explanations": [
+          "Đau đầu căng cơ"
+        ],
+        "explanation_details": [
+          {
+            "name": "Đau đầu căng cơ",
+            "why_it_fits": "Đau hai bên trán, âm ỉ siết nhẹ, cường độ nhẹ, không có dấu hiệu thực thể hay triệu chứng thần kinh khu trú, thường liên quan đến căng thẳng và thiếu ngủ.",
+            "what_is_missing_or_against": "Chưa ghi nhận yếu tố nào đi ngược lại chẩn đoán này qua thông tin đã khai thác.",
+            "evidence_ids": [
+              "web_5625c0644450cf7a6ace5659",
+              "web_c2ff97f9232d928aaca1b143"
+            ]
+          }
+        ],
+        "risk_level": "NOT_ESTABLISHED",
+        "risk_rationale": "Qua những thông tin đã hỏi, chưa ghi nhận dấu hiệu báo động đỏ (như đau đầu đột ngột dữ dội, sốt, cứng cổ, hay thiếu sót thần kinh khu trú). Bệnh nhân tỉnh táo, đau mức độ nhẹ và vẫn sinh hoạt bình thường.",
+        "diagnosis_status": "Chẩn đoán định hướng dựa trên triệu chứng lâm sàng và khai thác bệnh sử; chưa cần chỉ định cận lâm sàng hình ảnh học ngay từ đầu nếu không có dấu hiệu bất thường.",
+        "urgency": "MONITOR_AND_FOLLOW_UP",
+        "findings": [
+          "Bệnh nhân 30 tuổi",
+          "Đau đầu từ sáng hôm qua (khoảng 1 ngày)",
+          "Đau ở cả hai bên vùng trán, không lan",
+          "Đau âm ỉ kiểu siết nhẹ, không giật theo nhịp mạch",
+          "Mức độ nhẹ (3/10), vẫn sinh hoạt bình thường",
+          "Không sốt, không cứng cổ, không yếu liệt hay tê, không nói khó, không co giật",
+          "Không nhìn mờ, nhìn đôi, buồn nôn, nôn, sợ ánh sáng hay tiếng động",
+          "Không nghẹt mũi hay chảy mũi",
+          "Không tăng đau khi đi lại, ho, gắng sức, cúi người hoặc đổi tư thế",
+          "Xuất hiện sau khi làm việc căng thẳng và ngủ ít",
+          "Nghỉ ngơi và ngủ giúp giảm đau phần nào",
+          "Chưa dùng thuốc giảm đau"
+        ],
+        "confirmed_findings": [
+          "Đau đầu âm ỉ hai bên trán",
+          "Cường độ nhẹ khoảng 3 trên 10",
+          "Không có triệu chứng thần kinh đi kèm"
+        ],
+        "preliminary_assessment": "Qua những dấu hiệu đã hỏi, chưa ghi nhận các dấu hiệu nguy hiểm; tình trạng hiện tại phù hợp với đau đầu căng cơ lành tính liên quan đến căng thẳng và thiếu ngủ.",
+        "uncertainties": [
+          "Chưa có thông tin đầy đủ về tiền sử bệnh lý gia đình hoặc dị ứng thuốc chi tiết, tuy nhiên điều này không làm thay đổi đánh giá an toàn ban đầu."
+        ],
+        "recommendations": [
+          "Nghỉ ngơi ở phòng yên tĩnh, thư giãn và ngủ đủ giấc để hỗ trợ giảm đau.",
+          "Thực hiện các bài tập giãn cơ cổ, vai hoặc chườm ấm/lạnh vùng trán, cổ để giảm co cứng cơ.",
+          "Thảo luận với bác sĩ hoặc dược sĩ về việc sử dụng thuốc giảm đau không kê đơn (như paracetamol hoặc NSAID) với liều lượng an toàn nếu cần thiết, và tránh lạm dụng thuốc quá 3 ngày mỗi tuần để phòng ngừa đau đầu do lạm dụng thuốc."
+        ],
+        "danger_signs": [
+          "Cơn đau đầu khởi phát đột ngột và cực kỳ dữ dội (\"cơn đau đầu tồi tệ nhất đời\").",
+          "Kèm theo sốt cao, cứng cổ.",
+          "Có biểu hiện yếu liệt, tê, nói khó, mất thăng bằng, lú lẫn hoặc thay đổi thị giác (nhìn mờ, nhìn đôi)."
+        ],
+        "safety_net": [
+          "Nếu xuất hiện bất kỳ dấu hiệu nguy hiểm nào kể trên, hãy đến ngay cơ sở y tế gần nhất hoặc gọi cấp cứu để được đánh giá chuyên khoa."
+        ],
+        "follow_up_plan": "Theo dõi tính chất cơn đau và ghi chép nhật ký đau đầu (thời gian, giấc ngủ, yếu tố khởi phát). Đi khám bác sĩ nếu tính chất đau thay đổi, các biện pháp tại nhà không còn hiệu quả hoặc cần dùng thuốc giảm đau thường xuyên.",
+        "doctor_handoff": false,
+        "requirements": [],
+        "draft_response": "Vấn đề bạn đang gặp:\n- Đau đầu âm ỉ hai bên trán kéo dài khoảng một ngày, khởi phát từ từ, mức độ nhẹ và không thay đổi từ lúc bắt đầu.\n\nNhận định sơ bộ:\n- Đau đầu căng cơ\n- Đau đầu căng cơ (Tension-type headache)\n\nCăn cứ từ thông tin bạn cung cấp:\n- Triệu chứng của bệnh nhân rất phù hợp với đau đầu căng cơ: đau âm ỉ hai bên trán, cảm giác siết nhẹ, mức độ nhẹ (3/10), không kèm theo buồn nôn, sợ ánh sáng hay tiếng động, và không nặng lên khi vận động thể lực thông thường.\n\nMức độ chắc chắn và giới hạn đánh giá:\n- Chẩn đoán định hướng dựa trên triệu chứng lâm sàng và khai thác bệnh sử; chưa cần chỉ định cận lâm sàng hình ảnh học ngay từ đầu nếu không có dấu hiệu bất thường.\n- Chưa có thông tin đầy đủ về tiền sử bệnh lý gia đình hoặc dị ứng thuốc chi tiết, tuy nhiên điều này không làm thay đổi đánh giá an toàn ban đầu.\n- Chưa ghi nhận yếu tố nào đi ngược lại chẩn đoán này qua thông tin đã khai thác.\n\nĐánh giá nguy cơ theo thông tin đã khai thác:\n- Qua những thông tin đã hỏi, chưa ghi nhận dấu hiệu báo động đỏ (như đau đầu đột ngột dữ dội, sốt, cứng cổ, hay thiếu sót thần kinh khu trú). Bệnh nhân tỉnh táo, đau mức độ nhẹ và vẫn sinh hoạt bình thường.\n\nHướng xử trí:\n- Nghỉ ngơi ở phòng yên tĩnh, thư giãn và ngủ đủ giấc để hỗ trợ giảm đau.\n- Thực hiện các bài tập giãn cơ cổ, vai hoặc chườm ấm/lạnh vùng trán, cổ để giảm co cứng cơ.\n- Thảo luận với bác sĩ hoặc dược sĩ về việc sử dụng thuốc giảm đau không kê đơn (như paracetamol hoặc NSAID) với liều lượng an toàn nếu cần thiết, và tránh lạm dụng thuốc quá 3 ngày mỗi tuần để phòng ngừa đau đầu do lạm dụng thuốc.\n\nTheo dõi và tái khám:\n- Theo dõi tính chất cơn đau và ghi chép nhật ký đau đầu (thời gian, giấc ngủ, yếu tố khởi phát). Đi khám bác sĩ nếu tính chất đau thay đổi, các biện pháp tại nhà không còn hiệu quả hoặc cần dùng thuốc giảm đau thường xuyên.\n\nDấu hiệu cảnh báo cần lưu ý:\n- Cơn đau đầu khởi phát đột ngột và cực kỳ dữ dội (\"cơn đau đầu tồi tệ nhất đời\").\n- Kèm theo sốt cao, cứng cổ.\n- Có biểu hiện yếu liệt, tê, nói khó, mất thăng bằng, lú lẫn hoặc thay đổi thị giác (nhìn mờ, nhìn đôi).\n\nDấu hiệu cảnh báo và hành động cần thực hiện:\n- Nếu xuất hiện bất kỳ dấu hiệu nguy hiểm nào kể trên, hãy đến ngay cơ sở y tế gần nhất hoặc gọi cấp cứu để được đánh giá chuyên khoa.",
+        "evidence_ids": [
+          "web_ebfaf7c33e2f0cfce2403338",
+          "web_5625c0644450cf7a6ace5659",
+          "web_c2ff97f9232d928aaca1b143",
+          "web_cae151e6f767aef9bb2f8e03"
+        ],
+        "recommendation_evidence": {
+          "Nghỉ ngơi ở phòng yên tĩnh, thư giãn và ngủ đủ giấc để hỗ trợ giảm đau.": [
+            "web_ebfaf7c33e2f0cfce2403338"
+          ],
+          "Thực hiện các bài tập giãn cơ cổ, vai hoặc chườm ấm/lạnh vùng trán, cổ để giảm co cứng cơ.": [
+            "web_ebfaf7c33e2f0cfce2403338",
+            "web_5625c0644450cf7a6ace5659"
+          ],
+          "Thảo luận với bác sĩ hoặc dược sĩ về việc sử dụng thuốc giảm đau không kê đơn (như paracetamol hoặc NSAID) với liều lượng an toàn nếu cần thiết, và tránh lạm dụng thuốc quá 3 ngày mỗi tuần để phòng ngừa đau đầu do lạm dụng thuốc.": [
+            "web_ebfaf7c33e2f0cfce2403338",
+            "web_c2ff97f9232d928aaca1b143",
+            "web_cae151e6f767aef9bb2f8e03"
+          ]
+        },
+        "rag_sources": [
+          {
+            "chunk_id": "web_ebfaf7c33e2f0cfce2403338",
+            "source": "https://medlineplus.gov/ency/patientinstructions/000421.htm",
+            "pages": [],
+            "heading_path": [
+              "Managing tension headaches at home: MedlinePlus Medical Encyclopedia"
+            ]
+          },
+          {
+            "chunk_id": "web_5625c0644450cf7a6ace5659",
+            "source": "https://medlineplus.gov/ency/article/000797.htm",
+            "pages": [],
+            "heading_path": [
+              "Tension headache: MedlinePlus Medical Encyclopedia"
+            ]
+          },
+          {
+            "chunk_id": "web_c2ff97f9232d928aaca1b143",
+            "source": "https://southwest.devonformularyguidance.nhs.uk/formulary/chapters/4-central-nervous-system/tension-headache",
+            "pages": [],
+            "heading_path": [
+              "Adult tension headache treatment guidance - South & West"
+            ]
+          },
+          {
+            "chunk_id": "web_cae151e6f767aef9bb2f8e03",
+            "source": "https://www.nice.org.uk/guidance/cg150/ifp/chapter/treatments-for-tensiontype-headache",
+            "pages": [],
+            "heading_path": [
+              "Treatments for tension‑type headache | Information for the public | Headaches in over 12s: diagnosis and management | Guidance | NICE"
+            ]
+          }
+        ],
+        "doctor_reason": null,
+        "error": null,
+        "safety_check": {
+          "decision": "PASS",
+          "reason": "Fields, source IDs and claim-level review passed",
+          "failed_checks": [],
+          "evidence_ids": [
+            "web_5625c0644450cf7a6ace5659",
+            "web_c2ff97f9232d928aaca1b143",
+            "web_cae151e6f767aef9bb2f8e03",
+            "web_ebfaf7c33e2f0cfce2403338"
+          ],
+          "requires_doctor": false
+        },
+        "evidence_review": {
+          "action": "READY_FOR_REVIEW",
+          "search_web_required": false,
+          "web_query": null,
+          "evidence_type": "CLINICAL_GUIDELINE",
+          "supported_claims": [
+            "Đau đầu căng cơ thường có cảm giác đau âm ỉ, ép chặt hoặc thắt lại, cường độ từ nhẹ đến trung bình và không nặng lên khi vận động thể lực thông thường.",
+            "Cơn đau đầu căng cơ thường không đi kèm với buồn nôn hoặc nôn mòn dữ dội, và có thể kéo dài từ 30 phút đến 7 ngày.",
+            "Cần gọi cấp cứu nếu đau đầu khởi phát rất đột ngột, là cơn đau dữ dội nhất đời hoặc đi kèm các dấu hiệu thần kinh khu trú, sốt, cứng cổ.",
+            "Lạm dụng thuốc giảm đau quá 3 ngày mỗi tuần có thể dẫn đến đau đầu do lạm dụng thuốc.",
+            "Có thể xem xét sử dụng aspirin, paracetamol hoặc NSAID để điều trị cắt cơn đau đầu căng cơ."
+          ],
+          "assessment_support": [
+            {
+              "chunk_id": "web_5625c0644450cf7a6ace5659",
+              "statement": "Tài liệu mô tả các triệu chứng đặc trưng của đau đầu căng cơ như đau âm ỉ, cảm giác dải băng siết quanh đầu và các dấu hiệu cảnh báo cần đưa đi cấp cứu."
+            },
+            {
+              "chunk_id": "web_c2ff97f9232d928aaca1b143",
+              "statement": "Hướng dẫn lâm sàng nêu rõ đau đầu căng cơ thường mang tính chất hai bên, ép chặt, cường độ nhẹ đến trung bình và không nặng lên khi vận động."
+            }
+          ],
+          "management_support": [
+            {
+              "chunk_id": "web_ebfaf7c33e2f0cfce2403338",
+              "statement": "Đề xuất các biện pháp chăm sóc tại nhà như chườm ấm/lạnh, nghỉ ngơi ở phòng tối, thư giãn và lưu ý tránh lạm dụng thuốc giảm đau quá 3 ngày/tuần."
+            },
+            {
+              "chunk_id": "web_cae151e6f767aef9bb2f8e03",
+              "statement": "Khuyến nghị sử dụng aspirin, paracetamol hoặc NSAID để giảm đau, đồng thời tránh dùng opioid cho đau đầu căng cơ."
+            }
+          ],
+          "decision_criteria": [
+            {
+              "key": "onset_pattern",
+              "target": "clinical_data.other",
+              "priority": "CRITICAL",
+              "reason": "Xác định xem đau đầu khởi phát đột ngột (cấp tính) hay từ từ để sàng lọc các nguyên nhân nguy hiểm.",
+              "evidence_ids": [
+                "web_ebfaf7c33e2f0cfce2403338",
+                "web_5625c0644450cf7a6ace5659"
+              ]
+            },
+            {
+              "key": "severity",
+              "target": "present_illness.severity",
+              "priority": "HIGH",
+              "reason": "Đánh giá cường độ đau đầu có phải là cơn đau dữ dội nhất đời hay không.",
+              "evidence_ids": [
+                "web_ebfaf7c33e2f0cfce2403338",
+                "web_5625c0644450cf7a6ace5659"
+              ]
+            },
+            {
+              "key": "character",
+              "target": "present_illness.character",
+              "priority": "HIGH",
+              "reason": "Kiểm tra tính chất đau (âm ỉ, ép chặt, thắt lại hay nhói) để định hướng đau đầu căng cơ.",
+              "evidence_ids": [
+                "web_5625c0644450cf7a6ace5659",
+                "web_c2ff97f9232d928aaca1b143"
+              ]
+            },
+            {
+              "key": "sốt",
+              "target": "present_illness.associated_symptoms",
+              "priority": "CRITICAL",
+              "reason": "Sàng lọc triệu chứng sốt kèm theo đau đầu nhằm loại trừ các bệnh lý nguy hiểm như viêm màng não.",
+              "evidence_ids": [
+                "web_ebfaf7c33e2f0cfce2403338",
+                "web_5625c0644450cf7a6ace5659"
+              ]
+            },
+            {
+              "key": "cứng cổ",
+              "target": "present_illness.associated_symptoms",
+              "priority": "CRITICAL",
+              "reason": "Sàng lọc dấu hiệu cứng cổ đi kèm đau đầu.",
+              "evidence_ids": [
+                "web_ebfaf7c33e2f0cfce2403338",
+                "web_5625c0644450cf7a6ace5659"
+              ]
+            },
+            {
+              "key": "yếu liệt hoặc tê",
+              "target": "present_illness.associated_symptoms",
+              "priority": "CRITICAL",
+              "reason": "Phát hiện các vấn đề về vận động, vận ngôn hoặc thị giác đi kèm.",
+              "evidence_ids": [
+                "web_ebfaf7c33e2f0cfce2403338",
+                "web_5625c0644450cf7a6ace5659"
+              ]
+            },
+            {
+              "key": "thuốc giảm đau",
+              "target": "medical_history.current_medications",
+              "priority": "HIGH",
+              "reason": "Xác minh tần suất sử dụng thuốc giảm đau để tránh nguy cơ đau đầu do lạm dụng thuốc.",
+              "evidence_ids": [
+                "web_ebfaf7c33e2f0cfce2403338",
+                "web_c2ff97f9232d928aaca1b143"
+              ]
+            }
+          ],
+          "requirements": [],
+          "missing_fields": [],
+          "evidence_ids": [
+            "web_ebfaf7c33e2f0cfce2403338",
+            "web_5625c0644450cf7a6ace5659",
+            "web_c2ff97f9232d928aaca1b143",
+            "web_cae151e6f767aef9bb2f8e03"
+          ],
+          "reason": "Các tài liệu cung cấp hướng dẫn đầy đủ về nhận diện, chẩn đoán phân biệt và xử trí đau đầu căng cơ cũng như các dấu hiệu cảnh báo cần cấp cứu."
+        },
+        "conclusion_review": {
+          "decision": "PASS",
+          "reason": "The consultation draft accurately synthesizes the patient's reported symptoms, provides a sound provisional assessment of tension-type headache supported by guidelines, and includes appropriate self-care, safety netting, and follow-up plans without overclaiming findings.",
+          "issues": [],
+          "requirements": [],
+          "checks": [
+            {
+              "claim_id": "assessment",
+              "supported": true,
+              "evidence_ids": [
+                "web_5625c0644450cf7a6ace5659",
+                "web_c2ff97f9232d928aaca1b143",
+                "fact_037ab550ca8b41c2b6c18ec951afb54d",
+                "fact_21efa975b54a41dda9ef5b43ad84e6af",
+                "fact_64e54ee4a37e445fb3f9833215ff1bb0",
+                "fact_9be93761ceca4514ba6f90d0a0ec7918"
+              ],
+              "reason": "Accurately matches clinical guidelines and patient presentation of bilateral mild pressure headache."
+            },
+            {
+              "claim_id": "risk",
+              "supported": true,
+              "evidence_ids": [
+                "fact_9b6bdfd39d48473fbd804592abb3e70e",
+                "fact_dfa45ea6f51b46d18c324569608a95ab",
+                "fact_6d88a18caa4143dbba2c53a4cbc8d1f7",
+                "fact_b1368d6c294140168b09ad703ff25835",
+                "fact_8c7062e8641c4d0ba0650b491a7d0e70"
+              ],
+              "reason": "Correctly notes absence of red flags based on reported patient history."
+            },
+            {
+              "claim_id": "diagnosis_status",
+              "supported": true,
+              "evidence_ids": [
+                "web_c2ff97f9232d928aaca1b143"
+              ],
+              "reason": "Reflects standard guidance that routine scans are unnecessary for uncomplicated tension-type headaches."
+            },
+            {
+              "claim_id": "follow_up",
+              "supported": true,
+              "evidence_ids": [
+                "web_ebfaf7c33e2f0cfce2403338",
+                "web_5625c0644450cf7a6ace5659"
+              ],
+              "reason": "Correctly incorporates symptom diary and monitoring guidance from sources."
+            },
+            {
+              "claim_id": "draft_response",
+              "supported": true,
+              "evidence_ids": [
+                "web_ebfaf7c33e2f0cfce2403338",
+                "web_5625c0644450cf7a6ace5659",
+                "web_c2ff97f9232d928aaca1b143",
+                "web_cae151e6f767aef9bb2f8e03"
+              ],
+              "reason": "Patient-facing text faithfully represents structured elements without unsupported overclaims."
+            },
+            {
+              "claim_id": "recommendations:0",
+              "supported": true,
+              "evidence_ids": [
+                "web_ebfaf7c33e2f0cfce2403338"
+              ],
+              "reason": "Supported by MedlinePlus guidance on resting in a quiet room."
+            },
+            {
+              "claim_id": "recommendations:1",
+              "supported": true,
+              "evidence_ids": [
+                "web_ebfaf7c33e2f0cfce2403338",
+                "web_5625c0644450cf7a6ace5659"
+              ],
+              "reason": "Supported by guidelines on massage and stretching/relaxing muscles."
+            },
+            {
+              "claim_id": "recommendations:2",
+              "supported": true,
+              "evidence_ids": [
+                "web_ebfaf7c33e2f0cfce2403338",
+                "web_c2ff97f9232d928aaca1b143",
+                "web_cae151e6f767aef9bb2f8e03"
+              ],
+              "reason": "Supported by guidelines regarding OTC analgesics and avoiding medication overuse."
+            },
+            {
+              "claim_id": "safety_net:0",
+              "supported": true,
+              "evidence_ids": [
+                "web_ebfaf7c33e2f0cfce2403338",
+                "web_5625c0644450cf7a6ace5659"
+              ],
+              "reason": "Correctly reflects emergency warning signs from source guidance."
+            },
+            {
+              "claim_id": "danger_signs:0",
+              "supported": true,
+              "evidence_ids": [
+                "web_ebfaf7c33e2f0cfce2403338",
+                "web_5625c0644450cf7a6ace5659"
+              ],
+              "reason": "Supported by source documents for thunderclap/worst headache."
+            },
+            {
+              "claim_id": "danger_signs:1",
+              "supported": true,
+              "evidence_ids": [
+                "web_ebfaf7c33e2f0cfce2403338",
+                "web_5625c0644450cf7a6ace5659"
+              ],
+              "reason": "Supported by source documents for fever and stiff neck."
+            },
+            {
+              "claim_id": "danger_signs:2",
+              "supported": true,
+              "evidence_ids": [
+                "web_ebfaf7c33e2f0cfce2403338",
+                "web_5625c0644450cf7a6ace5659"
+              ],
+              "reason": "Supported by source documents for focal neurological deficits."
+            },
+            {
+              "claim_id": "quality:patient_findings",
+              "supported": true,
+              "evidence_ids": [
+                "fact_037ab550ca8b41c2b6c18ec951afb54d",
+                "fact_21efa975b54a41dda9ef5b43ad84e6af",
+                "fact_64e54ee4a37e445fb3f9833215ff1bb0",
+                "fact_9be93761ceca4514ba6f90d0a0ec7918"
+              ],
+              "reason": "All patient findings are correctly attributed to reported history without misrepresenting them as physical examination results."
+            },
+            {
+              "claim_id": "quality:explanation",
+              "supported": true,
+              "evidence_ids": [],
+              "reason": "Provides a clear provisional assessment linking patient findings to tension-type headache."
+            },
+            {
+              "claim_id": "quality:actions",
+              "supported": true,
+              "evidence_ids": [],
+              "reason": "Provides concrete, source-supported self-care actions and medication warnings."
+            },
+            {
+              "claim_id": "quality:follow_up",
+              "supported": true,
+              "evidence_ids": [],
+              "reason": "Clearly distinguishes monitoring and red flags requiring urgent care."
+            },
+            {
+              "claim_id": "quality:consistency",
+              "supported": true,
+              "evidence_ids": [],
+              "reason": "Structured details and draft text remain consistent throughout."
+            }
+          ],
+          "draft_hash": "18a6b621ef7a48f07d954a28c181d607beb4eb6e2062bca1d6100ff96874432b",
+          "search_web_required": false,
+          "web_query": null
+        },
+        "search_web_required": false,
+        "conflict_impacts": [],
+        "conflict_input_hash": null
+      }
+    },
+    "covid_web": {
+      "fixture": "covid_web",
+      "conversation_id": "conv_backend_smoke_68f71976eaf849b19c270626671cc236",
+      "inputs_from_prior_synthetic_session": [
+        "Tôi 30 tuổi, nam, test nhanh COVID-19 dương tính sáng nay. Từ hôm qua hơi ho khan và rát họng, nhiệt độ đo 37,8 độ C. Tôi muốn biết cách chăm sóc theo hướng dẫn y khoa cập nhật mới nhất.",
+        "Khoảng một ngày. Mức độ chưa thay đổi.",
+        "Tôi hơi rát ở vùng cổ họng. Nói nhiều làm ho tăng nhẹ.",
+        "Uống nước thấy cổ họng dễ chịu hơn."
+      ],
+      "searches": [
+        {
+          "provider": "ATLAS",
+          "query": "test nhanh COVID-19: dương tính sáng nay Từ hôm qua hơi ho khan và rát họng, nhiệt độ đo 37,8 độ C. người lớn vùng cổ họng đánh giá và hướng xử trí dấu hiệu nguy hiểm",
+          "hits": [
+            {
+              "chunk_id": "68d7f97df1aef035d353d6de",
+              "source": "Sach-huong-dan-chan-doan-va-dieu-tri-benh-tre-em-cap-nhat-nam-2020.md",
+              "pages": [
+                219
+              ],
+              "heading_path": [
+                "3. CHẨN ĐOÁN",
+                "3.2. Biểu hiện lâm sàng"
+              ]
+            },
+            {
+              "chunk_id": "70e68945a3a08e0167de7993",
+              "source": "Sach-huong-dan-chan-doan-va-dieu-tri-benh-tre-em-cap-nhat-nam-2020.md",
+              "pages": [
+                29
+              ],
+              "heading_path": [
+                "3.CHẨN ĐOÁN",
+                "3.1. Lâm sàng"
+              ]
+            },
+            {
+              "chunk_id": "f5a554b6f10e4a6a5c29d00e",
+              "source": "Sach-huong-dan-chan-doan-va-dieu-tri-benh-tre-em-cap-nhat-nam-2020.md",
+              "pages": [
+                259
+              ],
+              "heading_path": [
+                "2. LÂM SÀNG",
+                "2.1 Bạch hầu họng",
+                "2.1.2. Thời kỳ khởi phát"
+              ]
+            },
+            {
+              "chunk_id": "511298e08c8579a4d3b02745",
+              "source": "3375_QD-BYT_679213.md",
+              "pages": [
+                248
+              ],
+              "heading_path": [
+                "4. THẬN TRỌNG"
+              ]
+            },
+            {
+              "chunk_id": "3e8e197b9c44352138089c3f",
+              "source": "Sach-huong-dan-chan-doan-va-dieu-tri-benh-tre-em-cap-nhat-nam-2020.md",
+              "pages": [
+                259
+              ],
+              "heading_path": [
+                "2. LÂM SÀNG",
+                "2.1 Bạch hầu họng",
+                "2.1.3. Thời kỳ toàn phát"
+              ]
+            }
+          ]
+        }
+      ],
+      "state": "DONE",
+      "elapsed_seconds": 16.58,
+      "http_status": 200,
+      "response": {
+        "status": "FAILED",
+        "purpose": "USER_CONCLUSION",
+        "summary": "Chưa hoàn tất đánh giá. Vui lòng thử lại để tiếp tục xử lý thông tin đã cung cấp.",
+        "problem_statement": null,
+        "working_assessment": null,
+        "leading_explanation": null,
+        "leading_explanation_reason": null,
+        "possible_explanations": [],
+        "explanation_details": [],
+        "risk_level": null,
+        "risk_rationale": null,
+        "diagnosis_status": null,
+        "urgency": null,
+        "findings": [],
+        "confirmed_findings": [],
+        "preliminary_assessment": null,
+        "uncertainties": [],
+        "recommendations": [],
+        "danger_signs": [],
+        "safety_net": [],
+        "follow_up_plan": null,
+        "doctor_handoff": false,
+        "requirements": [],
+        "draft_response": null,
+        "evidence_ids": [],
+        "recommendation_evidence": {},
+        "rag_sources": [
+          {
+            "chunk_id": "68d7f97df1aef035d353d6de",
+            "source": "Sach-huong-dan-chan-doan-va-dieu-tri-benh-tre-em-cap-nhat-nam-2020.md",
+            "pages": [
+              219
+            ],
+            "heading_path": [
+              "3. CHẨN ĐOÁN",
+              "3.2. Biểu hiện lâm sàng"
+            ]
+          },
+          {
+            "chunk_id": "70e68945a3a08e0167de7993",
+            "source": "Sach-huong-dan-chan-doan-va-dieu-tri-benh-tre-em-cap-nhat-nam-2020.md",
+            "pages": [
+              29
+            ],
+            "heading_path": [
+              "3.CHẨN ĐOÁN",
+              "3.1. Lâm sàng"
+            ]
+          },
+          {
+            "chunk_id": "f5a554b6f10e4a6a5c29d00e",
+            "source": "Sach-huong-dan-chan-doan-va-dieu-tri-benh-tre-em-cap-nhat-nam-2020.md",
+            "pages": [
+              259
+            ],
+            "heading_path": [
+              "2. LÂM SÀNG",
+              "2.1 Bạch hầu họng",
+              "2.1.2. Thời kỳ khởi phát"
+            ]
+          },
+          {
+            "chunk_id": "511298e08c8579a4d3b02745",
+            "source": "3375_QD-BYT_679213.md",
+            "pages": [
+              248
+            ],
+            "heading_path": [
+              "4. THẬN TRỌNG"
+            ]
+          },
+          {
+            "chunk_id": "3e8e197b9c44352138089c3f",
+            "source": "Sach-huong-dan-chan-doan-va-dieu-tri-benh-tre-em-cap-nhat-nam-2020.md",
+            "pages": [
+              259
+            ],
+            "heading_path": [
+              "2. LÂM SÀNG",
+              "2.1 Bạch hầu họng",
+              "2.1.3. Thời kỳ toàn phát"
+            ]
+          }
+        ],
+        "doctor_reason": null,
+        "error": {
+          "stage": "evidence_review",
+          "code": "VALIDATION",
+          "message": "Response failed source, case or answer consistency checks",
+          "retryable": true
+        },
+        "safety_check": null,
+        "evidence_review": null,
+        "conclusion_review": null,
+        "search_web_required": false,
+        "conflict_impacts": [],
+        "conflict_input_hash": null
+      }
+    }
+  }
+}

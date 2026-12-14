@@ -1,0 +1,96 @@
+{
+  "scope": "Deterministic observation, injected extraction/risk/question providers; no live model",
+  "turns": [
+    {
+      "input": "I do not know which duration is correct.",
+      "output": {
+        "status": "COMPLETED",
+        "case_result": {
+          "resolution": "OLD_CASE",
+          "target_case_id": "c1",
+          "new_problem": null
+        },
+        "risk": {
+          "assessment_source": "LLM_SCREENING",
+          "evidence_ids": [],
+          "assessment_status": "ASSESSED",
+          "result": "SAFE",
+          "reason": "Synthetic screening result",
+          "signals": [],
+          "emergency": false,
+          "error": null
+        },
+        "requirements": [],
+        "unresolved_conflict_count": 1,
+        "chief_complaint_known": false,
+        "next_action": "ASK_MORE",
+        "response_text": "Could you confirm which duration is correct?",
+        "risk_warning": null,
+        "error": null
+      },
+      "conflict_count": 1,
+      "asked_requirements": []
+    },
+    {
+      "input": "I do not know which duration is correct.",
+      "output": {
+        "status": "COMPLETED",
+        "case_result": {
+          "resolution": "OLD_CASE",
+          "target_case_id": "c1",
+          "new_problem": null
+        },
+        "risk": {
+          "assessment_source": "LLM_SCREENING",
+          "evidence_ids": [],
+          "assessment_status": "ASSESSED",
+          "result": "SAFE",
+          "reason": "Synthetic screening result",
+          "signals": [],
+          "emergency": false,
+          "error": null
+        },
+        "requirements": [],
+        "unresolved_conflict_count": 1,
+        "chief_complaint_known": false,
+        "next_action": "ASK_MORE",
+        "response_text": "Could you confirm which duration is correct?",
+        "risk_warning": null,
+        "error": null
+      },
+      "conflict_count": 1,
+      "asked_requirements": []
+    },
+    {
+      "input": "I do not know which duration is correct.",
+      "output": {
+        "status": "COMPLETED",
+        "case_result": {
+          "resolution": "OLD_CASE",
+          "target_case_id": "c1",
+          "new_problem": null
+        },
+        "risk": {
+          "assessment_source": "LLM_SCREENING",
+          "evidence_ids": [],
+          "assessment_status": "ASSESSED",
+          "result": "SAFE",
+          "reason": "Synthetic screening result",
+          "signals": [],
+          "emergency": false,
+          "error": null
+        },
+        "requirements": [],
+        "unresolved_conflict_count": 1,
+        "chief_complaint_known": false,
+        "next_action": "ASK_MORE",
+        "response_text": "Could you confirm which duration is correct?",
+        "risk_warning": null,
+        "error": null
+      },
+      "conflict_count": 1,
+      "asked_requirements": []
+    }
+  ],
+  "observation": "Unresolved conflict is retained, but repeated unknown replies keep returning ASK_MORE without question requirement metadata."
+}

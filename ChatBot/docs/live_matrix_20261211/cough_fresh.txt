@@ -1,0 +1,123 @@
+CASE cough_fresh
+Conversation conv_6cf1b5d25c4c400e89521897072d33dd
+
+/conversations
+HTTP 201
+STATUS: None
+
+/conversations/conv_6cf1b5d25c4c400e89521897072d33dd/messages
+HTTP 200
+USER: Tôi 30 tuổi. Tôi ho khan và hơi rát họng. Bắt đầu ba ngày trước. Kéo dài ba ngày. Chưa nặng hơn. Rát ở họng, không đau ngực. Không có triệu chứng khác; không khó thở, không ho ra máu, không rét run. Nói nhiều và phòng lạnh làm ho tăng. Uống nước ấm giúp dịu họng.
+AI: Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+STATUS: COMPLETED
+
+/conversations/conv_6cf1b5d25c4c400e89521897072d33dd/consultation
+HTTP 200
+AI: Bạn có bị sốt kèm theo không?
+STATUS: NEED_MORE_INFO
+
+/conversations/conv_6cf1b5d25c4c400e89521897072d33dd/messages
+HTTP 200
+USER: Không có triệu chứng khác; không khó thở, không ho ra máu, không rét run.
+AI: Bạn có bị ho khan hay rát họng thêm không?
+STATUS: COMPLETED
+
+/conversations/conv_6cf1b5d25c4c400e89521897072d33dd/messages
+HTTP 200
+USER: Tôi không biết mô tả rõ hơn cho câu hỏi này; tôi không xác định thêm được.
+AI: Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+STATUS: COMPLETED
+
+/conversations/conv_6cf1b5d25c4c400e89521897072d33dd/consultation
+HTTP 200
+AI: Nhận định sơ bộ:
+- Kích ứng thanh quản / ho khan do nhạy cảm đường thở hoặc kích thích tại chỗ
+- Kích ứng thanh quản hoặc viêm họng cấp tính mức độ nhẹ, có thể liên quan đến yếu tố môi trường (phòng lạnh) và việc sử dụng giọng nói (nói nhiều).
+
+Căn cứ từ thông tin bạn cung cấp:
+- Triệu chứng ho khan và rát họng bắt đầu từ 3 ngày trước, nặng hơn khi nói nhiều hoặc tiếp xúc với không khí lạnh, và thuyên giảm khi uống nước ấm, phù hợp với mô tả kích ứng thanh quản và họng.
+
+Khả năng khác cần cân nhắc:
+- Trào ngược dạ dày thực quản (reflux) ảnh hưởng thanh họng: Có thể gây rát họng và ho khan mà không có triệu chứng ợ nóng rõ rệt. Chưa ghi nhận các triệu chứng điển hình của trào ngược như ợ chua hay đầy bụng.
+- Nhiễm siêu vi đường hô hấp trên cấp tính: Khởi phát cấp tính với ho khan và rát họng trong 3 ngày. Không có sốt hay các triệu chứng toàn thân khác.
+
+Mức độ chắc chắn và giới hạn đánh giá:
+- Chưa được chẩn đoán xác định qua thăm khám lâm sàng trực tiếp.
+- Chưa có kết quả thăm khám tai mũi họng trực tiếp để loại trừ các tổn thương thực thể tại thanh quản.
+- Chưa có thông tin nội soi thanh quản hoặc đánh giá chuyên sâu.
+
+Đánh giá nguy cơ theo thông tin đã khai thác:
+- Bệnh nhân 30 tuổi, ho khan và rát họng 3 ngày, tình trạng ổn định, chưa nặng hơn, không có khó thở, không đau ngực, không ho ra máu hay rét run. Tuy nhiên tình trạng mới được ghi nhận qua lời kể, chưa qua thăm khám trực tiếp.
+
+Hướng xử trí:
+- Uống nhiều nước ấm đều đặn trong ngày để giữ ẩm cho dây thanh quản và làm dịu họng.
+- Hạn chế nói nhiều, tránh nói thì thầm hoặc la hét để giảm áp lực lên dây thanh quản.
+- Tránh tiếp xúc với không khí quá lạnh, môi trường khô hoặc khói bụi; có thể đeo khẩu trang khi ra ngoài trời lạnh.
+
+Theo dõi và tái khám:
+- Theo dõi tính chất cơn ho, mức độ rát họng và các yếu tố khởi phát hàng ngày. Tái khám nếu triệu chứng không thuyên giảm sau vài ngày hoặc có xu hướng nặng lên.
+
+Dấu hiệu cảnh báo cần lưu ý:
+- Khó thở hoặc thở rít
+- Ho ra máu
+- Đau ngực dữ dội
+- Nuốt nghẹn, nuốt đau tăng nặng
+- Sụt cân không rõ nguyên nhân
+
+Dấu hiệu cảnh báo và hành động cần thực hiện:
+- Nếu xuất hiện khó thở, ho ra máu, đau ngực hoặc các dấu hiệu nặng khác, cần đến ngay cơ sở y tế gần nhất để được xử trí kịp thời.
+- Nếu triệu chứng ho kéo dài trên 3 tuần hoặc không cải thiện, nên đi khám bác sĩ chuyên khoa hô hấp hoặc tai mũi họng.
+STATUS: READY_FOR_REVIEW
+
+=== L?CH S? ??C L?I T? API ===
+USER msg_001: Tôi 30 tuổi. Tôi ho khan và hơi rát họng. Bắt đầu ba ngày trước. Kéo dài ba ngày. Chưa nặng hơn. Rát ở họng, không đau ngực. Không có triệu chứng khác; không khó thở, không ho ra máu, không rét run. Nói nhiều và phòng lạnh làm ho tăng. Uống nước ấm giúp dịu họng.
+
+AI ai_e24cb5d1f4b5427ca8a77035dd61d7b3: Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+
+AI ai_c19a3f1b13284c4e94612fb160d6ccc9: Bạn có bị sốt kèm theo không?
+
+USER msg_002: Không có triệu chứng khác; không khó thở, không ho ra máu, không rét run.
+
+AI ai_5991ff7c0ffc4762b6b6a6bdae8d6246: Bạn có bị ho khan hay rát họng thêm không?
+
+USER msg_003: Tôi không biết mô tả rõ hơn cho câu hỏi này; tôi không xác định thêm được.
+
+AI ai_d72d7504032c4ba296de32851a12db59: Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+
+AI ai_bce786389d114a4fadedc25e3b07278e: Nhận định sơ bộ:
+- Kích ứng thanh quản / ho khan do nhạy cảm đường thở hoặc kích thích tại chỗ
+- Kích ứng thanh quản hoặc viêm họng cấp tính mức độ nhẹ, có thể liên quan đến yếu tố môi trường (phòng lạnh) và việc sử dụng giọng nói (nói nhiều).
+
+Căn cứ từ thông tin bạn cung cấp:
+- Triệu chứng ho khan và rát họng bắt đầu từ 3 ngày trước, nặng hơn khi nói nhiều hoặc tiếp xúc với không khí lạnh, và thuyên giảm khi uống nước ấm, phù hợp với mô tả kích ứng thanh quản và họng.
+
+Khả năng khác cần cân nhắc:
+- Trào ngược dạ dày thực quản (reflux) ảnh hưởng thanh họng: Có thể gây rát họng và ho khan mà không có triệu chứng ợ nóng rõ rệt. Chưa ghi nhận các triệu chứng điển hình của trào ngược như ợ chua hay đầy bụng.
+- Nhiễm siêu vi đường hô hấp trên cấp tính: Khởi phát cấp tính với ho khan và rát họng trong 3 ngày. Không có sốt hay các triệu chứng toàn thân khác.
+
+Mức độ chắc chắn và giới hạn đánh giá:
+- Chưa được chẩn đoán xác định qua thăm khám lâm sàng trực tiếp.
+- Chưa có kết quả thăm khám tai mũi họng trực tiếp để loại trừ các tổn thương thực thể tại thanh quản.
+- Chưa có thông tin nội soi thanh quản hoặc đánh giá chuyên sâu.
+
+Đánh giá nguy cơ theo thông tin đã khai thác:
+- Bệnh nhân 30 tuổi, ho khan và rát họng 3 ngày, tình trạng ổn định, chưa nặng hơn, không có khó thở, không đau ngực, không ho ra máu hay rét run. Tuy nhiên tình trạng mới được ghi nhận qua lời kể, chưa qua thăm khám trực tiếp.
+
+Hướng xử trí:
+- Uống nhiều nước ấm đều đặn trong ngày để giữ ẩm cho dây thanh quản và làm dịu họng.
+- Hạn chế nói nhiều, tránh nói thì thầm hoặc la hét để giảm áp lực lên dây thanh quản.
+- Tránh tiếp xúc với không khí quá lạnh, môi trường khô hoặc khói bụi; có thể đeo khẩu trang khi ra ngoài trời lạnh.
+
+Theo dõi và tái khám:
+- Theo dõi tính chất cơn ho, mức độ rát họng và các yếu tố khởi phát hàng ngày. Tái khám nếu triệu chứng không thuyên giảm sau vài ngày hoặc có xu hướng nặng lên.
+
+Dấu hiệu cảnh báo cần lưu ý:
+- Khó thở hoặc thở rít
+- Ho ra máu
+- Đau ngực dữ dội
+- Nuốt nghẹn, nuốt đau tăng nặng
+- Sụt cân không rõ nguyên nhân
+
+Dấu hiệu cảnh báo và hành động cần thực hiện:
+- Nếu xuất hiện khó thở, ho ra máu, đau ngực hoặc các dấu hiệu nặng khác, cần đến ngay cơ sở y tế gần nhất để được xử trí kịp thời.
+- Nếu triệu chứng ho kéo dài trên 3 tuần hoặc không cải thiện, nên đi khám bác sĩ chuyên khoa hô hấp hoặc tai mũi họng.

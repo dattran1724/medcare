@@ -1,0 +1,1829 @@
+{
+  "scope": "Synthetic model/retrieval; real Agent 1/2/3 code and HTTP handlers; not clinical validation",
+  "mode": "atlas",
+  "requests": [
+    {
+      "path": "/conversations",
+      "input": {
+        "patient_id": "synthetic_full_agents"
+      },
+      "http_status": 201,
+      "response": {
+        "conversation": {
+          "conversation_id": "conv_d9abea32a8ab4f2eb70821111e3ff692",
+          "patient_id": "synthetic_full_agents",
+          "messages": [],
+          "clinical_state": {
+            "patient_info": {
+              "age": null,
+              "sex": null,
+              "pregnancy_status": null
+            },
+            "medical_history": {
+              "conditions": [],
+              "surgical_history": [],
+              "current_medications": [],
+              "allergies": [],
+              "family_history": []
+            },
+            "current_case_id": null,
+            "cases": []
+          }
+        },
+        "facts": [],
+        "conflicts": [],
+        "pending": [],
+        "risk_by_case": {},
+        "unbound_risk": null,
+        "latest_risk": null,
+        "pending_question": null,
+        "pending_question_for": null,
+        "pending_question_risk": null,
+        "pending_question_case": null,
+        "question_attempts": 0,
+        "doctor_summary_mode": false
+      }
+    },
+    {
+      "path": "/conversations/conv_d9abea32a8ab4f2eb70821111e3ff692/messages",
+      "input": {
+        "message_id": "m1",
+        "content": "Tôi bị đau đầu."
+      },
+      "http_status": 200,
+      "response": {
+        "session": {
+          "conversation": {
+            "conversation_id": "conv_d9abea32a8ab4f2eb70821111e3ff692",
+            "patient_id": "synthetic_full_agents",
+            "messages": [
+              {
+                "message_id": "m1",
+                "role": "USER",
+                "content": "Tôi bị đau đầu.",
+                "timestamp": "2026-12-11T18:41:58.617004Z",
+                "case_ids": [
+                  "case_f3f2cdec37314a3c877be8f21f7ce2bb"
+                ],
+                "asked_requirements": [],
+                "asked_conflicts": [],
+                "conflict_answers": []
+              },
+              {
+                "message_id": "ai_dc22c9fea081433dbb4f087306cdd753",
+                "role": "AI",
+                "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Bạn bắt đầu đau từ khi nào và đã kéo dài bao lâu?",
+                "timestamp": "2026-12-11T18:41:58.652641Z",
+                "case_ids": [
+                  "case_f3f2cdec37314a3c877be8f21f7ce2bb"
+                ],
+                "asked_requirements": [
+                  {
+                    "key": "onset",
+                    "target": "present_illness.onset",
+                    "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: onset",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 0,
+                    "evidence_ids": []
+                  },
+                  {
+                    "key": "duration",
+                    "target": "present_illness.duration",
+                    "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: duration",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 0,
+                    "evidence_ids": []
+                  }
+                ],
+                "asked_conflicts": [],
+                "conflict_answers": []
+              }
+            ],
+            "clinical_state": {
+              "patient_info": {
+                "age": null,
+                "sex": null,
+                "pregnancy_status": null
+              },
+              "medical_history": {
+                "conditions": [],
+                "surgical_history": [],
+                "current_medications": [],
+                "allergies": [],
+                "family_history": []
+              },
+              "current_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+              "cases": [
+                {
+                  "case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+                  "chief_complaint": "đau đầu",
+                  "status": "ACTIVE",
+                  "response_mode": "AI_ACTIVE",
+                  "present_illness": {
+                    "onset": null,
+                    "duration": null,
+                    "episode_duration": null,
+                    "frequency": null,
+                    "course": null,
+                    "location": null,
+                    "character": null,
+                    "severity": null,
+                    "associated_symptoms": [],
+                    "aggravating_factors": [],
+                    "relieving_factors": []
+                  },
+                  "clinical_data": {
+                    "vitals": {},
+                    "lab_results": [],
+                    "imaging": [],
+                    "other": []
+                  },
+                  "progress_history": [],
+                  "risk_assessment": {
+                    "level": "NOT_ASSESSED",
+                    "danger_signs": [],
+                    "requires_emergency_care": false,
+                    "requires_in_person_evaluation": false
+                  },
+                  "missing_information": [
+                    {
+                      "key": "onset",
+                      "target": "present_illness.onset",
+                      "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+                      "priority": "HIGH",
+                      "source": "CORE",
+                      "reason": "Initial intake: onset",
+                      "applicable": true,
+                      "blocking": true,
+                      "status": "MISSING",
+                      "asked_count": 1,
+                      "evidence_ids": []
+                    },
+                    {
+                      "key": "duration",
+                      "target": "present_illness.duration",
+                      "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+                      "priority": "HIGH",
+                      "source": "CORE",
+                      "reason": "Initial intake: duration",
+                      "applicable": true,
+                      "blocking": true,
+                      "status": "MISSING",
+                      "asked_count": 1,
+                      "evidence_ids": []
+                    },
+                    {
+                      "key": "course",
+                      "target": "present_illness.course",
+                      "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+                      "priority": "HIGH",
+                      "source": "CORE",
+                      "reason": "Initial intake: course",
+                      "applicable": true,
+                      "blocking": true,
+                      "status": "MISSING",
+                      "asked_count": 0,
+                      "evidence_ids": []
+                    },
+                    {
+                      "key": "location",
+                      "target": "present_illness.location",
+                      "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+                      "priority": "HIGH",
+                      "source": "CORE",
+                      "reason": "Initial intake: location",
+                      "applicable": true,
+                      "blocking": true,
+                      "status": "MISSING",
+                      "asked_count": 0,
+                      "evidence_ids": []
+                    },
+                    {
+                      "key": "associated_symptoms",
+                      "target": "present_illness.associated_symptoms",
+                      "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+                      "priority": "HIGH",
+                      "source": "CORE",
+                      "reason": "Initial intake: associated_symptoms",
+                      "applicable": true,
+                      "blocking": true,
+                      "status": "MISSING",
+                      "asked_count": 0,
+                      "evidence_ids": []
+                    },
+                    {
+                      "key": "aggravating_factors",
+                      "target": "present_illness.aggravating_factors",
+                      "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+                      "priority": "HIGH",
+                      "source": "CORE",
+                      "reason": "Initial intake: aggravating_factors",
+                      "applicable": true,
+                      "blocking": true,
+                      "status": "MISSING",
+                      "asked_count": 0,
+                      "evidence_ids": []
+                    },
+                    {
+                      "key": "relieving_factors",
+                      "target": "present_illness.relieving_factors",
+                      "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+                      "priority": "HIGH",
+                      "source": "CORE",
+                      "reason": "Initial intake: relieving_factors",
+                      "applicable": true,
+                      "blocking": true,
+                      "status": "MISSING",
+                      "asked_count": 0,
+                      "evidence_ids": []
+                    }
+                  ],
+                  "workflow": {
+                    "status": "COLLECTING",
+                    "next_action": "ASK_MORE"
+                  },
+                  "doctor_handoff": null
+                }
+              ]
+            }
+          },
+          "facts": [
+            {
+              "fact_id": "fact_5ddc7b7350be4b05b32b5974c4df2592",
+              "field": "chief_complaint",
+              "key": "chief_complaint",
+              "value": "đau đầu",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "m1",
+                "source_text": "đau đầu"
+              },
+              "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+              "observed_at": "2026-12-11T18:41:58.617004Z"
+            }
+          ],
+          "conflicts": [],
+          "pending": [],
+          "risk_by_case": {},
+          "unbound_risk": null,
+          "latest_risk": {
+            "assessment_source": "LLM_SCREENING",
+            "evidence_ids": [],
+            "assessment_status": "ASSESSED",
+            "result": "SAFE",
+            "reason": "Synthetic screening result",
+            "signals": [],
+            "emergency": false,
+            "error": null
+          },
+          "pending_question": null,
+          "pending_question_for": null,
+          "pending_question_risk": null,
+          "pending_question_case": null,
+          "question_attempts": 0,
+          "doctor_summary_mode": false
+        },
+        "output": {
+          "status": "COMPLETED",
+          "case_result": {
+            "resolution": "NEW_CASE",
+            "target_case_id": null,
+            "new_problem": "đau đầu"
+          },
+          "risk": {
+            "assessment_source": "LLM_SCREENING",
+            "evidence_ids": [],
+            "assessment_status": "ASSESSED",
+            "result": "SAFE",
+            "reason": "Synthetic screening result",
+            "signals": [],
+            "emergency": false,
+            "error": null
+          },
+          "requirements": [
+            {
+              "key": "onset",
+              "target": "present_illness.onset",
+              "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: onset",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 1,
+              "evidence_ids": []
+            },
+            {
+              "key": "duration",
+              "target": "present_illness.duration",
+              "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: duration",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 1,
+              "evidence_ids": []
+            },
+            {
+              "key": "course",
+              "target": "present_illness.course",
+              "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: course",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 0,
+              "evidence_ids": []
+            },
+            {
+              "key": "location",
+              "target": "present_illness.location",
+              "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: location",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 0,
+              "evidence_ids": []
+            },
+            {
+              "key": "associated_symptoms",
+              "target": "present_illness.associated_symptoms",
+              "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: associated_symptoms",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 0,
+              "evidence_ids": []
+            },
+            {
+              "key": "aggravating_factors",
+              "target": "present_illness.aggravating_factors",
+              "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: aggravating_factors",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 0,
+              "evidence_ids": []
+            },
+            {
+              "key": "relieving_factors",
+              "target": "present_illness.relieving_factors",
+              "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: relieving_factors",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 0,
+              "evidence_ids": []
+            }
+          ],
+          "unresolved_conflict_count": 0,
+          "unavailable_conflict_count": 0,
+          "chief_complaint_known": false,
+          "next_action": "ASK_MORE",
+          "response_text": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Bạn bắt đầu đau từ khi nào và đã kéo dài bao lâu?",
+          "risk_warning": null,
+          "error": null
+        },
+        "processing_errors": [],
+        "rag": null,
+        "rag_skip_reason": "not_requested",
+        "user_notice": null
+      }
+    },
+    {
+      "path": "/conversations/conv_d9abea32a8ab4f2eb70821111e3ff692/messages",
+      "input": {
+        "message_id": "m2",
+        "content": "Bắt đầu hôm qua, kéo dài một ngày, không thay đổi, đau âm ỉ ở trán. Không triệu chứng kèm, không thấy yếu tố làm nặng hoặc giảm."
+      },
+      "http_status": 200,
+      "response": {
+        "session": {
+          "conversation": {
+            "conversation_id": "conv_d9abea32a8ab4f2eb70821111e3ff692",
+            "patient_id": "synthetic_full_agents",
+            "messages": [
+              {
+                "message_id": "m1",
+                "role": "USER",
+                "content": "Tôi bị đau đầu.",
+                "timestamp": "2026-12-11T18:41:58.617004Z",
+                "case_ids": [
+                  "case_f3f2cdec37314a3c877be8f21f7ce2bb"
+                ],
+                "asked_requirements": [],
+                "asked_conflicts": [],
+                "conflict_answers": []
+              },
+              {
+                "message_id": "ai_dc22c9fea081433dbb4f087306cdd753",
+                "role": "AI",
+                "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Bạn bắt đầu đau từ khi nào và đã kéo dài bao lâu?",
+                "timestamp": "2026-12-11T18:41:58.652641Z",
+                "case_ids": [
+                  "case_f3f2cdec37314a3c877be8f21f7ce2bb"
+                ],
+                "asked_requirements": [
+                  {
+                    "key": "onset",
+                    "target": "present_illness.onset",
+                    "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: onset",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 0,
+                    "evidence_ids": []
+                  },
+                  {
+                    "key": "duration",
+                    "target": "present_illness.duration",
+                    "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: duration",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 0,
+                    "evidence_ids": []
+                  }
+                ],
+                "asked_conflicts": [],
+                "conflict_answers": []
+              },
+              {
+                "message_id": "m2",
+                "role": "USER",
+                "content": "Bắt đầu hôm qua, kéo dài một ngày, không thay đổi, đau âm ỉ ở trán. Không triệu chứng kèm, không thấy yếu tố làm nặng hoặc giảm.",
+                "timestamp": "2026-12-11T18:41:58.670080Z",
+                "case_ids": [
+                  "case_f3f2cdec37314a3c877be8f21f7ce2bb"
+                ],
+                "asked_requirements": [],
+                "asked_conflicts": [],
+                "conflict_answers": []
+              },
+              {
+                "message_id": "ai_78266152c7e84469a971a37cce1d0d00",
+                "role": "AI",
+                "content": "Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.",
+                "timestamp": "2026-12-11T18:41:58.704184Z",
+                "case_ids": [
+                  "case_f3f2cdec37314a3c877be8f21f7ce2bb"
+                ],
+                "asked_requirements": [],
+                "asked_conflicts": [],
+                "conflict_answers": []
+              }
+            ],
+            "clinical_state": {
+              "patient_info": {
+                "age": null,
+                "sex": null,
+                "pregnancy_status": null
+              },
+              "medical_history": {
+                "conditions": [],
+                "surgical_history": [],
+                "current_medications": [],
+                "allergies": [],
+                "family_history": []
+              },
+              "current_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+              "cases": [
+                {
+                  "case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+                  "chief_complaint": "đau đầu",
+                  "status": "ACTIVE",
+                  "response_mode": "AI_ACTIVE",
+                  "present_illness": {
+                    "onset": "hôm qua",
+                    "duration": "một ngày",
+                    "episode_duration": null,
+                    "frequency": null,
+                    "course": "không thay đổi",
+                    "location": "trán",
+                    "character": "âm ỉ",
+                    "severity": null,
+                    "associated_symptoms": [],
+                    "aggravating_factors": [],
+                    "relieving_factors": []
+                  },
+                  "clinical_data": {
+                    "vitals": {},
+                    "lab_results": [],
+                    "imaging": [],
+                    "other": []
+                  },
+                  "progress_history": [],
+                  "risk_assessment": {
+                    "level": "NOT_ASSESSED",
+                    "danger_signs": [],
+                    "requires_emergency_care": false,
+                    "requires_in_person_evaluation": false
+                  },
+                  "missing_information": [],
+                  "workflow": {
+                    "status": "WAITING_AGENT_2",
+                    "next_action": "PASS_TO_AGENT_2"
+                  },
+                  "doctor_handoff": null
+                }
+              ]
+            }
+          },
+          "facts": [
+            {
+              "fact_id": "fact_5ddc7b7350be4b05b32b5974c4df2592",
+              "field": "chief_complaint",
+              "key": "chief_complaint",
+              "value": "đau đầu",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "m1",
+                "source_text": "đau đầu"
+              },
+              "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+              "observed_at": "2026-12-11T18:41:58.617004Z"
+            },
+            {
+              "fact_id": "fact_88288c94d5c44a75bf9b332ab00c1649",
+              "field": "present_illness.onset",
+              "key": "onset",
+              "value": "hôm qua",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "m2",
+                "source_text": "Bắt đầu hôm qua, kéo dài một ngày, không thay đổi, đau âm ỉ ở trán. Không triệu chứng kèm, không thấy yếu tố làm nặng hoặc giảm."
+              },
+              "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+              "observed_at": "2026-12-11T18:41:58.670080Z"
+            },
+            {
+              "fact_id": "fact_27a9322861cc4fbdae085706fb49d48e",
+              "field": "present_illness.duration",
+              "key": "duration",
+              "value": "một ngày",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "m2",
+                "source_text": "Bắt đầu hôm qua, kéo dài một ngày, không thay đổi, đau âm ỉ ở trán. Không triệu chứng kèm, không thấy yếu tố làm nặng hoặc giảm."
+              },
+              "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+              "observed_at": "2026-12-11T18:41:58.670080Z"
+            },
+            {
+              "fact_id": "fact_401c3e6f5552467a8fcba0848820fbce",
+              "field": "present_illness.course",
+              "key": "course",
+              "value": "không thay đổi",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "m2",
+                "source_text": "Bắt đầu hôm qua, kéo dài một ngày, không thay đổi, đau âm ỉ ở trán. Không triệu chứng kèm, không thấy yếu tố làm nặng hoặc giảm."
+              },
+              "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+              "observed_at": "2026-12-11T18:41:58.670080Z"
+            },
+            {
+              "fact_id": "fact_e95060f6ab174e6fb9df138e4f1001a4",
+              "field": "present_illness.location",
+              "key": "location",
+              "value": "trán",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "m2",
+                "source_text": "Bắt đầu hôm qua, kéo dài một ngày, không thay đổi, đau âm ỉ ở trán. Không triệu chứng kèm, không thấy yếu tố làm nặng hoặc giảm."
+              },
+              "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+              "observed_at": "2026-12-11T18:41:58.670080Z"
+            },
+            {
+              "fact_id": "fact_678b8c56f3ee47c9829e0c323670beb8",
+              "field": "present_illness.character",
+              "key": "character",
+              "value": "âm ỉ",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "m2",
+                "source_text": "Bắt đầu hôm qua, kéo dài một ngày, không thay đổi, đau âm ỉ ở trán. Không triệu chứng kèm, không thấy yếu tố làm nặng hoặc giảm."
+              },
+              "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+              "observed_at": "2026-12-11T18:41:58.670080Z"
+            },
+            {
+              "fact_id": "fact_ecf234250e614507ac9779d7055df8d3",
+              "field": "present_illness.associated_symptoms",
+              "key": "associated_symptoms",
+              "value": null,
+              "status": "ABSENT",
+              "source": {
+                "message_id": "m2",
+                "source_text": "Bắt đầu hôm qua, kéo dài một ngày, không thay đổi, đau âm ỉ ở trán. Không triệu chứng kèm, không thấy yếu tố làm nặng hoặc giảm."
+              },
+              "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+              "observed_at": "2026-12-11T18:41:58.670080Z"
+            },
+            {
+              "fact_id": "fact_8339335c7ca64e309f842377b4e35144",
+              "field": "present_illness.aggravating_factors",
+              "key": "aggravating_factors",
+              "value": null,
+              "status": "ABSENT",
+              "source": {
+                "message_id": "m2",
+                "source_text": "Bắt đầu hôm qua, kéo dài một ngày, không thay đổi, đau âm ỉ ở trán. Không triệu chứng kèm, không thấy yếu tố làm nặng hoặc giảm."
+              },
+              "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+              "observed_at": "2026-12-11T18:41:58.670080Z"
+            },
+            {
+              "fact_id": "fact_89cef3a1c0bc4247ade603e03a62e9d1",
+              "field": "present_illness.relieving_factors",
+              "key": "relieving_factors",
+              "value": null,
+              "status": "ABSENT",
+              "source": {
+                "message_id": "m2",
+                "source_text": "Bắt đầu hôm qua, kéo dài một ngày, không thay đổi, đau âm ỉ ở trán. Không triệu chứng kèm, không thấy yếu tố làm nặng hoặc giảm."
+              },
+              "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+              "observed_at": "2026-12-11T18:41:58.670080Z"
+            }
+          ],
+          "conflicts": [],
+          "pending": [],
+          "risk_by_case": {},
+          "unbound_risk": null,
+          "latest_risk": {
+            "assessment_source": "LLM_SCREENING",
+            "evidence_ids": [],
+            "assessment_status": "ASSESSED",
+            "result": "SAFE",
+            "reason": "Synthetic screening result",
+            "signals": [],
+            "emergency": false,
+            "error": null
+          },
+          "pending_question": null,
+          "pending_question_for": null,
+          "pending_question_risk": null,
+          "pending_question_case": null,
+          "question_attempts": 0,
+          "doctor_summary_mode": false
+        },
+        "output": {
+          "status": "COMPLETED",
+          "case_result": {
+            "resolution": "OLD_CASE",
+            "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+            "new_problem": null
+          },
+          "risk": {
+            "assessment_source": "LLM_SCREENING",
+            "evidence_ids": [],
+            "assessment_status": "ASSESSED",
+            "result": "SAFE",
+            "reason": "Synthetic screening result",
+            "signals": [],
+            "emergency": false,
+            "error": null
+          },
+          "requirements": [],
+          "unresolved_conflict_count": 0,
+          "unavailable_conflict_count": 0,
+          "chief_complaint_known": true,
+          "next_action": "PASS_TO_AGENT_2",
+          "response_text": "Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.",
+          "risk_warning": null,
+          "error": null
+        },
+        "processing_errors": [],
+        "rag": null,
+        "rag_skip_reason": "not_requested",
+        "user_notice": null
+      }
+    },
+    {
+      "path": "/conversations/conv_d9abea32a8ab4f2eb70821111e3ff692/consultation",
+      "input": null,
+      "http_status": 200,
+      "response": {
+        "status": "NEED_MORE_INFO",
+        "purpose": "USER_CONCLUSION",
+        "summary": "Tài liệu phù hợp với ca hiện tại.",
+        "problem_statement": null,
+        "working_assessment": null,
+        "leading_explanation": null,
+        "leading_explanation_reason": null,
+        "possible_explanations": [],
+        "explanation_details": [],
+        "risk_level": null,
+        "risk_rationale": null,
+        "diagnosis_status": null,
+        "urgency": null,
+        "findings": [],
+        "confirmed_findings": [],
+        "preliminary_assessment": null,
+        "uncertainties": [],
+        "recommendations": [],
+        "danger_signs": [],
+        "safety_net": [],
+        "follow_up_plan": null,
+        "doctor_handoff": false,
+        "requirements": [
+          {
+            "key": "severity",
+            "target": "present_illness.severity",
+            "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+            "priority": "HIGH",
+            "source": "AGENT_2",
+            "reason": "Cần biết mức độ đau và ảnh hưởng tới sinh hoạt để đánh giá.",
+            "applicable": true,
+            "blocking": true,
+            "status": "MISSING",
+            "asked_count": 1,
+            "evidence_ids": [
+              "c1"
+            ]
+          }
+        ],
+        "draft_response": "Đau ảnh hưởng sinh hoạt thế nào?",
+        "evidence_ids": [
+          "c1"
+        ],
+        "recommendation_evidence": {},
+        "rag_sources": [
+          {
+            "chunk_id": "c1",
+            "source": "synthetic-guide.md",
+            "pages": [],
+            "heading_path": []
+          }
+        ],
+        "doctor_reason": null,
+        "error": null,
+        "safety_check": null,
+        "evidence_review": {
+          "action": "NEED_MORE_INFO",
+          "search_web_required": false,
+          "web_query": null,
+          "evidence_type": "CLINICAL_GUIDELINE",
+          "supported_claims": [
+            "Synthetic evidence supports a bounded interpretation after screening."
+          ],
+          "assessment_support": [
+            {
+              "chunk_id": "c1",
+              "statement": "Synthetic interpretation."
+            }
+          ],
+          "management_support": [
+            {
+              "chunk_id": "c1",
+              "statement": "Synthetic care action."
+            }
+          ],
+          "decision_criteria": [
+            {
+              "key": "severity",
+              "target": "present_illness.severity",
+              "priority": "HIGH",
+              "reason": "Cần biết mức độ đau và ảnh hưởng tới sinh hoạt để đánh giá.",
+              "evidence_ids": [
+                "c1"
+              ]
+            }
+          ],
+          "requirements": [
+            {
+              "key": "severity",
+              "target": "present_illness.severity",
+              "priority": "HIGH",
+              "reason": "Cần biết mức độ đau và ảnh hưởng tới sinh hoạt để đánh giá.",
+              "evidence_ids": [
+                "c1"
+              ]
+            }
+          ],
+          "missing_fields": [],
+          "evidence_ids": [
+            "c1"
+          ],
+          "reason": "Tài liệu phù hợp với ca hiện tại."
+        },
+        "conclusion_review": null,
+        "search_web_required": false
+      }
+    },
+    {
+      "path": "/conversations/conv_d9abea32a8ab4f2eb70821111e3ff692/messages",
+      "input": {
+        "message_id": "m3",
+        "content": "Đau nhẹ, tôi vẫn sinh hoạt bình thường."
+      },
+      "http_status": 200,
+      "response": {
+        "session": {
+          "conversation": {
+            "conversation_id": "conv_d9abea32a8ab4f2eb70821111e3ff692",
+            "patient_id": "synthetic_full_agents",
+            "messages": [
+              {
+                "message_id": "m1",
+                "role": "USER",
+                "content": "Tôi bị đau đầu.",
+                "timestamp": "2026-12-11T18:41:58.617004Z",
+                "case_ids": [
+                  "case_f3f2cdec37314a3c877be8f21f7ce2bb"
+                ],
+                "asked_requirements": [],
+                "asked_conflicts": [],
+                "conflict_answers": []
+              },
+              {
+                "message_id": "ai_dc22c9fea081433dbb4f087306cdd753",
+                "role": "AI",
+                "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Bạn bắt đầu đau từ khi nào và đã kéo dài bao lâu?",
+                "timestamp": "2026-12-11T18:41:58.652641Z",
+                "case_ids": [
+                  "case_f3f2cdec37314a3c877be8f21f7ce2bb"
+                ],
+                "asked_requirements": [
+                  {
+                    "key": "onset",
+                    "target": "present_illness.onset",
+                    "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: onset",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 0,
+                    "evidence_ids": []
+                  },
+                  {
+                    "key": "duration",
+                    "target": "present_illness.duration",
+                    "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: duration",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 0,
+                    "evidence_ids": []
+                  }
+                ],
+                "asked_conflicts": [],
+                "conflict_answers": []
+              },
+              {
+                "message_id": "m2",
+                "role": "USER",
+                "content": "Bắt đầu hôm qua, kéo dài một ngày, không thay đổi, đau âm ỉ ở trán. Không triệu chứng kèm, không thấy yếu tố làm nặng hoặc giảm.",
+                "timestamp": "2026-12-11T18:41:58.670080Z",
+                "case_ids": [
+                  "case_f3f2cdec37314a3c877be8f21f7ce2bb"
+                ],
+                "asked_requirements": [],
+                "asked_conflicts": [],
+                "conflict_answers": []
+              },
+              {
+                "message_id": "ai_78266152c7e84469a971a37cce1d0d00",
+                "role": "AI",
+                "content": "Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.",
+                "timestamp": "2026-12-11T18:41:58.704184Z",
+                "case_ids": [
+                  "case_f3f2cdec37314a3c877be8f21f7ce2bb"
+                ],
+                "asked_requirements": [],
+                "asked_conflicts": [],
+                "conflict_answers": []
+              },
+              {
+                "message_id": "ai_3d578918d0b1402b84bc63bbe7219ac4",
+                "role": "AI",
+                "content": "Đau ảnh hưởng sinh hoạt thế nào?",
+                "timestamp": "2026-12-11T18:41:58.737039Z",
+                "case_ids": [
+                  "case_f3f2cdec37314a3c877be8f21f7ce2bb"
+                ],
+                "asked_requirements": [
+                  {
+                    "key": "severity",
+                    "target": "present_illness.severity",
+                    "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+                    "priority": "HIGH",
+                    "source": "AGENT_2",
+                    "reason": "Cần biết mức độ đau và ảnh hưởng tới sinh hoạt để đánh giá.",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 1,
+                    "evidence_ids": [
+                      "c1"
+                    ]
+                  }
+                ],
+                "asked_conflicts": [],
+                "conflict_answers": []
+              },
+              {
+                "message_id": "m3",
+                "role": "USER",
+                "content": "Đau nhẹ, tôi vẫn sinh hoạt bình thường.",
+                "timestamp": "2026-12-11T18:41:58.750164Z",
+                "case_ids": [
+                  "case_f3f2cdec37314a3c877be8f21f7ce2bb"
+                ],
+                "asked_requirements": [],
+                "asked_conflicts": [],
+                "conflict_answers": []
+              },
+              {
+                "message_id": "ai_45c4fd833fb744a0a9b9528f7752d727",
+                "role": "AI",
+                "content": "Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.",
+                "timestamp": "2026-12-11T18:41:58.770149Z",
+                "case_ids": [
+                  "case_f3f2cdec37314a3c877be8f21f7ce2bb"
+                ],
+                "asked_requirements": [],
+                "asked_conflicts": [],
+                "conflict_answers": []
+              }
+            ],
+            "clinical_state": {
+              "patient_info": {
+                "age": null,
+                "sex": null,
+                "pregnancy_status": null
+              },
+              "medical_history": {
+                "conditions": [],
+                "surgical_history": [],
+                "current_medications": [],
+                "allergies": [],
+                "family_history": []
+              },
+              "current_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+              "cases": [
+                {
+                  "case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+                  "chief_complaint": "đau đầu",
+                  "status": "ACTIVE",
+                  "response_mode": "AI_ACTIVE",
+                  "present_illness": {
+                    "onset": "hôm qua",
+                    "duration": "một ngày",
+                    "episode_duration": null,
+                    "frequency": null,
+                    "course": "không thay đổi",
+                    "location": "trán",
+                    "character": "âm ỉ",
+                    "severity": "nhẹ",
+                    "associated_symptoms": [],
+                    "aggravating_factors": [],
+                    "relieving_factors": []
+                  },
+                  "clinical_data": {
+                    "vitals": {},
+                    "lab_results": [],
+                    "imaging": [],
+                    "other": []
+                  },
+                  "progress_history": [],
+                  "risk_assessment": {
+                    "level": "NOT_ASSESSED",
+                    "danger_signs": [],
+                    "requires_emergency_care": false,
+                    "requires_in_person_evaluation": false
+                  },
+                  "missing_information": [],
+                  "workflow": {
+                    "status": "WAITING_AGENT_2",
+                    "next_action": "PASS_TO_AGENT_2"
+                  },
+                  "doctor_handoff": null
+                }
+              ]
+            }
+          },
+          "facts": [
+            {
+              "fact_id": "fact_5ddc7b7350be4b05b32b5974c4df2592",
+              "field": "chief_complaint",
+              "key": "chief_complaint",
+              "value": "đau đầu",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "m1",
+                "source_text": "đau đầu"
+              },
+              "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+              "observed_at": "2026-12-11T18:41:58.617004Z"
+            },
+            {
+              "fact_id": "fact_88288c94d5c44a75bf9b332ab00c1649",
+              "field": "present_illness.onset",
+              "key": "onset",
+              "value": "hôm qua",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "m2",
+                "source_text": "Bắt đầu hôm qua, kéo dài một ngày, không thay đổi, đau âm ỉ ở trán. Không triệu chứng kèm, không thấy yếu tố làm nặng hoặc giảm."
+              },
+              "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+              "observed_at": "2026-12-11T18:41:58.670080Z"
+            },
+            {
+              "fact_id": "fact_27a9322861cc4fbdae085706fb49d48e",
+              "field": "present_illness.duration",
+              "key": "duration",
+              "value": "một ngày",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "m2",
+                "source_text": "Bắt đầu hôm qua, kéo dài một ngày, không thay đổi, đau âm ỉ ở trán. Không triệu chứng kèm, không thấy yếu tố làm nặng hoặc giảm."
+              },
+              "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+              "observed_at": "2026-12-11T18:41:58.670080Z"
+            },
+            {
+              "fact_id": "fact_401c3e6f5552467a8fcba0848820fbce",
+              "field": "present_illness.course",
+              "key": "course",
+              "value": "không thay đổi",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "m2",
+                "source_text": "Bắt đầu hôm qua, kéo dài một ngày, không thay đổi, đau âm ỉ ở trán. Không triệu chứng kèm, không thấy yếu tố làm nặng hoặc giảm."
+              },
+              "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+              "observed_at": "2026-12-11T18:41:58.670080Z"
+            },
+            {
+              "fact_id": "fact_e95060f6ab174e6fb9df138e4f1001a4",
+              "field": "present_illness.location",
+              "key": "location",
+              "value": "trán",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "m2",
+                "source_text": "Bắt đầu hôm qua, kéo dài một ngày, không thay đổi, đau âm ỉ ở trán. Không triệu chứng kèm, không thấy yếu tố làm nặng hoặc giảm."
+              },
+              "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+              "observed_at": "2026-12-11T18:41:58.670080Z"
+            },
+            {
+              "fact_id": "fact_678b8c56f3ee47c9829e0c323670beb8",
+              "field": "present_illness.character",
+              "key": "character",
+              "value": "âm ỉ",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "m2",
+                "source_text": "Bắt đầu hôm qua, kéo dài một ngày, không thay đổi, đau âm ỉ ở trán. Không triệu chứng kèm, không thấy yếu tố làm nặng hoặc giảm."
+              },
+              "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+              "observed_at": "2026-12-11T18:41:58.670080Z"
+            },
+            {
+              "fact_id": "fact_ecf234250e614507ac9779d7055df8d3",
+              "field": "present_illness.associated_symptoms",
+              "key": "associated_symptoms",
+              "value": null,
+              "status": "ABSENT",
+              "source": {
+                "message_id": "m2",
+                "source_text": "Bắt đầu hôm qua, kéo dài một ngày, không thay đổi, đau âm ỉ ở trán. Không triệu chứng kèm, không thấy yếu tố làm nặng hoặc giảm."
+              },
+              "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+              "observed_at": "2026-12-11T18:41:58.670080Z"
+            },
+            {
+              "fact_id": "fact_8339335c7ca64e309f842377b4e35144",
+              "field": "present_illness.aggravating_factors",
+              "key": "aggravating_factors",
+              "value": null,
+              "status": "ABSENT",
+              "source": {
+                "message_id": "m2",
+                "source_text": "Bắt đầu hôm qua, kéo dài một ngày, không thay đổi, đau âm ỉ ở trán. Không triệu chứng kèm, không thấy yếu tố làm nặng hoặc giảm."
+              },
+              "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+              "observed_at": "2026-12-11T18:41:58.670080Z"
+            },
+            {
+              "fact_id": "fact_89cef3a1c0bc4247ade603e03a62e9d1",
+              "field": "present_illness.relieving_factors",
+              "key": "relieving_factors",
+              "value": null,
+              "status": "ABSENT",
+              "source": {
+                "message_id": "m2",
+                "source_text": "Bắt đầu hôm qua, kéo dài một ngày, không thay đổi, đau âm ỉ ở trán. Không triệu chứng kèm, không thấy yếu tố làm nặng hoặc giảm."
+              },
+              "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+              "observed_at": "2026-12-11T18:41:58.670080Z"
+            },
+            {
+              "fact_id": "fact_edb350afc829435c83531f2e162fd2d5",
+              "field": "present_illness.severity",
+              "key": "severity",
+              "value": "nhẹ",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "m3",
+                "source_text": "Đau nhẹ, tôi vẫn sinh hoạt bình thường."
+              },
+              "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+              "observed_at": "2026-12-11T18:41:58.750164Z"
+            }
+          ],
+          "conflicts": [],
+          "pending": [],
+          "risk_by_case": {},
+          "unbound_risk": null,
+          "latest_risk": {
+            "assessment_source": "LLM_SCREENING",
+            "evidence_ids": [],
+            "assessment_status": "ASSESSED",
+            "result": "SAFE",
+            "reason": "Synthetic screening result",
+            "signals": [],
+            "emergency": false,
+            "error": null
+          },
+          "pending_question": null,
+          "pending_question_for": null,
+          "pending_question_risk": null,
+          "pending_question_case": null,
+          "question_attempts": 0,
+          "doctor_summary_mode": false
+        },
+        "output": {
+          "status": "COMPLETED",
+          "case_result": {
+            "resolution": "OLD_CASE",
+            "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+            "new_problem": null
+          },
+          "risk": {
+            "assessment_source": "LLM_SCREENING",
+            "evidence_ids": [],
+            "assessment_status": "ASSESSED",
+            "result": "SAFE",
+            "reason": "Synthetic screening result",
+            "signals": [],
+            "emergency": false,
+            "error": null
+          },
+          "requirements": [],
+          "unresolved_conflict_count": 0,
+          "unavailable_conflict_count": 0,
+          "chief_complaint_known": true,
+          "next_action": "PASS_TO_AGENT_2",
+          "response_text": "Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.",
+          "risk_warning": null,
+          "error": null
+        },
+        "processing_errors": [],
+        "rag": null,
+        "rag_skip_reason": "not_requested",
+        "user_notice": null
+      }
+    },
+    {
+      "path": "/conversations/conv_d9abea32a8ab4f2eb70821111e3ff692/consultation",
+      "input": null,
+      "http_status": 200,
+      "response": {
+        "status": "READY_FOR_REVIEW",
+        "purpose": "USER_CONCLUSION",
+        "summary": "Đau đầu nhẹ một ngày, không thay đổi.",
+        "problem_statement": "Đau đầu trán âm ỉ nhẹ một ngày.",
+        "working_assessment": "Nhận định sơ bộ được tạo bởi mô hình cho dữ liệu kiểm thử.",
+        "leading_explanation": "Nhận định do model cung cấp",
+        "leading_explanation_reason": "Các đặc điểm đã khai báo phù hợp với căn cứ tổng hợp.",
+        "possible_explanations": [],
+        "explanation_details": [
+          {
+            "name": "Nhận định do model cung cấp",
+            "why_it_fits": "Đặc điểm trong dữ liệu kiểm thử.",
+            "what_is_missing_or_against": "Chưa khám trực tiếp.",
+            "evidence_ids": [
+              "c1"
+            ]
+          }
+        ],
+        "risk_level": "NOT_ESTABLISHED",
+        "risk_rationale": "Chưa hoàn tất đánh giá trực tiếp.",
+        "diagnosis_status": "UNCONFIRMED",
+        "urgency": "MONITOR_AND_FOLLOW_UP",
+        "findings": [],
+        "confirmed_findings": [
+          "Đau đầu một ngày."
+        ],
+        "preliminary_assessment": null,
+        "uncertainties": [
+          "Chưa khám trực tiếp."
+        ],
+        "recommendations": [
+          "Hành động được tài liệu kiểm thử hỗ trợ."
+        ],
+        "danger_signs": [
+          "Dấu hiệu cảnh báo được tài liệu kiểm thử hỗ trợ."
+        ],
+        "safety_net": [
+          "Đi khám ngay nếu xuất hiện dấu hiệu cảnh báo."
+        ],
+        "follow_up_plan": "Theo dõi thay đổi, đi khám nếu triệu chứng kéo dài.",
+        "doctor_handoff": false,
+        "requirements": [],
+        "draft_response": "Nhận định sơ bộ:\n- Nhận định do model cung cấp\n- Nhận định sơ bộ được tạo bởi mô hình cho dữ liệu kiểm thử.\n\nCăn cứ từ thông tin bạn cung cấp:\n- Các đặc điểm đã khai báo phù hợp với căn cứ tổng hợp.\n\nMức độ chắc chắn và giới hạn đánh giá:\n- UNCONFIRMED\n- Chưa khám trực tiếp.\n\nĐánh giá nguy cơ theo thông tin đã khai thác:\n- Chưa hoàn tất đánh giá trực tiếp.\n\nHướng xử trí:\n- Hành động được tài liệu kiểm thử hỗ trợ.\n\nTheo dõi và tái khám:\n- Theo dõi thay đổi, đi khám nếu triệu chứng kéo dài.\n\nDấu hiệu cảnh báo cần lưu ý:\n- Dấu hiệu cảnh báo được tài liệu kiểm thử hỗ trợ.\n\nDấu hiệu cảnh báo và hành động cần thực hiện:\n- Đi khám ngay nếu xuất hiện dấu hiệu cảnh báo.",
+        "evidence_ids": [
+          "c1"
+        ],
+        "recommendation_evidence": {
+          "Hành động được tài liệu kiểm thử hỗ trợ.": [
+            "c1"
+          ]
+        },
+        "rag_sources": [
+          {
+            "chunk_id": "c1",
+            "source": "synthetic-guide.md",
+            "pages": [],
+            "heading_path": []
+          }
+        ],
+        "doctor_reason": null,
+        "error": null,
+        "safety_check": {
+          "decision": "PASS",
+          "reason": "Fields, source IDs and claim-level review passed",
+          "failed_checks": [],
+          "evidence_ids": [
+            "c1"
+          ],
+          "requires_doctor": false
+        },
+        "evidence_review": {
+          "action": "READY_FOR_REVIEW",
+          "search_web_required": false,
+          "web_query": null,
+          "evidence_type": "CLINICAL_GUIDELINE",
+          "supported_claims": [
+            "Synthetic evidence supports a bounded interpretation after screening."
+          ],
+          "assessment_support": [
+            {
+              "chunk_id": "c1",
+              "statement": "Synthetic interpretation."
+            }
+          ],
+          "management_support": [
+            {
+              "chunk_id": "c1",
+              "statement": "Synthetic care action."
+            }
+          ],
+          "decision_criteria": [
+            {
+              "key": "severity",
+              "target": "present_illness.severity",
+              "priority": "HIGH",
+              "reason": "Cần biết mức độ đau và ảnh hưởng tới sinh hoạt để đánh giá.",
+              "evidence_ids": [
+                "c1"
+              ]
+            }
+          ],
+          "requirements": [],
+          "missing_fields": [],
+          "evidence_ids": [
+            "c1"
+          ],
+          "reason": "Tài liệu phù hợp với ca hiện tại."
+        },
+        "conclusion_review": {
+          "decision": "PASS",
+          "reason": "Đã đối chiếu dữ liệu và căn cứ.",
+          "issues": [],
+          "requirements": [],
+          "checks": [
+            {
+              "claim_id": "assessment",
+              "supported": true,
+              "evidence_ids": [
+                "c1"
+              ],
+              "reason": "Synthetic source supports this claim."
+            },
+            {
+              "claim_id": "risk",
+              "supported": true,
+              "evidence_ids": [
+                "c1"
+              ],
+              "reason": "Synthetic source supports this claim."
+            },
+            {
+              "claim_id": "diagnosis_status",
+              "supported": true,
+              "evidence_ids": [
+                "c1"
+              ],
+              "reason": "Synthetic source supports this claim."
+            },
+            {
+              "claim_id": "follow_up",
+              "supported": true,
+              "evidence_ids": [
+                "c1"
+              ],
+              "reason": "Synthetic source supports this claim."
+            },
+            {
+              "claim_id": "draft_response",
+              "supported": true,
+              "evidence_ids": [
+                "c1"
+              ],
+              "reason": "Synthetic source supports this claim."
+            },
+            {
+              "claim_id": "recommendations:0",
+              "supported": true,
+              "evidence_ids": [
+                "c1"
+              ],
+              "reason": "Synthetic source supports this claim."
+            },
+            {
+              "claim_id": "safety_net:0",
+              "supported": true,
+              "evidence_ids": [
+                "c1"
+              ],
+              "reason": "Synthetic source supports this claim."
+            },
+            {
+              "claim_id": "danger_signs:0",
+              "supported": true,
+              "evidence_ids": [
+                "c1"
+              ],
+              "reason": "Synthetic source supports this claim."
+            },
+            {
+              "claim_id": "quality:patient_findings",
+              "supported": true,
+              "evidence_ids": [
+                "m1",
+                "m2",
+                "m3"
+              ],
+              "reason": "Synthetic source supports this claim."
+            },
+            {
+              "claim_id": "quality:explanation",
+              "supported": true,
+              "evidence_ids": [
+                "c1"
+              ],
+              "reason": "Synthetic source supports this claim."
+            },
+            {
+              "claim_id": "quality:actions",
+              "supported": true,
+              "evidence_ids": [
+                "c1"
+              ],
+              "reason": "Synthetic source supports this claim."
+            },
+            {
+              "claim_id": "quality:follow_up",
+              "supported": true,
+              "evidence_ids": [
+                "c1"
+              ],
+              "reason": "Synthetic source supports this claim."
+            },
+            {
+              "claim_id": "quality:consistency",
+              "supported": true,
+              "evidence_ids": [
+                "c1"
+              ],
+              "reason": "Synthetic source supports this claim."
+            }
+          ],
+          "draft_hash": "93aaa9b3fcabeb4954192d83b7e1c8ce40c010351cf5b9e5cd8b8890e4d69bf4",
+          "search_web_required": false,
+          "web_query": null
+        },
+        "search_web_required": false
+      }
+    }
+  ],
+  "retrievals": [
+    "ATLAS",
+    "ATLAS"
+  ],
+  "model_tasks": [
+    "REVIEW_RETRIEVED_MEDICAL_EVIDENCE",
+    "REVIEW_RETRIEVED_MEDICAL_EVIDENCE",
+    "MEDICAL_CONSULTATION_DRAFT",
+    "REVIEW_MEDICAL_CONSULTATION_DRAFT"
+  ],
+  "final_session": {
+    "conversation": {
+      "conversation_id": "conv_d9abea32a8ab4f2eb70821111e3ff692",
+      "patient_id": "synthetic_full_agents",
+      "messages": [
+        {
+          "message_id": "m1",
+          "role": "USER",
+          "content": "Tôi bị đau đầu.",
+          "timestamp": "2026-12-11T18:41:58.617004Z",
+          "case_ids": [
+            "case_f3f2cdec37314a3c877be8f21f7ce2bb"
+          ],
+          "asked_requirements": [],
+          "asked_conflicts": [],
+          "conflict_answers": []
+        },
+        {
+          "message_id": "ai_dc22c9fea081433dbb4f087306cdd753",
+          "role": "AI",
+          "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Bạn bắt đầu đau từ khi nào và đã kéo dài bao lâu?",
+          "timestamp": "2026-12-11T18:41:58.652641Z",
+          "case_ids": [
+            "case_f3f2cdec37314a3c877be8f21f7ce2bb"
+          ],
+          "asked_requirements": [
+            {
+              "key": "onset",
+              "target": "present_illness.onset",
+              "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: onset",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 0,
+              "evidence_ids": []
+            },
+            {
+              "key": "duration",
+              "target": "present_illness.duration",
+              "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: duration",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 0,
+              "evidence_ids": []
+            }
+          ],
+          "asked_conflicts": [],
+          "conflict_answers": []
+        },
+        {
+          "message_id": "m2",
+          "role": "USER",
+          "content": "Bắt đầu hôm qua, kéo dài một ngày, không thay đổi, đau âm ỉ ở trán. Không triệu chứng kèm, không thấy yếu tố làm nặng hoặc giảm.",
+          "timestamp": "2026-12-11T18:41:58.670080Z",
+          "case_ids": [
+            "case_f3f2cdec37314a3c877be8f21f7ce2bb"
+          ],
+          "asked_requirements": [],
+          "asked_conflicts": [],
+          "conflict_answers": []
+        },
+        {
+          "message_id": "ai_78266152c7e84469a971a37cce1d0d00",
+          "role": "AI",
+          "content": "Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.",
+          "timestamp": "2026-12-11T18:41:58.704184Z",
+          "case_ids": [
+            "case_f3f2cdec37314a3c877be8f21f7ce2bb"
+          ],
+          "asked_requirements": [],
+          "asked_conflicts": [],
+          "conflict_answers": []
+        },
+        {
+          "message_id": "ai_3d578918d0b1402b84bc63bbe7219ac4",
+          "role": "AI",
+          "content": "Đau ảnh hưởng sinh hoạt thế nào?",
+          "timestamp": "2026-12-11T18:41:58.737039Z",
+          "case_ids": [
+            "case_f3f2cdec37314a3c877be8f21f7ce2bb"
+          ],
+          "asked_requirements": [
+            {
+              "key": "severity",
+              "target": "present_illness.severity",
+              "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+              "priority": "HIGH",
+              "source": "AGENT_2",
+              "reason": "Cần biết mức độ đau và ảnh hưởng tới sinh hoạt để đánh giá.",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 1,
+              "evidence_ids": [
+                "c1"
+              ]
+            }
+          ],
+          "asked_conflicts": [],
+          "conflict_answers": []
+        },
+        {
+          "message_id": "m3",
+          "role": "USER",
+          "content": "Đau nhẹ, tôi vẫn sinh hoạt bình thường.",
+          "timestamp": "2026-12-11T18:41:58.750164Z",
+          "case_ids": [
+            "case_f3f2cdec37314a3c877be8f21f7ce2bb"
+          ],
+          "asked_requirements": [],
+          "asked_conflicts": [],
+          "conflict_answers": []
+        },
+        {
+          "message_id": "ai_45c4fd833fb744a0a9b9528f7752d727",
+          "role": "AI",
+          "content": "Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.",
+          "timestamp": "2026-12-11T18:41:58.770149Z",
+          "case_ids": [
+            "case_f3f2cdec37314a3c877be8f21f7ce2bb"
+          ],
+          "asked_requirements": [],
+          "asked_conflicts": [],
+          "conflict_answers": []
+        },
+        {
+          "message_id": "ai_2cd6cca459b845ef8fc7f17f3c5498e9",
+          "role": "AI",
+          "content": "Nhận định sơ bộ:\n- Nhận định do model cung cấp\n- Nhận định sơ bộ được tạo bởi mô hình cho dữ liệu kiểm thử.\n\nCăn cứ từ thông tin bạn cung cấp:\n- Các đặc điểm đã khai báo phù hợp với căn cứ tổng hợp.\n\nMức độ chắc chắn và giới hạn đánh giá:\n- UNCONFIRMED\n- Chưa khám trực tiếp.\n\nĐánh giá nguy cơ theo thông tin đã khai thác:\n- Chưa hoàn tất đánh giá trực tiếp.\n\nHướng xử trí:\n- Hành động được tài liệu kiểm thử hỗ trợ.\n\nTheo dõi và tái khám:\n- Theo dõi thay đổi, đi khám nếu triệu chứng kéo dài.\n\nDấu hiệu cảnh báo cần lưu ý:\n- Dấu hiệu cảnh báo được tài liệu kiểm thử hỗ trợ.\n\nDấu hiệu cảnh báo và hành động cần thực hiện:\n- Đi khám ngay nếu xuất hiện dấu hiệu cảnh báo.",
+          "timestamp": "2026-12-11T18:41:58.834956Z",
+          "case_ids": [
+            "case_f3f2cdec37314a3c877be8f21f7ce2bb"
+          ],
+          "asked_requirements": [],
+          "asked_conflicts": [],
+          "conflict_answers": []
+        }
+      ],
+      "clinical_state": {
+        "patient_info": {
+          "age": null,
+          "sex": null,
+          "pregnancy_status": null
+        },
+        "medical_history": {
+          "conditions": [],
+          "surgical_history": [],
+          "current_medications": [],
+          "allergies": [],
+          "family_history": []
+        },
+        "current_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+        "cases": [
+          {
+            "case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+            "chief_complaint": "đau đầu",
+            "status": "ACTIVE",
+            "response_mode": "AI_ACTIVE",
+            "present_illness": {
+              "onset": "hôm qua",
+              "duration": "một ngày",
+              "episode_duration": null,
+              "frequency": null,
+              "course": "không thay đổi",
+              "location": "trán",
+              "character": "âm ỉ",
+              "severity": "nhẹ",
+              "associated_symptoms": [],
+              "aggravating_factors": [],
+              "relieving_factors": []
+            },
+            "clinical_data": {
+              "vitals": {},
+              "lab_results": [],
+              "imaging": [],
+              "other": []
+            },
+            "progress_history": [],
+            "risk_assessment": {
+              "level": "NOT_ASSESSED",
+              "danger_signs": [],
+              "requires_emergency_care": false,
+              "requires_in_person_evaluation": false
+            },
+            "missing_information": [],
+            "workflow": {
+              "status": "COMPLETED",
+              "next_action": null
+            },
+            "doctor_handoff": null
+          }
+        ]
+      }
+    },
+    "facts": [
+      {
+        "fact_id": "fact_5ddc7b7350be4b05b32b5974c4df2592",
+        "field": "chief_complaint",
+        "key": "chief_complaint",
+        "value": "đau đầu",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "m1",
+          "source_text": "đau đầu"
+        },
+        "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+        "observed_at": "2026-12-11T18:41:58.617004Z"
+      },
+      {
+        "fact_id": "fact_88288c94d5c44a75bf9b332ab00c1649",
+        "field": "present_illness.onset",
+        "key": "onset",
+        "value": "hôm qua",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "m2",
+          "source_text": "Bắt đầu hôm qua, kéo dài một ngày, không thay đổi, đau âm ỉ ở trán. Không triệu chứng kèm, không thấy yếu tố làm nặng hoặc giảm."
+        },
+        "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+        "observed_at": "2026-12-11T18:41:58.670080Z"
+      },
+      {
+        "fact_id": "fact_27a9322861cc4fbdae085706fb49d48e",
+        "field": "present_illness.duration",
+        "key": "duration",
+        "value": "một ngày",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "m2",
+          "source_text": "Bắt đầu hôm qua, kéo dài một ngày, không thay đổi, đau âm ỉ ở trán. Không triệu chứng kèm, không thấy yếu tố làm nặng hoặc giảm."
+        },
+        "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+        "observed_at": "2026-12-11T18:41:58.670080Z"
+      },
+      {
+        "fact_id": "fact_401c3e6f5552467a8fcba0848820fbce",
+        "field": "present_illness.course",
+        "key": "course",
+        "value": "không thay đổi",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "m2",
+          "source_text": "Bắt đầu hôm qua, kéo dài một ngày, không thay đổi, đau âm ỉ ở trán. Không triệu chứng kèm, không thấy yếu tố làm nặng hoặc giảm."
+        },
+        "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+        "observed_at": "2026-12-11T18:41:58.670080Z"
+      },
+      {
+        "fact_id": "fact_e95060f6ab174e6fb9df138e4f1001a4",
+        "field": "present_illness.location",
+        "key": "location",
+        "value": "trán",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "m2",
+          "source_text": "Bắt đầu hôm qua, kéo dài một ngày, không thay đổi, đau âm ỉ ở trán. Không triệu chứng kèm, không thấy yếu tố làm nặng hoặc giảm."
+        },
+        "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+        "observed_at": "2026-12-11T18:41:58.670080Z"
+      },
+      {
+        "fact_id": "fact_678b8c56f3ee47c9829e0c323670beb8",
+        "field": "present_illness.character",
+        "key": "character",
+        "value": "âm ỉ",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "m2",
+          "source_text": "Bắt đầu hôm qua, kéo dài một ngày, không thay đổi, đau âm ỉ ở trán. Không triệu chứng kèm, không thấy yếu tố làm nặng hoặc giảm."
+        },
+        "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+        "observed_at": "2026-12-11T18:41:58.670080Z"
+      },
+      {
+        "fact_id": "fact_ecf234250e614507ac9779d7055df8d3",
+        "field": "present_illness.associated_symptoms",
+        "key": "associated_symptoms",
+        "value": null,
+        "status": "ABSENT",
+        "source": {
+          "message_id": "m2",
+          "source_text": "Bắt đầu hôm qua, kéo dài một ngày, không thay đổi, đau âm ỉ ở trán. Không triệu chứng kèm, không thấy yếu tố làm nặng hoặc giảm."
+        },
+        "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+        "observed_at": "2026-12-11T18:41:58.670080Z"
+      },
+      {
+        "fact_id": "fact_8339335c7ca64e309f842377b4e35144",
+        "field": "present_illness.aggravating_factors",
+        "key": "aggravating_factors",
+        "value": null,
+        "status": "ABSENT",
+        "source": {
+          "message_id": "m2",
+          "source_text": "Bắt đầu hôm qua, kéo dài một ngày, không thay đổi, đau âm ỉ ở trán. Không triệu chứng kèm, không thấy yếu tố làm nặng hoặc giảm."
+        },
+        "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+        "observed_at": "2026-12-11T18:41:58.670080Z"
+      },
+      {
+        "fact_id": "fact_89cef3a1c0bc4247ade603e03a62e9d1",
+        "field": "present_illness.relieving_factors",
+        "key": "relieving_factors",
+        "value": null,
+        "status": "ABSENT",
+        "source": {
+          "message_id": "m2",
+          "source_text": "Bắt đầu hôm qua, kéo dài một ngày, không thay đổi, đau âm ỉ ở trán. Không triệu chứng kèm, không thấy yếu tố làm nặng hoặc giảm."
+        },
+        "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+        "observed_at": "2026-12-11T18:41:58.670080Z"
+      },
+      {
+        "fact_id": "fact_edb350afc829435c83531f2e162fd2d5",
+        "field": "present_illness.severity",
+        "key": "severity",
+        "value": "nhẹ",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "m3",
+          "source_text": "Đau nhẹ, tôi vẫn sinh hoạt bình thường."
+        },
+        "target_case_id": "case_f3f2cdec37314a3c877be8f21f7ce2bb",
+        "observed_at": "2026-12-11T18:41:58.750164Z"
+      }
+    ],
+    "conflicts": [],
+    "pending": [],
+    "risk_by_case": {},
+    "unbound_risk": null,
+    "latest_risk": {
+      "assessment_source": "LLM_SCREENING",
+      "evidence_ids": [],
+      "assessment_status": "ASSESSED",
+      "result": "SAFE",
+      "reason": "Synthetic screening result",
+      "signals": [],
+      "emergency": false,
+      "error": null
+    },
+    "pending_question": null,
+    "pending_question_for": null,
+    "pending_question_risk": null,
+    "pending_question_case": null,
+    "question_attempts": 0,
+    "doctor_summary_mode": false
+  }
+}

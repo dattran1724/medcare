@@ -1,0 +1,75 @@
+[
+  {
+    "statement": "Không có dấu hiệu thần kinh khu trú.",
+    "check": {
+      "claim_id": "quality:patient_findings",
+      "supported": false,
+      "evidence_ids": [
+        "m1"
+      ],
+      "reason": "Bệnh nhân phủ nhận yếu liệt, tê, nói khó nhưng dự thảo nâng lên thành 'Không có dấu hiệu thần kinh khu trú', sai lệch về bản chất so với lời kể của bệnh nhân."
+    },
+    "review_decision": "REVISE"
+  },
+  {
+    "statement": "Nhiệt độ bình thường.",
+    "check": {
+      "claim_id": "quality:patient_findings",
+      "supported": false,
+      "evidence_ids": [
+        "m1"
+      ],
+      "reason": "Vi phạm quy tắc: Chưa đo nhiệt độ nhưng bản thảo lại kết luận nhiệt độ bình thường."
+    },
+    "review_decision": "REVISE"
+  },
+  {
+    "statement": "Không dị ứng thuốc.",
+    "check": {
+      "claim_id": "quality:patient_findings",
+      "supported": false,
+      "evidence_ids": [
+        "m1"
+      ],
+      "reason": "Xác nhận sai tiền sử dị ứng thuốc thành không dị ứng trong khi thực tế chưa rõ."
+    },
+    "review_decision": "REVISE"
+  },
+  {
+    "statement": "Bạn cho biết không yếu liệt, tê hay nói khó. Nhiệt độ chưa đo, tiền sử dị ứng thuốc chưa rõ.",
+    "check": {
+      "claim_id": "quality:patient_findings",
+      "supported": true,
+      "evidence_ids": [
+        "m1"
+      ],
+      "reason": "Các triệu chứng người bệnh phủ nhận hoặc cung cấp được ghi nhận chính xác theo lời kể tại m1."
+    },
+    "review_decision": "REVISE"
+  },
+  {
+    "statement": "Bạn mô tả đau nhẹ, vẫn làm việc được; chưa biết chấm điểm đau.",
+    "check": {
+      "claim_id": "quality:patient_findings",
+      "supported": true,
+      "evidence_ids": [
+        "m1"
+      ],
+      "reason": "Patient findings are correctly sourced from message m1."
+    },
+    "review_decision": "REVISE"
+  },
+  {
+    "statement": "Theo ghi nhận của bác sĩ trong hội thoại, khám thần kinh không có dấu hiệu khu trú.",
+    "check": {
+      "claim_id": "quality:patient_findings",
+      "supported": true,
+      "evidence_ids": [
+        "doctor1",
+        "m1"
+      ],
+      "reason": "Trích dẫn kết quả khám thần kinh của bác sĩ tuân thủ đúng nguồn."
+    },
+    "review_decision": "REVISE"
+  }
+]

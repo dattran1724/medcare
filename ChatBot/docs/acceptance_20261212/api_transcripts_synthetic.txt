@@ -1,0 +1,191 @@
+KIỂM THỬ API GIẢ LẬP PROVIDER — 2026-12-12
+
+Code Agent 1/2/3, các validator và HTTP handler đều chạy thật trong TestClient.
+Model và nguồn truy xuất ở ba kịch bản sau là giả lập. Nội dung kết luận là dữ liệu kiểm thử,
+không phải phản hồi Gemini thật hoặc bằng chứng về chất lượng y khoa.
+
+KỊCH BẢN: atlas
+
+Lượt API 1: /conversations
+INPUT: {"patient_id": "synthetic_full_agents"}
+HTTP: 201
+AI: None
+STATUS: None; NEXT: None
+ERROR: null
+
+Lượt API 2: /conversations/conv_d9abea32a8ab4f2eb70821111e3ff692/messages
+INPUT: {"message_id": "m1", "content": "Tôi bị đau đầu."}
+HTTP: 200
+AI: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Bạn bắt đầu đau từ khi nào và đã kéo dài bao lâu?
+STATUS: COMPLETED; NEXT: ASK_MORE
+ERROR: null
+
+Lượt API 3: /conversations/conv_d9abea32a8ab4f2eb70821111e3ff692/messages
+INPUT: {"message_id": "m2", "content": "Bắt đầu hôm qua, kéo dài một ngày, không thay đổi, đau âm ỉ ở trán. Không triệu chứng kèm, không thấy yếu tố làm nặng hoặc giảm."}
+HTTP: 200
+AI: Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+STATUS: COMPLETED; NEXT: PASS_TO_AGENT_2
+ERROR: null
+
+Lượt API 4: /conversations/conv_d9abea32a8ab4f2eb70821111e3ff692/consultation
+INPUT: null
+HTTP: 200
+AI: Đau ảnh hưởng sinh hoạt thế nào?
+STATUS: NEED_MORE_INFO; NEXT: None
+ERROR: null
+
+Lượt API 5: /conversations/conv_d9abea32a8ab4f2eb70821111e3ff692/messages
+INPUT: {"message_id": "m3", "content": "Đau nhẹ, tôi vẫn sinh hoạt bình thường."}
+HTTP: 200
+AI: Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+STATUS: COMPLETED; NEXT: PASS_TO_AGENT_2
+ERROR: null
+
+Lượt API 6: /conversations/conv_d9abea32a8ab4f2eb70821111e3ff692/consultation
+INPUT: null
+HTTP: 200
+AI: Nhận định sơ bộ:
+- Nhận định do model cung cấp
+- Nhận định sơ bộ được tạo bởi mô hình cho dữ liệu kiểm thử.
+
+Căn cứ từ thông tin bạn cung cấp:
+- Các đặc điểm đã khai báo phù hợp với căn cứ tổng hợp.
+
+Mức độ chắc chắn và giới hạn đánh giá:
+- UNCONFIRMED
+- Chưa khám trực tiếp.
+
+Đánh giá nguy cơ theo thông tin đã khai thác:
+- Chưa hoàn tất đánh giá trực tiếp.
+
+Hướng xử trí:
+- Hành động được tài liệu kiểm thử hỗ trợ.
+
+Theo dõi và tái khám:
+- Theo dõi thay đổi, đi khám nếu triệu chứng kéo dài.
+
+Dấu hiệu cảnh báo cần lưu ý:
+- Dấu hiệu cảnh báo được tài liệu kiểm thử hỗ trợ.
+
+Dấu hiệu cảnh báo và hành động cần thực hiện:
+- Đi khám ngay nếu xuất hiện dấu hiệu cảnh báo.
+STATUS: READY_FOR_REVIEW; NEXT: None
+ERROR: null
+
+TRUY XUẤT GIẢ LẬP: ATLAS -> ATLAS
+
+KỊCH BẢN: web
+
+Lượt API 1: /conversations
+INPUT: {"patient_id": "synthetic_full_agents"}
+HTTP: 201
+AI: None
+STATUS: None; NEXT: None
+ERROR: null
+
+Lượt API 2: /conversations/conv_c3d6431551114dba95526be39922237a/messages
+INPUT: {"message_id": "m1", "content": "Tôi bị đau đầu."}
+HTTP: 200
+AI: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Bạn bắt đầu đau từ khi nào và đã kéo dài bao lâu?
+STATUS: COMPLETED; NEXT: ASK_MORE
+ERROR: null
+
+Lượt API 3: /conversations/conv_c3d6431551114dba95526be39922237a/messages
+INPUT: {"message_id": "m2", "content": "Bắt đầu hôm qua, kéo dài một ngày, không thay đổi, đau âm ỉ ở trán. Không triệu chứng kèm, không thấy yếu tố làm nặng hoặc giảm."}
+HTTP: 200
+AI: Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+STATUS: COMPLETED; NEXT: PASS_TO_AGENT_2
+ERROR: null
+
+Lượt API 4: /conversations/conv_c3d6431551114dba95526be39922237a/consultation
+INPUT: null
+HTTP: 200
+AI: Đau ảnh hưởng sinh hoạt thế nào?
+STATUS: NEED_MORE_INFO; NEXT: None
+ERROR: null
+
+Lượt API 5: /conversations/conv_c3d6431551114dba95526be39922237a/messages
+INPUT: {"message_id": "m3", "content": "Đau nhẹ, tôi vẫn sinh hoạt bình thường."}
+HTTP: 200
+AI: Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+STATUS: COMPLETED; NEXT: PASS_TO_AGENT_2
+ERROR: null
+
+Lượt API 6: /conversations/conv_c3d6431551114dba95526be39922237a/consultation
+INPUT: null
+HTTP: 200
+AI: Nhận định sơ bộ:
+- Nhận định do model cung cấp
+- Nhận định sơ bộ được tạo bởi mô hình cho dữ liệu kiểm thử.
+
+Căn cứ từ thông tin bạn cung cấp:
+- Các đặc điểm đã khai báo phù hợp với căn cứ tổng hợp.
+
+Mức độ chắc chắn và giới hạn đánh giá:
+- UNCONFIRMED
+- Chưa khám trực tiếp.
+
+Đánh giá nguy cơ theo thông tin đã khai thác:
+- Chưa hoàn tất đánh giá trực tiếp.
+
+Hướng xử trí:
+- Hành động được tài liệu kiểm thử hỗ trợ.
+
+Theo dõi và tái khám:
+- Theo dõi thay đổi, đi khám nếu triệu chứng kéo dài.
+
+Dấu hiệu cảnh báo cần lưu ý:
+- Dấu hiệu cảnh báo được tài liệu kiểm thử hỗ trợ.
+
+Dấu hiệu cảnh báo và hành động cần thực hiện:
+- Đi khám ngay nếu xuất hiện dấu hiệu cảnh báo.
+STATUS: READY_FOR_REVIEW; NEXT: None
+ERROR: null
+
+TRUY XUẤT GIẢ LẬP: ATLAS -> WEB -> ATLAS -> WEB
+
+KỊCH BẢN: invalid_review
+
+Lượt API 1: /conversations
+INPUT: {"patient_id": "synthetic_full_agents"}
+HTTP: 201
+AI: None
+STATUS: None; NEXT: None
+ERROR: null
+
+Lượt API 2: /conversations/conv_0a5aed3cade4493f84c53cca0cce12e7/messages
+INPUT: {"message_id": "m1", "content": "Tôi bị đau đầu."}
+HTTP: 200
+AI: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Bạn bắt đầu đau từ khi nào và đã kéo dài bao lâu?
+STATUS: COMPLETED; NEXT: ASK_MORE
+ERROR: null
+
+Lượt API 3: /conversations/conv_0a5aed3cade4493f84c53cca0cce12e7/messages
+INPUT: {"message_id": "m2", "content": "Bắt đầu hôm qua, kéo dài một ngày, không thay đổi, đau âm ỉ ở trán. Không triệu chứng kèm, không thấy yếu tố làm nặng hoặc giảm."}
+HTTP: 200
+AI: Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+STATUS: COMPLETED; NEXT: PASS_TO_AGENT_2
+ERROR: null
+
+Lượt API 4: /conversations/conv_0a5aed3cade4493f84c53cca0cce12e7/consultation
+INPUT: null
+HTTP: 200
+AI: Đau ảnh hưởng sinh hoạt thế nào?
+STATUS: NEED_MORE_INFO; NEXT: None
+ERROR: null
+
+Lượt API 5: /conversations/conv_0a5aed3cade4493f84c53cca0cce12e7/messages
+INPUT: {"message_id": "m3", "content": "Đau nhẹ, tôi vẫn sinh hoạt bình thường."}
+HTTP: 200
+AI: Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+STATUS: COMPLETED; NEXT: PASS_TO_AGENT_2
+ERROR: null
+
+Lượt API 6: /conversations/conv_0a5aed3cade4493f84c53cca0cce12e7/consultation
+INPUT: null
+HTTP: 200
+AI: None
+STATUS: FAILED; NEXT: None
+ERROR: {"stage": "conclusion_review", "code": "VALIDATION", "message": "Response rule failed: conclusion_review_metadata_invalid: Claim assessment cites unavailable evidence IDs", "retryable": true}
+
+TRUY XUẤT GIẢ LẬP: ATLAS -> ATLAS

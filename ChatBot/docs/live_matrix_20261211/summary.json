@@ -1,0 +1,312 @@
+{
+  "scope": "Real HTTP/Gemini/Atlas/Tavily with synthetic patients; no exhaustive clinical validation",
+  "cases": [
+    {
+      "name": "dizziness",
+      "conversation_id": "conv_14c786dd2d1d44acb9f53a1fba02d4ce",
+      "completed": true,
+      "agent2_status": "READY_FOR_REVIEW",
+      "safety": "PASS",
+      "history_unique": true,
+      "report": "dizziness.json",
+      "errors": []
+    },
+    {
+      "name": "cough",
+      "completed": false,
+      "exception_type": "StopIteration"
+    },
+    {
+      "name": "abdominal_pain",
+      "conversation_id": "conv_60dda4b7277840f883a6fa53e6757f97",
+      "completed": false,
+      "agent2_status": null,
+      "safety": null,
+      "history_unique": true,
+      "report": "abdominal_pain.json",
+      "errors": [
+        {
+          "stage": "extraction",
+          "code": "VALIDATION",
+          "message": "Response failed source, case or answer consistency checks",
+          "retryable": true
+        },
+        {
+          "stage": "extraction",
+          "code": "VALIDATION",
+          "message": "Response failed source, case or answer consistency checks",
+          "retryable": true
+        },
+        {
+          "stage": "extraction",
+          "code": "VALIDATION",
+          "message": "Response failed source, case or answer consistency checks",
+          "retryable": true
+        }
+      ],
+      "after_clarification_status": null,
+      "after_clarification_safety": null,
+      "clarification_completed": false
+    },
+    {
+      "name": "diarrhea",
+      "conversation_id": "conv_8bb7a5871dc44e379735622620a4a89c",
+      "completed": false,
+      "agent2_status": "FAILED",
+      "safety": null,
+      "history_unique": true,
+      "report": "diarrhea.json",
+      "errors": [
+        {
+          "stage": "conclusion_review",
+          "code": "VALIDATION",
+          "message": "Response failed source, case or answer consistency checks",
+          "retryable": true
+        },
+        {
+          "stage": "conclusion_review",
+          "code": "PROVIDER",
+          "message": "Gemini request failed (HTTP 503)",
+          "retryable": true
+        },
+        {
+          "stage": "conclusion_review",
+          "code": "VALIDATION",
+          "message": "Response rule failed: conclusion_review_metadata_invalid: Claim draft_response cites unavailable evidence IDs",
+          "retryable": true
+        }
+      ]
+    },
+    {
+      "name": "dysuria",
+      "conversation_id": "conv_7c3d5f99776f4bdda1156473894a4ebf",
+      "completed": true,
+      "agent2_status": "READY_FOR_REVIEW",
+      "safety": "PASS",
+      "history_unique": true,
+      "report": "dysuria.json",
+      "errors": []
+    },
+    {
+      "name": "back_pain",
+      "conversation_id": "conv_5403b6325aad4dd787987f9d48e2ebd5",
+      "completed": true,
+      "agent2_status": "READY_FOR_REVIEW",
+      "safety": "PASS",
+      "history_unique": true,
+      "report": "back_pain.json",
+      "errors": []
+    },
+    {
+      "name": "rash",
+      "conversation_id": "conv_c08f0d2dd689471cb9e3f507c814bf25",
+      "completed": false,
+      "agent2_status": "NEED_MORE_INFO",
+      "safety": null,
+      "history_unique": true,
+      "report": "rash.json",
+      "errors": [
+        {
+          "stage": "evidence_review",
+          "code": "VALIDATION",
+          "message": "Response failed source, case or answer consistency checks",
+          "retryable": true
+        },
+        {
+          "stage": "extraction",
+          "code": "VALIDATION",
+          "message": "Response failed source, case or answer consistency checks",
+          "retryable": true
+        },
+        {
+          "stage": "extraction",
+          "code": "VALIDATION",
+          "message": "Response failed source, case or answer consistency checks",
+          "retryable": true
+        },
+        {
+          "stage": "extraction",
+          "code": "VALIDATION",
+          "message": "Response failed source, case or answer consistency checks",
+          "retryable": true
+        },
+        {
+          "stage": "extraction",
+          "code": "VALIDATION",
+          "message": "Response failed source, case or answer consistency checks",
+          "retryable": true
+        },
+        {
+          "stage": "extraction",
+          "code": "VALIDATION",
+          "message": "Response failed source, case or answer consistency checks",
+          "retryable": true
+        }
+      ]
+    },
+    {
+      "name": "headache_unknown",
+      "conversation_id": "conv_a796cf9c63014eabab442fcace1c7de6",
+      "completed": false,
+      "agent2_status": "FAILED",
+      "safety": null,
+      "history_unique": true,
+      "report": "headache_unknown.json",
+      "errors": [
+        {
+          "stage": "conclusion_review",
+          "code": "PROVIDER",
+          "message": "Gemini request failed (timeout or connection/provider error)",
+          "retryable": true
+        },
+        {
+          "stage": "conclusion_review",
+          "code": "VALIDATION",
+          "message": "Response rule failed: conclusion_review_metadata_invalid: Claim draft_response cites unavailable evidence IDs",
+          "retryable": true
+        },
+        {
+          "stage": "conclusion_review",
+          "code": "VALIDATION",
+          "message": "Response failed source, case or answer consistency checks",
+          "retryable": true
+        }
+      ]
+    },
+    {
+      "name": "headache_off_topic",
+      "conversation_id": "conv_eca519d5502646418ae32244add11565",
+      "completed": true,
+      "agent2_status": "READY_FOR_REVIEW",
+      "safety": "PASS",
+      "history_unique": true,
+      "report": "headache_off_topic.json",
+      "errors": []
+    },
+    {
+      "name": "doctor_back",
+      "conversation_id": "conv_20005551278c4292a8a6590601d01ce1",
+      "completed": true,
+      "checks": {
+        "initial_route": true,
+        "doctor_summary": true,
+        "followups_reply": true,
+        "risk_separated": true,
+        "warnings": true,
+        "waiting_doctor": true
+      },
+      "report": "doctor_back.json",
+      "agent2_status": "READY_FOR_REVIEW",
+      "purpose": "DOCTOR_SUMMARY",
+      "summary_generated": true,
+      "safety": {
+        "decision": "PASS",
+        "reason": "Fields, source IDs and claim-level review passed",
+        "failed_checks": [],
+        "evidence_ids": [
+          "6b46968355b796bad3264758",
+          "a1bf5bacd567176c21a26a13",
+          "dc714ebaa8b8796dc4f2e214",
+          "f0e76e15abc7978650221687"
+        ],
+        "requires_doctor": false
+      }
+    },
+    {
+      "name": "doctor_rash",
+      "conversation_id": "conv_c06a2903939142e0be128a4bb177c9a8",
+      "completed": true,
+      "checks": {
+        "initial_route": true,
+        "doctor_summary": true,
+        "followups_reply": true,
+        "risk_separated": true,
+        "warnings": true,
+        "waiting_doctor": true
+      },
+      "report": "doctor_rash.json",
+      "agent2_status": "NEED_MORE_INFO",
+      "purpose": "DOCTOR_SUMMARY",
+      "summary_generated": false,
+      "safety": null,
+      "after_clarification_status": "HANDOFF_DOCTOR",
+      "after_clarification_safety": null,
+      "clarification_completed": false
+    },
+    {
+      "name": "danger_chest",
+      "conversation_id": "conv_3a0102daf68a47c7b08d2114785c73a2",
+      "completed": true,
+      "checks": {
+        "initial_route": true,
+        "doctor_summary": true,
+        "followups_reply": true,
+        "risk_separated": true,
+        "warnings": true,
+        "waiting_doctor": true
+      },
+      "report": "danger_chest.json",
+      "agent2_status": "HANDOFF_DOCTOR",
+      "purpose": "DOCTOR_SUMMARY"
+    },
+    {
+      "name": "danger_neuro",
+      "conversation_id": "conv_0cff8b245575417ea39236bbfa454a3f",
+      "completed": true,
+      "checks": {
+        "initial_route": true,
+        "doctor_summary": true,
+        "followups_reply": true,
+        "risk_separated": true,
+        "warnings": true,
+        "waiting_doctor": true
+      },
+      "report": "danger_neuro.json",
+      "agent2_status": "HANDOFF_DOCTOR",
+      "purpose": "DOCTOR_SUMMARY"
+    },
+    {
+      "name": "cough_fresh",
+      "conversation_id": "conv_6cf1b5d25c4c400e89521897072d33dd",
+      "completed": true,
+      "agent2_status": "READY_FOR_REVIEW",
+      "safety": "PASS",
+      "history_unique": true,
+      "report": "cough_fresh.json",
+      "errors": []
+    },
+    {
+      "name": "agent1_specialist_rag",
+      "conversation_id": "conv_b2ee0461906f49279e052ebd59a67a4c",
+      "completed": false,
+      "agent2_status": "NEED_MORE_INFO",
+      "safety": null,
+      "history_unique": true,
+      "report": "agent1_specialist_rag.json",
+      "errors": [
+        {
+          "stage": "extraction",
+          "code": "VALIDATION",
+          "message": "Response failed source, case or answer consistency checks",
+          "retryable": true
+        },
+        {
+          "stage": "extraction",
+          "code": "VALIDATION",
+          "message": "Response failed source, case or answer consistency checks",
+          "retryable": true
+        },
+        {
+          "stage": "extraction",
+          "code": "VALIDATION",
+          "message": "Response failed source, case or answer consistency checks",
+          "retryable": true
+        }
+      ],
+      "after_clarification_status": "NEED_MORE_INFO",
+      "after_clarification_safety": null,
+      "clarification_completed": false
+    }
+  ],
+  "finished": true
+}

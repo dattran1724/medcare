@@ -1,0 +1,37 @@
+CẬP NHẬT LÀM RÕ CONFLICT — 2026-12-12
+
+LUỒNG ĐÃ CẬP NHẬT
+1. Agent 1 chọn một conflict chưa được làm rõ. Câu hỏi AI lưu asked_conflicts bằng ID fact đề xuất của conflict đó; model nhận đúng mô tả đã lưu và mô tả mới.
+2. Input Processor hiểu câu trả lời thành conflict_answers: KEEP_EXISTING, CORRECTION, TEMPORAL_CHANGE, UNKNOWN, DECLINED hoặc UNAVAILABLE. Câu trả lời không liên quan hoặc còn mơ hồ không được tự coi là xác nhận.
+3. Code kiểm tra ID đã hỏi, ca đích, nguồn USER hiện tại, trích đoạn nguyên văn và trạng thái dữ liệu còn khớp với câu hỏi. Sửa/thay đổi cần đúng một fact cùng field, source và change_type. Câu trả lời trực tiếp không cần lặp từ khóa kỹ thuật như “đính chính”.
+4. KEEP_EXISTING giải quyết đúng conflict được hỏi, giữ fact nguồn và thời gian ban đầu. Sửa/gộp mô tả hoặc thay đổi thời gian lưu fact mới và lịch sử thay đổi; fact ban đầu vẫn còn. Metadata xác nhận được lưu trên tin USER để truy lại.
+5. UNKNOWN/DECLINED/UNAVAILABLE giữ conflict và nguồn trả lời, ngừng hỏi lại conflict đó và cho Agent 1 thu thập phần khác. Giá trị đang tranh chấp không được coi là đã thỏa mãn một requirement.
+6. Khi chuyển dữ liệu sang Agent 2, unresolved_conflict_count vẫn phản ánh conflict chưa giải quyết; unavailable_conflict_count ghi số conflict người dùng đã báo chưa thể xác minh. Chuyển bước đánh giá không có nghĩa dữ liệu đã được xác nhận.
+7. Giữ kiểm soát kết luận hiện có: Agent 2 không tự kết luận khi còn conflict chưa xác minh. Sau khi thu thập phần còn lại, chuyển bác sĩ xem xét, có phản hồi cho người dùng và một bản ghi PENDING/CLINICAL_REVIEW. Không gọi lại câu hỏi không thể trả lời hoặc dùng RAG để suy ra thông tin cá nhân.
+8. Tóm tắt bác sĩ đưa các giá trị đang tranh chấp vào uncertainties, không đưa vào confirmed_findings. Cảnh báo nguy hiểm và quyền tắt nguy hiểm của bác sĩ giữ nguyên.
+
+PHẦN ĐÃ BỎ
+- Heuristic dùng “không thay đổi”, “unchanged”… để xóa conflict. Câu nói về diễn tiến không còn xóa nhầm conflict vị trí hoặc trường khác.
+
+KIỂM THỬ
+- Bổ sung 32 test hồi quy: giữ giá trị cũ, sửa, gộp hai vị trí, thay đổi theo thời gian, không nhớ/từ chối/không có thông tin, giữ fact khác trong cùng lượt, sai ID/scope/source, câu hỏi cũ, dữ liệu cũ, retry, cảnh báo nguy hiểm, thông báo và chống hỏi lặp qua API.
+- Toàn bộ bộ test mặc định: 569 passed, 15 skipped.
+- Chạy riêng Atlas thật: 6 passed. Test mới xác nhận metadata hỏi/trả lời conflict và nguồn UNKNOWN được lưu, truy xuất qua lịch sử API và khôi phục đúng sau restart. Provider y khoa trong test Atlas là giả lập.
+- Test API SQLite xác nhận: UNKNOWN -> hỏi dữ liệu khác -> chuyển Agent 2 -> chuyển bác sĩ -> tạo tóm tắt; không nhân đôi thông báo hoặc tóm tắt thành tin nhắn tư vấn.
+- Kiểm tra Gemini thật trực tiếp ở Input Processor: request đầu tiên gặp HTTP 429; đã dừng, hai trường hợp còn lại không gửi. Đây chưa phải bằng chứng model thật phân loại đúng toàn bộ câu trả lời hoặc full flow HTTP.
+
+BẰNG CHỨNG
+- test_conflict_clarification_20261212.xml: kết quả toàn bộ test mặc định.
+- test_conflict_clarification_20261212_atlas.xml: 6 test Atlas thật.
+- conflict_clarification_live_20261212.json: đầu vào và lỗi Gemini thật.
+- tests/unit/test_state_merger.py: validation, provenance và cập nhật từng kiểu trả lời.
+- tests/unit/test_full_flow.py: API, restart, retry, chống hỏi lặp, nguy hiểm và chuyển bác sĩ.
+- tests/integration/test_mongodb.py: metadata conflict trên Atlas qua API/restart.
+
+LỆNH KIỂM TRA LẠI
+.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider
+
+GIỚI HẠN
+- Test giả lập xác minh hợp đồng, lưu dữ liệu và routing; không xác minh độ chính xác y khoa hoặc khả năng hiểu mọi cách diễn đạt của model.
+- CLINICAL_REVIEW/PENDING là thông báo nội bộ đã lưu, chưa phải xác nhận đã gửi push/email tới bác sĩ.
+- Chưa xây endpoint bác sĩ tiếp nhận/gửi tin/duyệt bàn giao lại AI trong thay đổi này.

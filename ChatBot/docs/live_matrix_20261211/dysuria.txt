@@ -1,0 +1,112 @@
+CASE dysuria
+Conversation conv_7c3d5f99776f4bdda1156473894a4ebf
+
+/conversations
+HTTP 201
+STATUS: None
+
+/conversations/conv_7c3d5f99776f4bdda1156473894a4ebf/messages
+HTTP 200
+USER: Tôi 30 tuổi. Tôi bị tiểu buốt. Bắt đầu hai ngày trước. Khoảng hai ngày. Không thay đổi. Buốt ở niệu đạo khi tiểu. Có tiểu lắt nhắt; không đau hông lưng, không rét run, không nôn hay tiểu máu. Buốt trong lúc đi tiểu. Chưa có yếu tố giúp giảm rõ rệt.
+AI: Mình đã ghi nhận phần thông tin xác thực được; một số chi tiết chưa được cập nhật. Có điều gì làm tình trạng tiểu buốt của bạn tệ hơn không?
+STATUS: COMPLETED
+
+/conversations/conv_7c3d5f99776f4bdda1156473894a4ebf/messages
+HTTP 200
+USER: Buốt trong lúc đi tiểu.
+AI: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Có yếu tố hay thời điểm nào làm tình trạng tiểu buốt của bạn tệ hơn không?
+STATUS: COMPLETED
+
+/conversations/conv_7c3d5f99776f4bdda1156473894a4ebf/messages
+HTTP 200
+USER: Tôi không biết mô tả rõ hơn cho câu hỏi này; tôi không xác định thêm được.
+AI: Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+STATUS: COMPLETED
+
+/conversations/conv_7c3d5f99776f4bdda1156473894a4ebf/consultation
+HTTP 200
+AI: Nhận định sơ bộ:
+- Hội chứng đường tiết niệu dưới / Nhiễm trùng đường tiết niệu
+- Theo dõi hội chứng đường tiết niệu dưới (như viêm bàng quang hoặc viêm niệu đạo), cần phân biệt các nguyên nhân nhiễm trùng hoặc viêm niệu đạo do tác nhân khác.
+
+Căn cứ từ thông tin bạn cung cấp:
+- Triệu chứng tiểu buốt lúc đi tiểu và tiểu lắt nhắt trong 2 ngày phù hợp với biểu hiện kích thích đường tiết niệu dưới.
+
+Khả năng khác cần cân nhắc:
+- Viêm niệu đạo hoặc các vấn đề đường tiết niệu khác: Cảm giác buốt xuất hiện tại niệu đạo khi đi tiểu có thể gặp trong tình trạng viêm niệu đạo. Cần khai thác thêm tiền sử tiếp xúc hoặc khám chuyên khoa để loại trừ các nguyên nhân khác.
+
+Mức độ chắc chắn và giới hạn đánh giá:
+- Chưa được chẩn đoán xác định vì cần có kết quả xét nghiệm nước tiểu và thăm khám lâm sàng trực tiếp.
+- Chưa rõ kết quả xét nghiệm nước tiểu hoặc nuôi cấy nước tiểu
+- Chưa rõ tiền sử bệnh lý, dị ứng thuốc hoặc các yếu tố nguy cơ khác của người bệnh
+- Chưa có kết quả xét nghiệm nước tiểu để xác định vi khuẩn và chưa rõ tiền sử bệnh lý hay yếu tố nguy cơ cụ thể.
+
+Đánh giá nguy cơ theo thông tin đã khai thác:
+- Người bệnh tỉnh táo, không có đau hông lưng, không rét run và không nôn mửa; hiện tại chưa ghi nhận dấu hiệu cảnh báo cấp tính qua những thông tin đã cung cấp.
+
+Hướng xử trí:
+- Đến gặp bác sĩ chuyên khoa để được thăm khám trực tiếp và chỉ định xét nghiệm nước tiểu (như phân tích nước tiểu hoặc nuôi cấy nước tiểu) nhằm xác định nguyên nhân.
+- Uống đủ nước để hỗ trợ quá trình thải nước tiểu, đồng thời thảo luận với bác sĩ hoặc dược sĩ nếu cần cân nhắc sử dụng thuốc giảm đau hoặc kháng sinh phù hợp sau khi có chẩn đoán.
+
+Theo dõi và tái khám:
+- Theo dõi mức độ tiểu buốt và tần suất đi tiểu hàng ngày; ghi nhận lại các triệu chứng xuất hiện thêm để cung cấp cho bác sĩ trong buổi khám ngoại trú sắp tới.
+
+Dấu hiệu cảnh báo cần lưu ý:
+- Đau hông lưng hoặc đau vùng dưới sườn
+- Sốt cao, rét run hoặc vã mồ hôi
+- Buồn nôn và nôn
+- Tiểu ra máu rõ rệt hoặc bí tiểu hoàn toàn
+
+Dấu hiệu cảnh báo và hành động cần thực hiện:
+- Hãy đến cơ sở y tế ngay lập tức nếu xuất hiện các dấu hiệu cảnh báo như sốt, rét run, đau hông lưng hoặc nôn mửa.
+- Theo dõi sát tình trạng tiểu buốt và các triệu chứng đi kèm; tái khám hoặc liên hệ y tế nếu triệu chứng không cải thiện sau 48 giờ hoặc có xu hướng nặng lên.
+STATUS: READY_FOR_REVIEW
+
+=== L?CH S? ??C L?I T? API ===
+USER msg_001: Tôi 30 tuổi. Tôi bị tiểu buốt. Bắt đầu hai ngày trước. Khoảng hai ngày. Không thay đổi. Buốt ở niệu đạo khi tiểu. Có tiểu lắt nhắt; không đau hông lưng, không rét run, không nôn hay tiểu máu. Buốt trong lúc đi tiểu. Chưa có yếu tố giúp giảm rõ rệt.
+
+AI ai_2a958db0185a4b9da1ce38304ba6feaa: Mình đã ghi nhận phần thông tin xác thực được; một số chi tiết chưa được cập nhật. Có điều gì làm tình trạng tiểu buốt của bạn tệ hơn không?
+
+USER msg_002: Buốt trong lúc đi tiểu.
+
+AI ai_434e5d7f99074ad186a1798b063f2f99: Mình đã ghi nhận thông tin bạn vừa chia sẻ. Có yếu tố hay thời điểm nào làm tình trạng tiểu buốt của bạn tệ hơn không?
+
+USER msg_003: Tôi không biết mô tả rõ hơn cho câu hỏi này; tôi không xác định thêm được.
+
+AI ai_3720210570db47bba5bd9d6cc853a966: Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.
+
+AI ai_094d4d858d26447594c0291729d06bcf: Nhận định sơ bộ:
+- Hội chứng đường tiết niệu dưới / Nhiễm trùng đường tiết niệu
+- Theo dõi hội chứng đường tiết niệu dưới (như viêm bàng quang hoặc viêm niệu đạo), cần phân biệt các nguyên nhân nhiễm trùng hoặc viêm niệu đạo do tác nhân khác.
+
+Căn cứ từ thông tin bạn cung cấp:
+- Triệu chứng tiểu buốt lúc đi tiểu và tiểu lắt nhắt trong 2 ngày phù hợp với biểu hiện kích thích đường tiết niệu dưới.
+
+Khả năng khác cần cân nhắc:
+- Viêm niệu đạo hoặc các vấn đề đường tiết niệu khác: Cảm giác buốt xuất hiện tại niệu đạo khi đi tiểu có thể gặp trong tình trạng viêm niệu đạo. Cần khai thác thêm tiền sử tiếp xúc hoặc khám chuyên khoa để loại trừ các nguyên nhân khác.
+
+Mức độ chắc chắn và giới hạn đánh giá:
+- Chưa được chẩn đoán xác định vì cần có kết quả xét nghiệm nước tiểu và thăm khám lâm sàng trực tiếp.
+- Chưa rõ kết quả xét nghiệm nước tiểu hoặc nuôi cấy nước tiểu
+- Chưa rõ tiền sử bệnh lý, dị ứng thuốc hoặc các yếu tố nguy cơ khác của người bệnh
+- Chưa có kết quả xét nghiệm nước tiểu để xác định vi khuẩn và chưa rõ tiền sử bệnh lý hay yếu tố nguy cơ cụ thể.
+
+Đánh giá nguy cơ theo thông tin đã khai thác:
+- Người bệnh tỉnh táo, không có đau hông lưng, không rét run và không nôn mửa; hiện tại chưa ghi nhận dấu hiệu cảnh báo cấp tính qua những thông tin đã cung cấp.
+
+Hướng xử trí:
+- Đến gặp bác sĩ chuyên khoa để được thăm khám trực tiếp và chỉ định xét nghiệm nước tiểu (như phân tích nước tiểu hoặc nuôi cấy nước tiểu) nhằm xác định nguyên nhân.
+- Uống đủ nước để hỗ trợ quá trình thải nước tiểu, đồng thời thảo luận với bác sĩ hoặc dược sĩ nếu cần cân nhắc sử dụng thuốc giảm đau hoặc kháng sinh phù hợp sau khi có chẩn đoán.
+
+Theo dõi và tái khám:
+- Theo dõi mức độ tiểu buốt và tần suất đi tiểu hàng ngày; ghi nhận lại các triệu chứng xuất hiện thêm để cung cấp cho bác sĩ trong buổi khám ngoại trú sắp tới.
+
+Dấu hiệu cảnh báo cần lưu ý:
+- Đau hông lưng hoặc đau vùng dưới sườn
+- Sốt cao, rét run hoặc vã mồ hôi
+- Buồn nôn và nôn
+- Tiểu ra máu rõ rệt hoặc bí tiểu hoàn toàn
+
+Dấu hiệu cảnh báo và hành động cần thực hiện:
+- Hãy đến cơ sở y tế ngay lập tức nếu xuất hiện các dấu hiệu cảnh báo như sốt, rét run, đau hông lưng hoặc nôn mửa.
+- Theo dõi sát tình trạng tiểu buốt và các triệu chứng đi kèm; tái khám hoặc liên hệ y tế nếu triệu chứng không cải thiện sau 48 giờ hoặc có xu hướng nặng lên.

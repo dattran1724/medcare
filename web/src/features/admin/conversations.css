@@ -1,0 +1,199 @@
+.admin-conversation-filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: 16px;
+  padding: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.admin-conversation-filters label {
+  display: grid;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 12px;
+}
+.admin-conversation-filters input:not([type="checkbox"]),
+.admin-conversation-filters select {
+  min-width: 0;
+  width: 100%;
+  font-size: 13px;
+}
+.admin-conversation-filters .admin-conversation-check {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  grid-column: span 2;
+}
+.admin-conversation-check input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--teal-dark);
+}
+.admin-filter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  grid-column: span 2;
+}
+.admin-filter-actions .text-link,
+.admin-history-back {
+  font-size: 13px;
+}
+.admin-history-count,
+.admin-read-state {
+  padding: 18px 24px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.admin-read-state button {
+  margin-top: 12px;
+}
+.admin-conversations {
+  min-width: 690px;
+}
+.admin-conversations td:first-child,
+.admin-conversations td:nth-child(2) {
+  width: 24%;
+  overflow-wrap: anywhere;
+}
+.admin-conversations td:nth-child(4) {
+  font-variant-numeric: tabular-nums;
+}
+.admin-danger-label,
+.admin-conversations .admin-danger-label,
+.admin-turn-error {
+  color: #9b2d2b;
+}
+.admin-history-back {
+  margin-bottom: 18px;
+}
+.admin-history-owner {
+  margin: -12px 0 20px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.admin-main .page-heading p {
+  overflow-wrap: anywhere;
+}
+.admin-history-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--line);
+}
+.admin-history-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-size: 13px;
+}
+.admin-history-nav a:hover,
+.admin-history-nav [aria-current] {
+  color: var(--teal-dark);
+  border-color: var(--teal);
+}
+.admin-history-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.admin-history-list > li,
+.admin-clinical-overview > section {
+  padding: 20px 24px;
+  overflow-wrap: anywhere;
+}
+.admin-history-list > li + li,
+.admin-clinical-overview > section + section {
+  border-top: 1px solid var(--line);
+}
+.admin-timeline-meta,
+.admin-history-pagination {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.admin-timeline-meta time,
+.admin-history-list small,
+.admin-history-fields dt,
+.admin-source-list small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.admin-message-content {
+  white-space: pre-wrap;
+  margin-top: 8px;
+}
+.admin-turn-error {
+  font-size: 12px;
+  margin-top: 6px;
+}
+.admin-history-pagination {
+  justify-content: flex-end;
+  padding: 16px 24px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+.admin-history-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin: 12px 0;
+}
+.admin-history-fields dd {
+  margin: 3px 0 0;
+  font-size: 13px;
+}
+.admin-clinical-overview section > :not(h2) {
+  margin-top: 12px;
+}
+.admin-clinical-overview details {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  background: var(--soft);
+}
+.admin-clinical-overview summary {
+  cursor: pointer;
+  font-weight: 500;
+}
+.admin-source-list {
+  list-style: disc;
+  padding-left: 20px;
+}
+.admin-source-list li {
+  margin-block: 8px;
+}
+.admin-source-list small {
+  display: block;
+}
+@media (max-width: 1000px) {
+  .admin-conversation-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .admin-conversation-filters,
+  .admin-history-list > li,
+  .admin-clinical-overview > section {
+    padding: 16px;
+  }
+  .admin-conversation-filters label:first-child,
+  .admin-conversation-filters label:nth-child(2) {
+    grid-column: span 2;
+  }
+  .admin-history-nav {
+    padding-inline: 16px;
+    gap: 4px 12px;
+  }
+  .admin-history-nav a {
+    font-size: 12px;
+  }
+}

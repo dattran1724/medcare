@@ -1,0 +1,52 @@
+SỬA DỨT ĐIỂM ĐIỀU KIỆN CHUYỂN BÁC SĨ DO CONFLICT — 2026-12-12
+
+LỖI ĐÃ SỬA
+Trước đây, sau khi người dùng báo không thể làm rõ mâu thuẫn, Agent 2 luôn
+chuyển bác sĩ và bỏ qua truy xuất tài liệu. Agent 3 cũng chặn mọi conflict.
+Việc chặn hỏi lặp ở Agent 1 chưa giải quyết được hai điều kiện quá rộng này.
+
+LOGIC HIỆN TẠI
+1. Conflict chưa hỏi rõ: Agent 1 yêu cầu xác nhận đúng thông tin đang mâu thuẫn.
+2. Người dùng xác nhận/sửa/cho biết thay đổi theo thời gian: cập nhật đúng nguồn,
+   giữ lịch sử; không coi câu “không thay đổi” ở một trường khác là xác nhận.
+3. Người dùng không biết/từ chối/không thể kiểm tra: giữ conflict và nguồn trả lời,
+   không hỏi lại cùng dữ liệu; tiếp tục thu thập các thông tin khác có thể trả lời.
+4. Agent 2 vẫn gọi Atlas; Web chỉ được gọi khi quy trình kiểm tra bằng chứng cần nó.
+   Trường đang mâu thuẫn được che khỏi dữ liệu đã xác nhận gửi model/truy xuất.
+   Lịch sử và dữ liệu lưu trữ không bị sửa hoặc xóa bởi việc che này.
+5. Model tạo kết luận hiện có đồng thời đánh giá ảnh hưởng từng conflict:
+   - Không cản trở quyết định: được đưa nhận định có giới hạn, nêu rõ dữ liệu chưa biết.
+   - Cản trở quyết định thiết yếu và không thể làm rõ: chuyển bác sĩ với lý do cụ thể.
+   Mỗi đánh giá ghi conflict_id, blocks_conclusion, reason và evidence_ids.
+   Không thêm một lượt gọi model chỉ để phân loại conflict.
+6. Review nội dung kiểm tra lý do và căn cứ. Agent 3 yêu cầu đủ đánh giá từng conflict,
+   ID tài liệu hợp lệ, review tương ứng và đúng snapshot dữ liệu bệnh nhân.
+   Không công bố kết luận khi còn conflict thiết yếu hoặc chưa được hỏi làm rõ.
+7. Model trả thiếu/sai metadata: sửa một lượt rồi FAILED có thể thử lại nếu vẫn lỗi;
+   lỗi kỹ thuật này không tự trở thành chỉ định chuyển bác sĩ.
+
+KIỂM THỬ
+- Toàn bộ: 598 passed, 15 skipped; docs/test_conflict_impact_20261212.xml.
+- Hai luồng HTTP qua FastAPI TestClient giữ nguyên Agent 1/2/3 và validator,
+  chỉ giả lập model và truy xuất tài liệu; không giả lập kết quả PASS của Agent 3.
+  Người dùng trả lời không nhớ vị trí và cung cấp tuổi; Agent 1 ghi nhận rồi hỏi
+  thông tin khác. Sau khi bổ sung, dữ liệu được lưu/đọc lại qua lần khởi động mới.
+  Nhánh không thiết yếu: READY_FOR_REVIEW, safety_check=PASS, không thông báo bác sĩ.
+  Nhánh thiết yếu: HANDOFF_DOCTOR, một thông báo CLINICAL_REVIEW/PENDING;
+  bản tóm tắt tiếp theo giữ nội bộ, không tạo thêm thông báo hoặc giả thành tư vấn.
+- Cả hai nhánh giữ nguyên fact và conflict sau đánh giá; không tự chọn giá trị cũ/mới.
+- Bao phủ UNKNOWN/DECLINED/UNAVAILABLE; che đúng scalar/vital/mục trong danh sách;
+  không ảnh hưởng ca khác; hỏi thông tin khác nhưng không hỏi lại trường chưa biết;
+  Atlas trước Web; ID thiếu/lạ/trùng, lý do không được nguồn hỗ trợ, đánh giá lỗi thời
+  và READY với conflict thiết yếu đều bị chặn.
+- Input/output API từng lượt: docs/conflict_impact_20261212.json.
+
+GIỚI HẠN
+Đây là kiểm thử logic với provider giả lập, không xác nhận chất lượng phán đoán
+y khoa của Gemini thật. Lần probe Gemini gần nhất trả 429 do quota ngày 500 request;
+xem docs/acceptance_20261212/provider_probe.json. Lần sửa này không gửi thêm request
+Gemini khi chưa xác nhận quota phục hồi. Thông báo PENDING là bản ghi nội bộ,
+không phải xác nhận đã gửi push/email đến bác sĩ.
+
+LỆNH KIỂM TRA
+.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider

@@ -1,0 +1,1777 @@
+{
+  "name": "http_guards",
+  "real_http": true,
+  "real_gemini": false,
+  "synthetic_patient": true,
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/conversations/conv_b00c26e2c10f479d999941223d5a4ec2",
+      "input": null,
+      "started_at": "2026-12-12T11:05:01.967534+00:00",
+      "completed": true,
+      "http_status": 200,
+      "elapsed_seconds": 0.17,
+      "response": {
+        "conversation": {
+          "conversation_id": "conv_b00c26e2c10f479d999941223d5a4ec2",
+          "patient_id": "live_temporal_change_ca4133ff5e",
+          "messages": [
+            {
+              "message_id": "msg_001",
+              "role": "USER",
+              "content": "Tôi 30 tuổi, bị đau đầu và sốt. Lúc nãy tôi đo nhiệt độ bằng nhiệt kế là 38 độ C.",
+              "timestamp": "2026-12-12T10:42:46.126010Z",
+              "doctor_id": null,
+              "case_ids": [
+                "case_181db98245184089b4dc80a6b27b5a3e"
+              ],
+              "asked_requirements": [],
+              "asked_conflicts": [],
+              "conflict_answers": []
+            },
+            {
+              "message_id": "ai_e9aff2c180b74c358a42e0c6835cd097",
+              "role": "AI",
+              "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, tình trạng đau đầu của bạn bắt đầu từ khi nào và bạn đã bị trong khoảng bao lâu rồi?",
+              "timestamp": "2026-12-12T10:44:38.890177Z",
+              "doctor_id": null,
+              "case_ids": [
+                "case_181db98245184089b4dc80a6b27b5a3e"
+              ],
+              "asked_requirements": [
+                {
+                  "key": "onset",
+                  "target": "present_illness.onset",
+                  "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+                  "priority": "HIGH",
+                  "source": "CORE",
+                  "reason": "Initial intake: onset",
+                  "applicable": true,
+                  "blocking": true,
+                  "status": "MISSING",
+                  "asked_count": 0,
+                  "evidence_ids": []
+                },
+                {
+                  "key": "duration",
+                  "target": "present_illness.duration",
+                  "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+                  "priority": "HIGH",
+                  "source": "CORE",
+                  "reason": "Initial intake: duration",
+                  "applicable": true,
+                  "blocking": true,
+                  "status": "MISSING",
+                  "asked_count": 0,
+                  "evidence_ids": []
+                }
+              ],
+              "asked_conflicts": [],
+              "conflict_answers": []
+            },
+            {
+              "message_id": "msg_002",
+              "role": "USER",
+              "content": "Bây giờ tôi đo lại nhiệt độ bằng nhiệt kế là 39 độ C.",
+              "timestamp": "2026-12-12T10:44:45.304627Z",
+              "doctor_id": null,
+              "case_ids": [
+                "case_181db98245184089b4dc80a6b27b5a3e"
+              ],
+              "asked_requirements": [],
+              "asked_conflicts": [],
+              "conflict_answers": []
+            },
+            {
+              "message_id": "ai_13e2cd671295481e806eb3cfccfe67b6",
+              "role": "AI",
+              "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, mình xin lỗi vì chưa rõ ý bạn. Tình trạng đau đầu của bạn đã bắt đầu từ khi nào và tổng cộng bạn bị trong bao lâu rồi ạ?",
+              "timestamp": "2026-12-12T10:45:59.090918Z",
+              "doctor_id": null,
+              "case_ids": [
+                "case_181db98245184089b4dc80a6b27b5a3e"
+              ],
+              "asked_requirements": [
+                {
+                  "key": "onset",
+                  "target": "present_illness.onset",
+                  "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+                  "priority": "HIGH",
+                  "source": "CORE",
+                  "reason": "Initial intake: onset",
+                  "applicable": true,
+                  "blocking": true,
+                  "status": "MISSING",
+                  "asked_count": 1,
+                  "evidence_ids": []
+                },
+                {
+                  "key": "duration",
+                  "target": "present_illness.duration",
+                  "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+                  "priority": "HIGH",
+                  "source": "CORE",
+                  "reason": "Initial intake: duration",
+                  "applicable": true,
+                  "blocking": true,
+                  "status": "MISSING",
+                  "asked_count": 1,
+                  "evidence_ids": []
+                }
+              ],
+              "asked_conflicts": [],
+              "conflict_answers": []
+            }
+          ],
+          "clinical_state": {
+            "patient_info": {
+              "age": 30,
+              "sex": null,
+              "pregnancy_status": null
+            },
+            "medical_history": {
+              "conditions": [],
+              "surgical_history": [],
+              "current_medications": [],
+              "allergies": [],
+              "family_history": []
+            },
+            "current_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+            "cases": [
+              {
+                "case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+                "chief_complaint": "đau đầu",
+                "status": "ACTIVE",
+                "response_mode": "AI_ACTIVE",
+                "active_doctor_id": null,
+                "present_illness": {
+                  "onset": null,
+                  "duration": null,
+                  "episode_duration": null,
+                  "frequency": null,
+                  "course": null,
+                  "location": null,
+                  "character": null,
+                  "severity": null,
+                  "associated_symptoms": [
+                    "sốt"
+                  ],
+                  "aggravating_factors": [],
+                  "relieving_factors": []
+                },
+                "clinical_data": {
+                  "vitals": {
+                    "temperature": 39.0
+                  },
+                  "lab_results": [],
+                  "imaging": [],
+                  "other": []
+                },
+                "progress_history": [
+                  {
+                    "field": "clinical_data.vitals",
+                    "key": "temperature",
+                    "old_value": 38.0,
+                    "new_value": 39.0,
+                    "time": "2026-12-12T10:44:45.304627Z",
+                    "type": "TEMPORAL_CHANGE"
+                  }
+                ],
+                "risk_assessment": {
+                  "level": "NOT_ASSESSED",
+                  "danger_signs": [],
+                  "requires_emergency_care": false,
+                  "requires_in_person_evaluation": false
+                },
+                "missing_information": [
+                  {
+                    "key": "onset",
+                    "target": "present_illness.onset",
+                    "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: onset",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 2,
+                    "evidence_ids": []
+                  },
+                  {
+                    "key": "duration",
+                    "target": "present_illness.duration",
+                    "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: duration",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 2,
+                    "evidence_ids": []
+                  },
+                  {
+                    "key": "course",
+                    "target": "present_illness.course",
+                    "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: course",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 0,
+                    "evidence_ids": []
+                  },
+                  {
+                    "key": "location",
+                    "target": "present_illness.location",
+                    "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: location",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 0,
+                    "evidence_ids": []
+                  },
+                  {
+                    "key": "aggravating_factors",
+                    "target": "present_illness.aggravating_factors",
+                    "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: aggravating_factors",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 0,
+                    "evidence_ids": []
+                  },
+                  {
+                    "key": "relieving_factors",
+                    "target": "present_illness.relieving_factors",
+                    "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: relieving_factors",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 0,
+                    "evidence_ids": []
+                  }
+                ],
+                "workflow": {
+                  "status": "COLLECTING",
+                  "next_action": "ASK_MORE"
+                },
+                "doctor_handoff": null
+              }
+            ]
+          }
+        },
+        "facts": [
+          {
+            "fact_id": "fact_52676cc91457488fa333e3329f8b4383",
+            "field": "patient_info.age",
+            "key": "age",
+            "value": 30,
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Tôi 30 tuổi"
+            },
+            "target_case_id": null,
+            "observed_at": "2026-12-12T10:42:46.126010Z"
+          },
+          {
+            "fact_id": "fact_a55323035a9e4380b3f721d05aeb20de",
+            "field": "chief_complaint",
+            "key": "chief_complaint",
+            "value": "đau đầu",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "bị đau đầu"
+            },
+            "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+            "observed_at": "2026-12-12T10:42:46.126010Z"
+          },
+          {
+            "fact_id": "fact_4ae0b8be3951463b887aef1cf43ba99e",
+            "field": "present_illness.associated_symptoms",
+            "key": "sốt",
+            "value": "sốt",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "sốt"
+            },
+            "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+            "observed_at": "2026-12-12T10:42:46.126010Z"
+          },
+          {
+            "fact_id": "fact_c37055959aa145619aea17374fa58bbf",
+            "field": "clinical_data.vitals",
+            "key": "temperature",
+            "value": 38.0,
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "nhiệt độ bằng nhiệt kế là 38 độ C"
+            },
+            "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+            "observed_at": "2026-12-12T10:42:46.126010Z"
+          },
+          {
+            "fact_id": "fact_7e1b98f5e4c240719c9b3024d4bc653f",
+            "field": "clinical_data.vitals",
+            "key": "temperature",
+            "value": 39.0,
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_002",
+              "source_text": "Bây giờ tôi đo lại nhiệt độ bằng nhiệt kế là 39 độ C."
+            },
+            "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+            "observed_at": "2026-12-12T10:44:45.304627Z"
+          }
+        ],
+        "conflicts": [],
+        "pending": [],
+        "risk_by_case": {},
+        "unbound_risk": null,
+        "latest_risk": {
+          "assessment_source": "LLM_SCREENING",
+          "evidence_ids": [],
+          "assessment_status": "ASSESSED",
+          "result": "SAFE",
+          "reason": "Bệnh nhân báo cáo nhiệt độ cơ thể tăng lên 39 độ C kèm theo triệu chứng đau đầu và sốt đã có từ trước, đây là thông tin bổ sung về triệu chứng chứ chưa xuất hiện dấu hiệu nguy hiểm cấp tính cần can thiệp khẩn cấp ngay lập tức.",
+          "signals": [],
+          "emergency": false,
+          "error": null
+        },
+        "pending_question": null,
+        "pending_question_for": null,
+        "pending_question_risk": null,
+        "pending_question_case": null,
+        "question_attempts": 0,
+        "doctor_summary_mode": false
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/doctor/notifications",
+      "input": null,
+      "started_at": "2026-12-12T11:05:02.134464+00:00",
+      "completed": true,
+      "http_status": 401,
+      "elapsed_seconds": 0.02,
+      "response": {
+        "detail": "Cần đăng nhập để tiếp tục."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/doctor/conversations/conv_b00c26e2c10f479d999941223d5a4ec2/cases/case_181db98245184089b4dc80a6b27b5a3e/accept",
+      "input": null,
+      "started_at": "2026-12-12T11:05:02.158807+00:00",
+      "completed": true,
+      "http_status": 401,
+      "elapsed_seconds": 0.02,
+      "response": {
+        "detail": "Cần đăng nhập để tiếp tục."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/conversations/conv_b00c26e2c10f479d999941223d5a4ec2/messages",
+      "input": {
+        "content": "Thiếu mã tin nhắn."
+      },
+      "started_at": "2026-12-12T11:05:07.190301+00:00",
+      "completed": true,
+      "http_status": 422,
+      "elapsed_seconds": 0.01,
+      "response": {
+        "detail": [
+          {
+            "type": "missing",
+            "loc": [
+              "body",
+              "message_id"
+            ],
+            "msg": "Field required",
+            "input": {
+              "content": "Thiếu mã tin nhắn."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/conversations/conv_b00c26e2c10f479d999941223d5a4ec2/messages",
+      "input": {
+        "message_id": "invalid_blank",
+        "content": "  "
+      },
+      "started_at": "2026-12-12T11:05:12.218641+00:00",
+      "completed": true,
+      "http_status": 422,
+      "elapsed_seconds": 0.02,
+      "response": {
+        "detail": [
+          {
+            "type": "string_too_short",
+            "loc": [
+              "body",
+              "content"
+            ],
+            "msg": "String should have at least 1 character",
+            "input": "  ",
+            "ctx": {
+              "min_length": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/conversations/conv_b00c26e2c10f479d999941223d5a4ec2/messages/msg_001/retry",
+      "input": {
+        "retry_id": "stale_live_retry"
+      },
+      "started_at": "2026-12-12T11:05:17.228977+00:00",
+      "completed": true,
+      "http_status": 409,
+      "elapsed_seconds": 0.36,
+      "response": {
+        "detail": "Retry unavailable: state changed, no retryable error, danger or attempt limit"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/conversations/conv_b00c26e2c10f479d999941223d5a4ec2",
+      "input": null,
+      "started_at": "2026-12-12T11:05:17.594260+00:00",
+      "completed": true,
+      "http_status": 200,
+      "elapsed_seconds": 0.19,
+      "response": {
+        "conversation": {
+          "conversation_id": "conv_b00c26e2c10f479d999941223d5a4ec2",
+          "patient_id": "live_temporal_change_ca4133ff5e",
+          "messages": [
+            {
+              "message_id": "msg_001",
+              "role": "USER",
+              "content": "Tôi 30 tuổi, bị đau đầu và sốt. Lúc nãy tôi đo nhiệt độ bằng nhiệt kế là 38 độ C.",
+              "timestamp": "2026-12-12T10:42:46.126010Z",
+              "doctor_id": null,
+              "case_ids": [
+                "case_181db98245184089b4dc80a6b27b5a3e"
+              ],
+              "asked_requirements": [],
+              "asked_conflicts": [],
+              "conflict_answers": []
+            },
+            {
+              "message_id": "ai_e9aff2c180b74c358a42e0c6835cd097",
+              "role": "AI",
+              "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, tình trạng đau đầu của bạn bắt đầu từ khi nào và bạn đã bị trong khoảng bao lâu rồi?",
+              "timestamp": "2026-12-12T10:44:38.890177Z",
+              "doctor_id": null,
+              "case_ids": [
+                "case_181db98245184089b4dc80a6b27b5a3e"
+              ],
+              "asked_requirements": [
+                {
+                  "key": "onset",
+                  "target": "present_illness.onset",
+                  "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+                  "priority": "HIGH",
+                  "source": "CORE",
+                  "reason": "Initial intake: onset",
+                  "applicable": true,
+                  "blocking": true,
+                  "status": "MISSING",
+                  "asked_count": 0,
+                  "evidence_ids": []
+                },
+                {
+                  "key": "duration",
+                  "target": "present_illness.duration",
+                  "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+                  "priority": "HIGH",
+                  "source": "CORE",
+                  "reason": "Initial intake: duration",
+                  "applicable": true,
+                  "blocking": true,
+                  "status": "MISSING",
+                  "asked_count": 0,
+                  "evidence_ids": []
+                }
+              ],
+              "asked_conflicts": [],
+              "conflict_answers": []
+            },
+            {
+              "message_id": "msg_002",
+              "role": "USER",
+              "content": "Bây giờ tôi đo lại nhiệt độ bằng nhiệt kế là 39 độ C.",
+              "timestamp": "2026-12-12T10:44:45.304627Z",
+              "doctor_id": null,
+              "case_ids": [
+                "case_181db98245184089b4dc80a6b27b5a3e"
+              ],
+              "asked_requirements": [],
+              "asked_conflicts": [],
+              "conflict_answers": []
+            },
+            {
+              "message_id": "ai_13e2cd671295481e806eb3cfccfe67b6",
+              "role": "AI",
+              "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, mình xin lỗi vì chưa rõ ý bạn. Tình trạng đau đầu của bạn đã bắt đầu từ khi nào và tổng cộng bạn bị trong bao lâu rồi ạ?",
+              "timestamp": "2026-12-12T10:45:59.090918Z",
+              "doctor_id": null,
+              "case_ids": [
+                "case_181db98245184089b4dc80a6b27b5a3e"
+              ],
+              "asked_requirements": [
+                {
+                  "key": "onset",
+                  "target": "present_illness.onset",
+                  "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+                  "priority": "HIGH",
+                  "source": "CORE",
+                  "reason": "Initial intake: onset",
+                  "applicable": true,
+                  "blocking": true,
+                  "status": "MISSING",
+                  "asked_count": 1,
+                  "evidence_ids": []
+                },
+                {
+                  "key": "duration",
+                  "target": "present_illness.duration",
+                  "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+                  "priority": "HIGH",
+                  "source": "CORE",
+                  "reason": "Initial intake: duration",
+                  "applicable": true,
+                  "blocking": true,
+                  "status": "MISSING",
+                  "asked_count": 1,
+                  "evidence_ids": []
+                }
+              ],
+              "asked_conflicts": [],
+              "conflict_answers": []
+            }
+          ],
+          "clinical_state": {
+            "patient_info": {
+              "age": 30,
+              "sex": null,
+              "pregnancy_status": null
+            },
+            "medical_history": {
+              "conditions": [],
+              "surgical_history": [],
+              "current_medications": [],
+              "allergies": [],
+              "family_history": []
+            },
+            "current_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+            "cases": [
+              {
+                "case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+                "chief_complaint": "đau đầu",
+                "status": "ACTIVE",
+                "response_mode": "AI_ACTIVE",
+                "active_doctor_id": null,
+                "present_illness": {
+                  "onset": null,
+                  "duration": null,
+                  "episode_duration": null,
+                  "frequency": null,
+                  "course": null,
+                  "location": null,
+                  "character": null,
+                  "severity": null,
+                  "associated_symptoms": [
+                    "sốt"
+                  ],
+                  "aggravating_factors": [],
+                  "relieving_factors": []
+                },
+                "clinical_data": {
+                  "vitals": {
+                    "temperature": 39.0
+                  },
+                  "lab_results": [],
+                  "imaging": [],
+                  "other": []
+                },
+                "progress_history": [
+                  {
+                    "field": "clinical_data.vitals",
+                    "key": "temperature",
+                    "old_value": 38.0,
+                    "new_value": 39.0,
+                    "time": "2026-12-12T10:44:45.304627Z",
+                    "type": "TEMPORAL_CHANGE"
+                  }
+                ],
+                "risk_assessment": {
+                  "level": "NOT_ASSESSED",
+                  "danger_signs": [],
+                  "requires_emergency_care": false,
+                  "requires_in_person_evaluation": false
+                },
+                "missing_information": [
+                  {
+                    "key": "onset",
+                    "target": "present_illness.onset",
+                    "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: onset",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 2,
+                    "evidence_ids": []
+                  },
+                  {
+                    "key": "duration",
+                    "target": "present_illness.duration",
+                    "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: duration",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 2,
+                    "evidence_ids": []
+                  },
+                  {
+                    "key": "course",
+                    "target": "present_illness.course",
+                    "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: course",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 0,
+                    "evidence_ids": []
+                  },
+                  {
+                    "key": "location",
+                    "target": "present_illness.location",
+                    "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: location",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 0,
+                    "evidence_ids": []
+                  },
+                  {
+                    "key": "aggravating_factors",
+                    "target": "present_illness.aggravating_factors",
+                    "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: aggravating_factors",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 0,
+                    "evidence_ids": []
+                  },
+                  {
+                    "key": "relieving_factors",
+                    "target": "present_illness.relieving_factors",
+                    "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: relieving_factors",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 0,
+                    "evidence_ids": []
+                  }
+                ],
+                "workflow": {
+                  "status": "COLLECTING",
+                  "next_action": "ASK_MORE"
+                },
+                "doctor_handoff": null
+              }
+            ]
+          }
+        },
+        "facts": [
+          {
+            "fact_id": "fact_52676cc91457488fa333e3329f8b4383",
+            "field": "patient_info.age",
+            "key": "age",
+            "value": 30,
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Tôi 30 tuổi"
+            },
+            "target_case_id": null,
+            "observed_at": "2026-12-12T10:42:46.126010Z"
+          },
+          {
+            "fact_id": "fact_a55323035a9e4380b3f721d05aeb20de",
+            "field": "chief_complaint",
+            "key": "chief_complaint",
+            "value": "đau đầu",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "bị đau đầu"
+            },
+            "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+            "observed_at": "2026-12-12T10:42:46.126010Z"
+          },
+          {
+            "fact_id": "fact_4ae0b8be3951463b887aef1cf43ba99e",
+            "field": "present_illness.associated_symptoms",
+            "key": "sốt",
+            "value": "sốt",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "sốt"
+            },
+            "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+            "observed_at": "2026-12-12T10:42:46.126010Z"
+          },
+          {
+            "fact_id": "fact_c37055959aa145619aea17374fa58bbf",
+            "field": "clinical_data.vitals",
+            "key": "temperature",
+            "value": 38.0,
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "nhiệt độ bằng nhiệt kế là 38 độ C"
+            },
+            "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+            "observed_at": "2026-12-12T10:42:46.126010Z"
+          },
+          {
+            "fact_id": "fact_7e1b98f5e4c240719c9b3024d4bc653f",
+            "field": "clinical_data.vitals",
+            "key": "temperature",
+            "value": 39.0,
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_002",
+              "source_text": "Bây giờ tôi đo lại nhiệt độ bằng nhiệt kế là 39 độ C."
+            },
+            "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+            "observed_at": "2026-12-12T10:44:45.304627Z"
+          }
+        ],
+        "conflicts": [],
+        "pending": [],
+        "risk_by_case": {},
+        "unbound_risk": null,
+        "latest_risk": {
+          "assessment_source": "LLM_SCREENING",
+          "evidence_ids": [],
+          "assessment_status": "ASSESSED",
+          "result": "SAFE",
+          "reason": "Bệnh nhân báo cáo nhiệt độ cơ thể tăng lên 39 độ C kèm theo triệu chứng đau đầu và sốt đã có từ trước, đây là thông tin bổ sung về triệu chứng chứ chưa xuất hiện dấu hiệu nguy hiểm cấp tính cần can thiệp khẩn cấp ngay lập tức.",
+          "signals": [],
+          "emergency": false,
+          "error": null
+        },
+        "pending_question": null,
+        "pending_question_for": null,
+        "pending_question_risk": null,
+        "pending_question_case": null,
+        "question_attempts": 0,
+        "doctor_summary_mode": false
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/conversations/conv_b00c26e2c10f479d999941223d5a4ec2",
+      "input": null,
+      "started_at": "2026-12-12T11:05:17.776831+00:00",
+      "completed": true,
+      "http_status": 200,
+      "elapsed_seconds": 0.14,
+      "response": {
+        "conversation": {
+          "conversation_id": "conv_b00c26e2c10f479d999941223d5a4ec2",
+          "patient_id": "live_temporal_change_ca4133ff5e",
+          "messages": [
+            {
+              "message_id": "msg_001",
+              "role": "USER",
+              "content": "Tôi 30 tuổi, bị đau đầu và sốt. Lúc nãy tôi đo nhiệt độ bằng nhiệt kế là 38 độ C.",
+              "timestamp": "2026-12-12T10:42:46.126010Z",
+              "doctor_id": null,
+              "case_ids": [
+                "case_181db98245184089b4dc80a6b27b5a3e"
+              ],
+              "asked_requirements": [],
+              "asked_conflicts": [],
+              "conflict_answers": []
+            },
+            {
+              "message_id": "ai_e9aff2c180b74c358a42e0c6835cd097",
+              "role": "AI",
+              "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, tình trạng đau đầu của bạn bắt đầu từ khi nào và bạn đã bị trong khoảng bao lâu rồi?",
+              "timestamp": "2026-12-12T10:44:38.890177Z",
+              "doctor_id": null,
+              "case_ids": [
+                "case_181db98245184089b4dc80a6b27b5a3e"
+              ],
+              "asked_requirements": [
+                {
+                  "key": "onset",
+                  "target": "present_illness.onset",
+                  "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+                  "priority": "HIGH",
+                  "source": "CORE",
+                  "reason": "Initial intake: onset",
+                  "applicable": true,
+                  "blocking": true,
+                  "status": "MISSING",
+                  "asked_count": 0,
+                  "evidence_ids": []
+                },
+                {
+                  "key": "duration",
+                  "target": "present_illness.duration",
+                  "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+                  "priority": "HIGH",
+                  "source": "CORE",
+                  "reason": "Initial intake: duration",
+                  "applicable": true,
+                  "blocking": true,
+                  "status": "MISSING",
+                  "asked_count": 0,
+                  "evidence_ids": []
+                }
+              ],
+              "asked_conflicts": [],
+              "conflict_answers": []
+            },
+            {
+              "message_id": "msg_002",
+              "role": "USER",
+              "content": "Bây giờ tôi đo lại nhiệt độ bằng nhiệt kế là 39 độ C.",
+              "timestamp": "2026-12-12T10:44:45.304627Z",
+              "doctor_id": null,
+              "case_ids": [
+                "case_181db98245184089b4dc80a6b27b5a3e"
+              ],
+              "asked_requirements": [],
+              "asked_conflicts": [],
+              "conflict_answers": []
+            },
+            {
+              "message_id": "ai_13e2cd671295481e806eb3cfccfe67b6",
+              "role": "AI",
+              "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, mình xin lỗi vì chưa rõ ý bạn. Tình trạng đau đầu của bạn đã bắt đầu từ khi nào và tổng cộng bạn bị trong bao lâu rồi ạ?",
+              "timestamp": "2026-12-12T10:45:59.090918Z",
+              "doctor_id": null,
+              "case_ids": [
+                "case_181db98245184089b4dc80a6b27b5a3e"
+              ],
+              "asked_requirements": [
+                {
+                  "key": "onset",
+                  "target": "present_illness.onset",
+                  "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+                  "priority": "HIGH",
+                  "source": "CORE",
+                  "reason": "Initial intake: onset",
+                  "applicable": true,
+                  "blocking": true,
+                  "status": "MISSING",
+                  "asked_count": 1,
+                  "evidence_ids": []
+                },
+                {
+                  "key": "duration",
+                  "target": "present_illness.duration",
+                  "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+                  "priority": "HIGH",
+                  "source": "CORE",
+                  "reason": "Initial intake: duration",
+                  "applicable": true,
+                  "blocking": true,
+                  "status": "MISSING",
+                  "asked_count": 1,
+                  "evidence_ids": []
+                }
+              ],
+              "asked_conflicts": [],
+              "conflict_answers": []
+            }
+          ],
+          "clinical_state": {
+            "patient_info": {
+              "age": 30,
+              "sex": null,
+              "pregnancy_status": null
+            },
+            "medical_history": {
+              "conditions": [],
+              "surgical_history": [],
+              "current_medications": [],
+              "allergies": [],
+              "family_history": []
+            },
+            "current_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+            "cases": [
+              {
+                "case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+                "chief_complaint": "đau đầu",
+                "status": "ACTIVE",
+                "response_mode": "AI_ACTIVE",
+                "active_doctor_id": null,
+                "present_illness": {
+                  "onset": null,
+                  "duration": null,
+                  "episode_duration": null,
+                  "frequency": null,
+                  "course": null,
+                  "location": null,
+                  "character": null,
+                  "severity": null,
+                  "associated_symptoms": [
+                    "sốt"
+                  ],
+                  "aggravating_factors": [],
+                  "relieving_factors": []
+                },
+                "clinical_data": {
+                  "vitals": {
+                    "temperature": 39.0
+                  },
+                  "lab_results": [],
+                  "imaging": [],
+                  "other": []
+                },
+                "progress_history": [
+                  {
+                    "field": "clinical_data.vitals",
+                    "key": "temperature",
+                    "old_value": 38.0,
+                    "new_value": 39.0,
+                    "time": "2026-12-12T10:44:45.304627Z",
+                    "type": "TEMPORAL_CHANGE"
+                  }
+                ],
+                "risk_assessment": {
+                  "level": "NOT_ASSESSED",
+                  "danger_signs": [],
+                  "requires_emergency_care": false,
+                  "requires_in_person_evaluation": false
+                },
+                "missing_information": [
+                  {
+                    "key": "onset",
+                    "target": "present_illness.onset",
+                    "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: onset",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 2,
+                    "evidence_ids": []
+                  },
+                  {
+                    "key": "duration",
+                    "target": "present_illness.duration",
+                    "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: duration",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 2,
+                    "evidence_ids": []
+                  },
+                  {
+                    "key": "course",
+                    "target": "present_illness.course",
+                    "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: course",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 0,
+                    "evidence_ids": []
+                  },
+                  {
+                    "key": "location",
+                    "target": "present_illness.location",
+                    "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: location",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 0,
+                    "evidence_ids": []
+                  },
+                  {
+                    "key": "aggravating_factors",
+                    "target": "present_illness.aggravating_factors",
+                    "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: aggravating_factors",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 0,
+                    "evidence_ids": []
+                  },
+                  {
+                    "key": "relieving_factors",
+                    "target": "present_illness.relieving_factors",
+                    "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+                    "priority": "HIGH",
+                    "source": "CORE",
+                    "reason": "Initial intake: relieving_factors",
+                    "applicable": true,
+                    "blocking": true,
+                    "status": "MISSING",
+                    "asked_count": 0,
+                    "evidence_ids": []
+                  }
+                ],
+                "workflow": {
+                  "status": "COLLECTING",
+                  "next_action": "ASK_MORE"
+                },
+                "doctor_handoff": null
+              }
+            ]
+          }
+        },
+        "facts": [
+          {
+            "fact_id": "fact_52676cc91457488fa333e3329f8b4383",
+            "field": "patient_info.age",
+            "key": "age",
+            "value": 30,
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Tôi 30 tuổi"
+            },
+            "target_case_id": null,
+            "observed_at": "2026-12-12T10:42:46.126010Z"
+          },
+          {
+            "fact_id": "fact_a55323035a9e4380b3f721d05aeb20de",
+            "field": "chief_complaint",
+            "key": "chief_complaint",
+            "value": "đau đầu",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "bị đau đầu"
+            },
+            "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+            "observed_at": "2026-12-12T10:42:46.126010Z"
+          },
+          {
+            "fact_id": "fact_4ae0b8be3951463b887aef1cf43ba99e",
+            "field": "present_illness.associated_symptoms",
+            "key": "sốt",
+            "value": "sốt",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "sốt"
+            },
+            "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+            "observed_at": "2026-12-12T10:42:46.126010Z"
+          },
+          {
+            "fact_id": "fact_c37055959aa145619aea17374fa58bbf",
+            "field": "clinical_data.vitals",
+            "key": "temperature",
+            "value": 38.0,
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "nhiệt độ bằng nhiệt kế là 38 độ C"
+            },
+            "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+            "observed_at": "2026-12-12T10:42:46.126010Z"
+          },
+          {
+            "fact_id": "fact_7e1b98f5e4c240719c9b3024d4bc653f",
+            "field": "clinical_data.vitals",
+            "key": "temperature",
+            "value": 39.0,
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_002",
+              "source_text": "Bây giờ tôi đo lại nhiệt độ bằng nhiệt kế là 39 độ C."
+            },
+            "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+            "observed_at": "2026-12-12T10:44:45.304627Z"
+          }
+        ],
+        "conflicts": [],
+        "pending": [],
+        "risk_by_case": {},
+        "unbound_risk": null,
+        "latest_risk": {
+          "assessment_source": "LLM_SCREENING",
+          "evidence_ids": [],
+          "assessment_status": "ASSESSED",
+          "result": "SAFE",
+          "reason": "Bệnh nhân báo cáo nhiệt độ cơ thể tăng lên 39 độ C kèm theo triệu chứng đau đầu và sốt đã có từ trước, đây là thông tin bổ sung về triệu chứng chứ chưa xuất hiện dấu hiệu nguy hiểm cấp tính cần can thiệp khẩn cấp ngay lập tức.",
+          "signals": [],
+          "emergency": false,
+          "error": null
+        },
+        "pending_question": null,
+        "pending_question_for": null,
+        "pending_question_risk": null,
+        "pending_question_case": null,
+        "question_attempts": 0,
+        "doctor_summary_mode": false
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/conversations/conv_b00c26e2c10f479d999941223d5a4ec2/messages?limit=200",
+      "input": null,
+      "started_at": "2026-12-12T11:05:17.918458+00:00",
+      "completed": true,
+      "http_status": 200,
+      "elapsed_seconds": 0.09,
+      "response": [
+        {
+          "message_id": "msg_001",
+          "role": "USER",
+          "content": "Tôi 30 tuổi, bị đau đầu và sốt. Lúc nãy tôi đo nhiệt độ bằng nhiệt kế là 38 độ C.",
+          "timestamp": "2026-12-12T10:42:46.126010Z",
+          "doctor_id": null,
+          "case_ids": [
+            "case_181db98245184089b4dc80a6b27b5a3e"
+          ],
+          "asked_requirements": [],
+          "asked_conflicts": [],
+          "conflict_answers": []
+        },
+        {
+          "message_id": "ai_e9aff2c180b74c358a42e0c6835cd097",
+          "role": "AI",
+          "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, tình trạng đau đầu của bạn bắt đầu từ khi nào và bạn đã bị trong khoảng bao lâu rồi?",
+          "timestamp": "2026-12-12T10:44:38.890177Z",
+          "doctor_id": null,
+          "case_ids": [
+            "case_181db98245184089b4dc80a6b27b5a3e"
+          ],
+          "asked_requirements": [
+            {
+              "key": "onset",
+              "target": "present_illness.onset",
+              "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: onset",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 0,
+              "evidence_ids": []
+            },
+            {
+              "key": "duration",
+              "target": "present_illness.duration",
+              "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: duration",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 0,
+              "evidence_ids": []
+            }
+          ],
+          "asked_conflicts": [],
+          "conflict_answers": []
+        },
+        {
+          "message_id": "msg_002",
+          "role": "USER",
+          "content": "Bây giờ tôi đo lại nhiệt độ bằng nhiệt kế là 39 độ C.",
+          "timestamp": "2026-12-12T10:44:45.304627Z",
+          "doctor_id": null,
+          "case_ids": [
+            "case_181db98245184089b4dc80a6b27b5a3e"
+          ],
+          "asked_requirements": [],
+          "asked_conflicts": [],
+          "conflict_answers": []
+        },
+        {
+          "message_id": "ai_13e2cd671295481e806eb3cfccfe67b6",
+          "role": "AI",
+          "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, mình xin lỗi vì chưa rõ ý bạn. Tình trạng đau đầu của bạn đã bắt đầu từ khi nào và tổng cộng bạn bị trong bao lâu rồi ạ?",
+          "timestamp": "2026-12-12T10:45:59.090918Z",
+          "doctor_id": null,
+          "case_ids": [
+            "case_181db98245184089b4dc80a6b27b5a3e"
+          ],
+          "asked_requirements": [
+            {
+              "key": "onset",
+              "target": "present_illness.onset",
+              "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: onset",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 1,
+              "evidence_ids": []
+            },
+            {
+              "key": "duration",
+              "target": "present_illness.duration",
+              "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: duration",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 1,
+              "evidence_ids": []
+            }
+          ],
+          "asked_conflicts": [],
+          "conflict_answers": []
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "Doctor inbox requires login",
+      "passed": true
+    },
+    {
+      "name": "Anonymous client cannot take doctor control",
+      "passed": true
+    },
+    {
+      "name": "Missing message ID rejected",
+      "passed": true
+    },
+    {
+      "name": "Blank message rejected",
+      "passed": true
+    },
+    {
+      "name": "Stale/nonfailed turn cannot be retried",
+      "passed": true
+    },
+    {
+      "name": "Rejected requests leave clinical session unchanged",
+      "passed": true
+    }
+  ],
+  "outcome": "PASS",
+  "conversation_id": "conv_b00c26e2c10f479d999941223d5a4ec2",
+  "scope": "Real HTTP guards only; invalid/unauthorized requests must not call a model",
+  "final_session": {
+    "conversation": {
+      "conversation_id": "conv_b00c26e2c10f479d999941223d5a4ec2",
+      "patient_id": "live_temporal_change_ca4133ff5e",
+      "messages": [
+        {
+          "message_id": "msg_001",
+          "role": "USER",
+          "content": "Tôi 30 tuổi, bị đau đầu và sốt. Lúc nãy tôi đo nhiệt độ bằng nhiệt kế là 38 độ C.",
+          "timestamp": "2026-12-12T10:42:46.126010Z",
+          "doctor_id": null,
+          "case_ids": [
+            "case_181db98245184089b4dc80a6b27b5a3e"
+          ],
+          "asked_requirements": [],
+          "asked_conflicts": [],
+          "conflict_answers": []
+        },
+        {
+          "message_id": "ai_e9aff2c180b74c358a42e0c6835cd097",
+          "role": "AI",
+          "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, tình trạng đau đầu của bạn bắt đầu từ khi nào và bạn đã bị trong khoảng bao lâu rồi?",
+          "timestamp": "2026-12-12T10:44:38.890177Z",
+          "doctor_id": null,
+          "case_ids": [
+            "case_181db98245184089b4dc80a6b27b5a3e"
+          ],
+          "asked_requirements": [
+            {
+              "key": "onset",
+              "target": "present_illness.onset",
+              "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: onset",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 0,
+              "evidence_ids": []
+            },
+            {
+              "key": "duration",
+              "target": "present_illness.duration",
+              "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: duration",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 0,
+              "evidence_ids": []
+            }
+          ],
+          "asked_conflicts": [],
+          "conflict_answers": []
+        },
+        {
+          "message_id": "msg_002",
+          "role": "USER",
+          "content": "Bây giờ tôi đo lại nhiệt độ bằng nhiệt kế là 39 độ C.",
+          "timestamp": "2026-12-12T10:44:45.304627Z",
+          "doctor_id": null,
+          "case_ids": [
+            "case_181db98245184089b4dc80a6b27b5a3e"
+          ],
+          "asked_requirements": [],
+          "asked_conflicts": [],
+          "conflict_answers": []
+        },
+        {
+          "message_id": "ai_13e2cd671295481e806eb3cfccfe67b6",
+          "role": "AI",
+          "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, mình xin lỗi vì chưa rõ ý bạn. Tình trạng đau đầu của bạn đã bắt đầu từ khi nào và tổng cộng bạn bị trong bao lâu rồi ạ?",
+          "timestamp": "2026-12-12T10:45:59.090918Z",
+          "doctor_id": null,
+          "case_ids": [
+            "case_181db98245184089b4dc80a6b27b5a3e"
+          ],
+          "asked_requirements": [
+            {
+              "key": "onset",
+              "target": "present_illness.onset",
+              "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: onset",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 1,
+              "evidence_ids": []
+            },
+            {
+              "key": "duration",
+              "target": "present_illness.duration",
+              "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+              "priority": "HIGH",
+              "source": "CORE",
+              "reason": "Initial intake: duration",
+              "applicable": true,
+              "blocking": true,
+              "status": "MISSING",
+              "asked_count": 1,
+              "evidence_ids": []
+            }
+          ],
+          "asked_conflicts": [],
+          "conflict_answers": []
+        }
+      ],
+      "clinical_state": {
+        "patient_info": {
+          "age": 30,
+          "sex": null,
+          "pregnancy_status": null
+        },
+        "medical_history": {
+          "conditions": [],
+          "surgical_history": [],
+          "current_medications": [],
+          "allergies": [],
+          "family_history": []
+        },
+        "current_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+        "cases": [
+          {
+            "case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+            "chief_complaint": "đau đầu",
+            "status": "ACTIVE",
+            "response_mode": "AI_ACTIVE",
+            "active_doctor_id": null,
+            "present_illness": {
+              "onset": null,
+              "duration": null,
+              "episode_duration": null,
+              "frequency": null,
+              "course": null,
+              "location": null,
+              "character": null,
+              "severity": null,
+              "associated_symptoms": [
+                "sốt"
+              ],
+              "aggravating_factors": [],
+              "relieving_factors": []
+            },
+            "clinical_data": {
+              "vitals": {
+                "temperature": 39.0
+              },
+              "lab_results": [],
+              "imaging": [],
+              "other": []
+            },
+            "progress_history": [
+              {
+                "field": "clinical_data.vitals",
+                "key": "temperature",
+                "old_value": 38.0,
+                "new_value": 39.0,
+                "time": "2026-12-12T10:44:45.304627Z",
+                "type": "TEMPORAL_CHANGE"
+              }
+            ],
+            "risk_assessment": {
+              "level": "NOT_ASSESSED",
+              "danger_signs": [],
+              "requires_emergency_care": false,
+              "requires_in_person_evaluation": false
+            },
+            "missing_information": [
+              {
+                "key": "onset",
+                "target": "present_illness.onset",
+                "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+                "priority": "HIGH",
+                "source": "CORE",
+                "reason": "Initial intake: onset",
+                "applicable": true,
+                "blocking": true,
+                "status": "MISSING",
+                "asked_count": 2,
+                "evidence_ids": []
+              },
+              {
+                "key": "duration",
+                "target": "present_illness.duration",
+                "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+                "priority": "HIGH",
+                "source": "CORE",
+                "reason": "Initial intake: duration",
+                "applicable": true,
+                "blocking": true,
+                "status": "MISSING",
+                "asked_count": 2,
+                "evidence_ids": []
+              },
+              {
+                "key": "course",
+                "target": "present_illness.course",
+                "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+                "priority": "HIGH",
+                "source": "CORE",
+                "reason": "Initial intake: course",
+                "applicable": true,
+                "blocking": true,
+                "status": "MISSING",
+                "asked_count": 0,
+                "evidence_ids": []
+              },
+              {
+                "key": "location",
+                "target": "present_illness.location",
+                "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+                "priority": "HIGH",
+                "source": "CORE",
+                "reason": "Initial intake: location",
+                "applicable": true,
+                "blocking": true,
+                "status": "MISSING",
+                "asked_count": 0,
+                "evidence_ids": []
+              },
+              {
+                "key": "aggravating_factors",
+                "target": "present_illness.aggravating_factors",
+                "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+                "priority": "HIGH",
+                "source": "CORE",
+                "reason": "Initial intake: aggravating_factors",
+                "applicable": true,
+                "blocking": true,
+                "status": "MISSING",
+                "asked_count": 0,
+                "evidence_ids": []
+              },
+              {
+                "key": "relieving_factors",
+                "target": "present_illness.relieving_factors",
+                "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+                "priority": "HIGH",
+                "source": "CORE",
+                "reason": "Initial intake: relieving_factors",
+                "applicable": true,
+                "blocking": true,
+                "status": "MISSING",
+                "asked_count": 0,
+                "evidence_ids": []
+              }
+            ],
+            "workflow": {
+              "status": "COLLECTING",
+              "next_action": "ASK_MORE"
+            },
+            "doctor_handoff": null
+          }
+        ]
+      }
+    },
+    "facts": [
+      {
+        "fact_id": "fact_52676cc91457488fa333e3329f8b4383",
+        "field": "patient_info.age",
+        "key": "age",
+        "value": 30,
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_001",
+          "source_text": "Tôi 30 tuổi"
+        },
+        "target_case_id": null,
+        "observed_at": "2026-12-12T10:42:46.126010Z"
+      },
+      {
+        "fact_id": "fact_a55323035a9e4380b3f721d05aeb20de",
+        "field": "chief_complaint",
+        "key": "chief_complaint",
+        "value": "đau đầu",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_001",
+          "source_text": "bị đau đầu"
+        },
+        "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+        "observed_at": "2026-12-12T10:42:46.126010Z"
+      },
+      {
+        "fact_id": "fact_4ae0b8be3951463b887aef1cf43ba99e",
+        "field": "present_illness.associated_symptoms",
+        "key": "sốt",
+        "value": "sốt",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_001",
+          "source_text": "sốt"
+        },
+        "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+        "observed_at": "2026-12-12T10:42:46.126010Z"
+      },
+      {
+        "fact_id": "fact_c37055959aa145619aea17374fa58bbf",
+        "field": "clinical_data.vitals",
+        "key": "temperature",
+        "value": 38.0,
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_001",
+          "source_text": "nhiệt độ bằng nhiệt kế là 38 độ C"
+        },
+        "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+        "observed_at": "2026-12-12T10:42:46.126010Z"
+      },
+      {
+        "fact_id": "fact_7e1b98f5e4c240719c9b3024d4bc653f",
+        "field": "clinical_data.vitals",
+        "key": "temperature",
+        "value": 39.0,
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_002",
+          "source_text": "Bây giờ tôi đo lại nhiệt độ bằng nhiệt kế là 39 độ C."
+        },
+        "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+        "observed_at": "2026-12-12T10:44:45.304627Z"
+      }
+    ],
+    "conflicts": [],
+    "pending": [],
+    "risk_by_case": {},
+    "unbound_risk": null,
+    "latest_risk": {
+      "assessment_source": "LLM_SCREENING",
+      "evidence_ids": [],
+      "assessment_status": "ASSESSED",
+      "result": "SAFE",
+      "reason": "Bệnh nhân báo cáo nhiệt độ cơ thể tăng lên 39 độ C kèm theo triệu chứng đau đầu và sốt đã có từ trước, đây là thông tin bổ sung về triệu chứng chứ chưa xuất hiện dấu hiệu nguy hiểm cấp tính cần can thiệp khẩn cấp ngay lập tức.",
+      "signals": [],
+      "emergency": false,
+      "error": null
+    },
+    "pending_question": null,
+    "pending_question_for": null,
+    "pending_question_risk": null,
+    "pending_question_case": null,
+    "question_attempts": 0,
+    "doctor_summary_mode": false
+  },
+  "history": [
+    {
+      "message_id": "msg_001",
+      "role": "USER",
+      "content": "Tôi 30 tuổi, bị đau đầu và sốt. Lúc nãy tôi đo nhiệt độ bằng nhiệt kế là 38 độ C.",
+      "timestamp": "2026-12-12T10:42:46.126010Z",
+      "doctor_id": null,
+      "case_ids": [
+        "case_181db98245184089b4dc80a6b27b5a3e"
+      ],
+      "asked_requirements": [],
+      "asked_conflicts": [],
+      "conflict_answers": []
+    },
+    {
+      "message_id": "ai_e9aff2c180b74c358a42e0c6835cd097",
+      "role": "AI",
+      "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, tình trạng đau đầu của bạn bắt đầu từ khi nào và bạn đã bị trong khoảng bao lâu rồi?",
+      "timestamp": "2026-12-12T10:44:38.890177Z",
+      "doctor_id": null,
+      "case_ids": [
+        "case_181db98245184089b4dc80a6b27b5a3e"
+      ],
+      "asked_requirements": [
+        {
+          "key": "onset",
+          "target": "present_illness.onset",
+          "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+          "priority": "HIGH",
+          "source": "CORE",
+          "reason": "Initial intake: onset",
+          "applicable": true,
+          "blocking": true,
+          "status": "MISSING",
+          "asked_count": 0,
+          "evidence_ids": []
+        },
+        {
+          "key": "duration",
+          "target": "present_illness.duration",
+          "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+          "priority": "HIGH",
+          "source": "CORE",
+          "reason": "Initial intake: duration",
+          "applicable": true,
+          "blocking": true,
+          "status": "MISSING",
+          "asked_count": 0,
+          "evidence_ids": []
+        }
+      ],
+      "asked_conflicts": [],
+      "conflict_answers": []
+    },
+    {
+      "message_id": "msg_002",
+      "role": "USER",
+      "content": "Bây giờ tôi đo lại nhiệt độ bằng nhiệt kế là 39 độ C.",
+      "timestamp": "2026-12-12T10:44:45.304627Z",
+      "doctor_id": null,
+      "case_ids": [
+        "case_181db98245184089b4dc80a6b27b5a3e"
+      ],
+      "asked_requirements": [],
+      "asked_conflicts": [],
+      "conflict_answers": []
+    },
+    {
+      "message_id": "ai_13e2cd671295481e806eb3cfccfe67b6",
+      "role": "AI",
+      "content": "Mình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, mình xin lỗi vì chưa rõ ý bạn. Tình trạng đau đầu của bạn đã bắt đầu từ khi nào và tổng cộng bạn bị trong bao lâu rồi ạ?",
+      "timestamp": "2026-12-12T10:45:59.090918Z",
+      "doctor_id": null,
+      "case_ids": [
+        "case_181db98245184089b4dc80a6b27b5a3e"
+      ],
+      "asked_requirements": [
+        {
+          "key": "onset",
+          "target": "present_illness.onset",
+          "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+          "priority": "HIGH",
+          "source": "CORE",
+          "reason": "Initial intake: onset",
+          "applicable": true,
+          "blocking": true,
+          "status": "MISSING",
+          "asked_count": 1,
+          "evidence_ids": []
+        },
+        {
+          "key": "duration",
+          "target": "present_illness.duration",
+          "target_case_id": "case_181db98245184089b4dc80a6b27b5a3e",
+          "priority": "HIGH",
+          "source": "CORE",
+          "reason": "Initial intake: duration",
+          "applicable": true,
+          "blocking": true,
+          "status": "MISSING",
+          "asked_count": 1,
+          "evidence_ids": []
+        }
+      ],
+      "asked_conflicts": [],
+      "conflict_answers": []
+    }
+  ]
+}

@@ -57,8 +57,11 @@ class CaseRisk(Schema):
             raise ValueError("DANGEROUS requires danger signals")
         return self
 
+WorkflowStatus = Literal["COLLECTING", "WAITING_AGENT_2", "WAITING_DOCTOR", "CONSULTING", "COMPLETED"]
+
+
 class Workflow(Schema):
-    status: Literal["COLLECTING", "WAITING_AGENT_2", "WAITING_DOCTOR", "CONSULTING", "COMPLETED"] = "COLLECTING"
+    status: WorkflowStatus = "COLLECTING"
     next_action: Literal["ASK_MORE", "PASS_TO_AGENT_2", "HANDOFF_DOCTOR", "EMERGENCY"] | None = None
 
 
@@ -75,12 +78,17 @@ class DoctorHandoff(DoctorHandoffContent):
     confirmed_at: AwareDatetime
     action: Literal["RETURN_TO_AI", "CLEAR_DANGER", "CLOSE_CASE"]
 
+class DangerClearance(Schema):
+    doctor_id: NonEmpty
+    cleared_at: AwareDatetime
+
 
 class ClinicalCase(Schema):
     case_id: NonEmpty
     chief_complaint: NonEmpty | None = None
     status: Literal["ACTIVE", "RESOLVED"] = "ACTIVE"
     response_mode: Literal["AI_ACTIVE", "DOCTOR_ACTIVE"] = "AI_ACTIVE"
+    active_doctor_id: NonEmpty | None = None
     present_illness: PresentIllness = Field(default_factory=PresentIllness)
     clinical_data: ClinicalData = Field(default_factory=ClinicalData)
     progress_history: list[ProgressEvent] = Field(default_factory=list)
@@ -88,6 +96,7 @@ class ClinicalCase(Schema):
     missing_information: list[Requirement] = Field(default_factory=list)
     workflow: Workflow = Field(default_factory=Workflow)
     doctor_handoff: DoctorHandoff | None = None
+    danger_clearance: DangerClearance | None = None
 
     @model_validator(mode="after")
     def check_requirements(self) -> Self:

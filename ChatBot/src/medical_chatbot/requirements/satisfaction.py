@@ -33,7 +33,8 @@ def is_satisfied(state: ClinicalState, requirement: Requirement, facts: Sequence
         if isinstance(value, list):
             return match.value in value
         if isinstance(value, dict):
-            return value.get(requirement.key) == match.value
+            readings = [v for k, v in value.items() if requirement.target.canonical_key(k) == requirement.key]
+            return bool(readings) and all(reading == match.value for reading in readings)
         return value is not None and value == match.value
     # A general list question is answered by a known item. This does not answer
     # a specific question such as fever just because cough is already recorded.

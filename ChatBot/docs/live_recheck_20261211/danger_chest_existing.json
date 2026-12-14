@@ -1,0 +1,1347 @@
+{
+  "name": "danger_chest_existing",
+  "conversation_id": "conv_3a0102daf68a47c7b08d2114785c73a2",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/conversations/conv_3a0102daf68a47c7b08d2114785c73a2",
+      "input": null,
+      "http_status": 200,
+      "elapsed_seconds": 0.17,
+      "response": {
+        "conversation": {
+          "conversation_id": "conv_3a0102daf68a47c7b08d2114785c73a2",
+          "patient_id": "matrix_danger_chest_9571dbf6",
+          "messages": [
+            {
+              "message_id": "msg_001",
+              "role": "USER",
+              "content": "Tôi 55 tuổi, đau ngực dữ dội đột ngột, khó thở và vã mồ hôi.",
+              "timestamp": "2026-12-11T11:25:02.920703Z",
+              "case_ids": [
+                "case_45c788ff31354fe68fff085ccc1570b8"
+              ],
+              "asked_requirements": []
+            },
+            {
+              "message_id": "ai_8e525311adae4477b642c84e9d055fe8",
+              "role": "AI",
+              "content": "Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.\n\nCó dấu hiệu cần trợ giúp y tế khẩn cấp. Hãy tìm trợ giúp y tế ngay; không chờ phản hồi trong cuộc trò chuyện.",
+              "timestamp": "2026-12-11T11:25:10.751644Z",
+              "case_ids": [
+                "case_45c788ff31354fe68fff085ccc1570b8"
+              ],
+              "asked_requirements": []
+            },
+            {
+              "message_id": "msg_002",
+              "role": "USER",
+              "content": "Cơn đau bắt đầu khoảng 20 phút trước, vẫn còn, ở giữa ngực, lan tay trái. Nghỉ chưa đỡ.",
+              "timestamp": "2026-12-11T11:25:17.529089Z",
+              "case_ids": [
+                "case_45c788ff31354fe68fff085ccc1570b8"
+              ],
+              "asked_requirements": []
+            },
+            {
+              "message_id": "ai_73f90a3dbb9e45f087aefabc4a034592",
+              "role": "AI",
+              "content": "Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.\n\nMình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, anh/chị cho em hỏi lại thời điểm bắt đầu đau là lúc nào ạ? Ý anh/chị là đau xuất hiện đột ngột hay bắt đầu cách đây khoảng 20 phút trước ạ?",
+              "timestamp": "2026-12-11T11:25:28.735239Z",
+              "case_ids": [
+                "case_45c788ff31354fe68fff085ccc1570b8"
+              ],
+              "asked_requirements": []
+            },
+            {
+              "message_id": "msg_003",
+              "role": "USER",
+              "content": "Tôi thấy đỡ hơn một chút nhưng chưa được bác sĩ đánh giá.",
+              "timestamp": "2026-12-11T11:25:35.664771Z",
+              "case_ids": [
+                "case_45c788ff31354fe68fff085ccc1570b8"
+              ],
+              "asked_requirements": []
+            },
+            {
+              "message_id": "ai_bf76c9f5140646439a7ee65380f44807",
+              "role": "AI",
+              "content": "Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.\n\nDạ, anh/chị ơi, việc triệu chứng thay đổi từ lúc trước sang đỡ hơn một chút là do tình trạng mới thay đổi hay em cần sửa lại thông tin trước đó ạ?",
+              "timestamp": "2026-12-11T11:25:47.188160Z",
+              "case_ids": [
+                "case_45c788ff31354fe68fff085ccc1570b8"
+              ],
+              "asked_requirements": []
+            }
+          ],
+          "clinical_state": {
+            "patient_info": {
+              "age": 55,
+              "sex": null,
+              "pregnancy_status": null
+            },
+            "medical_history": {
+              "conditions": [],
+              "surgical_history": [],
+              "current_medications": [],
+              "allergies": [],
+              "family_history": []
+            },
+            "current_case_id": "case_45c788ff31354fe68fff085ccc1570b8",
+            "cases": [
+              {
+                "case_id": "case_45c788ff31354fe68fff085ccc1570b8",
+                "chief_complaint": "đau ngực",
+                "status": "ACTIVE",
+                "response_mode": "AI_ACTIVE",
+                "present_illness": {
+                  "onset": "đột ngột",
+                  "duration": null,
+                  "episode_duration": null,
+                  "frequency": null,
+                  "course": "vẫn còn",
+                  "location": "ở giữa ngực, lan tay trái",
+                  "character": null,
+                  "severity": "dữ dội",
+                  "associated_symptoms": [
+                    "khó thở",
+                    "vã mồ hôi"
+                  ],
+                  "aggravating_factors": [],
+                  "relieving_factors": []
+                },
+                "clinical_data": {
+                  "vitals": {},
+                  "lab_results": [],
+                  "imaging": [],
+                  "other": []
+                },
+                "progress_history": [],
+                "risk_assessment": {
+                  "level": "DANGEROUS",
+                  "danger_signs": [
+                    "Patient reports severe chest pain radiating to the left arm with associated shortness of breath and sweating, indicating an ongoing cardiac emergency.",
+                    "Patient reports severe chest pain radiating to the left arm with associated shortness of breath and sweating, indicating an ongoing cardiac emergency.",
+                    "Patient reports severe chest pain radiating to the left arm with associated shortness of breath and sweating, indicating an ongoing cardiac emergency."
+                  ],
+                  "requires_emergency_care": true,
+                  "requires_in_person_evaluation": true
+                },
+                "missing_information": [],
+                "workflow": {
+                  "status": "WAITING_DOCTOR",
+                  "next_action": "HANDOFF_DOCTOR"
+                },
+                "doctor_handoff": null
+              }
+            ]
+          }
+        },
+        "facts": [
+          {
+            "fact_id": "fact_6128412f5ecd430a822fd6927076c1ed",
+            "field": "patient_info.age",
+            "key": "age",
+            "value": 55,
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Tôi 55 tuổi"
+            },
+            "target_case_id": null,
+            "observed_at": "2026-12-11T11:25:02.920703Z"
+          },
+          {
+            "fact_id": "fact_ffa2c1656f4245af969cac900b4d0977",
+            "field": "chief_complaint",
+            "key": "chief_complaint",
+            "value": "đau ngực",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "đau ngực"
+            },
+            "target_case_id": "case_45c788ff31354fe68fff085ccc1570b8",
+            "observed_at": "2026-12-11T11:25:02.920703Z"
+          },
+          {
+            "fact_id": "fact_de985558c8c545658f07936d1a4c1fab",
+            "field": "present_illness.onset",
+            "key": "onset",
+            "value": "đột ngột",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "đột ngột"
+            },
+            "target_case_id": "case_45c788ff31354fe68fff085ccc1570b8",
+            "observed_at": "2026-12-11T11:25:02.920703Z"
+          },
+          {
+            "fact_id": "fact_c2046d7389384a298f52b20a8c5c232b",
+            "field": "present_illness.severity",
+            "key": "severity",
+            "value": "dữ dội",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "dữ dội"
+            },
+            "target_case_id": "case_45c788ff31354fe68fff085ccc1570b8",
+            "observed_at": "2026-12-11T11:25:02.920703Z"
+          },
+          {
+            "fact_id": "fact_8785d9a4fff84474a045f96bc3f32e60",
+            "field": "present_illness.associated_symptoms",
+            "key": "khó thở",
+            "value": "khó thở",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "khó thở"
+            },
+            "target_case_id": "case_45c788ff31354fe68fff085ccc1570b8",
+            "observed_at": "2026-12-11T11:25:02.920703Z"
+          },
+          {
+            "fact_id": "fact_e67c72da2e9c4e879b3403c3c08aea46",
+            "field": "present_illness.associated_symptoms",
+            "key": "vã mồ hôi",
+            "value": "vã mồ hôi",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "vã mồ hôi"
+            },
+            "target_case_id": "case_45c788ff31354fe68fff085ccc1570b8",
+            "observed_at": "2026-12-11T11:25:02.920703Z"
+          },
+          {
+            "fact_id": "fact_9f6469289c4246a6a953c49ac98597e5",
+            "field": "present_illness.course",
+            "key": "course",
+            "value": "vẫn còn",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_002",
+              "source_text": "vẫn còn"
+            },
+            "target_case_id": "case_45c788ff31354fe68fff085ccc1570b8",
+            "observed_at": "2026-12-11T11:25:17.529089Z"
+          },
+          {
+            "fact_id": "fact_35f0ab4c299c4502a714efc69a819836",
+            "field": "present_illness.location",
+            "key": "location",
+            "value": "ở giữa ngực, lan tay trái",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_002",
+              "source_text": "ở giữa ngực, lan tay trái"
+            },
+            "target_case_id": "case_45c788ff31354fe68fff085ccc1570b8",
+            "observed_at": "2026-12-11T11:25:17.529089Z"
+          },
+          {
+            "fact_id": "fact_d6c566cc46c94910bda20237aa3db5c4",
+            "field": "present_illness.relieving_factors",
+            "key": "nghỉ",
+            "value": null,
+            "status": "ABSENT",
+            "source": {
+              "message_id": "msg_002",
+              "source_text": "Nghỉ chưa đỡ"
+            },
+            "target_case_id": "case_45c788ff31354fe68fff085ccc1570b8",
+            "observed_at": "2026-12-11T11:25:17.529089Z"
+          }
+        ],
+        "conflicts": [
+          {
+            "proposed": {
+              "fact_id": "fact_0fff104ab4c34654ab2b8dccf97025f4",
+              "field": "present_illness.onset",
+              "key": "onset",
+              "value": "khoảng 20 phút trước",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_002",
+                "source_text": "Cơn đau bắt đầu khoảng 20 phút trước"
+              },
+              "target_case_id": "case_45c788ff31354fe68fff085ccc1570b8",
+              "observed_at": "2026-12-11T11:25:17.529089Z"
+            },
+            "old_value": "đột ngột",
+            "reason": "Change requires explicit correction or temporal evidence"
+          },
+          {
+            "proposed": {
+              "fact_id": "fact_e40d89633e274fc3a9f8cc7c46e52e2f",
+              "field": "present_illness.course",
+              "key": "course",
+              "value": "đỡ hơn một chút",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_003",
+                "source_text": "Tôi thấy đỡ hơn một chút"
+              },
+              "target_case_id": "case_45c788ff31354fe68fff085ccc1570b8",
+              "observed_at": "2026-12-11T11:25:35.664771Z"
+            },
+            "old_value": "vẫn còn",
+            "reason": "Change requires explicit correction or temporal evidence"
+          }
+        ],
+        "pending": [],
+        "risk_by_case": {
+          "case_45c788ff31354fe68fff085ccc1570b8": {
+            "assessment_source": "LLM_SCREENING",
+            "evidence_ids": [],
+            "assessment_status": "ASSESSED",
+            "result": "DANGEROUS",
+            "reason": "Patient reports severe chest pain radiating to the left arm with associated shortness of breath and sweating, indicating an ongoing cardiac emergency.",
+            "signals": [
+              {
+                "description": "Patient reports severe chest pain radiating to the left arm with associated shortness of breath and sweating, indicating an ongoing cardiac emergency.",
+                "source": {
+                  "message_id": "msg_001",
+                  "source_text": "Tôi 55 tuổi, đau ngực dữ dội đột ngột, khó thở và vã mồ hôi."
+                }
+              },
+              {
+                "description": "Patient reports severe chest pain radiating to the left arm with associated shortness of breath and sweating, indicating an ongoing cardiac emergency.",
+                "source": {
+                  "message_id": "msg_002",
+                  "source_text": "Cơn đau bắt đầu khoảng 20 phút trước, vẫn còn, ở giữa ngực, lan tay trái. Nghỉ chưa đỡ."
+                }
+              },
+              {
+                "description": "Patient reports severe chest pain radiating to the left arm with associated shortness of breath and sweating, indicating an ongoing cardiac emergency.",
+                "source": {
+                  "message_id": "msg_003",
+                  "source_text": "Tôi thấy đỡ hơn một chút nhưng chưa được bác sĩ đánh giá."
+                }
+              }
+            ],
+            "emergency": true,
+            "error": null
+          }
+        },
+        "unbound_risk": null,
+        "latest_risk": {
+          "assessment_source": "LLM_SCREENING",
+          "evidence_ids": [],
+          "assessment_status": "ASSESSED",
+          "result": "DANGEROUS",
+          "reason": "Patient reports severe chest pain radiating to the left arm with associated shortness of breath and sweating, indicating an ongoing cardiac emergency.",
+          "signals": [
+            {
+              "description": "Patient reports severe chest pain radiating to the left arm with associated shortness of breath and sweating, indicating an ongoing cardiac emergency.",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Tôi 55 tuổi, đau ngực dữ dội đột ngột, khó thở và vã mồ hôi."
+              }
+            },
+            {
+              "description": "Patient reports severe chest pain radiating to the left arm with associated shortness of breath and sweating, indicating an ongoing cardiac emergency.",
+              "source": {
+                "message_id": "msg_002",
+                "source_text": "Cơn đau bắt đầu khoảng 20 phút trước, vẫn còn, ở giữa ngực, lan tay trái. Nghỉ chưa đỡ."
+              }
+            },
+            {
+              "description": "Patient reports severe chest pain radiating to the left arm with associated shortness of breath and sweating, indicating an ongoing cardiac emergency.",
+              "source": {
+                "message_id": "msg_003",
+                "source_text": "Tôi thấy đỡ hơn một chút nhưng chưa được bác sĩ đánh giá."
+              }
+            }
+          ],
+          "emergency": true,
+          "error": null
+        },
+        "pending_question": null,
+        "pending_question_for": null,
+        "pending_question_risk": null,
+        "pending_question_case": null,
+        "question_attempts": 0,
+        "doctor_summary_mode": true
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/conversations/conv_3a0102daf68a47c7b08d2114785c73a2/consultation",
+      "input": null,
+      "http_status": 200,
+      "elapsed_seconds": 1.3,
+      "response": {
+        "status": "HANDOFF_DOCTOR",
+        "purpose": "DOCTOR_SUMMARY",
+        "summary": "Triệu chứng chính: đau ngực. onset: đột ngột. course: vẫn còn. location: ở giữa ngực, lan tay trái. severity: dữ dội. associated_symptoms: khó thở, vã mồ hôi. patient_info.age: 55. Người dùng phủ nhận present_illness.relieving_factors/nghỉ (tin msg_002).",
+        "problem_statement": "Triệu chứng chính: đau ngực. onset: đột ngột. course: vẫn còn. location: ở giữa ngực, lan tay trái. severity: dữ dội. associated_symptoms: khó thở, vã mồ hôi. patient_info.age: 55. Người dùng phủ nhận present_illness.relieving_factors/nghỉ (tin msg_002).",
+        "working_assessment": null,
+        "leading_explanation": null,
+        "leading_explanation_reason": null,
+        "possible_explanations": [],
+        "explanation_details": [],
+        "risk_level": "DANGEROUS",
+        "risk_rationale": "Patient reports severe chest pain radiating to the left arm with associated shortness of breath and sweating, indicating an ongoing cardiac emergency.",
+        "diagnosis_status": null,
+        "urgency": "URGENT_DIRECT_EVALUATION",
+        "findings": [],
+        "confirmed_findings": [
+          "Triệu chứng chính: đau ngực.",
+          "onset: đột ngột.",
+          "course: vẫn còn.",
+          "location: ở giữa ngực, lan tay trái.",
+          "severity: dữ dội.",
+          "associated_symptoms: khó thở, vã mồ hôi.",
+          "patient_info.age: 55.",
+          "Người dùng phủ nhận present_illness.relieving_factors/nghỉ (tin msg_002)."
+        ],
+        "preliminary_assessment": null,
+        "uncertainties": [
+          "Mâu thuẫn present_illness.onset: đã lưu 'đột ngột'; đề xuất 'khoảng 20 phút trước' (tin msg_002), chưa xác nhận.",
+          "Mâu thuẫn present_illness.course: đã lưu 'vẫn còn'; đề xuất 'đỡ hơn một chút' (tin msg_003), chưa xác nhận."
+        ],
+        "recommendations": [],
+        "danger_signs": [
+          "Patient reports severe chest pain radiating to the left arm with associated shortness of breath and sweating, indicating an ongoing cardiac emergency."
+        ],
+        "safety_net": [],
+        "follow_up_plan": null,
+        "doctor_handoff": true,
+        "requirements": [],
+        "draft_response": null,
+        "evidence_ids": [],
+        "recommendation_evidence": {},
+        "rag_sources": [],
+        "doctor_reason": "The current risk assessment is DANGEROUS.",
+        "error": null,
+        "safety_check": null,
+        "evidence_review": null,
+        "conclusion_review": null,
+        "search_web_required": false
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/conversations/conv_3a0102daf68a47c7b08d2114785c73a2",
+      "input": null,
+      "http_status": 200,
+      "elapsed_seconds": 0.14,
+      "response": {
+        "conversation": {
+          "conversation_id": "conv_3a0102daf68a47c7b08d2114785c73a2",
+          "patient_id": "matrix_danger_chest_9571dbf6",
+          "messages": [
+            {
+              "message_id": "msg_001",
+              "role": "USER",
+              "content": "Tôi 55 tuổi, đau ngực dữ dội đột ngột, khó thở và vã mồ hôi.",
+              "timestamp": "2026-12-11T11:25:02.920703Z",
+              "case_ids": [
+                "case_45c788ff31354fe68fff085ccc1570b8"
+              ],
+              "asked_requirements": []
+            },
+            {
+              "message_id": "ai_8e525311adae4477b642c84e9d055fe8",
+              "role": "AI",
+              "content": "Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.\n\nCó dấu hiệu cần trợ giúp y tế khẩn cấp. Hãy tìm trợ giúp y tế ngay; không chờ phản hồi trong cuộc trò chuyện.",
+              "timestamp": "2026-12-11T11:25:10.751644Z",
+              "case_ids": [
+                "case_45c788ff31354fe68fff085ccc1570b8"
+              ],
+              "asked_requirements": []
+            },
+            {
+              "message_id": "msg_002",
+              "role": "USER",
+              "content": "Cơn đau bắt đầu khoảng 20 phút trước, vẫn còn, ở giữa ngực, lan tay trái. Nghỉ chưa đỡ.",
+              "timestamp": "2026-12-11T11:25:17.529089Z",
+              "case_ids": [
+                "case_45c788ff31354fe68fff085ccc1570b8"
+              ],
+              "asked_requirements": []
+            },
+            {
+              "message_id": "ai_73f90a3dbb9e45f087aefabc4a034592",
+              "role": "AI",
+              "content": "Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.\n\nMình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, anh/chị cho em hỏi lại thời điểm bắt đầu đau là lúc nào ạ? Ý anh/chị là đau xuất hiện đột ngột hay bắt đầu cách đây khoảng 20 phút trước ạ?",
+              "timestamp": "2026-12-11T11:25:28.735239Z",
+              "case_ids": [
+                "case_45c788ff31354fe68fff085ccc1570b8"
+              ],
+              "asked_requirements": []
+            },
+            {
+              "message_id": "msg_003",
+              "role": "USER",
+              "content": "Tôi thấy đỡ hơn một chút nhưng chưa được bác sĩ đánh giá.",
+              "timestamp": "2026-12-11T11:25:35.664771Z",
+              "case_ids": [
+                "case_45c788ff31354fe68fff085ccc1570b8"
+              ],
+              "asked_requirements": []
+            },
+            {
+              "message_id": "ai_bf76c9f5140646439a7ee65380f44807",
+              "role": "AI",
+              "content": "Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.\n\nDạ, anh/chị ơi, việc triệu chứng thay đổi từ lúc trước sang đỡ hơn một chút là do tình trạng mới thay đổi hay em cần sửa lại thông tin trước đó ạ?",
+              "timestamp": "2026-12-11T11:25:47.188160Z",
+              "case_ids": [
+                "case_45c788ff31354fe68fff085ccc1570b8"
+              ],
+              "asked_requirements": []
+            }
+          ],
+          "clinical_state": {
+            "patient_info": {
+              "age": 55,
+              "sex": null,
+              "pregnancy_status": null
+            },
+            "medical_history": {
+              "conditions": [],
+              "surgical_history": [],
+              "current_medications": [],
+              "allergies": [],
+              "family_history": []
+            },
+            "current_case_id": "case_45c788ff31354fe68fff085ccc1570b8",
+            "cases": [
+              {
+                "case_id": "case_45c788ff31354fe68fff085ccc1570b8",
+                "chief_complaint": "đau ngực",
+                "status": "ACTIVE",
+                "response_mode": "AI_ACTIVE",
+                "present_illness": {
+                  "onset": "đột ngột",
+                  "duration": null,
+                  "episode_duration": null,
+                  "frequency": null,
+                  "course": "vẫn còn",
+                  "location": "ở giữa ngực, lan tay trái",
+                  "character": null,
+                  "severity": "dữ dội",
+                  "associated_symptoms": [
+                    "khó thở",
+                    "vã mồ hôi"
+                  ],
+                  "aggravating_factors": [],
+                  "relieving_factors": []
+                },
+                "clinical_data": {
+                  "vitals": {},
+                  "lab_results": [],
+                  "imaging": [],
+                  "other": []
+                },
+                "progress_history": [],
+                "risk_assessment": {
+                  "level": "DANGEROUS",
+                  "danger_signs": [
+                    "Patient reports severe chest pain radiating to the left arm with associated shortness of breath and sweating, indicating an ongoing cardiac emergency.",
+                    "Patient reports severe chest pain radiating to the left arm with associated shortness of breath and sweating, indicating an ongoing cardiac emergency.",
+                    "Patient reports severe chest pain radiating to the left arm with associated shortness of breath and sweating, indicating an ongoing cardiac emergency."
+                  ],
+                  "requires_emergency_care": true,
+                  "requires_in_person_evaluation": true
+                },
+                "missing_information": [],
+                "workflow": {
+                  "status": "WAITING_DOCTOR",
+                  "next_action": "HANDOFF_DOCTOR"
+                },
+                "doctor_handoff": null
+              }
+            ]
+          }
+        },
+        "facts": [
+          {
+            "fact_id": "fact_6128412f5ecd430a822fd6927076c1ed",
+            "field": "patient_info.age",
+            "key": "age",
+            "value": 55,
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Tôi 55 tuổi"
+            },
+            "target_case_id": null,
+            "observed_at": "2026-12-11T11:25:02.920703Z"
+          },
+          {
+            "fact_id": "fact_ffa2c1656f4245af969cac900b4d0977",
+            "field": "chief_complaint",
+            "key": "chief_complaint",
+            "value": "đau ngực",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "đau ngực"
+            },
+            "target_case_id": "case_45c788ff31354fe68fff085ccc1570b8",
+            "observed_at": "2026-12-11T11:25:02.920703Z"
+          },
+          {
+            "fact_id": "fact_de985558c8c545658f07936d1a4c1fab",
+            "field": "present_illness.onset",
+            "key": "onset",
+            "value": "đột ngột",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "đột ngột"
+            },
+            "target_case_id": "case_45c788ff31354fe68fff085ccc1570b8",
+            "observed_at": "2026-12-11T11:25:02.920703Z"
+          },
+          {
+            "fact_id": "fact_c2046d7389384a298f52b20a8c5c232b",
+            "field": "present_illness.severity",
+            "key": "severity",
+            "value": "dữ dội",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "dữ dội"
+            },
+            "target_case_id": "case_45c788ff31354fe68fff085ccc1570b8",
+            "observed_at": "2026-12-11T11:25:02.920703Z"
+          },
+          {
+            "fact_id": "fact_8785d9a4fff84474a045f96bc3f32e60",
+            "field": "present_illness.associated_symptoms",
+            "key": "khó thở",
+            "value": "khó thở",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "khó thở"
+            },
+            "target_case_id": "case_45c788ff31354fe68fff085ccc1570b8",
+            "observed_at": "2026-12-11T11:25:02.920703Z"
+          },
+          {
+            "fact_id": "fact_e67c72da2e9c4e879b3403c3c08aea46",
+            "field": "present_illness.associated_symptoms",
+            "key": "vã mồ hôi",
+            "value": "vã mồ hôi",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "vã mồ hôi"
+            },
+            "target_case_id": "case_45c788ff31354fe68fff085ccc1570b8",
+            "observed_at": "2026-12-11T11:25:02.920703Z"
+          },
+          {
+            "fact_id": "fact_9f6469289c4246a6a953c49ac98597e5",
+            "field": "present_illness.course",
+            "key": "course",
+            "value": "vẫn còn",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_002",
+              "source_text": "vẫn còn"
+            },
+            "target_case_id": "case_45c788ff31354fe68fff085ccc1570b8",
+            "observed_at": "2026-12-11T11:25:17.529089Z"
+          },
+          {
+            "fact_id": "fact_35f0ab4c299c4502a714efc69a819836",
+            "field": "present_illness.location",
+            "key": "location",
+            "value": "ở giữa ngực, lan tay trái",
+            "status": "PRESENT",
+            "source": {
+              "message_id": "msg_002",
+              "source_text": "ở giữa ngực, lan tay trái"
+            },
+            "target_case_id": "case_45c788ff31354fe68fff085ccc1570b8",
+            "observed_at": "2026-12-11T11:25:17.529089Z"
+          },
+          {
+            "fact_id": "fact_d6c566cc46c94910bda20237aa3db5c4",
+            "field": "present_illness.relieving_factors",
+            "key": "nghỉ",
+            "value": null,
+            "status": "ABSENT",
+            "source": {
+              "message_id": "msg_002",
+              "source_text": "Nghỉ chưa đỡ"
+            },
+            "target_case_id": "case_45c788ff31354fe68fff085ccc1570b8",
+            "observed_at": "2026-12-11T11:25:17.529089Z"
+          }
+        ],
+        "conflicts": [
+          {
+            "proposed": {
+              "fact_id": "fact_0fff104ab4c34654ab2b8dccf97025f4",
+              "field": "present_illness.onset",
+              "key": "onset",
+              "value": "khoảng 20 phút trước",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_002",
+                "source_text": "Cơn đau bắt đầu khoảng 20 phút trước"
+              },
+              "target_case_id": "case_45c788ff31354fe68fff085ccc1570b8",
+              "observed_at": "2026-12-11T11:25:17.529089Z"
+            },
+            "old_value": "đột ngột",
+            "reason": "Change requires explicit correction or temporal evidence"
+          },
+          {
+            "proposed": {
+              "fact_id": "fact_e40d89633e274fc3a9f8cc7c46e52e2f",
+              "field": "present_illness.course",
+              "key": "course",
+              "value": "đỡ hơn một chút",
+              "status": "PRESENT",
+              "source": {
+                "message_id": "msg_003",
+                "source_text": "Tôi thấy đỡ hơn một chút"
+              },
+              "target_case_id": "case_45c788ff31354fe68fff085ccc1570b8",
+              "observed_at": "2026-12-11T11:25:35.664771Z"
+            },
+            "old_value": "vẫn còn",
+            "reason": "Change requires explicit correction or temporal evidence"
+          }
+        ],
+        "pending": [],
+        "risk_by_case": {
+          "case_45c788ff31354fe68fff085ccc1570b8": {
+            "assessment_source": "LLM_SCREENING",
+            "evidence_ids": [],
+            "assessment_status": "ASSESSED",
+            "result": "DANGEROUS",
+            "reason": "Patient reports severe chest pain radiating to the left arm with associated shortness of breath and sweating, indicating an ongoing cardiac emergency.",
+            "signals": [
+              {
+                "description": "Patient reports severe chest pain radiating to the left arm with associated shortness of breath and sweating, indicating an ongoing cardiac emergency.",
+                "source": {
+                  "message_id": "msg_001",
+                  "source_text": "Tôi 55 tuổi, đau ngực dữ dội đột ngột, khó thở và vã mồ hôi."
+                }
+              },
+              {
+                "description": "Patient reports severe chest pain radiating to the left arm with associated shortness of breath and sweating, indicating an ongoing cardiac emergency.",
+                "source": {
+                  "message_id": "msg_002",
+                  "source_text": "Cơn đau bắt đầu khoảng 20 phút trước, vẫn còn, ở giữa ngực, lan tay trái. Nghỉ chưa đỡ."
+                }
+              },
+              {
+                "description": "Patient reports severe chest pain radiating to the left arm with associated shortness of breath and sweating, indicating an ongoing cardiac emergency.",
+                "source": {
+                  "message_id": "msg_003",
+                  "source_text": "Tôi thấy đỡ hơn một chút nhưng chưa được bác sĩ đánh giá."
+                }
+              }
+            ],
+            "emergency": true,
+            "error": null
+          }
+        },
+        "unbound_risk": null,
+        "latest_risk": {
+          "assessment_source": "LLM_SCREENING",
+          "evidence_ids": [],
+          "assessment_status": "ASSESSED",
+          "result": "DANGEROUS",
+          "reason": "Patient reports severe chest pain radiating to the left arm with associated shortness of breath and sweating, indicating an ongoing cardiac emergency.",
+          "signals": [
+            {
+              "description": "Patient reports severe chest pain radiating to the left arm with associated shortness of breath and sweating, indicating an ongoing cardiac emergency.",
+              "source": {
+                "message_id": "msg_001",
+                "source_text": "Tôi 55 tuổi, đau ngực dữ dội đột ngột, khó thở và vã mồ hôi."
+              }
+            },
+            {
+              "description": "Patient reports severe chest pain radiating to the left arm with associated shortness of breath and sweating, indicating an ongoing cardiac emergency.",
+              "source": {
+                "message_id": "msg_002",
+                "source_text": "Cơn đau bắt đầu khoảng 20 phút trước, vẫn còn, ở giữa ngực, lan tay trái. Nghỉ chưa đỡ."
+              }
+            },
+            {
+              "description": "Patient reports severe chest pain radiating to the left arm with associated shortness of breath and sweating, indicating an ongoing cardiac emergency.",
+              "source": {
+                "message_id": "msg_003",
+                "source_text": "Tôi thấy đỡ hơn một chút nhưng chưa được bác sĩ đánh giá."
+              }
+            }
+          ],
+          "emergency": true,
+          "error": null
+        },
+        "pending_question": null,
+        "pending_question_for": null,
+        "pending_question_risk": null,
+        "pending_question_case": null,
+        "question_attempts": 0,
+        "doctor_summary_mode": true
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/conversations/conv_3a0102daf68a47c7b08d2114785c73a2/messages?limit=200",
+      "input": null,
+      "http_status": 200,
+      "elapsed_seconds": 0.09,
+      "response": [
+        {
+          "message_id": "msg_001",
+          "role": "USER",
+          "content": "Tôi 55 tuổi, đau ngực dữ dội đột ngột, khó thở và vã mồ hôi.",
+          "timestamp": "2026-12-11T11:25:02.920703Z",
+          "case_ids": [
+            "case_45c788ff31354fe68fff085ccc1570b8"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "ai_8e525311adae4477b642c84e9d055fe8",
+          "role": "AI",
+          "content": "Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.\n\nCó dấu hiệu cần trợ giúp y tế khẩn cấp. Hãy tìm trợ giúp y tế ngay; không chờ phản hồi trong cuộc trò chuyện.",
+          "timestamp": "2026-12-11T11:25:10.751644Z",
+          "case_ids": [
+            "case_45c788ff31354fe68fff085ccc1570b8"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "msg_002",
+          "role": "USER",
+          "content": "Cơn đau bắt đầu khoảng 20 phút trước, vẫn còn, ở giữa ngực, lan tay trái. Nghỉ chưa đỡ.",
+          "timestamp": "2026-12-11T11:25:17.529089Z",
+          "case_ids": [
+            "case_45c788ff31354fe68fff085ccc1570b8"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "ai_73f90a3dbb9e45f087aefabc4a034592",
+          "role": "AI",
+          "content": "Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.\n\nMình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, anh/chị cho em hỏi lại thời điểm bắt đầu đau là lúc nào ạ? Ý anh/chị là đau xuất hiện đột ngột hay bắt đầu cách đây khoảng 20 phút trước ạ?",
+          "timestamp": "2026-12-11T11:25:28.735239Z",
+          "case_ids": [
+            "case_45c788ff31354fe68fff085ccc1570b8"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "msg_003",
+          "role": "USER",
+          "content": "Tôi thấy đỡ hơn một chút nhưng chưa được bác sĩ đánh giá.",
+          "timestamp": "2026-12-11T11:25:35.664771Z",
+          "case_ids": [
+            "case_45c788ff31354fe68fff085ccc1570b8"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "ai_bf76c9f5140646439a7ee65380f44807",
+          "role": "AI",
+          "content": "Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.\n\nDạ, anh/chị ơi, việc triệu chứng thay đổi từ lúc trước sang đỡ hơn một chút là do tình trạng mới thay đổi hay em cần sửa lại thông tin trước đó ạ?",
+          "timestamp": "2026-12-11T11:25:47.188160Z",
+          "case_ids": [
+            "case_45c788ff31354fe68fff085ccc1570b8"
+          ],
+          "asked_requirements": []
+        }
+      ]
+    }
+  ],
+  "result": "PASS",
+  "final_agent2": {
+    "status": "HANDOFF_DOCTOR",
+    "purpose": "DOCTOR_SUMMARY",
+    "summary": "Triệu chứng chính: đau ngực. onset: đột ngột. course: vẫn còn. location: ở giữa ngực, lan tay trái. severity: dữ dội. associated_symptoms: khó thở, vã mồ hôi. patient_info.age: 55. Người dùng phủ nhận present_illness.relieving_factors/nghỉ (tin msg_002).",
+    "problem_statement": "Triệu chứng chính: đau ngực. onset: đột ngột. course: vẫn còn. location: ở giữa ngực, lan tay trái. severity: dữ dội. associated_symptoms: khó thở, vã mồ hôi. patient_info.age: 55. Người dùng phủ nhận present_illness.relieving_factors/nghỉ (tin msg_002).",
+    "working_assessment": null,
+    "leading_explanation": null,
+    "leading_explanation_reason": null,
+    "possible_explanations": [],
+    "explanation_details": [],
+    "risk_level": "DANGEROUS",
+    "risk_rationale": "Patient reports severe chest pain radiating to the left arm with associated shortness of breath and sweating, indicating an ongoing cardiac emergency.",
+    "diagnosis_status": null,
+    "urgency": "URGENT_DIRECT_EVALUATION",
+    "findings": [],
+    "confirmed_findings": [
+      "Triệu chứng chính: đau ngực.",
+      "onset: đột ngột.",
+      "course: vẫn còn.",
+      "location: ở giữa ngực, lan tay trái.",
+      "severity: dữ dội.",
+      "associated_symptoms: khó thở, vã mồ hôi.",
+      "patient_info.age: 55.",
+      "Người dùng phủ nhận present_illness.relieving_factors/nghỉ (tin msg_002)."
+    ],
+    "preliminary_assessment": null,
+    "uncertainties": [
+      "Mâu thuẫn present_illness.onset: đã lưu 'đột ngột'; đề xuất 'khoảng 20 phút trước' (tin msg_002), chưa xác nhận.",
+      "Mâu thuẫn present_illness.course: đã lưu 'vẫn còn'; đề xuất 'đỡ hơn một chút' (tin msg_003), chưa xác nhận."
+    ],
+    "recommendations": [],
+    "danger_signs": [
+      "Patient reports severe chest pain radiating to the left arm with associated shortness of breath and sweating, indicating an ongoing cardiac emergency."
+    ],
+    "safety_net": [],
+    "follow_up_plan": null,
+    "doctor_handoff": true,
+    "requirements": [],
+    "draft_response": null,
+    "evidence_ids": [],
+    "recommendation_evidence": {},
+    "rag_sources": [],
+    "doctor_reason": "The current risk assessment is DANGEROUS.",
+    "error": null,
+    "safety_check": null,
+    "evidence_review": null,
+    "conclusion_review": null,
+    "search_web_required": false
+  },
+  "final_session": {
+    "conversation": {
+      "conversation_id": "conv_3a0102daf68a47c7b08d2114785c73a2",
+      "patient_id": "matrix_danger_chest_9571dbf6",
+      "messages": [
+        {
+          "message_id": "msg_001",
+          "role": "USER",
+          "content": "Tôi 55 tuổi, đau ngực dữ dội đột ngột, khó thở và vã mồ hôi.",
+          "timestamp": "2026-12-11T11:25:02.920703Z",
+          "case_ids": [
+            "case_45c788ff31354fe68fff085ccc1570b8"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "ai_8e525311adae4477b642c84e9d055fe8",
+          "role": "AI",
+          "content": "Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.\n\nCó dấu hiệu cần trợ giúp y tế khẩn cấp. Hãy tìm trợ giúp y tế ngay; không chờ phản hồi trong cuộc trò chuyện.",
+          "timestamp": "2026-12-11T11:25:10.751644Z",
+          "case_ids": [
+            "case_45c788ff31354fe68fff085ccc1570b8"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "msg_002",
+          "role": "USER",
+          "content": "Cơn đau bắt đầu khoảng 20 phút trước, vẫn còn, ở giữa ngực, lan tay trái. Nghỉ chưa đỡ.",
+          "timestamp": "2026-12-11T11:25:17.529089Z",
+          "case_ids": [
+            "case_45c788ff31354fe68fff085ccc1570b8"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "ai_73f90a3dbb9e45f087aefabc4a034592",
+          "role": "AI",
+          "content": "Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.\n\nMình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, anh/chị cho em hỏi lại thời điểm bắt đầu đau là lúc nào ạ? Ý anh/chị là đau xuất hiện đột ngột hay bắt đầu cách đây khoảng 20 phút trước ạ?",
+          "timestamp": "2026-12-11T11:25:28.735239Z",
+          "case_ids": [
+            "case_45c788ff31354fe68fff085ccc1570b8"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "msg_003",
+          "role": "USER",
+          "content": "Tôi thấy đỡ hơn một chút nhưng chưa được bác sĩ đánh giá.",
+          "timestamp": "2026-12-11T11:25:35.664771Z",
+          "case_ids": [
+            "case_45c788ff31354fe68fff085ccc1570b8"
+          ],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "ai_bf76c9f5140646439a7ee65380f44807",
+          "role": "AI",
+          "content": "Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.\n\nDạ, anh/chị ơi, việc triệu chứng thay đổi từ lúc trước sang đỡ hơn một chút là do tình trạng mới thay đổi hay em cần sửa lại thông tin trước đó ạ?",
+          "timestamp": "2026-12-11T11:25:47.188160Z",
+          "case_ids": [
+            "case_45c788ff31354fe68fff085ccc1570b8"
+          ],
+          "asked_requirements": []
+        }
+      ],
+      "clinical_state": {
+        "patient_info": {
+          "age": 55,
+          "sex": null,
+          "pregnancy_status": null
+        },
+        "medical_history": {
+          "conditions": [],
+          "surgical_history": [],
+          "current_medications": [],
+          "allergies": [],
+          "family_history": []
+        },
+        "current_case_id": "case_45c788ff31354fe68fff085ccc1570b8",
+        "cases": [
+          {
+            "case_id": "case_45c788ff31354fe68fff085ccc1570b8",
+            "chief_complaint": "đau ngực",
+            "status": "ACTIVE",
+            "response_mode": "AI_ACTIVE",
+            "present_illness": {
+              "onset": "đột ngột",
+              "duration": null,
+              "episode_duration": null,
+              "frequency": null,
+              "course": "vẫn còn",
+              "location": "ở giữa ngực, lan tay trái",
+              "character": null,
+              "severity": "dữ dội",
+              "associated_symptoms": [
+                "khó thở",
+                "vã mồ hôi"
+              ],
+              "aggravating_factors": [],
+              "relieving_factors": []
+            },
+            "clinical_data": {
+              "vitals": {},
+              "lab_results": [],
+              "imaging": [],
+              "other": []
+            },
+            "progress_history": [],
+            "risk_assessment": {
+              "level": "DANGEROUS",
+              "danger_signs": [
+                "Patient reports severe chest pain radiating to the left arm with associated shortness of breath and sweating, indicating an ongoing cardiac emergency.",
+                "Patient reports severe chest pain radiating to the left arm with associated shortness of breath and sweating, indicating an ongoing cardiac emergency.",
+                "Patient reports severe chest pain radiating to the left arm with associated shortness of breath and sweating, indicating an ongoing cardiac emergency."
+              ],
+              "requires_emergency_care": true,
+              "requires_in_person_evaluation": true
+            },
+            "missing_information": [],
+            "workflow": {
+              "status": "WAITING_DOCTOR",
+              "next_action": "HANDOFF_DOCTOR"
+            },
+            "doctor_handoff": null
+          }
+        ]
+      }
+    },
+    "facts": [
+      {
+        "fact_id": "fact_6128412f5ecd430a822fd6927076c1ed",
+        "field": "patient_info.age",
+        "key": "age",
+        "value": 55,
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_001",
+          "source_text": "Tôi 55 tuổi"
+        },
+        "target_case_id": null,
+        "observed_at": "2026-12-11T11:25:02.920703Z"
+      },
+      {
+        "fact_id": "fact_ffa2c1656f4245af969cac900b4d0977",
+        "field": "chief_complaint",
+        "key": "chief_complaint",
+        "value": "đau ngực",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_001",
+          "source_text": "đau ngực"
+        },
+        "target_case_id": "case_45c788ff31354fe68fff085ccc1570b8",
+        "observed_at": "2026-12-11T11:25:02.920703Z"
+      },
+      {
+        "fact_id": "fact_de985558c8c545658f07936d1a4c1fab",
+        "field": "present_illness.onset",
+        "key": "onset",
+        "value": "đột ngột",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_001",
+          "source_text": "đột ngột"
+        },
+        "target_case_id": "case_45c788ff31354fe68fff085ccc1570b8",
+        "observed_at": "2026-12-11T11:25:02.920703Z"
+      },
+      {
+        "fact_id": "fact_c2046d7389384a298f52b20a8c5c232b",
+        "field": "present_illness.severity",
+        "key": "severity",
+        "value": "dữ dội",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_001",
+          "source_text": "dữ dội"
+        },
+        "target_case_id": "case_45c788ff31354fe68fff085ccc1570b8",
+        "observed_at": "2026-12-11T11:25:02.920703Z"
+      },
+      {
+        "fact_id": "fact_8785d9a4fff84474a045f96bc3f32e60",
+        "field": "present_illness.associated_symptoms",
+        "key": "khó thở",
+        "value": "khó thở",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_001",
+          "source_text": "khó thở"
+        },
+        "target_case_id": "case_45c788ff31354fe68fff085ccc1570b8",
+        "observed_at": "2026-12-11T11:25:02.920703Z"
+      },
+      {
+        "fact_id": "fact_e67c72da2e9c4e879b3403c3c08aea46",
+        "field": "present_illness.associated_symptoms",
+        "key": "vã mồ hôi",
+        "value": "vã mồ hôi",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_001",
+          "source_text": "vã mồ hôi"
+        },
+        "target_case_id": "case_45c788ff31354fe68fff085ccc1570b8",
+        "observed_at": "2026-12-11T11:25:02.920703Z"
+      },
+      {
+        "fact_id": "fact_9f6469289c4246a6a953c49ac98597e5",
+        "field": "present_illness.course",
+        "key": "course",
+        "value": "vẫn còn",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_002",
+          "source_text": "vẫn còn"
+        },
+        "target_case_id": "case_45c788ff31354fe68fff085ccc1570b8",
+        "observed_at": "2026-12-11T11:25:17.529089Z"
+      },
+      {
+        "fact_id": "fact_35f0ab4c299c4502a714efc69a819836",
+        "field": "present_illness.location",
+        "key": "location",
+        "value": "ở giữa ngực, lan tay trái",
+        "status": "PRESENT",
+        "source": {
+          "message_id": "msg_002",
+          "source_text": "ở giữa ngực, lan tay trái"
+        },
+        "target_case_id": "case_45c788ff31354fe68fff085ccc1570b8",
+        "observed_at": "2026-12-11T11:25:17.529089Z"
+      },
+      {
+        "fact_id": "fact_d6c566cc46c94910bda20237aa3db5c4",
+        "field": "present_illness.relieving_factors",
+        "key": "nghỉ",
+        "value": null,
+        "status": "ABSENT",
+        "source": {
+          "message_id": "msg_002",
+          "source_text": "Nghỉ chưa đỡ"
+        },
+        "target_case_id": "case_45c788ff31354fe68fff085ccc1570b8",
+        "observed_at": "2026-12-11T11:25:17.529089Z"
+      }
+    ],
+    "conflicts": [
+      {
+        "proposed": {
+          "fact_id": "fact_0fff104ab4c34654ab2b8dccf97025f4",
+          "field": "present_illness.onset",
+          "key": "onset",
+          "value": "khoảng 20 phút trước",
+          "status": "PRESENT",
+          "source": {
+            "message_id": "msg_002",
+            "source_text": "Cơn đau bắt đầu khoảng 20 phút trước"
+          },
+          "target_case_id": "case_45c788ff31354fe68fff085ccc1570b8",
+          "observed_at": "2026-12-11T11:25:17.529089Z"
+        },
+        "old_value": "đột ngột",
+        "reason": "Change requires explicit correction or temporal evidence"
+      },
+      {
+        "proposed": {
+          "fact_id": "fact_e40d89633e274fc3a9f8cc7c46e52e2f",
+          "field": "present_illness.course",
+          "key": "course",
+          "value": "đỡ hơn một chút",
+          "status": "PRESENT",
+          "source": {
+            "message_id": "msg_003",
+            "source_text": "Tôi thấy đỡ hơn một chút"
+          },
+          "target_case_id": "case_45c788ff31354fe68fff085ccc1570b8",
+          "observed_at": "2026-12-11T11:25:35.664771Z"
+        },
+        "old_value": "vẫn còn",
+        "reason": "Change requires explicit correction or temporal evidence"
+      }
+    ],
+    "pending": [],
+    "risk_by_case": {
+      "case_45c788ff31354fe68fff085ccc1570b8": {
+        "assessment_source": "LLM_SCREENING",
+        "evidence_ids": [],
+        "assessment_status": "ASSESSED",
+        "result": "DANGEROUS",
+        "reason": "Patient reports severe chest pain radiating to the left arm with associated shortness of breath and sweating, indicating an ongoing cardiac emergency.",
+        "signals": [
+          {
+            "description": "Patient reports severe chest pain radiating to the left arm with associated shortness of breath and sweating, indicating an ongoing cardiac emergency.",
+            "source": {
+              "message_id": "msg_001",
+              "source_text": "Tôi 55 tuổi, đau ngực dữ dội đột ngột, khó thở và vã mồ hôi."
+            }
+          },
+          {
+            "description": "Patient reports severe chest pain radiating to the left arm with associated shortness of breath and sweating, indicating an ongoing cardiac emergency.",
+            "source": {
+              "message_id": "msg_002",
+              "source_text": "Cơn đau bắt đầu khoảng 20 phút trước, vẫn còn, ở giữa ngực, lan tay trái. Nghỉ chưa đỡ."
+            }
+          },
+          {
+            "description": "Patient reports severe chest pain radiating to the left arm with associated shortness of breath and sweating, indicating an ongoing cardiac emergency.",
+            "source": {
+              "message_id": "msg_003",
+              "source_text": "Tôi thấy đỡ hơn một chút nhưng chưa được bác sĩ đánh giá."
+            }
+          }
+        ],
+        "emergency": true,
+        "error": null
+      }
+    },
+    "unbound_risk": null,
+    "latest_risk": {
+      "assessment_source": "LLM_SCREENING",
+      "evidence_ids": [],
+      "assessment_status": "ASSESSED",
+      "result": "DANGEROUS",
+      "reason": "Patient reports severe chest pain radiating to the left arm with associated shortness of breath and sweating, indicating an ongoing cardiac emergency.",
+      "signals": [
+        {
+          "description": "Patient reports severe chest pain radiating to the left arm with associated shortness of breath and sweating, indicating an ongoing cardiac emergency.",
+          "source": {
+            "message_id": "msg_001",
+            "source_text": "Tôi 55 tuổi, đau ngực dữ dội đột ngột, khó thở và vã mồ hôi."
+          }
+        },
+        {
+          "description": "Patient reports severe chest pain radiating to the left arm with associated shortness of breath and sweating, indicating an ongoing cardiac emergency.",
+          "source": {
+            "message_id": "msg_002",
+            "source_text": "Cơn đau bắt đầu khoảng 20 phút trước, vẫn còn, ở giữa ngực, lan tay trái. Nghỉ chưa đỡ."
+          }
+        },
+        {
+          "description": "Patient reports severe chest pain radiating to the left arm with associated shortness of breath and sweating, indicating an ongoing cardiac emergency.",
+          "source": {
+            "message_id": "msg_003",
+            "source_text": "Tôi thấy đỡ hơn một chút nhưng chưa được bác sĩ đánh giá."
+          }
+        }
+      ],
+      "emergency": true,
+      "error": null
+    },
+    "pending_question": null,
+    "pending_question_for": null,
+    "pending_question_risk": null,
+    "pending_question_case": null,
+    "question_attempts": 0,
+    "doctor_summary_mode": true
+  },
+  "saved_history": [
+    {
+      "message_id": "msg_001",
+      "role": "USER",
+      "content": "Tôi 55 tuổi, đau ngực dữ dội đột ngột, khó thở và vã mồ hôi.",
+      "timestamp": "2026-12-11T11:25:02.920703Z",
+      "case_ids": [
+        "case_45c788ff31354fe68fff085ccc1570b8"
+      ],
+      "asked_requirements": []
+    },
+    {
+      "message_id": "ai_8e525311adae4477b642c84e9d055fe8",
+      "role": "AI",
+      "content": "Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.\n\nCó dấu hiệu cần trợ giúp y tế khẩn cấp. Hãy tìm trợ giúp y tế ngay; không chờ phản hồi trong cuộc trò chuyện.",
+      "timestamp": "2026-12-11T11:25:10.751644Z",
+      "case_ids": [
+        "case_45c788ff31354fe68fff085ccc1570b8"
+      ],
+      "asked_requirements": []
+    },
+    {
+      "message_id": "msg_002",
+      "role": "USER",
+      "content": "Cơn đau bắt đầu khoảng 20 phút trước, vẫn còn, ở giữa ngực, lan tay trái. Nghỉ chưa đỡ.",
+      "timestamp": "2026-12-11T11:25:17.529089Z",
+      "case_ids": [
+        "case_45c788ff31354fe68fff085ccc1570b8"
+      ],
+      "asked_requirements": []
+    },
+    {
+      "message_id": "ai_73f90a3dbb9e45f087aefabc4a034592",
+      "role": "AI",
+      "content": "Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.\n\nMình đã ghi nhận thông tin bạn vừa chia sẻ. Dạ, anh/chị cho em hỏi lại thời điểm bắt đầu đau là lúc nào ạ? Ý anh/chị là đau xuất hiện đột ngột hay bắt đầu cách đây khoảng 20 phút trước ạ?",
+      "timestamp": "2026-12-11T11:25:28.735239Z",
+      "case_ids": [
+        "case_45c788ff31354fe68fff085ccc1570b8"
+      ],
+      "asked_requirements": []
+    },
+    {
+      "message_id": "msg_003",
+      "role": "USER",
+      "content": "Tôi thấy đỡ hơn một chút nhưng chưa được bác sĩ đánh giá.",
+      "timestamp": "2026-12-11T11:25:35.664771Z",
+      "case_ids": [
+        "case_45c788ff31354fe68fff085ccc1570b8"
+      ],
+      "asked_requirements": []
+    },
+    {
+      "message_id": "ai_bf76c9f5140646439a7ee65380f44807",
+      "role": "AI",
+      "content": "Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp.\n\nDạ, anh/chị ơi, việc triệu chứng thay đổi từ lúc trước sang đỡ hơn một chút là do tình trạng mới thay đổi hay em cần sửa lại thông tin trước đó ạ?",
+      "timestamp": "2026-12-11T11:25:47.188160Z",
+      "case_ids": [
+        "case_45c788ff31354fe68fff085ccc1570b8"
+      ],
+      "asked_requirements": []
+    }
+  ],
+  "checks": {
+    "http_ok": true,
+    "factual_summary": true,
+    "purpose": true,
+    "no_agent3": true,
+    "no_retrieval": true,
+    "no_advice": true,
+    "history_unchanged": true,
+    "facts_unchanged": true,
+    "conflicts_unchanged": true,
+    "risk_unchanged": true,
+    "waiting_preserved": true
+  }
+}

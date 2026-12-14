@@ -11,14 +11,17 @@ export async function api<T>(
   path: string,
   body?: unknown,
   signal?: AbortSignal,
+  method: "GET" | "POST" | "PUT" = body === undefined ? "GET" : "POST",
 ): Promise<T> {
   let response: Response;
   try {
     response = await fetch(`/api${path}`, {
-      method: body === undefined ? "GET" : "POST",
+      method,
       headers:
         body === undefined ? undefined : { "Content-Type": "application/json" },
       body: body === undefined ? undefined : JSON.stringify(body),
+      credentials: "same-origin",
+      cache: "no-store",
       signal,
     });
   } catch (error) {
@@ -28,13 +31,28 @@ export async function api<T>(
       "Không kết nối được máy chủ. Kiểm tra FastAPI đang chạy rồi thử lại.",
     );
   }
-  if (!response.ok)
+  if (!response.ok) {
+    if (
+      ["/auth/", "/appointments", "/admin/clinic", "/research/"].some(
+        (prefix) => path.startsWith(prefix),
+      )
+    ) {
+      const data = await response.json().catch(() => null);
+      throw new ApiError(
+        response.status,
+        typeof data?.detail === "string"
+          ? data.detail
+          : "Máy chủ chưa xử lý được yêu cầu. Kiểm tra lại thông tin đã nhập.",
+      );
+    }
     throw new ApiError(
       response.status,
       response.status === 409
         ? "Hội thoại đã thay đổi. Hãy tải lại trước khi thử tiếp."
         : `Máy chủ chưa xử lý được yêu cầu (HTTP ${response.status}). Hãy thử lại sau.`,
     );
+  }
+  if (response.status === 204) return undefined as T;
   return response.json() as Promise<T>;
 }
 

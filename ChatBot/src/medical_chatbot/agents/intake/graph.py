@@ -10,6 +10,7 @@ from medical_chatbot.schemas.outputs import Agent1Output, InputProcessorOutput, 
 from medical_chatbot.schemas.risk import ProcessingError, processing_error
 from medical_chatbot.schemas.risk import RiskResult
 from medical_chatbot.clinical.state_merger import update_clinical_state
+from medical_chatbot.clinical.case_manager import danger_was_cleared
 from medical_chatbot.requirements.engine import evaluate_requirements, mark_question_sent, make_question_message
 from .input_processor import process_input
 from .question_generator import generate_question
@@ -17,15 +18,7 @@ from .risk_assessor import assess_message
 from medical_chatbot.graph.state import IntakeSession, TurnResult, Agent1GraphState
 from medical_chatbot.rag import IntakeRag
 
-DANGER_WARNING = "Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. Trong lúc chờ bác sĩ, AI có thể tiếp tục ghi nhận thông tin nhưng không thay thế việc khám trực tiếp."
-
-
-def _confirms_no_change(text: str) -> bool:
-    normalized = " ".join(text.casefold().split())
-    return any(phrase in normalized for phrase in (
-        "không chỉnh sửa", "không thay đổi", "không có thay đổi",
-        "xác nhận các thông tin", "no change", "not a correction", "unchanged",
-    ))
+DANGER_WARNING = "Bạn đang có dấu hiệu nguy hiểm nên cần được thăm khám trực tiếp. AI có thể ghi nhận thêm thông tin nhưng không thay thế việc khám trực tiếp."
 
 
 def _stronger_danger(current, previous):
@@ -62,6 +55,7 @@ def _ask(session, intake, risk, case_result, generate_json, *, source_rejected=F
         requirements=next((c.missing_information for c in sent.state.cases
             if c.case_id == sent.state.current_case_id), []),
         next_action="ASK_MORE", response_text=question, unresolved_conflict_count=len(session.conflicts),
+        unavailable_conflict_count=sum(c.clarification_status != "MISSING" for c in session.conflicts),
         risk_warning=danger_warning)
     session.conversation.clinical_state = sent.state
     for case in session.conversation.clinical_state.cases:
@@ -88,7 +82,8 @@ def retry_question(session: IntakeSession, message_id: str, *, question_json=Non
     session.question_attempts += 1
     risk = session.pending_question_risk or RiskResult()
     try:
-        output = _ask(session, intake, risk, session.pending_question_case, question_json)
+        output = _ask(session, intake, risk, session.pending_question_case, question_json,
+                      danger_warning=DANGER_WARNING if risk.result == "DANGEROUS" else None)
     except Exception as error:
         failure = processing_error("question", error)
         failure.retryable = session.question_attempts < 3
@@ -112,49 +107,38 @@ def build_intake_graph(*, extract_json: Callable | None = None,
         session.pending_question_risk = None
         session.pending_question_case = None
         session.question_attempts = 0
+        clinical = session.conversation.clinical_state
+        doctor_case_id = next((case.case_id for case in clinical.cases if case.response_mode == "DOCTOR_ACTIVE"), None)
+        if doctor_case_id:
+            clinical.current_case_id = doctor_case_id
         rollback = session.model_copy(deep=True)
         try:
-            # A confirmed doctor review supersedes old provisional screening,
-            # not an official RAG/doctor risk finding or newly reported danger.
+            # Only CLEAR_DANGER supersedes old signals, never a newly reported danger.
             history = {m.message_id: m for m in session.conversation.messages}
             for reviewed in session.conversation.clinical_state.cases:
                 previous = session.risk_by_case.get(reviewed.case_id)
-                if (reviewed.doctor_handoff and previous and previous.assessment_source == "LLM_SCREENING"
-                        and previous.signals and all(
-                            signal.source.message_id in history
-                            and history[signal.source.message_id].timestamp <= reviewed.doctor_handoff.confirmed_at
-                            for signal in previous.signals)):
+                if danger_was_cleared(previous, reviewed, history):
                     session.risk_by_case.pop(reviewed.case_id)
                 unbound = session.unbound_risk
-                if (reviewed.doctor_handoff and unbound and unbound.assessment_source == "LLM_SCREENING"
-                        and unbound.signals and all(
-                            signal.source.message_id in history
-                            and reviewed.case_id in history[signal.source.message_id].case_ids
-                            and history[signal.source.message_id].timestamp <= reviewed.doctor_handoff.confirmed_at
-                            for signal in unbound.signals)):
+                if danger_was_cleared(unbound, reviewed, history, require_case_tag=True):
                     session.unbound_risk = None
-            extracted = process_input(session.conversation, state["message"], pending=session.pending, generate_json=extract_json)
-            # Explicitly confirming that information is unchanged resolves an
-            # open correction conflict by keeping the accepted value. Do not
-            # recreate that same conflict on every following turn.
-            merge_conflicts = session.conflicts
-            if _confirms_no_change(state["message"].content) and session.conflicts:
-                conflict_ids = {(c.proposed.field, c.proposed.key, c.proposed.target_case_id)
-                                for c in session.conflicts}
-                extracted = extracted.model_copy(update={
-                    "case_facts": [f for f in extracted.case_facts
-                                   if (f.field, f.key, f.target_case_id) not in conflict_ids],
-                    "patient_facts": [f for f in extracted.patient_facts
-                                      if (f.field, f.key, f.target_case_id) not in conflict_ids],
-                })
-                merge_conflicts = []
+            extracted = process_input(session.conversation, state["message"], pending=session.pending,
+                                      conflicts=session.conflicts, generate_json=extract_json)
+            if doctor_case_id and extracted.case_result.target_case_id != doctor_case_id:
+                # Receipt by the assigned doctor must survive an unrelated case suggestion.
+                extracted = InputProcessorOutput(case_result=CaseResolution(resolution="OLD_CASE",
+                    target_case_id=doctor_case_id), patient_facts=extracted.patient_facts)
+            previous_message = session.conversation.messages[-1] if session.conversation.messages else None
+            asked_conflicts = (previous_message.asked_conflicts
+                               if previous_message and previous_message.role == "AI" else [])
             old_ids = {c.case_id for c in session.conversation.clinical_state.cases}
             if extracted.case_result.resolution == "NEW_CASE" and not any(p.field.value == "chief_complaint" for p in extracted.case_facts):
                 problem = extracted.case_result.new_problem
                 extracted.case_facts.append(FactProposal(field="chief_complaint", key="chief_complaint",
                     value=problem, status="PRESENT", source={"message_id": state["message"].message_id, "source_text": problem}))
             merged = update_clinical_state(session.conversation.clinical_state, state["message"], extracted,
-                                           facts=session.facts, conflicts=merge_conflicts)
+                                           facts=session.facts, conflicts=session.conflicts,
+                                           asked_conflicts=asked_conflicts)
             bound_id = (extracted.case_result.target_case_id if extracted.case_result.resolution == "OLD_CASE" else
                 merged.state.current_case_id if merged.state.current_case_id not in old_ids else None)
             # Replay only individually confirmed pending facts, retaining their original source/time.
@@ -185,7 +169,7 @@ def build_intake_graph(*, extract_json: Callable | None = None,
                     "rag_required": extracted.need_medical_rag, "bound_case_id": bound_id}
         except Exception as error:
             return {"session": rollback, "extracted": None, "extraction_failed": True, "rag_required": False,
-                    "extraction_error": processing_error("extraction", error, validating=True)}
+                    "bound_case_id": doctor_case_id, "extraction_error": processing_error("extraction", error, validating=True)}
 
     def respond(state):
         session, message, risk = state["session"], state["message"], state["risk"]
@@ -195,6 +179,8 @@ def build_intake_graph(*, extract_json: Callable | None = None,
         case = next((c for c in clinical.cases if c.case_id == clinical.current_case_id), None)
         # Mapping failures must not attach raw data/risk to the previous current case.
         bound = next((c for c in clinical.cases if c.case_id == state.get("bound_case_id")), None)
+        emergency_escalated = bool(bound and risk.emergency
+                                   and not bound.risk_assessment.requires_emergency_care)
         rag = state.get("rag")
         rag_ready = rag is not None and rag.status == "READY"
         if bound:
@@ -207,10 +193,11 @@ def build_intake_graph(*, extract_json: Callable | None = None,
                 session.risk_by_case[bound.case_id] = risk.model_copy(deep=True)
         bound_assessment = risk
         # Changing complaint must not bypass an unresolved patient danger signal.
+        history = {m.message_id: m for m in conversation.messages}
         for previous_case in clinical.cases:
-            if previous_case.doctor_handoff and previous_case.doctor_handoff.action == "CLEAR_DANGER":
-                continue
             previous = session.risk_by_case.get(previous_case.case_id)
+            if danger_was_cleared(previous, previous_case, history):
+                continue
             risk = _stronger_danger(risk, previous)
         risk = _stronger_danger(risk, session.unbound_risk)
         # Replace the previous screening result even on failure, so Agent 2
@@ -226,6 +213,7 @@ def build_intake_graph(*, extract_json: Callable | None = None,
             state["screening"] and state["screening"].needs_external_evidence
         ):
             bound.risk_assessment.level = "SAFE"
+        message = message.model_copy(update={"conflict_answers": extracted.conflict_answers if extracted else []})
         conversation.messages.append(message)
         output = None
         previous_danger = case and case.risk_assessment.level == "DANGEROUS"
@@ -233,12 +221,11 @@ def build_intake_graph(*, extract_json: Callable | None = None,
         doctor_reviewed = bool(case and case.doctor_handoff and
                                case.doctor_handoff.action == "RETURN_TO_AI")
         waiting_doctor = bool(case and case.workflow.status == "WAITING_DOCTOR")
-        doctor_pending = waiting_doctor or (
-            danger_active and doctor_reviewed)
-        danger_pending = bool(doctor_pending and danger_active)
+        keep_collecting_with_warning = danger_active and (waiting_doctor or doctor_reviewed)
         if case and case.response_mode == "DOCTOR_ACTIVE":
             output = Agent1Output(status="NO_REPLY", risk=risk)
-        elif (risk.result == "DANGEROUS" or previous_danger) and not doctor_pending:
+        elif not waiting_doctor and (
+                emergency_escalated or (danger_active or previous_danger) and not keep_collecting_with_warning):
             emergency = risk.emergency or bool(case and case.risk_assessment.requires_emergency_care)
             # Legacy case summaries without risk provenance cannot create a new
             # sourced emergency assessment. Normal sessions retain it above.
@@ -247,11 +234,11 @@ def build_intake_graph(*, extract_json: Callable | None = None,
                 next_action="EMERGENCY" if emergency else "HANDOFF_DOCTOR",
                 response_text=("Có dấu hiệu cần trợ giúp y tế khẩn cấp. Hãy tìm trợ giúp y tế ngay; không chờ phản hồi trong cuộc trò chuyện."
                     if emergency else "Thông tin hiện tại cần bác sĩ đánh giá trực tiếp. Hệ thống đã ghi nhận yêu cầu chuyển bác sĩ; chưa có xác nhận tiếp nhận."))
-        elif state["screening"] and state["screening"].doctor_request and not doctor_pending:
+        elif state["screening"] and state["screening"].doctor_request and not waiting_doctor:
             output = Agent1Output(status="COMPLETED", risk=risk, next_action="HANDOFF_DOCTOR",
                 response_text="Đã ghi nhận yêu cầu gặp bác sĩ của bạn; chưa có xác nhận bác sĩ tiếp nhận.")
-        elif danger_active and doctor_pending and (state["extraction_failed"] or risk.assessment_status == "FAILED"):
-            response = f"{DANGER_WARNING}\n\nMình chưa xử lý được đầy đủ tin nhắn này. Bạn có thể gửi lại hoặc bổ sung thông tin trong lúc chờ bác sĩ."
+        elif keep_collecting_with_warning and (state["extraction_failed"] or risk.assessment_status == "FAILED"):
+            response = f"{DANGER_WARNING}\n\nMình chưa xử lý được đầy đủ tin nhắn này. Bạn có thể gửi lại hoặc bổ sung thông tin."
             output = Agent1Output(status="COMPLETED", risk=risk, next_action="CONTINUE_AI",
                 response_text=response, risk_warning=DANGER_WARNING)
         elif state["extraction_failed"] or risk.assessment_status == "FAILED":
@@ -269,13 +256,13 @@ def build_intake_graph(*, extract_json: Callable | None = None,
             else:
                 output = Agent1Output(status="FAILED", risk=risk, error=error or ProcessingError(
                     stage="routing", code="PROVIDER", message="Message processing failed", retryable=True))
-        elif rag and rag.status in {"UNAVAILABLE", "INSUFFICIENT", "FAILED"} and not doctor_pending:
+        elif rag and rag.status in {"UNAVAILABLE", "INSUFFICIENT", "FAILED"} and not waiting_doctor:
             output = Agent1Output(status="COMPLETED", risk=risk, next_action="HANDOFF_DOCTOR",
                 response_text="Tài liệu hiện có chưa đủ để tiếp tục thu thập thông tin chuyên môn. Đã ghi nhận yêu cầu bác sĩ xem xét; chưa có xác nhận tiếp nhận.")
         else:
             intake = evaluate_requirements(clinical, facts=session.facts, conflicts=session.conflicts, risk=risk,
                 case_uncertain=bound is None, additional=rag.requirements if rag_ready else (),
-                doctor_handoff_pending=waiting_doctor)
+                doctor_handoff_pending=waiting_doctor or keep_collecting_with_warning)
             conversation.clinical_state = intake.state
             if waiting_doctor:
                 waiting_case = next((item for item in conversation.clinical_state.cases
@@ -287,11 +274,7 @@ def build_intake_graph(*, extract_json: Callable | None = None,
                 if intake.status in {"ASK_MORE", "CLARIFY_CASE", "CLARIFY_CONFLICT"}:
                     output = _ask(session, intake, risk, extracted.case_result, question_json,
                                   source_rejected=extracted.source_rejected_count > 0,
-                                  danger_warning=DANGER_WARNING if danger_pending else None)
-                elif intake.status == "HANDOFF_DOCTOR" and danger_active and doctor_pending:
-                    response = f"{DANGER_WARNING}\n\nMình đã ghi nhận thông tin bổ sung. Hội thoại vẫn đang chờ bác sĩ tiếp nhận."
-                    output = Agent1Output(status="COMPLETED", risk=risk, next_action="CONTINUE_AI",
-                        response_text=response, risk_warning=DANGER_WARNING)
+                                  danger_warning=DANGER_WARNING if danger_active else None)
                 elif intake.status == "HANDOFF_DOCTOR":
                     output = Agent1Output(status="COMPLETED", risk=risk, next_action="HANDOFF_DOCTOR",
                         response_text="Có dấu hiệu nguy hiểm cần bác sĩ xem xét. Đã ghi nhận yêu cầu chuyển bác sĩ; chưa có xác nhận tiếp nhận.")
@@ -303,16 +286,19 @@ def build_intake_graph(*, extract_json: Callable | None = None,
                     conversation.messages.append(Message(message_id=f"ai_{uuid4().hex}", role="AI",
                         content=response, timestamp=max(message.timestamp, datetime.now(timezone.utc)),
                         case_ids=message.case_ids))
-                elif intake.status == "READY_FOR_REVIEW" and doctor_pending:
-                    response = (f"{DANGER_WARNING}\n\n" if danger_pending else "") + (
-                        "Mình đã ghi nhận thông tin bổ sung. Hội thoại vẫn đang chờ bác sĩ tiếp nhận.")
+                elif intake.status == "READY_FOR_REVIEW" and (waiting_doctor or keep_collecting_with_warning):
+                    response = "Mình đã ghi nhận thông tin bổ sung."
+                    if waiting_doctor:
+                        response += " Hội thoại vẫn đang chờ bác sĩ tiếp nhận."
                     output = Agent1Output(status="COMPLETED", risk=risk, next_action="CONTINUE_AI",
-                        response_text=response, risk_warning=DANGER_WARNING if danger_pending else None)
+                        response_text=response)
                 elif intake.status == "READY_FOR_REVIEW":
                     output = Agent1Output(status="COMPLETED", risk=risk, chief_complaint_known=bool(bound.chief_complaint),
                         case_result=CaseResolution(resolution="OLD_CASE", target_case_id=bound.case_id),
                         requirements=next(c for c in intake.state.cases if c.case_id == bound.case_id).missing_information,
                         unresolved_conflict_count=sum(c.proposed.target_case_id in (None, bound.case_id) for c in session.conflicts),
+                        unavailable_conflict_count=sum(c.proposed.target_case_id in (None, bound.case_id)
+                            and c.clarification_status != "MISSING" for c in session.conflicts),
                         next_action="PASS_TO_AGENT_2",
                         response_text="Đã ghi nhận thông tin ban đầu của bạn. Thông tin đã sẵn sàng cho bước đánh giá tiếp theo.")
                     target = next(c for c in conversation.clinical_state.cases if c.case_id == bound.case_id)
@@ -335,7 +321,7 @@ def build_intake_graph(*, extract_json: Callable | None = None,
                 output = Agent1Output(status="FAILED", risk=risk, error=failure)
         if danger_active and output.status == "FAILED":
             output = Agent1Output(status="COMPLETED", risk=risk, next_action="CONTINUE_AI",
-                response_text=f"{DANGER_WARNING}\n\nMình chưa xử lý được đầy đủ tin nhắn này. Bạn có thể gửi lại hoặc bổ sung thông tin trong lúc chờ bác sĩ.",
+                response_text=f"{DANGER_WARNING}\n\nMình chưa xử lý được đầy đủ tin nhắn này. Bạn có thể gửi lại hoặc bổ sung thông tin.",
                 risk_warning=DANGER_WARNING)
         elif danger_active and output.response_text and DANGER_WARNING not in output.response_text:
             output.response_text = f"{DANGER_WARNING}\n\n{output.response_text}"
@@ -345,8 +331,6 @@ def build_intake_graph(*, extract_json: Callable | None = None,
             if current and bound:
                 current.workflow.status = "WAITING_DOCTOR"
                 current.workflow.next_action = output.next_action
-        elif doctor_pending and case:
-            case.workflow.status = "WAITING_DOCTOR"
         if output.next_action in {"HANDOFF_DOCTOR", "EMERGENCY", "PASS_TO_AGENT_2", "CONTINUE_AI"} and output.response_text:
             conversation.messages.append(Message(message_id=f"ai_{uuid4().hex}", role="AI",
                 content=output.response_text, timestamp=max(message.timestamp, datetime.now(timezone.utc)),

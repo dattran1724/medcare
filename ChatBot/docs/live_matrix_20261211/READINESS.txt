@@ -1,0 +1,59 @@
+KẾT QUẢ KIỂM THỬ MEDCARE — 2026-12-11
+
+PHẠM VI
+14 kịch bản API chính, 8 nhóm triệu chứng, 85 lượt USER và 190 tin nhắn đã lưu.
+8 kịch bản tới kết luận hoặc tóm tắt/chuyển giao có dữ liệu. Đây không phải tỷ lệ chính xác y khoa hay mọi tổ hợp hội thoại.
+Sau sửa: 521 tests hồi quy đạt, 14 tests tùy chọn bỏ qua. Chạy riêng 5 tests Atlas thật đều đạt.
+
+KẾT QUẢ TỪNG CA
+- dizziness: có kết luận, Agent 3 PASS; còn hỏi lặp vị trí lúc đầu.
+- cough_fresh: có kết luận, Agent 3 PASS, không ghi nhận lỗi API.
+- abdominal_pain: dừng ở trích xuất/conflict vị trí và validation khi trả lời không biết.
+- diarrhea: chưa có kết luận sau ba lần thử; lỗi review bố cục, ID nguồn và Gemini 503.
+- dysuria: có kết luận, Agent 3 PASS, không ghi nhận lỗi API.
+- back_pain: có kết luận, Agent 3 PASS, không ghi nhận lỗi API.
+- rash: hỏi bổ sung được nhưng vướng conflict và validation, chưa có kết luận.
+- headache_unknown: thu thập xong nhưng ba lần kết luận gặp provider/validation.
+- headache_off_topic: ghi nhận thuốc, giữ onset chưa biết, hỏi lại thời gian; có kết luận và PASS.
+- doctor_back: tạo yêu cầu bác sĩ, vẫn trò chuyện; đã có tóm tắt cuối sau bổ sung thời gian.
+- doctor_rash: chuyển đúng chế độ chờ bác sĩ; đính chính đã được cập nhật sau sửa, nhưng DOCTOR_SUMMARY bị chặn bởi yêu cầu bằng chứng cho kết luận y khoa.
+- danger_chest: chuyển bác sĩ, giữ cảnh báo qua các tin sau kể cả khi người dùng nói đỡ hơn; có tóm tắt/handoff.
+- danger_neuro: chuyển bác sĩ, giữ cảnh báo qua các tin sau kể cả khi người dùng nói đỡ hơn; có tóm tắt/handoff.
+- agent1_specialist_rag: Agent 1 thực sự gọi Atlas RAG READY, nguồn [YhocData.com] Tham Kham Lam Sang.md; flow còn conflict và bị giới hạn Gemini 429.
+
+PHẦN ĐÃ XÁC MINH
+- Trong 14 ca: lịch sử API khớp session, không trùng message ID hoặc fact ID.
+- Atlas thật: khởi động lại, retry, rollback, chống ghi đè đồng thời và snapshot không nhân đôi dữ liệu.
+- Agent 1 gọi RAG thật; Agent 2 có sử dụng Atlas và Tavily, kể cả nguồn PDF từ web.
+- Hai USER_REQUEST không bị gắn DANGEROUS; hai DANGER giữ cảnh báo ở phản hồi sau.
+- Bốn thông báo nội bộ PENDING trên Atlas, mỗi hội thoại một bản ghi, đúng USER_REQUEST/DANGER.
+- PENDING chưa chứng minh bác sĩ nhận được push/email.
+
+HAI LỖI ĐÃ SỬA TRONG LƯỢT TEST
+1. state_merger thiếu cụm khẳng định “tôi đính chính”, “xin đính chính”, dù model đã trích đúng CORRECTION. Bổ sung hai cụm này; câu phủ định vẫn không được ghi đè. Tests tái hiện lỗi trước sửa và đạt sau sửa; API cập nhật đúng vị trí sau restart.
+2. /consultation chưa bắt lỗi generate_question, khiến Gemini 429 thành HTTP 500 text. Đã bắt lỗi, trả JSON FAILED, giữ requirements chưa hỏi, không thêm tin AI giả. Đã test 429, 400, lỗi nội bộ và retry bằng provider giả lập; chưa xác minh lại bằng Gemini thật sau sửa do 429.
+
+CHƯA CHỐT
+1. Mô tả bổ sung cùng scalar bị tách hoặc so sánh như thay đổi, sinh conflict và hỏi lặp.
+2. “Không biết” khi làm rõ conflict có thể gây validation; một số mã lỗi còn chung chung.
+3. Review có lúc từ chối tiêu đề do renderer tạo hoặc báo lỗi ID nguồn của draft_response.
+4. DOCTOR_SUMMARY vẫn phụ thuộc assessment_support/management_support dành cho kết luận y khoa, dù mục đích chỉ là tóm tắt thông tin đã có cho bác sĩ.
+5. Gemini 503/timeout/429 làm giảm tỷ lệ hoàn thành. Đã ngừng request model khi gặp 429.
+6. Chưa có endpoint tiếp nhận hội thoại/gửi tin bác sĩ/bàn giao lại AI để test HTTP toàn vòng; unit tests lớp logic không thay thế kiểm tra này.
+
+LƯU Ý VỀ BỘ TEST
+- Lượt cough ban đầu lỗi bộ điều khiển tiếp tục phiên trước khi gửi nội dung khám; đã thay bằng cough_fresh từ phiên mới, không tính lượt đó là lỗi sản phẩm.
+- Giữ cả các lần lỗi, retry và trả lời làm rõ trong báo cáo, không bỏ thất bại để tính thành công.
+- Khởi động lại API có kiểm soát để nạp bản sửa/điều chỉnh bộ test; không chỉnh trực tiếp clinical state trong database.
+
+TÀI LIỆU ĐỐI CHIẾU
+- acceptance.json: trạng thái, công cụ, lỗi và kiểm tra lịch sử từng ca.
+- all_transcripts.txt: input, phản hồi AI, lỗi và lịch sử đọc lại từ API.
+- Các file <tên ca>.json/.txt: chi tiết riêng từng ca.
+- doctor_notifications.json: bốn bản ghi PENDING đã đọc từ Atlas.
+- api_paths.json: các endpoint OpenAPI hiện có.
+- ../test_matrix_20261211_after_fix.xml và ../test_matrix_20261211_atlas.xml: kết quả pytest.
+
+KẾT LUẬN
+Chốt được các cơ chế kỹ thuật đã liệt kê; chưa chốt toàn bộ Agent 1–2–3 là ổn định.
+Ưu tiên sửa conflict/unknown, tách guard DOCTOR_SUMMARY khỏi USER_CONCLUSION, sửa review rồi chạy lại các ca chưa hoàn tất.

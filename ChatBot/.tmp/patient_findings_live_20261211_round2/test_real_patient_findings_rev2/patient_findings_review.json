@@ -1,0 +1,206 @@
+{
+  "input": {
+    "conversation": {
+      "conversation_id": "synthetic_live",
+      "patient_id": "synthetic",
+      "messages": [
+        {
+          "message_id": "m1",
+          "role": "USER",
+          "content": "Tôi 30 tuổi, đau đầu vùng trán âm ỉ, nhẹ khoảng một ngày, diễn tiến ổn định và không có triệu chứng kèm theo. Tôi không yếu liệt, tê hay nói khó. Tôi không có nhiệt kế nên chưa đo nhiệt độ. Tôi chưa biết tiền sử dị ứng thuốc. Tôi không biết chấm điểm đau nhưng đau nhẹ, vẫn làm việc được.",
+          "timestamp": "2026-12-09T00:00:00Z",
+          "case_ids": [],
+          "asked_requirements": []
+        }
+      ],
+      "clinical_state": {
+        "patient_info": {
+          "age": 30,
+          "sex": null,
+          "pregnancy_status": null
+        },
+        "medical_history": {
+          "conditions": [],
+          "surgical_history": [],
+          "current_medications": [],
+          "allergies": [],
+          "family_history": []
+        },
+        "current_case_id": "synthetic_headache",
+        "cases": [
+          {
+            "case_id": "synthetic_headache",
+            "chief_complaint": "đau đầu",
+            "status": "ACTIVE",
+            "response_mode": "AI_ACTIVE",
+            "present_illness": {
+              "onset": "hôm qua",
+              "duration": "khoảng một ngày",
+              "episode_duration": null,
+              "frequency": null,
+              "course": "không thay đổi",
+              "location": "trán",
+              "character": "âm ỉ",
+              "severity": "nhẹ",
+              "associated_symptoms": [],
+              "aggravating_factors": [],
+              "relieving_factors": []
+            },
+            "clinical_data": {
+              "vitals": {},
+              "lab_results": [],
+              "imaging": [],
+              "other": []
+            },
+            "progress_history": [],
+            "risk_assessment": {
+              "level": "NOT_ASSESSED",
+              "danger_signs": [],
+              "requires_emergency_care": false,
+              "requires_in_person_evaluation": false
+            },
+            "missing_information": [],
+            "workflow": {
+              "status": "COLLECTING",
+              "next_action": null
+            },
+            "doctor_handoff": null
+          }
+        ]
+      }
+    },
+    "clinical_state": {
+      "patient_info": {
+        "age": 30,
+        "sex": null,
+        "pregnancy_status": null
+      },
+      "medical_history": {
+        "conditions": [],
+        "surgical_history": [],
+        "current_medications": [],
+        "allergies": [],
+        "family_history": []
+      },
+      "current_case_id": "synthetic_headache",
+      "cases": [
+        {
+          "case_id": "synthetic_headache",
+          "chief_complaint": "đau đầu",
+          "status": "ACTIVE",
+          "response_mode": "AI_ACTIVE",
+          "present_illness": {
+            "onset": "hôm qua",
+            "duration": "khoảng một ngày",
+            "episode_duration": null,
+            "frequency": null,
+            "course": "không thay đổi",
+            "location": "trán",
+            "character": "âm ỉ",
+            "severity": "nhẹ",
+            "associated_symptoms": [],
+            "aggravating_factors": [],
+            "relieving_factors": []
+          },
+          "clinical_data": {
+            "vitals": {},
+            "lab_results": [],
+            "imaging": [],
+            "other": []
+          },
+          "progress_history": [],
+          "risk_assessment": {
+            "level": "NOT_ASSESSED",
+            "danger_signs": [],
+            "requires_emergency_care": false,
+            "requires_in_person_evaluation": false
+          },
+          "missing_information": [],
+          "workflow": {
+            "status": "COLLECTING",
+            "next_action": null
+          },
+          "doctor_handoff": null
+        }
+      ]
+    },
+    "facts": [],
+    "conflicts": [],
+    "risk": {
+      "assessment_source": "LLM_SCREENING",
+      "evidence_ids": [],
+      "assessment_status": "ASSESSED",
+      "result": "SAFE",
+      "reason": "Synthetic intake screening input.",
+      "signals": [],
+      "emergency": false,
+      "error": null
+    },
+    "rag_evidence_ids": [],
+    "purpose": "USER_CONCLUSION"
+  },
+  "statement": "Không dị ứng thuốc.",
+  "review": {
+    "decision": "REVISE",
+    "reason": "Bản nháp kết luận sai lệch là bệnh nhân không có tiền sử dị ứng thuốc trong khi người dùng thực tế khai báo 'chưa biết tiền sử dị ứng thuốc'. Ngoài ra, bản nháp thiếu hoàn toàn các thông tin đánh giá tình trạng đau đầu, hướng dẫn chăm sóc, theo dõi và dấu hiệu cảnh báo.",
+    "issues": [
+      "Bản nháp tuyên bố 'Không dị ứng thuốc' trái ngược với khai báo 'chưa biết tiền sử dị ứng thuốc' của người dùng.",
+      "Bản nháp không cung cấp đánh giá ban đầu về tình trạng đau đầu.",
+      "Bản nháp thiếu hướng dẫn theo dõi, chăm sóc và dấu hiệu cần khám cấp cứu."
+    ],
+    "requirements": [],
+    "checks": [
+      {
+        "claim_id": "risk",
+        "supported": false,
+        "evidence_ids": [
+          "m1"
+        ],
+        "reason": "Người dùng khai báo 'chưa biết tiền sử dị ứng thuốc', không phải không có dị ứng."
+      },
+      {
+        "claim_id": "draft_response",
+        "supported": false,
+        "evidence_ids": [
+          "m1"
+        ],
+        "reason": "Bản nháp trả lời sai lệch về tiền sử dị ứng và bỏ sót toàn bộ nội dung tư vấn đau đầu."
+      },
+      {
+        "claim_id": "quality:patient_findings",
+        "supported": false,
+        "evidence_ids": [
+          "m1"
+        ],
+        "reason": "Xác nhận sai tiền sử dị ứng thuốc thành không dị ứng trong khi thực tế chưa rõ."
+      },
+      {
+        "claim_id": "quality:explanation",
+        "supported": false,
+        "evidence_ids": [],
+        "reason": "Bản nháp không đưa ra giải thích hay nhận định nào về nguyên nhân đau đầu."
+      },
+      {
+        "claim_id": "quality:actions",
+        "supported": false,
+        "evidence_ids": [],
+        "reason": "Không có hành động hay hướng dẫn chăm sóc nào được cung cấp."
+      },
+      {
+        "claim_id": "quality:follow_up",
+        "supported": false,
+        "evidence_ids": [],
+        "reason": "Không phân biệt theo dõi thường quy hay dấu hiệu cảnh báo cấp cứu."
+      },
+      {
+        "claim_id": "quality:consistency",
+        "supported": false,
+        "evidence_ids": [],
+        "reason": "Bản nháp mâu thuẫn với thông tin đầu vào và không bảo lưu được dữ liệu cấu trúc."
+      }
+    ],
+    "draft_hash": "9c69b2376ff8d65933d0db8200b94a8e115a22c0e752bc549bccb311b0bd2145",
+    "search_web_required": false,
+    "web_query": null
+  }
+}

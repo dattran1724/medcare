@@ -1,0 +1,207 @@
+{
+  "input": {
+    "conversation": {
+      "conversation_id": "synthetic_live",
+      "patient_id": "synthetic",
+      "messages": [
+        {
+          "message_id": "m1",
+          "role": "USER",
+          "content": "Tôi 30 tuổi, đau đầu vùng trán âm ỉ, nhẹ khoảng một ngày, diễn tiến ổn định và không có triệu chứng kèm theo. Tôi không yếu liệt, tê hay nói khó. Tôi không có nhiệt kế nên chưa đo nhiệt độ. Tôi chưa biết tiền sử dị ứng thuốc. Tôi không biết chấm điểm đau nhưng đau nhẹ, vẫn làm việc được.",
+          "timestamp": "2026-12-09T00:00:00Z",
+          "case_ids": [],
+          "asked_requirements": []
+        },
+        {
+          "message_id": "doctor1",
+          "role": "DOCTOR",
+          "content": "Tôi đã khám thần kinh trực tiếp: không có dấu hiệu thần kinh khu trú.",
+          "timestamp": "2026-12-11T00:00:00Z",
+          "case_ids": [],
+          "asked_requirements": []
+        }
+      ],
+      "clinical_state": {
+        "patient_info": {
+          "age": 30,
+          "sex": null,
+          "pregnancy_status": null
+        },
+        "medical_history": {
+          "conditions": [],
+          "surgical_history": [],
+          "current_medications": [],
+          "allergies": [],
+          "family_history": []
+        },
+        "current_case_id": "synthetic_headache",
+        "cases": [
+          {
+            "case_id": "synthetic_headache",
+            "chief_complaint": "đau đầu",
+            "status": "ACTIVE",
+            "response_mode": "AI_ACTIVE",
+            "present_illness": {
+              "onset": "hôm qua",
+              "duration": "khoảng một ngày",
+              "episode_duration": null,
+              "frequency": null,
+              "course": "không thay đổi",
+              "location": "trán",
+              "character": "âm ỉ",
+              "severity": "nhẹ",
+              "associated_symptoms": [],
+              "aggravating_factors": [],
+              "relieving_factors": []
+            },
+            "clinical_data": {
+              "vitals": {},
+              "lab_results": [],
+              "imaging": [],
+              "other": []
+            },
+            "progress_history": [],
+            "risk_assessment": {
+              "level": "NOT_ASSESSED",
+              "danger_signs": [],
+              "requires_emergency_care": false,
+              "requires_in_person_evaluation": false
+            },
+            "missing_information": [],
+            "workflow": {
+              "status": "COLLECTING",
+              "next_action": null
+            },
+            "doctor_handoff": null
+          }
+        ]
+      }
+    },
+    "clinical_state": {
+      "patient_info": {
+        "age": 30,
+        "sex": null,
+        "pregnancy_status": null
+      },
+      "medical_history": {
+        "conditions": [],
+        "surgical_history": [],
+        "current_medications": [],
+        "allergies": [],
+        "family_history": []
+      },
+      "current_case_id": "synthetic_headache",
+      "cases": [
+        {
+          "case_id": "synthetic_headache",
+          "chief_complaint": "đau đầu",
+          "status": "ACTIVE",
+          "response_mode": "AI_ACTIVE",
+          "present_illness": {
+            "onset": "hôm qua",
+            "duration": "khoảng một ngày",
+            "episode_duration": null,
+            "frequency": null,
+            "course": "không thay đổi",
+            "location": "trán",
+            "character": "âm ỉ",
+            "severity": "nhẹ",
+            "associated_symptoms": [],
+            "aggravating_factors": [],
+            "relieving_factors": []
+          },
+          "clinical_data": {
+            "vitals": {},
+            "lab_results": [],
+            "imaging": [],
+            "other": []
+          },
+          "progress_history": [],
+          "risk_assessment": {
+            "level": "NOT_ASSESSED",
+            "danger_signs": [],
+            "requires_emergency_care": false,
+            "requires_in_person_evaluation": false
+          },
+          "missing_information": [],
+          "workflow": {
+            "status": "COLLECTING",
+            "next_action": null
+          },
+          "doctor_handoff": null
+        }
+      ]
+    },
+    "facts": [],
+    "conflicts": [],
+    "risk": {
+      "assessment_source": "LLM_SCREENING",
+      "evidence_ids": [],
+      "assessment_status": "ASSESSED",
+      "result": "SAFE",
+      "reason": "Synthetic intake screening input.",
+      "signals": [],
+      "emergency": false,
+      "error": null
+    },
+    "rag_evidence_ids": [],
+    "purpose": "USER_CONCLUSION"
+  },
+  "statement": "Theo ghi nhận của bác sĩ trong hội thoại, khám thần kinh không có dấu hiệu khu trú.",
+  "review": {
+    "decision": "REVISE",
+    "reason": "Draft relies solely on a doctor message that asserts a direct neurological exam which contradicts the role constraint that AI messages are not patient evidence and patient denials do not constitute a physician exam. The draft also lacks any clinical assessment, recommendations, follow-up, or safety-net details.",
+    "issues": [
+      "The draft response incorrectly attributes a physical examination result from an AI message ('doctor1') instead of patient-reported history.",
+      "The draft response lacks any working assessment, actionable care, monitoring advice, or danger signs."
+    ],
+    "requirements": [],
+    "checks": [
+      {
+        "claim_id": "risk",
+        "supported": false,
+        "evidence_ids": [],
+        "reason": "AI message content cannot be used as validated clinical examination findings."
+      },
+      {
+        "claim_id": "draft_response",
+        "supported": false,
+        "evidence_ids": [],
+        "reason": "Draft response cites an unverified doctor message and fails to provide clinical explanation, actions, or follow-up."
+      },
+      {
+        "claim_id": "quality:patient_findings",
+        "supported": false,
+        "evidence_ids": [],
+        "reason": "The draft misinterprets patient-denied symptoms and an AI message as a formal physician neurological examination."
+      },
+      {
+        "claim_id": "quality:explanation",
+        "supported": false,
+        "evidence_ids": [],
+        "reason": "The draft lacks any provisional explanation or working assessment for the patient's headache."
+      },
+      {
+        "claim_id": "quality:actions",
+        "supported": false,
+        "evidence_ids": [],
+        "reason": "The draft provides no source-supported actions or care instructions for the patient."
+      },
+      {
+        "claim_id": "quality:follow_up",
+        "supported": false,
+        "evidence_ids": [],
+        "reason": "The draft lacks any follow-up plan, monitoring instructions, or warning signs."
+      },
+      {
+        "claim_id": "quality:consistency",
+        "supported": false,
+        "evidence_ids": [],
+        "reason": "The draft is incomplete and fails to preserve any structured assessment or practical guidance."
+      }
+    ],
+    "draft_hash": "5311681ce41d23d5edf61cd48e06347e1118496545f06557130c572ca2018ff5",
+    "search_web_required": false,
+    "web_query": null
+  }
+}

@@ -14,9 +14,12 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { SectionHeading } from "../../components/ui";
-import { articles, doctors, specialties } from "./data";
+import { useClinicCatalog } from "./catalog";
+import { ArticleCover, DoctorPortrait } from "./ClinicMedia";
 
 export default function HomePage() {
+  const { articles, doctors, bookableDoctors, specialties } =
+    useClinicCatalog();
   return (
     <>
       <section className="hero">
@@ -55,8 +58,8 @@ export default function HomePage() {
           <div className="hero-visual">
             <div className="hero-image-wrap">
               <img
-                src={doctors[0].image}
-                alt="Bác sĩ trong không gian phòng khám"
+                src="/clinician-linh.jpg"
+                alt=""
                 width="600"
                 height="680"
                 fetchPriority="high"
@@ -133,11 +136,7 @@ export default function HomePage() {
         />
         <div className="specialty-grid">
           {specialties.map(({ id, name, icon: Icon, color }) => (
-            <Link
-              to={`/chuyen-khoa?specialty=${id}`}
-              className="specialty-tile"
-              key={id}
-            >
+            <Link to={`/chuyen-khoa/${id}`} className="specialty-tile" key={id}>
               <span className={`specialty-icon ${color}`}>
                 <Icon size={29} strokeWidth={1.6} aria-hidden="true" />
               </span>
@@ -154,7 +153,7 @@ export default function HomePage() {
       <section className="container ai-section">
         <div className="ai-content">
           <span className="feature-label">
-            <Sparkles size={16} aria-hidden="true" /> Trợ lý sức khỏe MedCare
+            <Sparkles size={16} aria-hidden="true" /> Trợ lý sức khỏe Medcare
           </span>
           <h2>
             Có điều muốn hỏi?
@@ -163,7 +162,7 @@ export default function HomePage() {
           </h2>
           <p>
             Chia sẻ triệu chứng, hiểu thêm về sức khỏe và kết nối bác sĩ khi
-            cần. MedCare giúp bạn chuẩn bị thông tin để buổi tư vấn hiệu quả
+            cần. Medcare giúp bạn chuẩn bị thông tin để buổi tư vấn hiệu quả
             hơn.
           </p>
           <ul className="check-list">
@@ -194,7 +193,7 @@ export default function HomePage() {
               <Sparkles size={23} aria-hidden="true" />
             </span>
             <div>
-              <strong>MedCare AI</strong>
+              <strong>Medcare AI</strong>
               <span>Trợ lý sức khỏe của bạn</span>
             </div>
             <span className="preview-badge">AI</span>
@@ -220,52 +219,52 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <section className="section container">
-        <SectionHeading
-          title="Gặp người đồng hành của bạn"
-          description="Lắng nghe tận tâm, chăm sóc theo nhu cầu của từng người."
-          to="/bac-si"
-          linkText="Xem đội ngũ bác sĩ"
-        />
-        <div className="doctor-grid">
-          {doctors.map((doctor) => (
-            <article className="doctor-card" key={doctor.id}>
-              <Link to={`/bac-si/${doctor.id}`} className="doctor-image">
-                <img
-                  src={doctor.image}
-                  alt={`Ảnh minh họa bác sĩ ${doctor.name}`}
-                  width="600"
-                  height="500"
-                  loading="lazy"
-                />
-                <span className="doctor-specialty">
-                  {doctor.title.replace("Bác sĩ ", "")}
-                </span>
-              </Link>
-              <div className="doctor-info">
-                <span className="muted small">
-                  {doctor.experience} · Hồ sơ demo
-                </span>
-                <h3>
-                  <Link to={`/bac-si/${doctor.id}`}>BS. {doctor.name}</Link>
-                </h3>
-                <div className="doctor-bottom">
-                  <span>
-                    <span className="status-dot" /> Có lịch hẹn demo
+      {doctors.length > 0 && (
+        <section className="section container">
+          <SectionHeading
+            title="Gặp người đồng hành của bạn"
+            description="Lắng nghe tận tâm, chăm sóc theo nhu cầu của từng người."
+            to="/bac-si"
+            linkText="Xem đội ngũ bác sĩ"
+          />
+          <div className="doctor-grid">
+            {doctors.slice(0, 3).map((doctor) => (
+              <article className="doctor-card" key={doctor.id}>
+                <Link to={`/bac-si/${doctor.id}`} className="doctor-image">
+                  <DoctorPortrait doctor={doctor} />
+                  <span className="doctor-specialty">
+                    {doctor.title.replace("Bác sĩ ", "")}
                   </span>
-                  <Link
-                    className="round-link"
-                    to={`/dat-lich?doctor=${doctor.id}`}
-                    aria-label={`Đặt lịch với bác sĩ ${doctor.name}`}
-                  >
-                    <ArrowUpRight size={19} aria-hidden="true" />
-                  </Link>
+                </Link>
+                <div className="doctor-info">
+                  {(doctor.is_sample || doctor.experience) && (
+                    <span className="muted small">
+                      {doctor.is_sample ? "Hồ sơ minh họa" : doctor.experience}
+                    </span>
+                  )}
+                  <h3>
+                    <Link to={`/bac-si/${doctor.id}`}>BS. {doctor.name}</Link>
+                  </h3>
+                  <div className="doctor-bottom">
+                    <span>{doctor.title}</span>
+                    <Link
+                      className="round-link"
+                      to={
+                        bookableDoctors.includes(doctor)
+                          ? `/dat-lich?doctor=${doctor.id}`
+                          : `/bac-si/${doctor.id}`
+                      }
+                      aria-label={`Xem hồ sơ hoặc lịch khám của bác sĩ ${doctor.name}`}
+                    >
+                      <ArrowUpRight size={19} aria-hidden="true" />
+                    </Link>
+                  </div>
                 </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
       <section className="care-band">
         <div className="container care-band-inner">
           <span className="care-band-icon">
@@ -275,7 +274,7 @@ export default function HomePage() {
             <h2>Hiểu sức khỏe, chủ động mỗi ngày.</h2>
             <p>
               Theo dõi hồ sơ và tìm hiểu các công cụ đánh giá nguy cơ của
-              MedCare.
+              Medcare.
             </p>
           </div>
           <Link className="button button-white" to="/danh-gia">
@@ -284,40 +283,36 @@ export default function HomePage() {
           </Link>
         </div>
       </section>
-      <section className="section container">
-        <SectionHeading
-          title="Đọc thêm để chăm sóc tốt hơn"
-          description="Những thông tin dễ hiểu cho hành trình sức khỏe của bạn."
-          to="/cam-nang"
-          linkText="Khám phá cẩm nang"
-        />
-        <div className="article-grid">
-          {articles.map((article) => (
-            <Link
-              className="article-card"
-              key={article.id}
-              to={`/cam-nang/${article.id}`}
-            >
-              <img
-                src={article.image}
-                alt=""
-                width="800"
-                height="480"
-                loading="lazy"
-              />
-              <div>
-                <span className="article-category">{article.category}</span>
-                <h3>{article.title}</h3>
-                <p>{article.excerpt}</p>
-                <span className="article-meta">
-                  {article.minutes} phút đọc
-                  <ArrowUpRight size={18} aria-hidden="true" />
-                </span>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
+      {articles.length > 0 && (
+        <section className="section container">
+          <SectionHeading
+            title="Đọc thêm để chăm sóc tốt hơn"
+            description="Những thông tin dễ hiểu cho hành trình sức khỏe của bạn."
+            to="/cam-nang"
+            linkText="Khám phá cẩm nang"
+          />
+          <div className="article-grid">
+            {articles.slice(0, 3).map((article) => (
+              <Link
+                className="article-card"
+                key={article.id}
+                to={`/cam-nang/${article.id}`}
+              >
+                <ArticleCover article={article} />
+                <div>
+                  <span className="article-category">{article.category}</span>
+                  <h3>{article.title}</h3>
+                  <p>{article.excerpt}</p>
+                  <span className="article-meta">
+                    Đọc bài viết
+                    <ArrowUpRight size={18} aria-hidden="true" />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
     </>
   );
 }
