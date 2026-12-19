@@ -51,6 +51,7 @@ class MongoStore:
                 for name in SEPARATE_COLLECTIONS:
                     database[name].create_index("namespace")
                 database.auth_users.create_index("value.id")
+                database.appointments.create_index([("value.status", 1), ("value.confirmation_deadline", 1)])
                 for owner in ("patient_id", "doctor_id"):
                     database.appointments.create_index([(f"value.{owner}", 1), ("value.created_at", -1)])
                 database.appointments.create_index([("value.date", 1), ("value.status", 1)])
@@ -136,9 +137,25 @@ class MongoStore:
 
     def occupied_slots(self, date):
         self._context()
-        rows = self._db.appointments.find({"value.date": date, "value.status": {"$ne": "CANCELLED"}},
+        rows = self._db.appointments.find({"value.date": date, "value.status": {"$in": ["PENDING", "CONFIRMED"]}},
                                          {"value.doctor_id": 1, "value.time": 1})
         return {(row["value"]["doctor_id"], row["value"]["time"]) for row in rows}
+
+    def active_appointments(self, from_date):
+        self._context()
+        rows = self._db.appointments.find(
+            {"value.date": {"$gte": from_date}, "value.status": {"$in": ["PENDING", "CONFIRMED"]}},
+            {"value": 1},
+        )
+        return [row["value"] for row in rows]
+
+    def expired_appointment_ids(self, cutoff):
+        self._context()
+        rows = self._db.appointments.find(
+            {"value.status": "PENDING", "value.confirmation_deadline": {"$lte": cutoff}},
+            {"value.id": 1},
+        )
+        return [row["value"]["id"] for row in rows]
 
     def list_appointments(self, offset, limit, *, status, field, owner):
         self._context()

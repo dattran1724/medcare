@@ -265,24 +265,6 @@ export default function HomePage() {
           </div>
         </section>
       )}
-      <section className="care-band">
-        <div className="container care-band-inner">
-          <span className="care-band-icon">
-            <HeartPulse size={39} strokeWidth={1.4} aria-hidden="true" />
-          </span>
-          <div>
-            <h2>Hiểu sức khỏe, chủ động mỗi ngày.</h2>
-            <p>
-              Theo dõi hồ sơ và tìm hiểu các công cụ đánh giá nguy cơ của
-              Medcare.
-            </p>
-          </div>
-          <Link className="button button-white" to="/danh-gia">
-            Khám phá công cụ
-            <ArrowUpRight size={18} aria-hidden="true" />
-          </Link>
-        </div>
-      </section>
       {articles.length > 0 && (
         <section className="section container">
           <SectionHeading

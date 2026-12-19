@@ -1,0 +1,44 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" width="880" height="595" viewBox="0 0 880 595" role="img" aria-labelledby="title" font-family="Segoe UI, Arial, sans-serif">
+<title id="title">Figure 3.9: Activity Diagram of Physician Case Acceptance and Handoff</title>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#557187"/></marker></defs>
+<rect width="880" height="595" fill="#fff"/>
+<text x="22" y="35" font-size="22" font-weight="700" fill="#203B55" text-anchor="start">Figure 3.9: Activity Diagram of Physician Case Acceptance and Handoff</text>
+<rect x="22" y="54" width="836" height="523" fill="white" stroke="#AABCC7" stroke-width="1.3"/>
+<rect x="22" y="54" width="836" height="36" fill="#E9F0F5" stroke="#AABCC7"/>
+<path d="M440 54V577" stroke="#AABCC7" stroke-width="1.3"/>
+<text x="230" y="77" font-size="17" font-weight="700" fill="#203B55" text-anchor="middle">Doctor</text><text x="650" y="77" font-size="17" font-weight="700" fill="#203B55" text-anchor="middle">MedCare System</text>
+<path data-flow="1" d="M650 113 L650 124" fill="none" stroke="#557187" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path data-flow="1" d="M476 147 L370 147" fill="none" stroke="#557187" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path data-flow="1" d="M230 170 L230 187 L650 187 L650 207" fill="none" stroke="#557187" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path data-flow="1" d="M476 230 L370 230" fill="none" stroke="#557187" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path data-flow="1" d="M230 253 L230 305" fill="none" stroke="#557187" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path data-flow="1" d="M370 328 L564 328" fill="none" stroke="#557187" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path data-flow="1" d="M650 352.5 L650 365 L560 365 L560 401" fill="none" stroke="#557187" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path data-flow="1" d="M736 328 L753 328 L753 401" fill="none" stroke="#557187" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path data-flow="1" d="M472 424 L370 424" fill="none" stroke="#557187" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path data-flow="1" d="M230 447 L230 474" fill="none" stroke="#557187" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path data-flow="1" d="M753 447 L753 531 L63 531 L63 328 L90 328" fill="none" stroke="#557187" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="650" cy="107" r="6" fill="#203B55"/>
+<rect data-node="action" x="476" y="124" width="348" height="46" rx="9" fill="#EAF2F8" stroke="#AABCC7" stroke-width="1.25"/>
+<rect data-node="action" x="90" y="124" width="280" height="46" rx="9" fill="#F5F7F8" stroke="#AABCC7" stroke-width="1.25"/>
+<rect data-node="action" x="476" y="207" width="348" height="46" rx="9" fill="#EAF2F8" stroke="#AABCC7" stroke-width="1.25"/>
+<rect data-node="action" x="90" y="207" width="280" height="46" rx="9" fill="#F5F7F8" stroke="#AABCC7" stroke-width="1.25"/>
+<rect data-node="action" x="90" y="305" width="280" height="46" rx="9" fill="#F5F7F8" stroke="#AABCC7" stroke-width="1.25"/>
+<path data-node="decision" d="M650 303.5L736 328L650 352.5L564 328Z" fill="white" stroke="#557187" stroke-width="1.4"/>
+<rect data-node="action" x="472" y="401" width="176" height="46" rx="9" fill="#EAF2F8" stroke="#AABCC7" stroke-width="1.25"/>
+<rect data-node="action" x="666" y="401" width="174" height="46" rx="9" fill="#EAF2F8" stroke="#AABCC7" stroke-width="1.25"/>
+<rect data-node="action" x="90" y="401" width="280" height="46" rx="9" fill="#F5F7F8" stroke="#AABCC7" stroke-width="1.25"/>
+<circle cx="230" cy="482" r="8" fill="#fff" stroke="#203B55" stroke-width="1.5"/><circle cx="230" cy="482" r="4.5" fill="#203B55"/>
+<text x="650" y="152.5" font-size="17" font-weight="650" fill="#203B55" text-anchor="middle">Queue a referral</text>
+<text x="230" y="152.5" font-size="17" font-weight="650" fill="#203B55" text-anchor="middle">Review and accept the case</text>
+<text x="650" y="235.5" font-size="17" font-weight="650" fill="#203B55" text-anchor="middle">Activate doctor-led chat</text>
+<text x="230" y="235.5" font-size="17" font-weight="650" fill="#203B55" text-anchor="middle">Chat with the patient</text>
+<text x="230" y="333.5" font-size="17" font-weight="650" fill="#203B55" text-anchor="middle">Prepare and confirm handoff</text>
+<text x="650" y="332.5" font-size="14" font-weight="650" fill="#203B55" text-anchor="middle">Draft still current?</text>
+<text x="529" y="379" font-size="13" font-weight="550" fill="#455F72" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">[Yes]</text>
+<text x="783" y="367" font-size="13" font-weight="550" fill="#455F72" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">[No]</text>
+<text x="560" y="429.5" font-size="15.3" font-weight="650" fill="#203B55" text-anchor="middle">Save the handoff</text>
+<text x="753" y="429.5" font-size="15.3" font-weight="650" fill="#203B55" text-anchor="middle">Reject stale draft</text>
+<text x="230" y="429.5" font-size="17" font-weight="650" fill="#203B55" text-anchor="middle">View the saved handoff</text>
+<text x="618" y="521" font-size="13" font-weight="550" fill="#455F72" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">[Refresh and review]</text>
+</svg>

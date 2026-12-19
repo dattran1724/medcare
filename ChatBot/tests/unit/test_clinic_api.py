@@ -1,7 +1,7 @@
 """Exercise real role checks, publishing commands and appointment lifecycle."""
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack, closing
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from fastapi.testclient import TestClient
 import pytest
@@ -9,7 +9,7 @@ import pytest
 from medcare_backend.api import create_app
 from medcare_backend.auth import Register, create_account
 from medcare_backend.clinic_api import VN
-from medcare_backend.seed_clinic import seed_clinic
+from medcare_backend.seed_clinic import LEGACY_ARTICLES, seed_clinic
 from medcare_backend.specialty_topics import TOPICS
 from medcare_backend.storage import LocalStore
 from tests.api_helpers import login_patient
@@ -27,7 +27,7 @@ def test_seed_catalog_preserves_published_content_and_samples_are_not_bookable(t
                 {"id": "respiratory", "name": "Hô hấp", "description": "Thông tin riêng.", "details": None},
             ],
         })
-    assert seed_clinic(store) == {"specialty_details": 2, "specialties": 3, "articles": 4, "sample_doctors": 3}
+    assert seed_clinic(store) == {"specialty_details": 2, "specialties": 3, "articles": 18, "sample_doctors": 9}
     assert seed_clinic(store) == {"specialty_details": 0, "specialties": 0, "articles": 0, "sample_doctors": 0}
     with TestClient(create_app(storage=store)) as client:
         catalog = client.get("/clinic/catalog").json()
@@ -40,10 +40,33 @@ def test_seed_catalog_preserves_published_content_and_samples_are_not_bookable(t
         assert specialties["cardiology"]["details"]["preparation"]["items"]
         assert specialties["respiratory"]["details"] is None
         assert all(article["source_url"].startswith("https://") for article in catalog["articles"])
+        assert all(sum(block.startswith("## ") for block in article["paragraphs"]) >= 3
+                   for article in catalog["articles"])
+        assert {category: sum(article["category"] == category for article in catalog["articles"])
+                for category in ("Đi khám", "Dinh dưỡng", "Vận động", "Phòng bệnh")} == {
+                    "Đi khám": 5, "Dinh dưỡng": 4, "Vận động": 4, "Phòng bệnh": 5,
+                }
         assert all(doctor["is_sample"] and not doctor["accepts_booking"] for doctor in catalog["doctors"])
+        assert {doctor["specialty"] for doctor in catalog["doctors"]} == set(specialties)
+        assert all(doctor["focus_areas"] and doctor["qualifications"] for doctor in catalog["doctors"])
+        assert all(len(doctor["training_history"]) == 2 and len(doctor["career_history"]) == 2
+                   and doctor["visit_process"] and doctor["visit_preparation"] for doctor in catalog["doctors"])
         query = {"specialty": "general", "date": (datetime.now(VN).date() + timedelta(days=1)).isoformat()}
         assert client.get("/appointments/availability", params=query).json() == {"times": []}
         assert client.get("/appointments/availability", params=query | {"doctor": "mau-an"}).status_code == 404
+
+
+def test_health_guides_upgrade_only_unedited_starter_articles():
+    store = LocalStore(":memory:")
+    articles = [article.model_dump(mode="json") for article in LEGACY_ARTICLES]
+    articles[1]["excerpt"] = "Nội dung do phòng khám biên tập."
+    with store.transaction():
+        store.put("clinic_catalog", ("published",), {"articles": articles})
+    assert seed_clinic(store)["articles"] == 17
+    assert seed_clinic(store)["articles"] == 0
+    published = {article["id"]: article for article in store.get("clinic_catalog", ("published",))["articles"]}
+    assert published[articles[1]["id"]] == articles[1]
+    assert published[articles[0]["id"]]["paragraphs"] != articles[0]["paragraphs"]
 
 
 def test_seed_upgrades_legacy_topic_without_overwriting_editorial_content():
@@ -140,7 +163,8 @@ def test_clinic_catalog_booking_and_owned_conversations(clinic):
     payload = {
         "specialties": [{"id": "general", "name": "Nội tổng quát", "description": "Thông tin thử nghiệm", "price": 250000}],
         "doctors": [{"email": "doctor@clinic.invalid", "specialty": "general", "title": "Nội tổng quát",
-                     "days": [day.weekday()], "times": ["09:00"]}],
+                     "days": [day.weekday()], "times": ["09:00"],
+                     "focus_areas": ["Khám ban đầu"], "qualifications": ["Đào tạo Nội khoa"]}],
         "articles": [{"id": "test-article", "title": "Bài kiểm tra", "category": "Hướng dẫn",
                       "excerpt": "Tóm tắt", "paragraphs": ["Nội dung thử nghiệm"]}],
     }
@@ -152,6 +176,8 @@ def test_clinic_catalog_booking_and_owned_conversations(clinic):
     assert admin.put("/admin/clinic", json=payload).status_code == 409
     catalog = guest.get("/clinic/catalog").json()
     assert catalog["doctors"][0]["id"] == doctor_ids["doctor"]
+    assert catalog["doctors"][0]["focus_areas"] == ["Khám ban đầu"]
+    assert catalog["doctors"][0]["qualifications"] == ["Đào tạo Nội khoa"]
     assert "email" not in catalog["doctors"][0] and "times" not in catalog["doctors"][0]
     assert catalog["articles"] == payload["articles"]
 
@@ -189,6 +215,53 @@ def test_clinic_catalog_booking_and_owned_conversations(clinic):
     second.post("/conversations")
     assert patient.get("/conversations").json() == {"items": [{"id": first, "title": "Hội thoại mới"}], "total": 1}
     assert doctor.get("/conversations").status_code == 403
+
+
+def test_schedule_overrides_and_atomic_reschedule(clinic):
+    guest, users, doctor_ids, path = clinic
+    admin, patient, second = (users[key] for key in ("admin", "patient", "second"))
+    today = datetime.now(VN).date()
+    day = (today + timedelta(days=8)).isoformat()
+    closed = (today + timedelta(days=9)).isoformat()
+    catalog = admin.get("/admin/clinic").json()
+    if not catalog["doctors"]:
+        catalog["specialties"] = [{"id": "general", "name": "Nội tổng quát", "description": "Thử nghiệm"}]
+        catalog["doctors"] = [{"email": "doctor@clinic.invalid", "specialty": "general", "title": "Nội khoa",
+                               "days": [], "times": []}]
+    catalog["doctors"][0]["date_overrides"] = {day: ["08:00", "10:00"], closed: []}
+    assert admin.put("/admin/clinic", json=catalog).status_code == 200
+    params = {"date": day, "specialty": "general", "doctor": doctor_ids["doctor"]}
+    availability = "/appointments/availability"
+    assert guest.get(availability, params=params).json() == {"times": ["08:00", "10:00"]}
+    assert guest.get(availability, params=params | {"date": closed}).json() == {"times": []}
+
+    payload = params | {"request_id": "move-first", "time": "08:00", "name": "Thử nghiệm", "phone": "0901234567"}
+    old = patient.post("/appointments", json=payload).json()
+    assert old["confirmation_deadline"] and len(old["code"]) == 10
+    other = second.post("/appointments", json=payload | {"request_id": "other-hour", "time": "10:00"}).json()
+    url = f"/appointments/{old['id']}/reschedule"
+    move = {"date": day, "time": "10:00", "previous_date": day, "previous_time": "08:00"}
+    assert patient.post(url, json=move).status_code == 409
+    assert guest.get(availability, params=params).json() == {"times": []}
+
+    assert second.post(f"/appointments/{other['id']}/cancel", json={}).status_code == 200
+    assert admin.post(f"/appointments/{old['id']}/confirm", json={}).status_code == 200
+    moved = patient.post(url, json=move).json()
+    assert moved["id"] == old["id"] and moved["status"] == "PENDING" and moved["time"] == "10:00"
+    assert patient.post(url, json=move).json()["id"] == old["id"]
+    assert guest.get(availability, params=params).json() == {"times": ["08:00"]}
+    catalog = admin.get("/admin/clinic").json()
+    catalog["doctors"][0]["date_overrides"][day] = []
+    assert admin.put("/admin/clinic", json=catalog).status_code == 409
+
+    with closing(LocalStore(path)) as storage, storage.transaction():
+        item = storage.get("appointments", (old["id"],))
+        item["confirmation_deadline"] = (datetime.now(timezone.utc) - timedelta(seconds=5)).isoformat()
+        storage.put("appointments", (old["id"],), item)
+    assert guest.get(availability, params=params).json() == {"times": ["08:00", "10:00"]}
+    expired = patient.get("/appointments", params={"status": "EXPIRED"}).json()["items"]
+    assert any(item["id"] == old["id"] for item in expired)
+    assert admin.post(f"/appointments/{old['id']}/confirm", json={}).status_code == 409
 
 
 def test_research_routes_validate_role_and_dataset_shape(clinic, monkeypatch):

@@ -1,0 +1,253 @@
+Project MedCare_MongoDB {
+  Note: 'Logical view of MongoDB collections. Dotted columns show nested fields. Keys and indexes come from Atlas index metadata. Ref lines are application-managed references checked against stored values. Field types are sampled.'
+}
+
+Table appointment_requests {
+  _id varchar [pk]
+  namespace varchar
+  value json
+  "value.id" varchar [note: 'Logical reference to appointments."value.id". Atlas matches: 3/3.']
+  version int
+  indexes {
+    namespace [name: 'namespace_1', note: 'MongoDB keys: namespace 1']
+  }
+}
+
+Table appointment_slots {
+  _id varchar [pk]
+  namespace varchar
+  value json [note: 'Logical reference to appointments."value.id". Atlas matches: 0/0.']
+  version int
+  indexes {
+    namespace [name: 'namespace_1', note: 'MongoDB keys: namespace 1']
+  }
+  Note: 'The value is the appointment ID while held and null when released.'
+}
+
+Table appointments {
+  _id varchar [pk]
+  namespace varchar
+  value json
+  "value.confirmation_deadline" varchar [note: 'Nested document field.']
+  "value.created_at" varchar [note: 'Nested document field.']
+  "value.date" varchar [note: 'Nested document field.']
+  "value.doctor_id" varchar [note: 'Logical reference to auth_users."value.id" (non-demo records). Atlas matches: 1/1.']
+  "value.id" varchar [note: 'Nested document field.']
+  "value.patient_id" varchar [note: 'Logical reference to auth_users."value.id". Atlas matches: 3/3.']
+  "value.status" varchar [note: 'Nested document field.']
+  version int
+  indexes {
+    namespace [name: 'namespace_1', note: 'MongoDB keys: namespace 1']
+    ("value.date", "value.status") [name: 'value.date_1_value.status_1', note: 'MongoDB keys: value.date 1, value.status 1']
+    ("value.doctor_id", "value.created_at") [name: 'value.doctor_id_1_value.created_at_-1', note: 'MongoDB keys: value.doctor_id 1, value.created_at -1']
+    ("value.patient_id", "value.created_at") [name: 'value.patient_id_1_value.created_at_-1', note: 'MongoDB keys: value.patient_id 1, value.created_at -1']
+    ("value.status", "value.confirmation_deadline") [name: 'value.status_1_value.confirmation_deadline_1', note: 'MongoDB keys: value.status 1, value.confirmation_deadline 1']
+  }
+  Note: 'Doctor IDs on demo bookings refer to sample doctors rather than accounts.'
+}
+
+Table auth_login_limits {
+  _id varchar [pk]
+  namespace varchar
+  value json
+  version int
+  indexes {
+    namespace [name: 'namespace_1', note: 'MongoDB keys: namespace 1']
+  }
+}
+
+Table auth_sessions {
+  _id varchar [pk]
+  namespace varchar
+  value json
+  "value.email" varchar [note: 'Logical reference to auth_users."value.email". Atlas matches: 37/37.']
+  version int
+  indexes {
+    namespace [name: 'namespace_1', note: 'MongoDB keys: namespace 1']
+  }
+}
+
+Table auth_users {
+  _id varchar [pk]
+  namespace varchar
+  value json
+  "value.email" varchar [note: 'Nested document field.']
+  "value.id" varchar [note: 'Nested document field.']
+  version int
+  indexes {
+    namespace [name: 'namespace_1', note: 'MongoDB keys: namespace 1']
+    "value.id" [name: 'value.id_1', note: 'MongoDB keys: value.id 1']
+  }
+}
+
+Table clinic_catalog {
+  _id varchar [pk]
+  namespace varchar
+  value json
+  version int
+  indexes {
+    namespace [name: 'namespace_1', note: 'MongoDB keys: namespace 1']
+  }
+}
+
+Table conversations {
+  _id varchar [pk]
+  conversation_id varchar
+  created_at datetime
+  message_count int
+  patient_id varchar [note: 'Logical reference to auth_users."value.id". Atlas matches: 5/5.']
+  updated_at datetime
+  version int
+  indexes {
+    conversation_id [name: 'conversation_id_1', note: 'MongoDB keys: conversation_id 1']
+    (patient_id, updated_at) [name: 'patient_id_1_updated_at_-1', note: 'MongoDB keys: patient_id 1, updated_at -1']
+  }
+}
+
+Table fact_versions {
+  _id varchar [pk]
+  conversation_id varchar [note: 'Logical reference to conversations._id. Atlas matches: 4/4.']
+  fact_id varchar
+  value json
+  indexes {
+    conversation_id [name: 'conversation_id_1', note: 'MongoDB keys: conversation_id 1']
+  }
+}
+
+Table facts {
+  _id varchar [pk]
+  conversation_id varchar [note: 'Logical reference to conversations._id. Atlas matches: 4/4.']
+  fact_id varchar
+  field varchar
+  key varchar
+  observed_at varchar
+  sequence int
+  source json
+  "source.message_id" varchar [note: 'Logical reference to messages.(conversation_id, message_id). Atlas matches: 4/4.']
+  status varchar
+  target_case_id varchar
+  value varchar
+  indexes {
+    conversation_id [name: 'conversation_id_1', note: 'MongoDB keys: conversation_id 1']
+    (conversation_id, fact_id) [name: 'conversation_id_1_fact_id_1', unique, note: 'MongoDB keys: conversation_id 1, fact_id 1']
+  }
+}
+
+Table message_versions {
+  _id varchar [pk]
+  conversation_id varchar [note: 'Logical reference to conversations._id. Atlas matches: 24/24.']
+  message_id varchar
+  value json
+  indexes {
+    conversation_id [name: 'conversation_id_1', note: 'MongoDB keys: conversation_id 1']
+  }
+}
+
+Table messages {
+  _id varchar [pk]
+  asked_conflicts json
+  asked_requirements json
+  case_ids json
+  conflict_answers json
+  content varchar
+  conversation_id varchar [note: 'Logical reference to conversations._id. Atlas matches: 24/24.']
+  doctor_id json
+  message_id varchar
+  role varchar
+  sequence int
+  timestamp varchar
+  indexes {
+    conversation_id [name: 'conversation_id_1', note: 'MongoDB keys: conversation_id 1']
+    (conversation_id, message_id) [name: 'conversation_id_1_message_id_1', unique, note: 'MongoDB keys: conversation_id 1, message_id 1']
+    (conversation_id, sequence) [name: 'conversation_id_1_sequence_1', unique, note: 'MongoDB keys: conversation_id 1, sequence 1']
+  }
+}
+
+Table patient_profiles {
+  _id varchar [pk]
+  namespace varchar
+  value json
+  version int
+  indexes {
+    namespace [name: 'namespace_1', note: 'MongoDB keys: namespace 1']
+  }
+}
+
+Table rag_chunks {
+  _id varchar [pk]
+  chunk_id varchar
+  chunk_index int
+  document_chunk_count int
+  document_id varchar
+  embedding json
+  embedding_dimensions int
+  embedding_model varchar
+  embedding_normalized boolean
+  embedding_revision varchar
+  embedding_text varchar
+  embedding_token_count int
+  heading_path json
+  line_end int
+  line_start int
+  needs_review boolean
+  page_end int
+  page_start int
+  pages json
+  part_count int
+  part_index int
+  section_id varchar
+  section_line_end int
+  section_line_start int
+  section_pages json
+  section_path json
+  section_text varchar
+  source varchar
+  source_sha256 varchar
+  text varchar
+  token_count int
+  tokenizer varchar
+  warnings json
+  indexes {
+    (document_id, source_sha256, section_id, part_index) [name: 'document_id_1_source_sha256_1_section_id_1_part_index_1', note: 'MongoDB keys: document_id 1, source_sha256 1, section_id 1, part_index 1']
+  }
+}
+
+Table sessions {
+  _id varchar [pk]
+  conversation_id varchar [note: 'Logical reference to conversations._id. Atlas matches: 5/5.']
+  namespace varchar
+  value json
+  "value.conversation.messages_refs" json [note: 'References for array elements to message_versions._id. Atlas matches: 24/24.']
+  "value.facts_refs" json [note: 'References for array elements to fact_versions._id. Atlas matches: 4/4.']
+  version int
+  indexes {
+    conversation_id [name: 'conversation_id_1', note: 'MongoDB keys: conversation_id 1']
+  }
+}
+
+Table turns {
+  _id varchar [pk]
+  conversation_id varchar [note: 'Logical reference to conversations._id. Atlas matches: 19/24.']
+  namespace varchar
+  value json
+  "value.created_at" varchar [note: 'Nested document field.']
+  "value.status" varchar [note: 'Nested document field.']
+  version int
+  indexes {
+    conversation_id [name: 'conversation_id_1', note: 'MongoDB keys: conversation_id 1']
+    (namespace, "value.status", "value.created_at") [name: 'namespace_1_value.status_1_value.created_at_1', note: 'MongoDB keys: namespace 1, value.status 1, value.created_at 1']
+  }
+  Note: 'Valid conversation_id values refer to conversations._id. Some envelope values can differ from the conversation ID stored in the encoded _id.'
+}
+
+Ref: conversations._id - sessions.conversation_id
+Ref: messages.conversation_id > conversations._id
+Ref: facts.conversation_id > conversations._id
+Ref: message_versions.conversation_id > conversations._id
+Ref: fact_versions.conversation_id > conversations._id
+Ref: facts.(conversation_id, "source.message_id") > messages.(conversation_id, message_id)
+Ref: conversations.patient_id > auth_users."value.id"
+Ref: auth_sessions."value.email" > auth_users."value.email"
+Ref: appointments."value.patient_id" > auth_users."value.id"
+Ref: appointments."value.doctor_id" > auth_users."value.id"
+Ref: appointment_requests."value.id" > appointments."value.id"

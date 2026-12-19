@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="660" viewBox="0 0 960 660" role="img" aria-labelledby="title" font-family="Segoe UI, Arial, sans-serif"><title id="title">Figure 3.2: End-to-End Multi-Agent Message and Consultation Pipeline</title><defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#5A7689"/></marker></defs><rect width="960" height="660" fill="white"/><text x="22" y="33" font-size="22" font-weight="700" fill="#203A54">Figure 3.2: End-to-End Multi-Agent Message and Consultation Pipeline</text>
+<text x="22" y="66" font-size="17" font-weight="700" fill="#203A54">1  Receive a message</text>
+<rect x="22" y="79" width="249" height="60" rx="9" fill="#F5F7F8" stroke="#A4B8C4"/>
+<text x="35" y="102" font-size="17" font-weight="700" fill="#203A54">POST /messages</text>
+<text x="35" y="125" font-size="15" font-weight="400" fill="#415A6C">message_id + content</text>
+<rect x="297" y="79" width="283" height="60" rx="9" fill="#EAF2F8" stroke="#A4B8C4"/>
+<text x="310" y="102" font-size="17" font-weight="700" fill="#203A54">Auth and idempotency</text>
+<text x="310" y="125" font-size="15" font-weight="400" fill="#415A6C">Check patient access and message ID</text>
+<rect x="606" y="79" width="332" height="60" rx="9" fill="#EAF2F8" stroke="#A4B8C4"/>
+<text x="619" y="102" font-size="17" font-weight="700" fill="#203A54">Existing message ID</text>
+<text x="619" y="125" font-size="15" font-weight="400" fill="#415A6C">Stored match: cached JSON. Conflict: HTTP 409.</text>
+<path d="M271 109H296" fill="none" stroke="#5A7689" stroke-width="1.65" marker-end="url(#tip)"/>
+<path d="M580 109H605" fill="none" stroke="#5A7689" stroke-width="1.65" marker-end="url(#tip)"/>
+<path d="M438 139V160H27" fill="none" stroke="#5A7689" stroke-width="1.65"/>
+<path d="M27 160V207H43" fill="none" stroke="#5A7689" stroke-width="1.65" marker-end="url(#tip)"/>
+<text x="287" y="155" font-size="13" font-weight="500" fill="#415A6C">New message</text>
+<text x="55" y="188" font-size="17" font-weight="700" fill="#203A54">2  Agent 1: Intake</text>
+<rect x="44" y="207" width="403" height="77" rx="9" fill="#E4F1EC" stroke="#A4B8C4"/>
+<text x="57" y="230" font-size="17" font-weight="700" fill="#203A54">Screen risk and extract clinical facts</text>
+<text x="57" y="253" font-size="15" font-weight="400" fill="#415A6C">Update ClinicalCase and check required fields.</text>
+<text x="57" y="272" font-size="15" font-weight="400" fill="#415A6C">route_and_respond selects one of the routes below.</text>
+<path d="M244 284V304H837" fill="none" stroke="#5A7689" stroke-width="1.65"/>
+<path d="M244 304H135" fill="none" stroke="#5A7689" stroke-width="1.65"/>
+<path d="M135 304V321" fill="none" stroke="#5A7689" stroke-width="1.65" marker-end="url(#tip)"/>
+<path d="M360 304V321" fill="none" stroke="#5A7689" stroke-width="1.65" marker-end="url(#tip)"/>
+<path d="M595 304V321" fill="none" stroke="#5A7689" stroke-width="1.65" marker-end="url(#tip)"/>
+<path d="M837 304V321" fill="none" stroke="#5A7689" stroke-width="1.65" marker-end="url(#tip)"/>
+<rect x="22" y="322" width="216" height="92" rx="9" fill="#EAF2F8" stroke="#A4B8C4"/>
+<text x="35" y="345" font-size="17" font-weight="700" fill="#203A54">DOCTOR_ACTIVE</text>
+<text x="35" y="368" font-size="15" font-weight="400" fill="#415A6C">NO_REPLY</text>
+<text x="35" y="387" font-size="15" font-weight="400" fill="#415A6C">Save the turn.</text>
+<rect x="249" y="322" width="221" height="92" rx="9" fill="#EAF2F8" stroke="#A4B8C4"/>
+<text x="262" y="345" font-size="17" font-weight="700" fill="#203A54">Urgent or doctor request</text>
+<text x="262" y="368" font-size="15" font-weight="400" fill="#415A6C">EMERGENCY or</text>
+<text x="262" y="387" font-size="15" font-weight="400" fill="#415A6C">HANDOFF_DOCTOR</text><text x="262" y="405" font-size="15" font-weight="400" fill="#415A6C">Notify physician queue.</text>
+<rect x="481" y="322" width="228" height="92" rx="9" fill="#E4F1EC" stroke="#A4B8C4"/>
+<text x="494" y="345" font-size="17" font-weight="700" fill="#203A54">Missing information</text>
+<text x="494" y="368" font-size="15" font-weight="400" fill="#415A6C">ASK_MORE</text>
+<text x="494" y="387" font-size="15" font-weight="400" fill="#415A6C">Ask an adaptive follow-up.</text>
+<rect x="720" y="322" width="218" height="92" rx="9" fill="#EAF2F8" stroke="#A4B8C4"/>
+<text x="733" y="345" font-size="17" font-weight="700" fill="#203A54">Intake complete</text>
+<text x="733" y="368" font-size="15" font-weight="400" fill="#415A6C">PASS_TO_AGENT_2</text>
+<text x="733" y="387" font-size="15" font-weight="400" fill="#415A6C">Case: WAITING_AGENT_2</text>
+<text x="22" y="441" font-size="14" font-weight="400" fill="#415A6C">Message turns are saved before JSON is returned.</text>
+<path d="M829 414V454H13V523H21" fill="none" stroke="#5A7689" stroke-width="1.65" marker-end="url(#tip)"/>
+<text x="487" y="449" font-size="14" font-weight="550" fill="#415A6C">Separate POST /consultation</text>
+<text x="22" y="470" font-size="17" font-weight="700" fill="#203A54">3  Consultation and release</text>
+<rect x="22" y="483" width="283" height="83" rx="9" fill="#EAF2F8" stroke="#A4B8C4"/>
+<text x="35" y="506" font-size="17" font-weight="700" fill="#203A54">Retrieve medical evidence</text>
+<text x="35" y="529" font-size="15" font-weight="400" fill="#415A6C">Atlas Vector Search + BGE reranking</text>
+<text x="35" y="548" font-size="15" font-weight="400" fill="#415A6C">Tavily fallback when appropriate</text>
+<rect x="327" y="483" width="273" height="83" rx="9" fill="#E4F1EC" stroke="#A4B8C4"/>
+<text x="340" y="506" font-size="17" font-weight="700" fill="#203A54">Agent 2: Consultation</text>
+<text x="340" y="529" font-size="15" font-weight="400" fill="#415A6C">Draft and review against evidence</text>
+<text x="340" y="548" font-size="15" font-weight="400" fill="#415A6C">READY_FOR_REVIEW → safety gate</text>
+<rect x="622" y="483" width="316" height="83" rx="9" fill="#EAF2F8" stroke="#A4B8C4"/>
+<text x="635" y="506" font-size="17" font-weight="700" fill="#203A54">Agent 3: Safety gate</text>
+<text x="635" y="529" font-size="15" font-weight="400" fill="#415A6C">Check sources, uncertainty and danger.</text>
+<text x="635" y="548" font-size="15" font-weight="400" fill="#415A6C">PASS publishes; FAIL routes to a doctor.</text>
+<path d="M305 523H326" fill="none" stroke="#5A7689" stroke-width="1.65" marker-end="url(#tip)"/>
+<path d="M600 523H621" fill="none" stroke="#5A7689" stroke-width="1.65" marker-end="url(#tip)"/>
+<text x="22" y="591" font-size="14" font-weight="400" fill="#415A6C">Doctor path: DOCTOR_SUMMARY for physician review.  ·  NEED_MORE_INFO sends an intake follow-up.</text>
+<text x="22" y="614" font-size="14" font-weight="500" fill="#415A6C">Persist consultation state and return JSON.</text>
+<rect x="22" y="633" width="13" height="12" rx="9" fill="#EAF2F8" stroke="#A4B8C4"/>
+<text x="42" y="644" font-size="13" font-weight="400" fill="#415A6C">Python checks and routing</text>
+<rect x="233" y="633" width="13" height="12" rx="9" fill="#E4F1EC" stroke="#A4B8C4"/>
+<text x="253" y="644" font-size="13" font-weight="400" fill="#415A6C">LLM-assisted step</text>
+</svg>

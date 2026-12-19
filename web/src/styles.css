@@ -892,37 +892,6 @@ summary:focus-visible {
 .round-link:hover {
   background: var(--mint);
 }
-.care-band {
-  background: #087f83;
-  color: white;
-}
-.care-band-inner {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  min-height: 155px;
-}
-.care-band-icon {
-  background: #ffffff12;
-  border: 1px solid #ffffff25;
-  width: 76px;
-  height: 76px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-}
-.care-band h2 {
-  font-size: 25px;
-}
-.care-band p {
-  color: #ffffff;
-  font-size: 11px;
-  margin-top: 8px;
-}
-.care-band .button {
-  margin-left: auto;
-  font-size: 12px;
-}
 .article-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1567,40 +1536,6 @@ textarea:disabled {
   margin-top: 15px;
   min-height: 23px;
 }
-.assessment-banner {
-  display: flex;
-  gap: 25px;
-  align-items: center;
-  background: #eaf6f3;
-  border-radius: 18px;
-  padding: 35px;
-  color: var(--teal-dark);
-  margin-bottom: 30px;
-}
-.assessment-banner h2 {
-  font-size: 24px;
-}
-.assessment-banner p {
-  font-size: 13px;
-  margin-top: 8px;
-}
-.inline-cta {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  padding: 28px;
-  margin-top: 30px;
-}
-.inline-cta > svg {
-  color: var(--teal);
-}
-.inline-cta p {
-  color: var(--muted);
-  font-size: 12px;
-}
-.inline-cta .button {
-  margin-left: auto;
-}
 table {
   border-collapse: collapse;
   width: 100%;
@@ -2193,23 +2128,6 @@ body:has(.chat-page) .floating-chat {
   .doctor-info .small {
     font-size: 9px;
   }
-  .care-band h2 {
-    font-size: 20px;
-  }
-  .care-band-inner {
-    gap: 16px;
-  }
-  .care-band p {
-    font-size: 10px;
-  }
-  .care-band .button {
-    font-size: 10px;
-    padding: 11px;
-  }
-  .care-band-icon {
-    width: 57px;
-    height: 57px;
-  }
   .article-grid {
     gap: 16px;
   }
@@ -2539,33 +2457,6 @@ body:has(.chat-page) .floating-chat {
   .article-meta {
     font-size: 11px;
   }
-  .care-band-inner {
-    padding-block: 28px;
-    flex-wrap: wrap;
-    gap: 15px;
-  }
-  .care-band h2 {
-    font-size: 20px;
-  }
-  .care-band-inner > div {
-    flex: 1;
-    min-width: 200px;
-  }
-  .care-band p {
-    font-size: 11px;
-  }
-  .care-band .button {
-    margin-left: 0;
-    width: 100%;
-    font-size: 12px;
-  }
-  .care-band-icon {
-    width: 48px;
-    height: 48px;
-  }
-  .care-band-icon svg {
-    width: 29px;
-  }
   .footer-grid {
     grid-template-columns: 1fr 1fr;
     gap: 30px 20px;
@@ -2713,29 +2604,6 @@ body:has(.chat-page) .floating-chat {
   .profile-form {
     padding: 24px;
   }
-  .assessment-banner {
-    align-items: flex-start;
-    gap: 15px;
-    padding: 23px;
-  }
-  .assessment-banner h2 {
-    font-size: 20px;
-  }
-  .assessment-banner p {
-    font-size: 12px;
-  }
-  .inline-cta {
-    flex-wrap: wrap;
-    padding: 22px;
-    gap: 15px;
-  }
-  .inline-cta .button {
-    margin-left: 0;
-    width: 100%;
-  }
-  .inline-cta h3 {
-    font-size: 16px;
-  }
   .chat-page {
     width: 100%;
     padding: 22px 0;
@@ -2870,4 +2738,17 @@ body:has(.chat-page) .floating-chat {
   .chat-preview {
     transform: none;
   }
+}
+
+.appointment-reschedule {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+
+.profile-onboarding-note {
+  padding: 12px 14px;
+  border-inline-start: 3px solid var(--teal-dark);
+  background: #edf7f3;
+  color: var(--ink);
 }

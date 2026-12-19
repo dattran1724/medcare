@@ -2,7 +2,11 @@
 
 import argparse
 
-from medcare_backend.clinic_api import Article, Catalog, DemoSchedule, SampleDoctor, Specialty, SpecialtyDetails, VisitPreparation
+from medcare_backend.clinic_api import (
+    Article, Catalog, DemoSchedule, DoctorProfile, SampleDoctor, Specialty, SpecialtyDetails, VisitPreparation,
+)
+from medcare_backend.doctor_profile_examples import PROFILE_EXAMPLES
+from medcare_backend.health_guides import HEALTH_GUIDES
 from medcare_backend.specialty_topics import CHILD_PREPARATION, PREPARATION, TOPICS
 from medcare_backend.storage import StorageError, create_store
 
@@ -118,15 +122,127 @@ SPECIALTIES = [
 ]
 
 SAMPLE_DOCTORS = [
-    SampleDoctor(id="mau-an", name="Nguyễn Hoài An", specialty="general", title="Nội tổng quát",
-                 description="Hồ sơ minh họa cho chuyên khoa Nội tổng quát trong đồ án Medcare.", portrait="an"),
-    SampleDoctor(id="mau-linh", name="Trần Ngọc Linh", specialty="pediatrics", title="Nhi khoa",
-                 description="Hồ sơ minh họa cho chuyên khoa Nhi trong đồ án Medcare.", portrait="linh"),
-    SampleDoctor(id="mau-minh", name="Lê Nhật Minh", specialty="cardiology", title="Tim mạch",
-                 description="Hồ sơ minh họa cho chuyên khoa Tim mạch trong đồ án Medcare.", portrait="minh"),
+    SampleDoctor(
+        id='mau-an', name='Nguyễn Hoài An', specialty='general', title='Nội tổng quát',
+        portrait='an',
+        description='Tiếp cận ban đầu các vấn đề nội khoa ở người lớn và theo dõi bệnh mạn. Buổi khám chú trọng diễn tiến triệu chứng, thuốc đang sử dụng và kết quả khám trước đó để làm rõ bước theo dõi tiếp theo.',
+        focus_areas=[
+            'Khám ban đầu khi có triệu chứng nội khoa chưa rõ nguyên nhân',
+            'Theo dõi bệnh nội khoa mạn tính',
+            'Rà soát đơn thuốc và kết quả khám cũ',
+        ],
+        patient_groups=['Người trưởng thành đi khám lần đầu hoặc tái khám nội khoa'],
+        qualifications=['Đào tạo bác sĩ y khoa và chuyên khoa Nội khoa'],
+        work_history=['Khám ngoại trú nội khoa, theo dõi bệnh mạn và phối hợp chuyển khám chuyên khoa'],
+    ),
+    SampleDoctor(
+        id='mau-linh', name='Trần Ngọc Linh', specialty='pediatrics', title='Nhi khoa',
+        portrait='linh',
+        description='Khám nhi ngoại trú, trao đổi với gia đình về triệu chứng hô hấp và tiêu hóa thường gặp. Khi tái khám, bác sĩ đối chiếu diễn tiến, khả năng ăn uống và sinh hoạt của trẻ.',
+        focus_areas=[
+            'Ho và triệu chứng đường thở ở trẻ',
+            'Rối loạn tiêu hóa thường gặp ở trẻ',
+            'Tái khám sau đợt bệnh',
+        ],
+        patient_groups=['Trẻ em đến khám cùng cha mẹ hoặc người chăm sóc'],
+        qualifications=['Đào tạo bác sĩ y khoa và chuyên khoa Nhi khoa'],
+        work_history=['Khám nhi ngoại trú và hướng dẫn gia đình theo dõi triệu chứng sau buổi khám'],
+    ),
+    SampleDoctor(
+        id='mau-minh', name='Lê Nhật Minh', specialty='cardiology', title='Tim mạch',
+        portrait='minh',
+        description='Tập trung theo dõi huyết áp, nguy cơ tim mạch và những thay đổi giữa các lần tái khám. Bác sĩ xem lại các số đo tại nhà và kết quả đã có để hỗ trợ kế hoạch theo dõi.',
+        focus_areas=[
+            'Tăng huyết áp',
+            'Rà soát nguy cơ tim mạch',
+            'Tái khám bệnh tim mạch đã được chẩn đoán',
+        ],
+        patient_groups=['Người trưởng thành cần đánh giá huyết áp hoặc theo dõi bệnh tim mạch'],
+        qualifications=['Đào tạo bác sĩ y khoa và Nội Tim mạch'],
+        work_history=['Khám ngoại trú tim mạch, theo dõi huyết áp và đối chiếu hồ sơ điều trị'],
+    ),
+    SampleDoctor(
+        id='mau-ha', name='Phạm Thu Hà', specialty='general', title='Nội tổng quát',
+        description='Chú trọng rà soát bệnh sử ở người có nhiều vấn đề sức khỏe đồng thời. Buổi khám có thể tập trung đối chiếu danh sách thuốc, kết quả xét nghiệm và thay đổi từ lần khám gần nhất.',
+        focus_areas=[
+            'Tái khám nội khoa định kỳ',
+            'Rà soát thuốc đang dùng',
+            'Trao đổi về kết quả xét nghiệm đã có',
+        ],
+        patient_groups=['Người trưởng thành có nhiều bệnh nền hoặc đang dùng nhiều thuốc'],
+        qualifications=['Đào tạo bác sĩ y khoa và Nội khoa'],
+        work_history=['Theo dõi bệnh mạn tại phòng khám ngoại trú và phối hợp quản lý hồ sơ điều trị'],
+    ),
+    SampleDoctor(
+        id='mau-huy', name='Võ Đức Huy', specialty='cardiology', title='Tim mạch',
+        description='Tập trung tìm hiểu triệu chứng hồi hộp và diễn tiến bệnh tim đã được theo dõi. Bác sĩ đối chiếu nhật ký triệu chứng, điện tâm đồ và hồ sơ cũ nếu người bệnh đã có.',
+        focus_areas=[
+            'Đánh giá hồi hộp hoặc cảm giác nhịp tim bất thường',
+            'Theo dõi rối loạn nhịp đã được chẩn đoán',
+            'Trao đổi về kết quả điện tâm đồ đã có',
+        ],
+        patient_groups=['Người trưởng thành khám lần đầu hoặc tái khám tim mạch'],
+        qualifications=['Đào tạo bác sĩ y khoa và Nội Tim mạch'],
+        work_history=['Khám ngoại trú tim mạch và theo dõi triệu chứng liên quan nhịp tim'],
+    ),
+    SampleDoctor(
+        id='mau-khanh', name='Bùi Hoàng Khánh', specialty='respiratory', title='Hô hấp',
+        description='Đánh giá triệu chứng đường thở theo diễn tiến, tiếp xúc khói thuốc và ảnh hưởng đến sinh hoạt. Khi tái khám hen hoặc bệnh phổi mạn, bác sĩ có thể xem lại cách dùng dụng cụ hít.',
+        focus_areas=[
+            'Ho kéo dài ở người lớn',
+            'Theo dõi hen và bệnh phổi tắc nghẽn mạn tính',
+            'Đối chiếu kết quả đo chức năng hô hấp đã có',
+        ],
+        patient_groups=['Người trưởng thành khám hoặc tái khám bệnh hô hấp'],
+        qualifications=['Đào tạo bác sĩ y khoa và Nội Hô hấp'],
+        work_history=['Khám hô hấp ngoại trú và theo dõi bệnh đường thở mạn tính'],
+    ),
+    SampleDoctor(
+        id='mau-yen', name='Đặng Ngọc Yến', specialty='bones', title='Cơ xương khớp',
+        description='Đánh giá đau và hạn chế vận động dựa trên vị trí, diễn tiến và ảnh hưởng đến công việc hoặc sinh hoạt. Khi tái khám, bác sĩ xem lại các kết quả đã có và thay đổi kể từ lần khám trước.',
+        focus_areas=[
+            'Đau hoặc cứng khớp',
+            'Đau lưng và hạn chế vận động',
+            'Theo dõi sức khỏe xương',
+        ],
+        patient_groups=['Người trưởng thành gặp vấn đề về cơ, xương, khớp hoặc vận động'],
+        qualifications=['Đào tạo bác sĩ y khoa và Nội Cơ xương khớp'],
+        work_history=['Khám cơ xương khớp ngoại trú và đánh giá hạn chế vận động'],
+    ),
+    SampleDoctor(
+        id='mau-thao', name='Ngô Phương Thảo', specialty='pediatrics', title='Nhi khoa',
+        description='Theo dõi tăng trưởng và thói quen ăn uống của trẻ qua các lần khám. Bác sĩ sử dụng những số đo đã ghi và trao đổi với gia đình về các khó khăn trong bữa ăn.',
+        focus_areas=[
+            'Theo dõi cân nặng và chiều cao',
+            'Đánh giá khó khăn trong ăn uống',
+            'Tái khám tăng trưởng và dinh dưỡng',
+        ],
+        patient_groups=['Trẻ em có nhu cầu theo dõi tăng trưởng và người chăm sóc đi cùng'],
+        qualifications=['Đào tạo bác sĩ y khoa và Nhi khoa, định hướng dinh dưỡng nhi'],
+        work_history=['Theo dõi tăng trưởng tại phòng khám nhi và trao đổi dinh dưỡng với gia đình'],
+    ),
+    SampleDoctor(
+        id='mau-lam', name='Đỗ Thanh Lâm', specialty='dermatology', title='Da liễu',
+        description='Khám các vấn đề thường gặp ở da, tóc và móng. Bác sĩ hỏi về thời điểm xuất hiện, sản phẩm đã sử dụng và có thể đối chiếu ảnh cũ nếu tổn thương thay đổi theo từng đợt.',
+        focus_areas=[
+            'Mụn và theo dõi đáp ứng điều trị',
+            'Ngứa, phát ban và viêm da tái diễn',
+            'Thay đổi ở tóc, da đầu và móng',
+        ],
+        patient_groups=['Người cần khám da liễu lần đầu hoặc tái khám'],
+        qualifications=['Đào tạo bác sĩ y khoa và chuyên khoa Da liễu'],
+        work_history=['Khám da liễu ngoại trú và theo dõi thay đổi của tổn thương da khi tái khám'],
+    ),
 ]
 
-ARTICLES = [
+
+SAMPLE_DOCTORS = [
+    SampleDoctor.model_validate(doctor.model_dump() | PROFILE_EXAMPLES[doctor.id])
+    for doctor in SAMPLE_DOCTORS
+]
+
+
+LEGACY_ARTICLES = [
     Article(
         id="chuan-bi-buoi-kham", title="Chuẩn bị gì trước buổi khám?", category="Đi khám",
         excerpt="Một danh sách ngắn giúp bác sĩ nắm rõ vấn đề bạn muốn trao đổi ngay từ đầu.",
@@ -170,7 +286,7 @@ ARTICLES = [
 
 
 def seed_clinic(store, *, demo_booking=False):
-    entries = {"specialties": SPECIALTIES, "articles": ARTICLES, "sample_doctors": SAMPLE_DOCTORS}
+    entries = {"specialties": SPECIALTIES, "articles": HEALTH_GUIDES, "sample_doctors": SAMPLE_DOCTORS}
     with store.transaction():
         catalog = Catalog.model_validate(store.get("clinic_catalog", ("published",), {}))
         existing_specialties = {item.id for item in catalog.specialties}
@@ -181,6 +297,36 @@ def seed_clinic(store, *, demo_booking=False):
             new = [record for record in records if record.id not in ids]
             existing.extend(new)
             added[field] = len(new)
+        previous_articles = {item.id: item for item in LEGACY_ARTICLES}
+        new_articles = {item.id: item for item in HEALTH_GUIDES}
+        for index, article in enumerate(catalog.articles):
+            if article == previous_articles.get(article.id):
+                catalog.articles[index] = new_articles[article.id]
+                added["articles"] += 1
+        templates = {item.id: item for item in SAMPLE_DOCTORS}
+        profile_fields = set(DoctorProfile.model_fields)
+        for index, sample in enumerate(catalog.sample_doctors):
+            template = templates.get(sample.id)
+            if not template or sample.specialty != template.specialty:
+                continue
+            starter_description = (
+                f"Hồ sơ minh họa cho chuyên khoa {sample.title.removesuffix(' khoa')} trong đồ án Medcare."
+            )
+            defaults = template.model_dump(include=profile_fields)
+            updates = {
+                field: value for field, value in defaults.items()
+                if value and (not getattr(sample, field) and field not in sample.model_fields_set)
+            }
+            # The first demonstration catalog had no profile fields at all.
+            if sample.description == starter_description and not sample.focus_areas:
+                updates.update(focus_areas=defaults["focus_areas"],
+                               patient_groups=defaults["patient_groups"],
+                               qualifications=defaults["qualifications"],
+                               work_history=defaults["work_history"],
+                               description=template.description)
+            if updates:
+                catalog.sample_doctors[index] = SampleDoctor.model_validate(sample.model_dump() | updates)
+                added["sample_doctors"] += 1
         starters = {item.id: item.details for item in SPECIALTIES}
         updated = 0
         for item in catalog.specialties:

@@ -1,0 +1,67 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" xml:lang="vi" width="880" height="739" viewBox="0 0 880 739" role="img" aria-labelledby="title" font-family="Segoe UI, Arial, sans-serif">
+<title id="title">Hình 3.8. Sơ đồ hoạt động khai thác triệu chứng và kiểm tra an toàn</title>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7.3" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#557187"/></marker></defs>
+<rect width="880" height="739" fill="#fff"/>
+<text x="22" y="35" font-size="22" font-weight="700" fill="#203B55" text-anchor="start">Hình 3.8. Sơ đồ hoạt động khai thác triệu chứng và kiểm tra an toàn</text>
+<rect x="22" y="54" width="836" height="667" fill="white" stroke="#AABCC7" stroke-width="1.3"/>
+<rect x="22" y="54" width="836" height="36" fill="#E9F0F5" stroke="#AABCC7"/>
+<path d="M440 54V721" stroke="#AABCC7" stroke-width="1.3"/>
+<text x="230" y="77" font-size="17" font-weight="700" fill="#203B55" text-anchor="middle">Người bệnh</text><text x="650" y="77" font-size="17" font-weight="700" fill="#203B55" text-anchor="middle">Hệ thống MedCare</text>
+<path data-flow="1" d="M230 113 L230 124" fill="none" stroke="#557187" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path data-flow="1" d="M370 147 L476 147" fill="none" stroke="#557187" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path data-flow="1" d="M650 170 L650 205" fill="none" stroke="#557187" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path data-flow="1" d="M650 251 L650 263" fill="none" stroke="#557187" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path data-flow="1" d="M558 285 L500 285 L500 319" fill="none" stroke="#557187" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path data-flow="1" d="M476 342 L370 342" fill="none" stroke="#557187" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path data-flow="1" d="M90 342 L60 342 L60 147 L90 147" fill="none" stroke="#557187" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path data-flow="1" d="M742 285 L840 285 L840 376 L230 376 L230 386" fill="none" stroke="#557187" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path data-flow="1" d="M370 409 L476 409" fill="none" stroke="#557187" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path data-flow="1" d="M650 432 L650 449" fill="none" stroke="#557187" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path data-flow="1" d="M530 471 L370 471" fill="none" stroke="#557187" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path data-flow="1" d="M230 494 L230 516" fill="none" stroke="#557187" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path data-flow="1" d="M650 493 L650 511" fill="none" stroke="#557187" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path data-flow="1" d="M556 535 L554 535 L554 574" fill="none" stroke="#557187" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path data-flow="1" d="M744 535 L754 535 L754 574" fill="none" stroke="#557187" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path data-flow="1" d="M554 620 L554 640 L640 640" fill="none" stroke="#557187" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path data-flow="1" d="M754 620 L754 640 L660 640" fill="none" stroke="#557187" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path data-flow="1" d="M650 647.5 L650 669 L370 669" fill="none" stroke="#557187" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path data-flow="1" d="M230 692 L230 705" fill="none" stroke="#557187" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="230" cy="107" r="6" fill="#203B55"/>
+<rect data-node="action" x="90" y="124" width="280" height="46" rx="9" fill="#F5F7F8" stroke="#AABCC7" stroke-width="1.25"/>
+<rect data-node="action" x="476" y="124" width="348" height="46" rx="9" fill="#EAF2F8" stroke="#AABCC7" stroke-width="1.25"/>
+<rect data-node="action" x="476" y="205" width="348" height="46" rx="9" fill="#E8F3EE" stroke="#AABCC7" stroke-width="1.25"/>
+<path data-node="decision" d="M650 263L742 285L650 307L558 285Z" fill="white" stroke="#557187" stroke-width="1.4"/>
+<rect data-node="action" x="476" y="319" width="250" height="46" rx="9" fill="#E8F3EE" stroke="#AABCC7" stroke-width="1.25"/>
+<rect data-node="action" x="90" y="319" width="280" height="46" rx="9" fill="#F5F7F8" stroke="#AABCC7" stroke-width="1.25"/>
+<rect data-node="action" x="90" y="386" width="280" height="46" rx="9" fill="#F5F7F8" stroke="#AABCC7" stroke-width="1.25"/>
+<rect data-node="action" x="476" y="386" width="348" height="46" rx="9" fill="#E8F3EE" stroke="#AABCC7" stroke-width="1.25"/>
+<path data-node="decision" d="M650 449L770 471L650 493L530 471Z" fill="white" stroke="#557187" stroke-width="1.4"/>
+<rect data-node="action" x="90" y="448" width="280" height="46" rx="9" fill="#F5F7F8" stroke="#AABCC7" stroke-width="1.25"/>
+<circle cx="230" cy="524" r="8" fill="#fff" stroke="#203B55" stroke-width="1.5"/><circle cx="230" cy="524" r="4.5" fill="#203B55"/>
+<path data-node="decision" d="M650 511L744 535L650 559L556 535Z" fill="white" stroke="#557187" stroke-width="1.4"/>
+<rect data-node="action" x="466" y="574" width="176" height="46" rx="9" fill="#EAF2F8" stroke="#AABCC7" stroke-width="1.25"/>
+<rect data-node="action" x="666" y="574" width="176" height="46" rx="9" fill="#EAF2F8" stroke="#AABCC7" stroke-width="1.25"/>
+<path data-node="decision" d="M650 632.5L660 640L650 647.5L640 640Z" fill="white" stroke="#557187" stroke-width="1.4"/>
+<rect data-node="action" x="90" y="646" width="280" height="46" rx="9" fill="#F5F7F8" stroke="#AABCC7" stroke-width="1.25"/>
+<circle cx="230" cy="713" r="8" fill="#fff" stroke="#203B55" stroke-width="1.5"/><circle cx="230" cy="713" r="4.5" fill="#203B55"/>
+<text x="230" y="152.5" font-size="17" font-weight="650" fill="#203B55" text-anchor="middle">Gửi tin nhắn</text>
+<text x="650" y="152.5" font-size="17" font-weight="650" fill="#203B55" text-anchor="middle">Xác thực yêu cầu gửi tin</text>
+<text x="650" y="233.5" font-size="17" font-weight="650" fill="#203B55" text-anchor="middle">Sàng lọc nguy cơ và ghi nhận triệu chứng</text>
+<text x="601" y="347.5" font-size="17" font-weight="650" fill="#203B55" text-anchor="middle">Đặt câu hỏi bổ sung</text>
+<text x="230" y="347.5" font-size="17" font-weight="650" fill="#203B55" text-anchor="middle">Trả lời câu hỏi bổ sung</text>
+<text x="650" y="289.5" font-size="14" font-weight="650" fill="#203B55" text-anchor="middle">Đủ thông tin?</text>
+<text x="491" y="275" font-size="12.5" font-weight="650" fill="#203B55" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">[Chưa đủ thông tin]</text>
+<text x="787" y="275" font-size="12.5" font-weight="650" fill="#203B55" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">[Đủ thông tin]</text>
+<text x="230" y="414.5" font-size="17" font-weight="650" fill="#203B55" text-anchor="middle">Yêu cầu AI đánh giá</text>
+<text x="650" y="414.5" font-size="17" font-weight="650" fill="#203B55" text-anchor="middle">Truy xuất bằng chứng và đánh giá</text>
+<text x="650" y="475.5" font-size="14" font-weight="650" fill="#203B55" text-anchor="middle">Sẵn sàng kiểm tra an toàn?</text>
+<text x="230" y="476.5" font-size="17" font-weight="650" fill="#203B55" text-anchor="middle">Xem hướng xử lý tiếp theo</text>
+<text x="474" y="460" font-size="13" font-weight="550" fill="#455F72" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">[Không]</text>
+<text x="678" y="506" font-size="13" font-weight="550" fill="#455F72" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">[Có]</text>
+<text x="650" y="539.5" font-size="14" font-weight="650" fill="#203B55" text-anchor="middle">Đạt kiểm tra an toàn?</text>
+<text x="522" y="556" font-size="13" font-weight="550" fill="#455F72" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">[Đạt]</text>
+<text x="794" y="556" font-size="13" font-weight="550" fill="#455F72" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">[Không đạt]</text>
+<text x="554" y="602.5" font-size="15.3" font-weight="650" fill="#203B55" text-anchor="middle">Gửi phản hồi có nguồn</text>
+<text x="754" y="602.5" font-size="15.3" font-weight="650" fill="#203B55" text-anchor="middle">Chuyển bác sĩ xem xét</text>
+<text x="230" y="674.5" font-size="17" font-weight="650" fill="#203B55" text-anchor="middle">Xem kết quả tư vấn</text>
+</svg>

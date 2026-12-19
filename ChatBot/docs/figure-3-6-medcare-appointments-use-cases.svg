@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="675" viewBox="0 0 1040 675" role="img" aria-labelledby="title" font-family="Segoe UI, Arial, sans-serif">
+<title id="title">Figure 3.6: Use Case Diagram for Clinic Appointment Scheduling</title>
+<defs><marker id="openArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#41667A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="1040" height="675" fill="white"/>
+<text x="24" y="36" font-size="24" font-weight="700" text-anchor="start" fill="#203B55">Figure 3.6: Use Case Diagram for Clinic Appointment Scheduling</text>
+<rect x="145" y="60" width="750" height="575" rx="3" fill="#FDFEFF" stroke="#203B55" stroke-width="1.5"/>
+<text x="160" y="86" font-size="15" font-weight="700" text-anchor="start" fill="#203B55">Clinic Appointment Scheduling Subsystem</text>
+<path d="M83 302 L122 291 L122 143 L172 143" fill="none" stroke="#617B8F" stroke-width="1.4"/>
+<path d="M83 302 L137 298 L137 250 L172 250" fill="none" stroke="#617B8F" stroke-width="1.4"/>
+<path d="M83 302 L136 306 L136 360 L172 360" fill="none" stroke="#617B8F" stroke-width="1.4"/>
+<path d="M83 302 L121 314 L121 466 L172 466" fill="none" stroke="#617B8F" stroke-width="1.4"/>
+<path d="M952 472 L847 487" fill="none" stroke="#617B8F" stroke-width="1.4"/>
+<path d="M952 559 L831 533" fill="none" stroke="#617B8F" stroke-width="1.4"/>
+<path d="M603 173 L430 222" fill="none" stroke="#41667A" stroke-width="1.55" stroke-dasharray="5 4" marker-end="url(#openArrow)"/>
+<path d="M483 264 L551 270" fill="none" stroke="#41667A" stroke-width="1.55" stroke-dasharray="5 4" marker-end="url(#openArrow)"/>
+<path d="M452 336 L572 312" fill="none" stroke="#41667A" stroke-width="1.55" stroke-dasharray="5 4" marker-end="url(#openArrow)"/>
+<g fill="none" stroke="#203B55" stroke-width="1.8" stroke-linecap="round"><circle cx="66" cy="284" r="8"/><path d="M66 292v26 M50 302h32 M66 318l-11 15 M66 318l11 15"/></g>
+<g fill="none" stroke="#203B55" stroke-width="1.8" stroke-linecap="round"><circle cx="969" cy="454" r="8"/><path d="M969 462v26 M953 472h32 M969 488l-11 15 M969 488l11 15"/></g>
+<g fill="none" stroke="#203B55" stroke-width="1.8" stroke-linecap="round"><circle cx="969" cy="541" r="8"/><path d="M969 549v26 M953 559h32 M969 575l-11 15 M969 575l11 15"/></g>
+<ellipse cx="335" cy="143" rx="163" ry="40" fill="#ECF3F8" stroke="#99AFBF" stroke-width="1.2"/>
+<ellipse cx="335" cy="250" rx="163" ry="34" fill="#ECF3F8" stroke="#99AFBF" stroke-width="1.2"/>
+<ellipse cx="335" cy="360" rx="163" ry="34" fill="#ECF3F8" stroke="#99AFBF" stroke-width="1.2"/>
+<ellipse cx="335" cy="466" rx="163" ry="37" fill="#ECF3F8" stroke="#99AFBF" stroke-width="1.2"/>
+<ellipse cx="705" cy="143" rx="162" ry="38" fill="#EAF4F0" stroke="#99AFBF" stroke-width="1.2"/>
+<ellipse cx="705" cy="285" rx="162" ry="47" fill="#EAF4F0" stroke="#99AFBF" stroke-width="1.2"/>
+<ellipse cx="705" cy="507" rx="162" ry="42" fill="#ECF3F8" stroke="#99AFBF" stroke-width="1.2"/>
+<rect x="541" y="369" width="332" height="51" rx="5" fill="#F3F6F7" stroke="#99AFBF"/>
+<rect x="165" y="547" width="330" height="51" rx="5" fill="#F3F6F7" stroke="#99AFBF"/>
+<text x="66" y="355" font-size="17" font-weight="700" text-anchor="middle" fill="#203B55">Patient</text>
+<text x="969" y="525" font-size="17" font-weight="700" text-anchor="middle" fill="#203B55">Doctor</text>
+<text x="969" y="612" font-size="17" font-weight="700" text-anchor="middle" fill="#203B55">Admin</text>
+<text x="335" y="138" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Browse Available Slots</text>
+<text x="335" y="158" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">by Specialty or Doctor</text>
+<text x="335" y="255" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Book an Appointment</text>
+<text x="335" y="365" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Reschedule My Appointment</text>
+<text x="335" y="461" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">View or Cancel</text>
+<text x="335" y="481" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">My Appointments</text>
+<text x="705" y="138" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Assign the First</text>
+<text x="705" y="158" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Available Doctor</text>
+<text x="705" y="280" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Reserve Patient and Doctor</text>
+<text x="705" y="300" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Slots and Set the Deadline</text>
+<text x="705" y="502" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">View, Confirm or</text>
+<text x="705" y="522" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Cancel Appointments</text>
+<text x="533" y="184" font-size="13" font-weight="650" text-anchor="middle" fill="#203B55" paint-order="stroke" stroke="#FDFEFF" stroke-width="6" stroke-linejoin="round">«extend»</text>
+<text x="533" y="199" font-size="12" font-weight="400" text-anchor="middle" fill="#4B6373" paint-order="stroke" stroke="#FDFEFF" stroke-width="6" stroke-linejoin="round">[no doctor selected]</text>
+<text x="513" y="246" font-size="13" font-weight="650" text-anchor="middle" fill="#203B55" paint-order="stroke" stroke="#FDFEFF" stroke-width="6" stroke-linejoin="round">«include»</text>
+<text x="520" y="351" font-size="13" font-weight="650" text-anchor="middle" fill="#203B55" paint-order="stroke" stroke="#FDFEFF" stroke-width="6" stroke-linejoin="round">«include»</text>
+<text x="551" y="389" font-size="13" font-weight="400" text-anchor="start" fill="#4B6373">Deadline is the earlier of 24 hours</text>
+<text x="551" y="408" font-size="13" font-weight="400" text-anchor="start" fill="#4B6373">after booking and the appointment start.</text>
+<text x="175" y="567" font-size="13" font-weight="400" text-anchor="start" fill="#4B6373">Available slots are shown in the 30-day</text>
+<text x="175" y="586" font-size="13" font-weight="400" text-anchor="start" fill="#4B6373">booking window using local time (UTC+7).</text>
+<text x="145" y="658" font-size="13" font-weight="400" text-anchor="start" fill="#4B6373">Appointment scope: patients see their own, doctors see assigned bookings, and administrators see all bookings.</text>
+</svg>

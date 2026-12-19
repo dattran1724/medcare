@@ -43,6 +43,7 @@ class Agent1GraphState(TypedDict, total=False):
     session: IntakeSession
     message: Message
     screening: ScreeningDecision | None
+    doctor_requested: bool
     risk: RiskResult
     extracted: InputProcessorOutput | None
     extraction_failed: bool

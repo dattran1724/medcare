@@ -1,0 +1,169 @@
+Table appointment_requests {
+  _id string [pk]
+  namespace string
+  version int
+  value object
+}
+
+Table appointment_slots {
+  _id string [pk]
+  namespace string
+  version int
+  value null
+}
+
+Table appointments {
+  _id string [pk]
+  namespace string
+  version int
+  value object
+}
+
+Table auth_login_limits {
+  _id string [pk]
+  namespace string
+  version int
+  value object
+}
+
+Table auth_sessions {
+  _id string [pk]
+  namespace string
+  version int
+  value object
+}
+
+Table auth_users {
+  _id string [pk]
+  namespace string
+  version int
+  value object
+}
+
+Table clinic_catalog {
+  _id string [pk]
+  namespace string
+  version int
+  value "int | object"
+}
+
+Table conversations {
+  _id string [pk]
+  conversation_id string
+  created_at datetime
+  message_count int
+  patient_id string
+  updated_at datetime
+  version int
+}
+
+Table fact_versions {
+  _id string [pk]
+  conversation_id string
+  fact_id string
+  value object
+}
+
+Table facts {
+  _id string [pk]
+  fact_id string
+  field string
+  key string
+  value string
+  status string
+  source object
+  target_case_id string
+  observed_at string
+  conversation_id string
+  sequence int
+}
+
+Table message_versions {
+  _id string [pk]
+  conversation_id string
+  message_id string
+  value object
+}
+
+Table messages {
+  _id string [pk]
+  message_id string
+  role string
+  content string
+  timestamp string
+  doctor_id null
+  case_ids array
+  asked_requirements array
+  asked_conflicts array
+  conflict_answers array
+  conversation_id string
+  sequence int
+}
+
+Table patient_profiles {
+  _id string [pk]
+  namespace string
+  version int
+  value object
+}
+
+Table rag_chunks {
+  _id string [pk]
+  document_id string
+  source string
+  source_sha256 string
+  chunk_id string
+  chunk_index int
+  text string
+  heading_path array
+  section_id string
+  section_path array
+  part_index int
+  part_count int
+  section_line_start int
+  section_line_end int
+  pages array
+  page_start int
+  page_end int
+  line_start int
+  line_end int
+  token_count int
+  tokenizer string
+  needs_review bool
+  warnings array
+  section_text string
+  section_pages array
+  document_chunk_count int
+  embedding array
+  embedding_text string
+  embedding_model string
+  embedding_revision string
+  embedding_dimensions int
+  embedding_normalized bool
+  embedding_token_count int
+}
+
+Table sessions {
+  _id string [pk]
+  namespace string
+  conversation_id string
+  version int
+  value object
+}
+
+Table turns {
+  _id string [pk]
+  namespace string
+  conversation_id string
+  version int
+  value "bool | object | string"
+}
+
+Ref: fact_versions.conversation_id > conversations._id
+Ref: fact_versions.fact_id > facts._id
+Ref: facts.conversation_id > conversations._id
+Ref: message_versions.conversation_id > conversations._id
+Ref: message_versions.message_id > messages._id
+Ref: messages.conversation_id > conversations._id
+Ref: sessions.conversation_id > conversations._id
+Ref: turns.conversation_id > conversations._id

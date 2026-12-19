@@ -1,12 +1,28 @@
 """Experimental LLM screening, always run on raw input before extraction."""
 from collections.abc import Callable
+import re
 from typing import Literal
+import unicodedata
 from pydantic import Field
 from medical_chatbot.schemas.base import NonEmpty, Schema
 from medical_chatbot.schemas.conversation import Conversation, Message
 from medical_chatbot.schemas.facts import FactSource
 from medical_chatbot.schemas.risk import processing_error, ResponseRuleError, RiskResult, RiskSignal
 from .question_generator import gemini_generate
+
+
+_DIRECT_DOCTOR_REQUEST = re.compile(
+    r"(?:(?:toi|minh|em|con|anh|chi) (?:muon|can|xin) |(?:cho|giup) (?:toi|minh|em|con) |(?:xin|hay) )?"
+    r"(?:duoc )?(?:gap|noi chuyen voi|tro chuyen voi|ket noi voi) bac si"
+    r"(?: de (?:duoc )?tu van)?(?: (?:a|nhe|voi|duoc khong))?"
+)
+
+
+def requests_doctor(content: str) -> bool:
+    """Recognize standalone direct requests even when screening is unavailable."""
+    normalized = unicodedata.normalize("NFD", content.casefold()).replace("đ", "d")
+    plain = "".join(char for char in normalized if not unicodedata.combining(char))
+    return _DIRECT_DOCTOR_REQUEST.fullmatch(" ".join(plain.split()).rstrip(".!?… ")) is not None
 
 
 class ScreeningDecision(Schema):

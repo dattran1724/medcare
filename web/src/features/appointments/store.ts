@@ -4,10 +4,17 @@ export const statusLabels = {
   PENDING: "Chờ xác nhận",
   CONFIRMED: "Đã xác nhận",
   CANCELLED: "Đã hủy",
+  EXPIRED: "Hết hạn xác nhận",
 };
 export type Status = keyof typeof statusLabels;
 export type Appointment = {
   id: string;
+  code?: string;
+  confirmation_deadline?: string;
+  clinic_location?: string | null;
+  consultation_fee?: number | null;
+  specialty?: string;
+  doctor_id?: string;
   name: string;
   phone: string;
   specialty_name: string;
@@ -39,6 +46,24 @@ export const appointmentsApi = {
       signal,
     );
   },
+  next: (specialty: string, doctor: string, signal: AbortSignal) => {
+    const query = new URLSearchParams({ specialty, doctor });
+    return api<{ date: string | null }>(
+      "/appointments/next?" + query,
+      undefined,
+      signal,
+    );
+  },
+  reschedule: (item: Appointment, date: string, time: string) =>
+    api<Appointment>(
+      "/appointments/" + encodeURIComponent(item.id) + "/reschedule",
+      {
+        date,
+        time,
+        previous_date: item.date,
+        previous_time: item.time,
+      },
+    ),
   book: (body: {
     request_id: string;
     date: string;
@@ -57,4 +82,13 @@ const clinicDate = new Intl.DateTimeFormat("sv-SE", {
   dateStyle: "short",
   timeZone: "Asia/Ho_Chi_Minh",
 });
+const clinicTime = new Intl.DateTimeFormat("vi-VN", {
+  dateStyle: "short",
+  timeStyle: "short",
+  timeZone: "Asia/Ho_Chi_Minh",
+});
+
+export const confirmationDateLabel = (deadline: string) =>
+  clinicTime.format(new Date(deadline));
+
 export const localDate = (date = new Date()) => clinicDate.format(date);

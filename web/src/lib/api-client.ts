@@ -33,8 +33,8 @@ export async function api<T>(
   }
   if (!response.ok) {
     if (
-      ["/auth/", "/appointments", "/admin/clinic", "/research/"].some(
-        (prefix) => path.startsWith(prefix),
+      ["/auth/", "/appointments", "/admin/clinic"].some((prefix) =>
+        path.startsWith(prefix),
       )
     ) {
       const data = await response.json().catch(() => null);

@@ -5,6 +5,7 @@ from collections.abc import Callable
 import os
 from langgraph.graph import StateGraph, START, END
 
+from medical_chatbot.schemas.clinical_state import ClinicalCase
 from medical_chatbot.schemas.conversation import Message
 from medical_chatbot.schemas.outputs import Agent1Output, InputProcessorOutput, CaseResolution, FactProposal
 from medical_chatbot.schemas.risk import ProcessingError, processing_error
@@ -14,7 +15,7 @@ from medical_chatbot.clinical.case_manager import danger_was_cleared
 from medical_chatbot.requirements.engine import evaluate_requirements, mark_question_sent, make_question_message
 from .input_processor import process_input
 from .question_generator import generate_question
-from .risk_assessor import assess_message
+from .risk_assessor import assess_message, requests_doctor
 from medical_chatbot.graph.state import IntakeSession, TurnResult, Agent1GraphState
 from medical_chatbot.rag import IntakeRag
 
@@ -97,8 +98,10 @@ def build_intake_graph(*, extract_json: Callable | None = None,
                        question_json: Callable | None = None, risk_json: Callable | None = None,
                        rag_service: IntakeRag | None = None):
     def screen(state):
-        decision, risk = assess_message(state["session"].conversation, state["message"], generate_json=risk_json)
-        return {"screening": decision, "risk": risk}
+        message = state["message"]
+        decision, risk = assess_message(state["session"].conversation, message, generate_json=risk_json)
+        return {"screening": decision, "risk": risk,
+                "doctor_requested": requests_doctor(message.content) or bool(decision and decision.doctor_request)}
 
     def merge(state):
         session = state["session"].model_copy(deep=True)
@@ -136,6 +139,11 @@ def build_intake_graph(*, extract_json: Callable | None = None,
                 problem = extracted.case_result.new_problem
                 extracted.case_facts.append(FactProposal(field="chief_complaint", key="chief_complaint",
                     value=problem, status="PRESENT", source={"message_id": state["message"].message_id, "source_text": problem}))
+            if extracted.case_result.resolution == "NEW_CASE":
+                waiting_case = next((c for c in clinical.cases if c.case_id == clinical.current_case_id
+                                     and c.workflow.status == "WAITING_DOCTOR" and c.chief_complaint is None), None)
+                if waiting_case:
+                    extracted.case_result = CaseResolution(resolution="OLD_CASE", target_case_id=waiting_case.case_id)
             merged = update_clinical_state(session.conversation.clinical_state, state["message"], extracted,
                                            facts=session.facts, conflicts=session.conflicts,
                                            asked_conflicts=asked_conflicts)
@@ -177,16 +185,22 @@ def build_intake_graph(*, extract_json: Callable | None = None,
         clinical = conversation.clinical_state
         extracted = state.get("extracted")
         case = next((c for c in clinical.cases if c.case_id == clinical.current_case_id), None)
-        # Mapping failures must not attach raw data/risk to the previous current case.
         bound = next((c for c in clinical.cases if c.case_id == state.get("bound_case_id")), None)
+        doctor_requested = state["doctor_requested"]
+        if bound is None and (doctor_requested or risk.result == "DANGEROUS"):
+            # A doctor queue entry needs a case even before a symptom has been identified.
+            if case and case.status == "ACTIVE" and (risk.result != "DANGEROUS" or case.chief_complaint is None):
+                bound = case
+            else:
+                bound = case = ClinicalCase(case_id=f"case_{uuid4().hex}")
+                clinical.cases.append(case)
+                clinical.current_case_id = case.case_id
         emergency_escalated = bool(bound and risk.emergency
                                    and not bound.risk_assessment.requires_emergency_care)
         rag = state.get("rag")
         rag_ready = rag is not None and rag.status == "READY"
         if bound:
             message = message.model_copy(update={"case_ids": [bound.case_id]})
-        elif risk.result == "DANGEROUS":
-            session.unbound_risk = _stronger_danger(risk, session.unbound_risk).model_copy(deep=True)
         if bound and risk.result == "DANGEROUS":
             previous = session.risk_by_case.get(bound.case_id)
             if previous is None or not previous.emergency or risk.emergency:
@@ -234,7 +248,7 @@ def build_intake_graph(*, extract_json: Callable | None = None,
                 next_action="EMERGENCY" if emergency else "HANDOFF_DOCTOR",
                 response_text=("Có dấu hiệu cần trợ giúp y tế khẩn cấp. Hãy tìm trợ giúp y tế ngay; không chờ phản hồi trong cuộc trò chuyện."
                     if emergency else "Thông tin hiện tại cần bác sĩ đánh giá trực tiếp. Hệ thống đã ghi nhận yêu cầu chuyển bác sĩ; chưa có xác nhận tiếp nhận."))
-        elif state["screening"] and state["screening"].doctor_request and not waiting_doctor:
+        elif doctor_requested and not waiting_doctor:
             output = Agent1Output(status="COMPLETED", risk=risk, next_action="HANDOFF_DOCTOR",
                 response_text="Đã ghi nhận yêu cầu gặp bác sĩ của bạn; chưa có xác nhận bác sĩ tiếp nhận.")
         elif keep_collecting_with_warning and (state["extraction_failed"] or risk.assessment_status == "FAILED"):
@@ -327,8 +341,8 @@ def build_intake_graph(*, extract_json: Callable | None = None,
             output.response_text = f"{DANGER_WARNING}\n\n{output.response_text}"
             output.risk_warning = DANGER_WARNING
         if output.next_action in {"HANDOFF_DOCTOR", "EMERGENCY"}:
-            current = next((c for c in conversation.clinical_state.cases if c.case_id == conversation.clinical_state.current_case_id), None)
-            if current and bound:
+            current = next((c for c in conversation.clinical_state.cases if bound and c.case_id == bound.case_id), None)
+            if current:
                 current.workflow.status = "WAITING_DOCTOR"
                 current.workflow.next_action = output.next_action
         if output.next_action in {"HANDOFF_DOCTOR", "EMERGENCY", "PASS_TO_AGENT_2", "CONTINUE_AI"} and output.response_text:
@@ -352,7 +366,7 @@ def build_intake_graph(*, extract_json: Callable | None = None,
             return {"rag": None, "rag_skip_reason": reason}
         # Retrieve only for a concrete specialist question need, not to certify SAFE.
         # Danger and explicit doctor requests route directly without delaying on RAG.
-        if danger_pending or state["risk"].result == "DANGEROUS" or (state["screening"] and state["screening"].doctor_request):
+        if danger_pending or state["risk"].result == "DANGEROUS" or state["doctor_requested"]:
             return {"rag": None, "rag_skip_reason": "direct_escalation"}
         requested = state["rag_required"] or bool(
             state["screening"] and state["screening"].needs_external_evidence)

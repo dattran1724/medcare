@@ -37,6 +37,7 @@ type Specialty = {
   name: string;
   description: string;
   price: number | null;
+  location?: string | null;
   details?: {
     audience: string;
     visit_topics: string[];
@@ -45,6 +46,13 @@ type Specialty = {
     topics?: SpecialtyTopic[];
   } | null;
 };
+export type ProfileMilestone = {
+  period: string;
+  title: string;
+  organization?: string | null;
+  description?: string | null;
+};
+
 export type Doctor = {
   id: string;
   name: string;
@@ -52,8 +60,21 @@ export type Doctor = {
   title: string;
   description: string;
   experience: string;
+  position?: string | null;
+  department?: string | null;
+  profile_source_url?: string | null;
+  visit_process?: string[];
+  visit_preparation?: string[];
+  training_history?: ProfileMilestone[];
+  career_history?: ProfileMilestone[];
+  focus_areas?: string[];
+  patient_groups?: string[];
+  qualifications?: string[];
+  work_history?: string[];
+  portrait_url?: string | null;
   accepts_booking?: boolean;
   is_sample?: boolean;
+  sample_profile_id?: string;
   is_demo_booking?: boolean;
   demo_days?: number[];
   portrait?: "an" | "linh" | "minh";
@@ -78,6 +99,7 @@ export type ClinicEditor = Omit<Catalog, "doctors"> & {
     email: string;
     days: number[];
     times: string[];
+    date_overrides?: Record<string, string[]>;
   })[];
 };
 

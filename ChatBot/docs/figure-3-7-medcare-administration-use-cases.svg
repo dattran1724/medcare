@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="618" viewBox="0 0 1040 618" role="img" aria-labelledby="title" font-family="Segoe UI, Arial, sans-serif">
+<title id="title">Figure 3.7: Use Case Diagram for Clinic Catalog and System Administration</title>
+<defs><marker id="openArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#41667A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="1040" height="618" fill="white"/>
+<text x="24" y="36" font-size="24" font-weight="700" text-anchor="start" fill="#203B55">Figure 3.7: Use Case Diagram for Clinic Catalog and System Administration</text>
+<rect x="145" y="60" width="750" height="518" rx="3" fill="#FDFEFF" stroke="#203B55" stroke-width="1.5"/>
+<text x="160" y="86" font-size="15" font-weight="700" text-anchor="start" fill="#203B55">Clinic Catalog &amp; Administration Subsystem</text>
+<path d="M84 318 L119 305 L119 141 L203 141" fill="none" stroke="#617B8F" stroke-width="1.4"/>
+<path d="M84 318 L132 312 L132 231 L203 231" fill="none" stroke="#617B8F" stroke-width="1.4"/>
+<path d="M84 318 L143 319 L143 326 L203 326" fill="none" stroke="#617B8F" stroke-width="1.4"/>
+<path d="M84 318 L130 325 L130 419 L203 419" fill="none" stroke="#617B8F" stroke-width="1.4"/>
+<path d="M84 318 L117 332 L117 512 L203 512" fill="none" stroke="#617B8F" stroke-width="1.4"/>
+<path d="M557 326 L598 326" fill="none" stroke="#41667A" stroke-width="1.55" stroke-dasharray="5 4" marker-end="url(#openArrow)"/>
+<g fill="none" stroke="#203B55" stroke-width="1.8" stroke-linecap="round"><circle cx="67" cy="300" r="8"/><path d="M67 308v26 M51 318h32 M67 334l-11 15 M67 334l11 15"/></g>
+<ellipse cx="380" cy="141" rx="177" ry="38" fill="#ECF3F8" stroke="#99AFBF" stroke-width="1.2"/>
+<ellipse cx="380" cy="231" rx="177" ry="38" fill="#ECF3F8" stroke="#99AFBF" stroke-width="1.2"/>
+<ellipse cx="380" cy="326" rx="177" ry="38" fill="#ECF3F8" stroke="#99AFBF" stroke-width="1.2"/>
+<ellipse cx="380" cy="419" rx="177" ry="38" fill="#ECF3F8" stroke="#99AFBF" stroke-width="1.2"/>
+<ellipse cx="380" cy="512" rx="177" ry="38" fill="#ECF3F8" stroke="#99AFBF" stroke-width="1.2"/>
+<ellipse cx="736" cy="326" rx="138" ry="37" fill="#EAF4F0" stroke="#99AFBF" stroke-width="1.2"/>
+<rect x="583" y="150" width="289" height="70" rx="5" fill="#F3F6F7" stroke="#99AFBF"/>
+<rect x="583" y="486" width="289" height="51" rx="5" fill="#F3F6F7" stroke="#99AFBF"/>
+<text x="67" y="371" font-size="17" font-weight="700" text-anchor="middle" fill="#203B55">Admin</text>
+<text x="380" y="146" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">View and Filter Accounts</text>
+<text x="380" y="236" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Provision Accounts by Role</text>
+<text x="380" y="321" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Manage and Publish</text>
+<text x="380" y="341" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Clinic Catalog</text>
+<text x="380" y="424" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Oversee Clinic Appointments</text>
+<text x="380" y="507" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Audit Conversations, Messages</text>
+<text x="380" y="527" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">and Handoff Records</text>
+<text x="736" y="331" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Validate Catalog Revision</text>
+<text x="578" y="315" font-size="13" font-weight="650" text-anchor="middle" fill="#203B55" paint-order="stroke" stroke="#FDFEFF" stroke-width="6" stroke-linejoin="round">«include»</text>
+<text x="593" y="170" font-size="13" font-weight="400" text-anchor="start" fill="#4B6373">Published catalog includes specialties,</text>
+<text x="593" y="189" font-size="13" font-weight="400" text-anchor="start" fill="#4B6373">doctor profiles and working schedules,</text>
+<text x="593" y="208" font-size="13" font-weight="400" text-anchor="start" fill="#4B6373">date exceptions, and health articles.</text>
+<text x="593" y="506" font-size="13" font-weight="400" text-anchor="start" fill="#4B6373">Read-only access to stored conversations,</text>
+<text x="593" y="525" font-size="13" font-weight="400" text-anchor="start" fill="#4B6373">messages and handoff records.</text>
+<text x="145" y="601" font-size="13" font-weight="400" text-anchor="start" fill="#4B6373">A stale catalog revision is rejected before the update can be published.</text>
+</svg>

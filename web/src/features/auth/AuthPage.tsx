@@ -11,7 +11,11 @@ import {
   LoaderCircle,
   ShieldCheck,
 } from "lucide-react";
-import { useAuth } from "./AuthProvider";
+import {
+  profileCompletionPath,
+  safePatientDestination,
+  useAuth,
+} from "./AuthProvider";
 
 function PasswordInput({
   label,
@@ -71,17 +75,15 @@ export default function AuthPage({ mode }: { mode: "login" | "register" }) {
   const [error, setError] = useState("");
   const errorRef = useRef<HTMLParagraphElement>(null);
   const lock = useRef(false);
-  const next = params.get("next");
-  const safeNext =
-    next && /^\/(ho-so|lich-hen|dat-lich|tu-van)(\?|$)/.test(next)
-      ? next
-      : null;
+  const safeNext = safePatientDestination(params.get("next"));
   const destination =
     auth.user?.role === "ADMIN"
       ? "/quan-tri"
       : auth.user?.role === "DOCTOR"
         ? "/khong-gian-bac-si"
-        : safeNext || "/ho-so";
+        : auth.requiresProfileCompletion
+          ? profileCompletionPath(safeNext)
+          : safeNext || "/ho-so";
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (lock.current) return;

@@ -2,8 +2,13 @@ import { Apple, BookOpen, Footprints, Hand, UserRound } from "lucide-react";
 import type { Article, Doctor } from "./catalog";
 
 export function DoctorPortrait({ doctor }: { doctor: Doctor }) {
-  return doctor.is_sample && doctor.portrait ? (
-    <img src={`/clinician-${doctor.portrait}.jpg`} alt="" loading="lazy" />
+  const portrait =
+    doctor.portrait_url ??
+    ((doctor.is_sample || doctor.sample_profile_id) && doctor.portrait
+      ? `/clinician-${doctor.portrait}.jpg`
+      : null);
+  return portrait ? (
+    <img src={portrait} alt="" loading="lazy" referrerPolicy="no-referrer" />
   ) : (
     <span className="doctor-image-placeholder">
       <UserRound size={52} aria-hidden="true" />

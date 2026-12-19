@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link, NavLink, Outlet } from "react-router-dom";
 import {
-  Activity,
   ArrowUpRight,
   CalendarDays,
   LayoutDashboard,
@@ -21,7 +20,6 @@ const navigation = [
   { to: "/quan-tri/hoi-thoai", label: "Hội thoại", icon: MessagesSquare },
   { to: "/quan-tri/lich-hen", label: "Lịch hẹn", icon: CalendarDays },
   { to: "/quan-tri/danh-muc", label: "Danh mục phòng khám", icon: Stethoscope },
-  { to: "/quan-tri/mo-hinh-ml", label: "Mô hình ML", icon: Activity },
 ];
 
 export default function AdminLayout() {

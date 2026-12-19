@@ -2,7 +2,13 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Link, Navigate, useLocation } from "react-router-dom";
 import { ShieldCheck } from "lucide-react";
 import { api } from "../../lib/api-client";
-import { useAuth, type Account, type Role } from "./AuthProvider";
+import {
+  profileCompletionPath,
+  safePatientDestination,
+  useAuth,
+  type Account,
+  type Role,
+} from "./AuthProvider";
 
 export default function RequireAccount({
   role,
@@ -11,7 +17,7 @@ export default function RequireAccount({
   role?: Role;
   children: ReactNode;
 }) {
-  const { user, loading, logout } = useAuth();
+  const { user, loading, logout, requiresProfileCompletion } = useAuth();
   const location = useLocation();
   const [verified, setVerified] = useState(false);
   const [error, setError] = useState("");
@@ -84,5 +90,13 @@ export default function RequireAccount({
         Đang xác nhận quyền truy cập…
       </div>
     );
+  if (
+    role === "PATIENT" &&
+    requiresProfileCompletion &&
+    location.pathname !== "/ho-so"
+  ) {
+    const next = safePatientDestination(location.pathname + location.search);
+    return <Navigate to={profileCompletionPath(next)} replace />;
+  }
   return children;
 }

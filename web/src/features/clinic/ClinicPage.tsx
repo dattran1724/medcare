@@ -12,6 +12,7 @@ import { money } from "../../lib/api-client";
 import {
   useClinicCatalog,
   type Article,
+  type ProfileMilestone,
   type SpecialtyTopic,
   type VisitPreparation,
 } from "./catalog";
@@ -30,31 +31,14 @@ function normalize(value: string) {
     .trim();
 }
 
-function GuideLink({
-  article,
-  featured = false,
-}: {
-  article: Article;
-  featured?: boolean;
-}) {
+function GuideLink({ article }: { article: Article }) {
   return (
-    <Link
-      className="clinic-guide-link"
-      data-featured={featured || undefined}
-      to={`/cam-nang/${article.id}`}
-    >
-      <ArticleCover article={article} />
+    <Link className="clinic-guide-link" to={`/cam-nang/${article.id}`}>
       <div>
-        <span className="clinic-kicker">{article.category}</span>
-        <h2>{article.title}</h2>
+        <h3>{article.title}</h3>
         <p>{article.excerpt}</p>
-        {featured && (
-          <span className="clinic-guide-read">
-            Đọc bài viết <ArrowRight size={18} aria-hidden="true" />
-          </span>
-        )}
       </div>
-      {!featured && <ArrowUpRight size={18} aria-hidden="true" />}
+      <ArrowUpRight size={18} aria-hidden="true" />
     </Link>
   );
 }
@@ -158,6 +142,48 @@ function VisitPlan({
   );
 }
 
+function ProfileTimeline({
+  title,
+  entries,
+  legacy,
+}: {
+  title: string;
+  entries?: ProfileMilestone[];
+  legacy?: string[];
+}) {
+  if (!entries?.length && !legacy?.length) return null;
+  return (
+    <section>
+      <h2>{title}</h2>
+      {entries?.length ? (
+        <ol className="clinic-profile-timeline">
+          {entries.map((entry, index) => (
+            <li key={index}>
+              <span className="clinic-profile-period">{entry.period}</span>
+              <div>
+                <h3>{entry.title}</h3>
+                {entry.organization && (
+                  <p>
+                    <strong>{entry.organization}</strong>
+                  </p>
+                )}
+                {entry.description && <p>{entry.description}</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      ) : null}
+      {legacy?.length ? (
+        <ul>
+          {legacy.map((item, index) => (
+            <li key={index}>{item}</li>
+          ))}
+        </ul>
+      ) : null}
+    </section>
+  );
+}
+
 export default function ClinicPage({ kind }: { kind: Kind }) {
   const { articles, doctors, bookableDoctors, specialties, loading, error } =
     useClinicCatalog();
@@ -166,6 +192,7 @@ export default function ClinicPage({ kind }: { kind: Kind }) {
   const query = params.get("q") || "";
   const specialty = params.get("specialty") || "";
   const category = params.get("category") || "";
+  const openOnly = params.get("booking") === "open";
   function filter(key: string, value: string) {
     setParams(
       (previous) => {
@@ -320,7 +347,9 @@ export default function ClinicPage({ kind }: { kind: Kind }) {
     );
   }
   if (kind === "doctor") {
-    const doctor = doctors.find((item) => item.id === id);
+    const doctor = doctors.find(
+      (item) => item.id === id || item.sample_profile_id === id,
+    );
     if (!doctor)
       return (
         <div className="container page">
@@ -328,29 +357,98 @@ export default function ClinicPage({ kind }: { kind: Kind }) {
           <Link to="/bac-si">Xem danh sách bác sĩ</Link>
         </div>
       );
+    const service = specialties.find((item) => item.id === doctor.specialty);
+    const profileSections = [
+      { title: "Lĩnh vực khám", items: doctor.focus_areas },
+      { title: "Đối tượng tiếp nhận", items: doctor.patient_groups },
+      { title: "Nội dung buổi khám", items: doctor.visit_process },
+      { title: "Chuẩn bị trước buổi khám", items: doctor.visit_preparation },
+    ];
     return (
-      <div className="container page">
+      <div className="container page clinic-doctor-profile">
         <Link className="back-link" to="/bac-si">
           <ArrowLeft size={17} aria-hidden="true" /> Đội ngũ bác sĩ
         </Link>
-        <div className="doctor-detail panel">
+        <header className="clinic-doctor-heading">
           <DoctorPortrait doctor={doctor} />
           <div>
-            <span className="badge">{doctor.title}</span>
             <h1>BS. {doctor.name}</h1>
-            {doctor.is_sample && <p>Hồ sơ minh họa</p>}
-            {doctor.experience && <p>{doctor.experience}</p>}
-            <p>{doctor.description}</p>
-            {bookableDoctors.includes(doctor) ? (
-              <Link
-                className="button button-primary"
-                to={`/dat-lich?doctor=${doctor.id}`}
-              >
-                <CalendarDays size={18} aria-hidden="true" />{" "}
-                {doctor.is_demo_booking ? "Thử đặt lịch" : "Chọn lịch khám"}
+            <p>{doctor.position || doctor.title}</p>
+            {doctor.department && <p>{doctor.department}</p>}
+            {service && (
+              <Link className="text-link" to={`/chuyen-khoa/${service.id}`}>
+                {service.name} <ArrowUpRight size={16} aria-hidden="true" />
               </Link>
+            )}
+            {(doctor.is_sample || doctor.sample_profile_id) && (
+              <p className="clinic-demo-profile">
+                Hồ sơ minh họa. Chức danh và mốc nghề nghiệp là dữ liệu hư cấu.
+              </p>
+            )}
+          </div>
+        </header>
+        <div className="clinic-doctor-profile-grid">
+          <aside
+            className="panel clinic-specialty-booking"
+            aria-labelledby="doctor-booking-title"
+          >
+            <h2 id="doctor-booking-title">Lịch khám</h2>
+            {bookableDoctors.includes(doctor) ? (
+              <>
+                {(doctor.is_demo_booking || doctor.sample_profile_id) && (
+                  <p>Khung giờ dành cho đặt lịch thử nghiệm.</p>
+                )}
+                <Link
+                  className="button button-primary"
+                  to={`/dat-lich?doctor=${doctor.id}`}
+                >
+                  <CalendarDays size={18} aria-hidden="true" /> Đặt lịch khám
+                </Link>
+              </>
             ) : (
-              <p>Chưa có lịch khám trực tuyến.</p>
+              <p>Bác sĩ chưa công bố lịch khám trực tuyến.</p>
+            )}
+          </aside>
+          <div className="clinic-doctor-profile-body">
+            {(doctor.description || doctor.experience) && (
+              <section>
+                <h2>Giới thiệu</h2>
+                {doctor.description && <p>{doctor.description}</p>}
+                {doctor.experience && <p>{doctor.experience}</p>}
+              </section>
+            )}
+            {profileSections.map(({ title, items }) =>
+              items?.length ? (
+                <section key={title}>
+                  <h2>{title}</h2>
+                  <ul>
+                    {items.map((item, index) => (
+                      <li key={index}>{item}</li>
+                    ))}
+                  </ul>
+                </section>
+              ) : null,
+            )}
+            <ProfileTimeline
+              title="Bằng cấp và đào tạo"
+              entries={doctor.training_history}
+              legacy={doctor.qualifications}
+            />
+            <ProfileTimeline
+              title="Quá trình công tác"
+              entries={doctor.career_history}
+              legacy={doctor.work_history}
+            />
+            {doctor.profile_source_url && (
+              <a
+                className="text-link"
+                href={doctor.profile_source_url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Nguồn thông tin hồ sơ{" "}
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
             )}
           </div>
         </div>
@@ -366,6 +464,9 @@ export default function ClinicPage({ kind }: { kind: Kind }) {
           <Link to="/cam-nang">Về cẩm nang</Link>
         </div>
       );
+    const contents = article.paragraphs.flatMap((text, index) =>
+      text.startsWith("## ") ? [{ index, title: text.slice(3) }] : [],
+    );
     return (
       <article className="container page article-detail">
         <Link className="back-link" to="/cam-nang">
@@ -375,9 +476,31 @@ export default function ClinicPage({ kind }: { kind: Kind }) {
         <h1>{article.title}</h1>
         <p className="lead">{article.excerpt}</p>
         <ArticleCover article={article} />
-        {article.paragraphs.map((text, index) => (
-          <p key={index}>{text}</p>
-        ))}
+        {contents.length > 0 && (
+          <nav className="guide-contents" aria-label="Mục lục bài viết">
+            <h2>Mục lục</h2>
+            <ul>
+              {contents.map(({ index, title }) => (
+                <li key={index}>
+                  <a href={`#phan-${index}`}>{title}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+        {article.paragraphs.map((text, index) =>
+          text.startsWith("## ") ? (
+            <h2
+              className="guide-section-title"
+              id={`phan-${index}`}
+              key={index}
+            >
+              {text.slice(3)}
+            </h2>
+          ) : (
+            <p key={index}>{text}</p>
+          ),
+        )}
         {article.source_url && (
           <a
             className="text-link guide-source"
@@ -407,7 +530,9 @@ export default function ClinicPage({ kind }: { kind: Kind }) {
   );
   const filteredDoctors = doctors.filter(
     (item) =>
-      matches(item.name) && (!specialty || item.specialty === specialty),
+      matches([item.name, item.title, ...(item.focus_areas ?? [])].join(" ")) &&
+      (!specialty || item.specialty === specialty) &&
+      (!openOnly || (bookableDoctors.includes(item) && !item.is_demo_booking)),
   );
   const filteredSpecialties = specialties.filter(
     (item) =>
@@ -419,12 +544,12 @@ export default function ClinicPage({ kind }: { kind: Kind }) {
   );
   const filteredArticles = articles.filter(
     (item) =>
-      matches(`${item.title} ${item.excerpt}`) &&
+      matches(`${item.title} ${item.excerpt} ${item.category}`) &&
       (!category || item.category === category),
   );
   const emptyMessage = (
     <p className="empty-state" role="status">
-      {query || specialty || category
+      {query || specialty || category || openOnly
         ? "Chưa có kết quả phù hợp. Hãy thử đổi bộ lọc."
         : "Danh mục này chưa có nội dung công bố."}
     </p>
@@ -439,7 +564,7 @@ export default function ClinicPage({ kind }: { kind: Kind }) {
           kind === "specialties"
             ? "Tìm chuyên khoa…"
             : kind === "doctors"
-              ? "Nhập tên bác sĩ…"
+              ? "Tên bác sĩ hoặc lĩnh vực khám…"
               : "Tìm bài viết…"
         }
         value={query}
@@ -536,23 +661,33 @@ export default function ClinicPage({ kind }: { kind: Kind }) {
       <div className="container page clinic-doctors">
         <header className="clinic-doctors-intro">
           <h1>Đội ngũ bác sĩ</h1>
-          <p>Tìm hồ sơ theo tên hoặc chuyên khoa.</p>
+          <p>Tìm bác sĩ theo tên, chuyên khoa hoặc lĩnh vực khám.</p>
+          <div className="clinic-doctor-filters">
+            {search}
+            <select
+              aria-label="Lọc chuyên khoa"
+              value={specialty}
+              onChange={(event) => filter("specialty", event.target.value)}
+            >
+              <option value="">Tất cả chuyên khoa</option>
+              {specialties.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <label className="clinic-doctor-open-filter">
+            <input
+              type="checkbox"
+              checked={openOnly}
+              onChange={(event) =>
+                filter("booking", event.target.checked ? "open" : "")
+              }
+            />
+            Chỉ hiện bác sĩ đã mở đặt lịch
+          </label>
         </header>
-        <div className="clinic-doctor-filters">
-          {search}
-          <select
-            aria-label="Lọc chuyên khoa"
-            value={specialty}
-            onChange={(event) => filter("specialty", event.target.value)}
-          >
-            <option value="">Tất cả chuyên khoa</option>
-            {specialties.map((item) => (
-              <option key={item.id} value={item.id}>
-                {item.name}
-              </option>
-            ))}
-          </select>
-        </div>
         <p className="clinic-result-count">{filteredDoctors.length} hồ sơ</p>
         {filteredDoctors.length === 0 && emptyMessage}
         <div className="clinic-portrait-grid">
@@ -560,12 +695,24 @@ export default function ClinicPage({ kind }: { kind: Kind }) {
             <article className="clinic-portrait-card" key={doctor.id}>
               <div className="clinic-portrait-media">
                 <DoctorPortrait doctor={doctor} />
-                {doctor.is_sample && <span>Hồ sơ minh họa</span>}
+                {(doctor.is_sample || doctor.sample_profile_id) && (
+                  <span>Hồ sơ minh họa</span>
+                )}
               </div>
               <div className="clinic-portrait-info">
                 <span className="clinic-kicker">{doctor.title}</span>
                 <h2>BS. {doctor.name}</h2>
-                {doctor.experience && <p>{doctor.experience}</p>}
+                <p>
+                  {doctor.focus_areas?.slice(0, 2).join(" · ") ||
+                    doctor.experience}
+                </p>
+                <p className="clinic-doctor-status">
+                  {doctor.is_demo_booking
+                    ? "Có lịch thử nghiệm"
+                    : bookableDoctors.includes(doctor)
+                      ? "Đã mở đặt lịch"
+                      : "Chưa mở đặt lịch"}
+                </p>
                 <div className="clinic-portrait-actions">
                   <Link
                     className="text-link"
@@ -579,9 +726,7 @@ export default function ClinicPage({ kind }: { kind: Kind }) {
                       className="button button-primary button-small"
                       to={`/dat-lich?doctor=${doctor.id}`}
                     >
-                      {doctor.is_demo_booking
-                        ? "Thử đặt lịch"
-                        : "Đặt lịch khám"}
+                      Đặt lịch khám
                     </Link>
                   )}
                 </div>
@@ -594,15 +739,30 @@ export default function ClinicPage({ kind }: { kind: Kind }) {
   }
 
   const topics = [...new Set(articles.map((item) => item.category))];
-  const featured = !searchTerm && !category ? filteredArticles[0] : undefined;
+  const groups = topics
+    .map((topic) => ({
+      topic,
+      articles: filteredArticles.filter((item) => item.category === topic),
+    }))
+    .filter((group) => group.articles.length > 0);
   return (
     <div className="container page clinic-guides">
       <header className="clinic-guide-intro">
-        <div>
+        <div className="clinic-guide-intro-copy">
           <h1>Cẩm nang sức khỏe</h1>
-          <p>Đọc theo chủ đề và xem nguồn tham khảo trong từng bài.</p>
+          <p>
+            Hướng dẫn chăm sóc sức khỏe hằng ngày, có nguồn tham khảo để bạn đọc
+            thêm.
+          </p>
+          {search}
         </div>
-        {search}
+        <img
+          className="clinic-guide-hero-image"
+          src="/health-library-cover.webp"
+          alt=""
+          width={960}
+          height={640}
+        />
       </header>
       <div className="clinic-guide-topics" role="group" aria-label="Lọc chủ đề">
         {["", ...topics].map((topic) => (
@@ -617,35 +777,27 @@ export default function ClinicPage({ kind }: { kind: Kind }) {
         ))}
       </div>
       {filteredArticles.length === 0 && emptyMessage}
-      {featured ? (
-        <>
-          <div className="clinic-guide-edition">
-            <GuideLink article={featured} featured />
-            {filteredArticles.length > 1 && (
-              <div className="clinic-guide-stack">
-                {filteredArticles.slice(1, 4).map((article) => (
-                  <GuideLink key={article.id} article={article} />
-                ))}
-              </div>
-            )}
-          </div>
-          {filteredArticles.length > 4 && (
-            <div className="clinic-guide-results">
-              {filteredArticles.slice(4).map((article) => (
-                <GuideLink key={article.id} article={article} />
+      <div className="clinic-guide-directory">
+        {groups.map(({ topic, articles: entries }, index) => (
+          <section
+            className="clinic-guide-category"
+            key={topic}
+            aria-labelledby={`guide-topic-${index}`}
+          >
+            <header className="clinic-guide-category-title">
+              <h2 id={`guide-topic-${index}`}>{topic}</h2>
+              <p>{entries.length} bài viết</p>
+            </header>
+            <ul>
+              {entries.map((article) => (
+                <li key={article.id}>
+                  <GuideLink article={article} />
+                </li>
               ))}
-            </div>
-          )}
-        </>
-      ) : (
-        filteredArticles.length > 0 && (
-          <div className="clinic-guide-results">
-            {filteredArticles.map((article) => (
-              <GuideLink key={article.id} article={article} />
-            ))}
-          </div>
-        )
-      )}
+            </ul>
+          </section>
+        ))}
+      </div>
     </div>
   );
 }

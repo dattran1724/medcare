@@ -49,6 +49,7 @@ class Account(Schema):
 
 class AuthSession(Schema):
     user: Account | None
+    requires_profile_completion: bool = False
 
 
 class AccountList(Schema):
@@ -105,6 +106,17 @@ def require_role(store, request: Request, role: Role) -> Account:
 def build_auth_router(store) -> APIRouter:
     router = APIRouter(prefix="/auth", tags=["Accounts"])
 
+    def account_session(account) -> AuthSession:
+        if not account:
+            return AuthSession(user=None)
+        user = Account(**{key: account[key] for key in Account.model_fields})
+        if user.role != "PATIENT":
+            return AuthSession(user=user)
+        profile = store.get("patient_profiles", (user.id,)) or {}
+        required = ("name", "birth_date", "phone", "sex")
+        complete = all(str(profile.get(field) or "").strip() for field in required)
+        return AuthSession(user=user, requires_profile_completion=not complete)
+
     def set_session(response: Response, account) -> AuthSession:
         token = secrets.token_urlsafe(32)
         store.put("auth_sessions", (sha256(token.encode()).hexdigest(),), {
@@ -115,15 +127,15 @@ def build_auth_router(store) -> APIRouter:
                             secure=os.getenv("MEDCARE_COOKIE_SECURE", "false").lower() == "true",
                             samesite="strict", path="/")
         response.headers["Cache-Control"] = "no-store"
-        return AuthSession(user=Account(**{key: account[key] for key in Account.model_fields}))
+        return account_session(account)
 
-    @router.post("/register", response_model=AuthSession, status_code=201)
+    @router.post("/register", response_model=AuthSession, response_model_exclude_defaults=True, status_code=201)
     def register(body: Register, response: Response):
         with store.transaction():
             account = create_account(store, body)
             return set_session(response, account.model_dump())
 
-    @router.post("/login", response_model=AuthSession)
+    @router.post("/login", response_model=AuthSession, response_model_exclude_defaults=True)
     def login(body: Login, request: Request, response: Response):
         address = request.client.host if request.client else "local"
         limit_key = (sha256(f"{address}|{body.email}".encode()).hexdigest(),)
@@ -146,12 +158,12 @@ def build_auth_router(store) -> APIRouter:
         # Raise after committing the failure count.
         raise HTTPException(401, "Email hoặc mật khẩu không đúng.")
 
-    @router.get("/session", response_model=AuthSession)
+    @router.get("/session", response_model=AuthSession, response_model_exclude_defaults=True)
     def session(request: Request, response: Response):
         response.headers["Cache-Control"] = "no-store"
         with store.transaction():
             account = find_account(store, request)
-            return AuthSession(user=Account(**{key: account[key] for key in Account.model_fields}) if account else None)
+            return account_session(account)
 
     @router.post("/logout", status_code=204)
     def logout(request: Request, response: Response):

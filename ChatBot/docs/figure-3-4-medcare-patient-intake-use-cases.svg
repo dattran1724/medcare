@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="675" viewBox="0 0 1040 675" role="img" aria-labelledby="title" font-family="Segoe UI, Arial, sans-serif">
+<title id="title">Figure 3.4: Use Case Diagram for Patient Symptom Intake and Consultation</title>
+<defs><marker id="openArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#41667A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="1040" height="675" fill="white"/>
+<text x="24" y="36" font-size="24" font-weight="700" text-anchor="start" fill="#203B55">Figure 3.4: Use Case Diagram for Patient Symptom Intake and Consultation</text>
+<rect x="145" y="60" width="750" height="575" rx="3" fill="#FDFEFF" stroke="#203B55" stroke-width="1.5"/>
+<text x="160" y="86" font-size="15" font-weight="700" text-anchor="start" fill="#203B55">Symptom Intake &amp; Consultation Subsystem</text>
+<path d="M83 322 L119 309 L119 143 L167 143" fill="none" stroke="#617B8F" stroke-width="1.4"/>
+<path d="M83 322 L132 316 L132 238 L167 238" fill="none" stroke="#617B8F" stroke-width="1.4"/>
+<path d="M83 322 L141 323 L141 342 L167 342" fill="none" stroke="#617B8F" stroke-width="1.4"/>
+<path d="M83 322 L121 334 L121 484 L167 484" fill="none" stroke="#617B8F" stroke-width="1.4"/>
+<path d="M83 322 L109 338 L109 572 L167 572" fill="none" stroke="#617B8F" stroke-width="1.4"/>
+<path d="M908 425.5 L868 427" fill="none" stroke="#617B8F" stroke-width="1.4"/>
+<path d="M448 217 L510 206 L510 167 L573 158" fill="none" stroke="#41667A" stroke-width="1.55" stroke-dasharray="5 4" marker-end="url(#openArrow)"/>
+<path d="M549 237 L481 237" fill="none" stroke="#41667A" stroke-width="1.55" stroke-dasharray="5 4" marker-end="url(#openArrow)"/>
+<path d="M471 560 L533 556 L533 366 L575 358" fill="none" stroke="#41667A" stroke-width="1.55" stroke-dasharray="5 4" marker-end="url(#openArrow)"/>
+<path d="M710 399 L710 374" fill="none" stroke="#41667A" stroke-width="1.55" stroke-dasharray="5 4" marker-end="url(#openArrow)"/>
+<path d="M467 558 L562 549" fill="none" stroke="#41667A" stroke-width="1.55" stroke-dasharray="5 4" marker-end="url(#openArrow)"/>
+<g fill="none" stroke="#203B55" stroke-width="1.8" stroke-linecap="round"><circle cx="66" cy="304" r="8"/><path d="M66 312v26 M50 322h32 M66 338l-11 15 M66 338l11 15"/></g>
+<rect x="908" y="399" width="120" height="53" rx="7" fill="#EAF4F0" stroke="#99AFBF"/>
+<ellipse cx="324" cy="143" rx="157" ry="34" fill="#ECF3F8" stroke="#99AFBF" stroke-width="1.2"/>
+<ellipse cx="324" cy="238" rx="157" ry="35" fill="#ECF3F8" stroke="#99AFBF" stroke-width="1.2"/>
+<ellipse cx="324" cy="342" rx="157" ry="37" fill="#ECF3F8" stroke="#99AFBF" stroke-width="1.2"/>
+<ellipse cx="324" cy="484" rx="157" ry="37" fill="#ECF3F8" stroke="#99AFBF" stroke-width="1.2"/>
+<ellipse cx="710" cy="137" rx="161" ry="39" fill="#EAF4F0" stroke="#99AFBF" stroke-width="1.2"/>
+<ellipse cx="710" cy="236" rx="161" ry="35" fill="#EAF4F0" stroke="#99AFBF" stroke-width="1.2"/>
+<ellipse cx="710" cy="338" rx="161" ry="36" fill="#EAF4F0" stroke="#99AFBF" stroke-width="1.2"/>
+<ellipse cx="710" cy="434" rx="161" ry="35" fill="#EAF4F0" stroke="#99AFBF" stroke-width="1.2"/>
+<ellipse cx="710" cy="534" rx="161" ry="37" fill="#ECF3F8" stroke="#99AFBF" stroke-width="1.2"/>
+<ellipse cx="324" cy="572" rx="157" ry="34" fill="#ECF3F8" stroke="#99AFBF" stroke-width="1.2"/>
+<rect x="161" y="399" width="360" height="51" rx="5" fill="#F3F6F7" stroke="#99AFBF"/>
+<text x="66" y="375" font-size="17" font-weight="700" text-anchor="middle" fill="#203B55">Patient</text>
+<text x="968" y="419" font-size="12" font-weight="400" text-anchor="middle" fill="#203B55">«external system»</text>
+<text x="968" y="438" font-size="14" font-weight="700" text-anchor="middle" fill="#203B55">Tavily Web Search</text>
+<text x="324" y="138" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Start or Resume</text>
+<text x="324" y="158" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">a Conversation</text>
+<text x="324" y="243" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Report Symptoms</text>
+<text x="324" y="337" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Request Preliminary</text>
+<text x="324" y="357" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Consultation</text>
+<text x="324" y="489" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Request Physician Review</text>
+<text x="710" y="132" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Screen Red Flags and Record</text>
+<text x="710" y="152" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Structured Clinical Facts</text>
+<text x="710" y="241" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Ask Adaptive Follow-Up</text>
+<text x="710" y="333" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Retrieve and Rank</text>
+<text x="710" y="353" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Medical Evidence</text>
+<text x="710" y="439" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Search Allowed Web Domains</text>
+<text x="710" y="529" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Validate Release</text>
+<text x="710" y="549" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">with Agent 3</text>
+<text x="324" y="577" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Release Sourced Assessment</text>
+<text x="516" y="167" font-size="13" font-weight="650" text-anchor="middle" fill="#203B55" paint-order="stroke" stroke="#FDFEFF" stroke-width="6" stroke-linejoin="round">«include»</text>
+<text x="516" y="228" font-size="13" font-weight="650" text-anchor="middle" fill="#203B55" paint-order="stroke" stroke="#FDFEFF" stroke-width="6" stroke-linejoin="round">«extend»</text>
+<text x="517" y="401" font-size="13" font-weight="650" text-anchor="middle" fill="#203B55" paint-order="stroke" stroke="#FDFEFF" stroke-width="6" stroke-linejoin="round">«include»</text>
+<text x="778" y="400" font-size="13" font-weight="650" text-anchor="middle" fill="#203B55" paint-order="stroke" stroke="#FDFEFF" stroke-width="6" stroke-linejoin="round">«extend»</text>
+<text x="522" y="528" font-size="13" font-weight="650" text-anchor="middle" fill="#203B55" paint-order="stroke" stroke="#FDFEFF" stroke-width="6" stroke-linejoin="round">«include»</text>
+<text x="171" y="419" font-size="13" font-weight="400" text-anchor="start" fill="#4B6373">Red flags or a failed release check can trigger referral.</text>
+<text x="171" y="438" font-size="13" font-weight="400" text-anchor="start" fill="#4B6373">The assessment discloses uncertainty.</text>
+<text x="145" y="658" font-size="13" font-weight="400" text-anchor="start" fill="#4B6373">Web search is conditional. A ready patient-facing draft must pass the safety gate before release.</text>
+</svg>

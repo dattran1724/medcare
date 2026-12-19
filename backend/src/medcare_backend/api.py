@@ -391,7 +391,7 @@ def create_app(graph=None, *, database_path: str | None = None, storage=None) ->
             attempts = store.get("retry_counts", key, 0)
             if (attempts >= 2 or current != previous.session
                     or not previous.processing_errors or previous.output.risk.result == "DANGEROUS"
-                    or previous.output.next_action in {"ASK_MORE", "PASS_TO_AGENT_2"}):
+                    or previous.output.next_action in {"ASK_MORE", "PASS_TO_AGENT_2", "HANDOFF_DOCTOR"}):
                 raise HTTPException(409, "Retry unavailable: state changed, no retryable error, danger or attempt limit")
             try:
                 if current.pending_question_for == message_id:

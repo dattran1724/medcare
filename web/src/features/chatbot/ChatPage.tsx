@@ -30,9 +30,10 @@ type Pending = {
   mode: "send" | "retry";
   retryId?: string;
 };
+const doctorRequest = "Tôi muốn gặp bác sĩ để tư vấn.";
 const starters = [
   "Tôi muốn trao đổi về triệu chứng đang gặp.",
-  "Tôi muốn gặp bác sĩ để tư vấn.",
+  doctorRequest,
   "Tôi cần chuẩn bị gì trước khi đi khám?",
 ];
 const timeLabel = (value: string) =>
@@ -207,7 +208,15 @@ export default function ChatPage() {
     setSession(result.session);
     setNextAction(result.output.next_action);
     if (result.output.risk?.result === "DANGEROUS") setRiskActive(true);
+    const handedOff =
+      result.output.status === "COMPLETED" &&
+      (result.output.next_action === "HANDOFF_DOCTOR" ||
+        result.output.next_action === "EMERGENCY") &&
+      result.session.conversation.clinical_state.cases.some(
+        (item) => item.workflow.status === "WAITING_DOCTOR",
+      );
     if (
+      !handedOff &&
       result.output.status !== "NO_REPLY" &&
       (result.processing_errors.length || result.output.status === "FAILED")
     ) {
@@ -426,7 +435,7 @@ export default function ChatPage() {
             <button
               disabled={blocked}
               className="button button-outline button-small"
-              onClick={() => void send("Tôi muốn gặp bác sĩ để được tư vấn.")}
+              onClick={() => void send(doctorRequest)}
             >
               <Stethoscope size={16} aria-hidden="true" /> Gặp bác sĩ
             </button>
@@ -477,8 +486,9 @@ export default function ChatPage() {
                   {starters.map((starter) => (
                     <button
                       key={starter}
+                      type="button"
                       disabled={blocked}
-                      onClick={() => setText(starter)}
+                      onClick={() => void send(starter)}
                     >
                       {starter}
                       <ChevronRight size={16} aria-hidden="true" />

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="615" viewBox="0 0 1040 615" role="img" aria-labelledby="title" font-family="Segoe UI, Arial, sans-serif">
+<title id="title">Figure 3.3: General Use Case Diagram of MedCare</title>
+<defs><marker id="openArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#41667A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="1040" height="615" fill="white"/>
+<text x="24" y="36" font-size="24" font-weight="700" text-anchor="start" fill="#203B55">Figure 3.3: General Use Case Diagram of MedCare</text>
+<rect x="145" y="60" width="750" height="515" rx="3" fill="#FDFEFF" stroke="#203B55" stroke-width="1.5"/>
+<text x="160" y="86" font-size="15" font-weight="700" text-anchor="start" fill="#203B55">MedCare Platform</text>
+<path d="M84 161 L192 156" fill="none" stroke="#617B8F" stroke-width="1.4"/>
+<path d="M84 161 L249 217" fill="none" stroke="#617B8F" stroke-width="1.4"/>
+<path d="M84 384 L111 368 L111 148 L189 148" fill="none" stroke="#617B8F" stroke-width="1.4"/>
+<path d="M84 384 L125 374 L125 251 L189 251" fill="none" stroke="#617B8F" stroke-width="1.4"/>
+<path d="M84 384 L140 382 L140 354 L189 354" fill="none" stroke="#617B8F" stroke-width="1.4"/>
+<path d="M84 384 L134 389 L134 457 L189 457" fill="none" stroke="#617B8F" stroke-width="1.4"/>
+<path d="M84 384 L122 384 L122 307 L685 307 L685 294" fill="none" stroke="#617B8F" stroke-width="1.4"/>
+<path d="M949 174 L836 163" fill="none" stroke="#617B8F" stroke-width="1.4"/>
+<path d="M949 174 L794 219" fill="none" stroke="#617B8F" stroke-width="1.4"/>
+<path d="M982 174 H1015 V457 H846" fill="none" stroke="#617B8F" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M949 367 L769 288" fill="none" stroke="#617B8F" stroke-width="1.4"/>
+<path d="M949 367 L843 362" fill="none" stroke="#617B8F" stroke-width="1.4"/>
+<path d="M949 367 L785 423" fill="none" stroke="#617B8F" stroke-width="1.4"/>
+<path d="M907 529.5 L878 528 L524 528 L524 457 L505 457" fill="none" stroke="#617B8F" stroke-width="1.4"/>
+<g fill="none" stroke="#203B55" stroke-width="1.8" stroke-linecap="round"><circle cx="67" cy="143" r="8"/><path d="M67 151v26 M51 161h32 M67 177l-11 15 M67 177l11 15"/></g>
+<g fill="none" stroke="#203B55" stroke-width="1.8" stroke-linecap="round"><circle cx="67" cy="366" r="8"/><path d="M67 374v26 M51 384h32 M67 400l-11 15 M67 400l11 15"/></g>
+<g fill="none" stroke="#203B55" stroke-width="1.8" stroke-linecap="round"><circle cx="966" cy="156" r="8"/><path d="M966 164v26 M950 174h32 M966 190l-11 15 M966 190l11 15"/></g>
+<g fill="none" stroke="#203B55" stroke-width="1.8" stroke-linecap="round"><circle cx="966" cy="349" r="8"/><path d="M966 357v26 M950 367h32 M966 383l-11 15 M966 383l11 15"/></g>
+<rect x="907" y="503" width="121" height="53" rx="7" fill="#EAF4F0" stroke="#99AFBF"/>
+<ellipse cx="347" cy="148" rx="158" ry="43" fill="#ECF3F8" stroke="#99AFBF" stroke-width="1.2"/>
+<ellipse cx="347" cy="251" rx="158" ry="43" fill="#ECF3F8" stroke="#99AFBF" stroke-width="1.2"/>
+<ellipse cx="347" cy="354" rx="158" ry="43" fill="#ECF3F8" stroke="#99AFBF" stroke-width="1.2"/>
+<ellipse cx="347" cy="457" rx="158" ry="43" fill="#ECF3F8" stroke="#99AFBF" stroke-width="1.2"/>
+<ellipse cx="686" cy="148" rx="160" ry="43" fill="#ECF3F8" stroke="#99AFBF" stroke-width="1.2"/>
+<ellipse cx="686" cy="251" rx="160" ry="43" fill="#ECF3F8" stroke="#99AFBF" stroke-width="1.2"/>
+<ellipse cx="686" cy="354" rx="160" ry="43" fill="#ECF3F8" stroke="#99AFBF" stroke-width="1.2"/>
+<ellipse cx="686" cy="457" rx="160" ry="43" fill="#ECF3F8" stroke="#99AFBF" stroke-width="1.2"/>
+<text x="67" y="214" font-size="17" font-weight="700" text-anchor="middle" fill="#203B55">Guest</text>
+<text x="67" y="437" font-size="17" font-weight="700" text-anchor="middle" fill="#203B55">Patient</text>
+<text x="966" y="227" font-size="17" font-weight="700" text-anchor="middle" fill="#203B55">Doctor</text>
+<text x="966" y="420" font-size="17" font-weight="700" text-anchor="middle" fill="#203B55">Admin</text>
+<text x="967.5" y="523" font-size="12" font-weight="400" text-anchor="middle" fill="#203B55">«external system»</text>
+<text x="967.5" y="542" font-size="14" font-weight="700" text-anchor="middle" fill="#203B55">Tavily Web Search</text>
+<text x="347" y="143" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Authentication and Personal</text>
+<text x="347" y="163" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Health Profile Management</text>
+<text x="347" y="246" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Public Clinic Portal</text>
+<text x="347" y="266" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Browsing and Search</text>
+<text x="347" y="359" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Structured Symptom Intake</text>
+<text x="347" y="452" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Evidence-Based</text>
+<text x="347" y="472" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Preliminary Consultation</text>
+<text x="686" y="143" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Physician Case Acceptance</text>
+<text x="686" y="163" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">and Handoff</text>
+<text x="686" y="246" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Concurrency-Controlled</text>
+<text x="686" y="266" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Appointment Booking</text>
+<text x="686" y="349" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Clinic Catalog Schedule</text>
+<text x="686" y="369" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">and Account Administration</text>
+<text x="686" y="452" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">View Conversation</text>
+<text x="686" y="472" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">and Handoff History</text>
+<text x="145" y="598" font-size="13" font-weight="400" text-anchor="start" fill="#4B6373">Sign-in is shared. Personal health profile management is available to patients.</text>
+</svg>

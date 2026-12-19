@@ -6,6 +6,7 @@ import { useClinicCatalog } from "../clinic/catalog";
 import { api, ApiError, dateLabel, money } from "../../lib/api-client";
 import { useAuth } from "../auth/AuthProvider";
 import { appointmentsApi, localDate, type Appointment } from "./store";
+import { ConfirmationCountdown } from "./ConfirmationCountdown";
 
 function nextDemoDate(days: number[]) {
   const now = Date.now();
@@ -22,6 +23,7 @@ export default function BookingPage() {
   const [params] = useSearchParams();
   const {
     bookableDoctors,
+    doctors,
     specialties,
     loading,
     error: catalogError,
@@ -37,7 +39,12 @@ export default function BookingPage() {
   const chosenService = openServices.find(
     (item) => item.id === (doctor?.specialty || selection.specialty),
   );
-  const service = chosenService ?? openServices[0];
+  const unavailableSelection = Boolean(
+    (selection.doctor && !doctor) || (selection.specialty && !chosenService),
+  );
+  const service = unavailableSelection
+    ? undefined
+    : (chosenService ?? openServices[0]);
   const specialty = service?.id || "";
   const visitTopic =
     specialty === params.get("specialty")
@@ -46,15 +53,24 @@ export default function BookingPage() {
         )
       : undefined;
   const [editedReason, setReason] = useState<string>();
-  const unavailableSelection =
-    (selection.doctor && !doctor) || (selection.specialty && !chosenService);
   const demoDoctor = bookableDoctors.find(
     (item) => item.specialty === specialty && item.is_demo_booking,
   );
   const demo = Boolean(demoDoctor);
   const [chosenDate, setDate] = useState<string>();
+  const [nearest, setNearest] = useState<{
+    doctor: string;
+    date?: string | null;
+    error?: string;
+  }>();
+  const doctorId = doctor?.id || "";
+  const nearestForDoctor = nearest?.doctor === doctorId ? nearest : undefined;
+  const suggestedDate = nearestForDoctor?.date;
   const date =
-    chosenDate ?? (demoDoctor ? nextDemoDate(demoDoctor.demo_days ?? []) : "");
+    chosenDate ??
+    (demoDoctor
+      ? nextDemoDate(demoDoctor.demo_days ?? [])
+      : suggestedDate || "");
   const [time, setTime] = useState("");
   const [slots, setSlots] = useState<string[]>();
   const [availabilityError, setAvailabilityError] = useState("");
@@ -63,7 +79,28 @@ export default function BookingPage() {
   const [saving, setSaving] = useState(false);
   const [booked, setBooked] = useState<Appointment>();
   const [profile, setProfile] = useState<{ name: string; phone: string }>();
+  const [editedName, setName] = useState<string>();
   const lastRequest = useRef<{ payload: string; id: string } | null>(null);
+
+  useEffect(() => {
+    if (demo || !doctorId || !specialty) return;
+    const controller = new AbortController();
+    appointmentsApi
+      .next(specialty, doctorId, controller.signal)
+      .then((result) => {
+        if (!controller.signal.aborted)
+          setNearest({ doctor: doctorId, date: result.date });
+      })
+      .catch(() => {
+        if (!controller.signal.aborted)
+          setNearest({
+            doctor: doctorId,
+            error:
+              "Chưa tải được ngày khám gần nhất. Bạn có thể chọn ngày để xem giờ trống.",
+          });
+      });
+    return () => controller.abort();
+  }, [demo, specialty, doctorId]);
 
   useEffect(() => {
     if (demo) return;
@@ -99,7 +136,7 @@ export default function BookingPage() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (saving || !slots?.includes(time)) return;
+    if (saving || unavailableSelection || !slots?.includes(time)) return;
     setError("");
     const values = new FormData(event.currentTarget);
     const body = {
@@ -158,6 +195,20 @@ export default function BookingPage() {
           <div className="confirmation-details">
             <strong>{booked.specialty_name}</strong>
             <span>
+              Mã hẹn: {booked.code || booked.id.slice(0, 10).toUpperCase()}
+            </span>
+            {booked.clinic_location && <span>{booked.clinic_location}</span>}
+            {booked.consultation_fee != null && (
+              <span>Phí khám công bố: {money(booked.consultation_fee)}</span>
+            )}
+            {booked.status === "PENDING" && booked.confirmation_deadline && (
+              <span>
+                <ConfirmationCountdown
+                  deadline={booked.confirmation_deadline}
+                />
+              </span>
+            )}
+            <span>
               {dateLabel(booked.date)} · {booked.time}
             </span>
             <span>
@@ -180,7 +231,12 @@ export default function BookingPage() {
       {catalogError && <p role="alert">{catalogError}</p>}
       {!loading && !catalogError && !openServices.length && (
         <div className="panel profile-summary">
-          <h2>Chưa có khung giờ được công bố</h2>
+          <h2>
+            {selection.doctor
+              ? (doctors.find((item) => item.id === selection.doctor)?.name ||
+                  "Bác sĩ đã chọn") + " chưa mở lịch"
+              : "Chưa có khung giờ được công bố"}
+          </h2>
           <p role="status">
             Lịch khám sẽ hiện tại đây khi phòng khám công bố lịch làm việc của
             bác sĩ.
@@ -208,8 +264,8 @@ export default function BookingPage() {
               )}
               {unavailableSelection && (
                 <p role="status">
-                  Lựa chọn từ liên kết hiện chưa nhận đặt lịch. Bạn có thể chọn
-                  chuyên khoa hoặc bác sĩ khác bên dưới.
+                  Bác sĩ hoặc chuyên khoa đã chọn chưa mở đặt lịch. Vui lòng chủ
+                  động chọn chuyên khoa khác để tiếp tục.
                 </p>
               )}
               <div className="form-grid">
@@ -217,13 +273,19 @@ export default function BookingPage() {
                   Chuyên khoa
                   <select
                     value={specialty}
-                    onChange={(event) =>
+                    onChange={(event) => {
+                      setDate(undefined);
                       setSelection({
                         specialty: event.target.value,
                         doctor: "",
-                      })
-                    }
+                      });
+                    }}
                   >
+                    {unavailableSelection && (
+                      <option value="" disabled>
+                        Chọn chuyên khoa
+                      </option>
+                    )}
                     {openServices.map((item) => (
                       <option key={item.id} value={item.id}>
                         {item.name}
@@ -235,9 +297,11 @@ export default function BookingPage() {
                   Bác sĩ
                   <select
                     value={doctor?.id || ""}
-                    onChange={(event) =>
-                      setSelection({ specialty, doctor: event.target.value })
-                    }
+                    disabled={unavailableSelection}
+                    onChange={(event) => {
+                      setDate(undefined);
+                      setSelection({ specialty, doctor: event.target.value });
+                    }}
                   >
                     <option value="">Phòng khám phân công</option>
                     {bookableDoctors
@@ -255,6 +319,7 @@ export default function BookingPage() {
                   <input
                     type="date"
                     value={date}
+                    disabled={unavailableSelection}
                     onChange={(event) => setDate(event.target.value)}
                     min={localDate()}
                     max={localDate(new Date(Date.now() + 30 * 86400000))}
@@ -262,10 +327,32 @@ export default function BookingPage() {
                   />
                 </label>
               </div>
+              {!date && doctorId && !demo && !nearestForDoctor && (
+                <p role="status">Đang tìm ngày khám gần nhất…</p>
+              )}
+              {!date && nearestForDoctor?.error && (
+                <p role="alert">{nearestForDoctor.error}</p>
+              )}
+              {!date && suggestedDate === null && (
+                <p role="status">
+                  Bác sĩ chưa còn khung giờ trống trong 30 ngày tới.
+                </p>
+              )}
               {date && !slots && !availabilityError && (
                 <p role="status">Đang tải khung giờ…</p>
               )}
-              {availabilityError && <p role="alert">{availabilityError}</p>}
+              {availabilityError && (
+                <div className="button-row">
+                  <p role="alert">{availabilityError}</p>
+                  <button
+                    className="button button-outline button-small"
+                    type="button"
+                    onClick={() => setRevision((value) => value + 1)}
+                  >
+                    Tải lại khung giờ
+                  </button>
+                </div>
+              )}
               {slots?.length === 0 && (
                 <p role="status">Ngày này không còn khung giờ phù hợp.</p>
               )}
@@ -293,7 +380,8 @@ export default function BookingPage() {
                     Họ và tên{" "}
                     <input
                       name="name"
-                      defaultValue={profile?.name || user?.name}
+                      value={editedName ?? (profile?.name || user?.name || "")}
+                      onChange={(event) => setName(event.target.value)}
                       autoComplete="name"
                       maxLength={100}
                       required
@@ -331,7 +419,7 @@ export default function BookingPage() {
             <button
               className="button button-primary"
               type="submit"
-              disabled={saving || !time}
+              disabled={saving || unavailableSelection || !time}
             >
               <CalendarDays size={17} aria-hidden="true" />{" "}
               {saving
@@ -343,6 +431,7 @@ export default function BookingPage() {
           </form>
           <aside className="panel profile-summary">
             <h2>{service?.name || "Lịch khám"}</h2>
+            {!demo && service?.location && <p>{service.location}</p>}
             {!demo && service?.price != null && (
               <p>Giá công bố: {money(service.price)}</p>
             )}

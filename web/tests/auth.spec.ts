@@ -11,6 +11,36 @@ test("registration validates password confirmation then logs in patient", async 
     email: "an@example.com",
     role: "PATIENT",
   };
+  let profile = {
+    name: user.name,
+    email: user.email,
+    birth_date: null,
+    sex: null,
+    phone: "",
+    revision: 0,
+    conditions: "",
+    allergies: "",
+    medications: "",
+  };
+  const session = () => ({
+    user: registered ? user : null,
+    requires_profile_completion: registered && !profile.birth_date,
+  });
+  await page.route("**/api/health-profile", (route) => {
+    if (route.request().method() === "PUT") {
+      const body = route.request().postDataJSON();
+      expect(body).toMatchObject({
+        birth_date: "1996-03-15",
+        sex: "female",
+        phone: "0901234567",
+      });
+      profile = { ...profile, ...body, revision: 1 };
+    }
+    return route.fulfill({ json: profile });
+  });
+  await page.route("**/api/appointments?**", (route) =>
+    route.fulfill({ json: { items: [], total: 0 } }),
+  );
   await page.route("**/api/auth/**", (route) => {
     const path = new URL(route.request().url()).pathname;
     if (path.endsWith("/register")) {
@@ -19,9 +49,9 @@ test("registration validates password confirmation then logs in patient", async 
       expect(body.name).toBe(user.name);
       expect(body).not.toHaveProperty("confirmPassword");
       registered = true;
-      return route.fulfill({ status: 201, json: { user } });
+      return route.fulfill({ status: 201, json: session() });
     }
-    return route.fulfill({ json: { user: registered ? user : null } });
+    return route.fulfill({ json: session() });
   });
   await page.goto("/dang-ky");
   await page.getByLabel("Họ và tên", { exact: true }).fill(user.name);
@@ -47,6 +77,27 @@ test("registration validates password confirmation then logs in patient", async 
   await expect(
     page.getByRole("heading", { name: "Hồ sơ sức khỏe", exact: true }),
   ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Thông tin cá nhân" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Thông tin sức khỏe tự khai" }),
+  ).toHaveCount(0);
+  await expect(page.getByLabel("Ngày sinh")).toHaveAttribute("required", "");
+  await expect(page.getByLabel("Số điện thoại")).toHaveAttribute(
+    "required",
+    "",
+  );
+  await expect(page.getByLabel("Giới tính")).toHaveAttribute("required", "");
+  await page.goto("/lich-hen");
+  await expect(page).toHaveURL(/\/ho-so\?next=/);
+  await page.getByLabel("Ngày sinh").fill("1996-03-15");
+  await page.getByLabel("Số điện thoại").fill("0901234567");
+  await page.getByLabel("Giới tính").selectOption("female");
+  await page.getByRole("button", { name: "Lưu và tiếp tục" }).click();
+  await expect(page).toHaveURL(/\/lich-hen$/);
+  await page.reload();
+  await expect(page).toHaveURL(/\/lich-hen$/);
   const storage = await page.evaluate(() => JSON.stringify(sessionStorage));
   expect(storage).not.toContain("ExampleOnly123!");
 });
@@ -63,9 +114,9 @@ test("patient saves the profile to the API and opens a sourced consultation", as
   let profile = {
     name: user.name,
     email: user.email,
-    phone: "",
-    sex: null,
-    birth_date: null,
+    phone: "0901234567",
+    sex: "female",
+    birth_date: "1996-03-15",
     conditions: "",
     medications: "",
     allergies: "",

@@ -1,6 +1,6 @@
 # MedCare Web
 
-Frontend MedCare dùng React, TypeScript và Vite. FastAPI nằm tại `../backend`, các agent và RAG tại `../ChatBot`, mô hình ML tại `../ML`.
+Frontend MedCare dùng React, TypeScript và Vite. FastAPI nằm tại `../backend`, các agent và RAG tại `../ChatBot`.
 
 ## Chạy
 
@@ -31,7 +31,6 @@ Vite proxy `/api` sang `http://127.0.0.1:8000`; đổi `API_TARGET` trong `.env`
 - Khi Agent 1 trả `PASS_TO_AGENT_2`, người dùng bấm **Tổng hợp thông tin & đánh giá**. Backend xử lý Agent 2 và kiểm tra Agent 3. Frontend hiển thị lịch sử trả về và nguồn tài liệu.
 - Cảnh báo nguy hiểm lấy từ backend và được giữ khi provider lỗi; không có nút tắt cảnh báo phía người dùng.
 - `/khong-gian-bac-si` là khu vực riêng để xem ca chờ, nhận ca, nhắn tin hai chiều và duyệt bàn giao. Khi đang chờ, người dùng vẫn có thể nhắn AI. Khi bác sĩ đã nhận ca, người dùng nhắn trực tiếp cho bác sĩ trong cùng hội thoại. Admin theo dõi trạng thái yêu cầu trong mục Hội thoại.
-- `/quan-tri/mo-hinh-ml` chạy mô hình nghiên cứu trên hàng dữ liệu đã tiền xử lý và loại bỏ định danh. Trang công khai dẫn tới đặt lịch và trao đổi với bác sĩ.
 - Danh mục trống cho đến khi quản trị viên công bố dữ liệu phòng khám. Ảnh trang chủ và ảnh minh họa bài viết nằm ở `public/`.
 
 Backend kiểm tra vai trò bác sĩ và admin theo phiên đăng nhập. API quản lý tài khoản `/auth/accounts` yêu cầu `ADMIN`. Các route `/conversations` kiểm tra quyền sở hữu hội thoại theo tài khoản người dùng.

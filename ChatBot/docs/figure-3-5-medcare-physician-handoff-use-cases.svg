@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="713" viewBox="0 0 1040 713" role="img" aria-labelledby="title" font-family="Segoe UI, Arial, sans-serif">
+<title id="title">Figure 3.5: Use Case Diagram for Physician Triage and Clinical Handoff</title>
+<defs><marker id="openArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#41667A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="1040" height="713" fill="white"/>
+<text x="24" y="36" font-size="24" font-weight="700" text-anchor="start" fill="#203B55">Figure 3.5: Use Case Diagram for Physician Triage and Clinical Handoff</text>
+<rect x="145" y="60" width="750" height="613" rx="3" fill="#FDFEFF" stroke="#203B55" stroke-width="1.5"/>
+<text x="160" y="86" font-size="15" font-weight="700" text-anchor="start" fill="#203B55">Physician Triage &amp; Clinical Handoff Subsystem</text>
+<path d="M85 366 L111 350 L111 128 L209 128" fill="none" stroke="#617B8F" stroke-width="1.4"/>
+<path d="M85 366 L120 354 L120 198 L209 198" fill="none" stroke="#617B8F" stroke-width="1.4"/>
+<path d="M85 366 L130 359 L130 268 L209 268" fill="none" stroke="#617B8F" stroke-width="1.4"/>
+<path d="M85 366 L140 364 L140 338 L209 338" fill="none" stroke="#617B8F" stroke-width="1.4"/>
+<path d="M85 366 L138 369 L138 408 L209 408" fill="none" stroke="#617B8F" stroke-width="1.4"/>
+<path d="M85 366 L128 374 L128 478 L209 478" fill="none" stroke="#617B8F" stroke-width="1.4"/>
+<path d="M85 366 L119 379 L119 548 L209 548" fill="none" stroke="#617B8F" stroke-width="1.4"/>
+<path d="M85 366 L109 382 L109 618 L209 618" fill="none" stroke="#617B8F" stroke-width="1.4"/>
+<path d="M948 365 L545 346" fill="none" stroke="#617B8F" stroke-width="1.4"/>
+<path d="M551 618 L584 618" fill="none" stroke="#41667A" stroke-width="1.55" stroke-dasharray="5 4" marker-end="url(#openArrow)"/>
+<g fill="none" stroke="#203B55" stroke-width="1.8" stroke-linecap="round"><circle cx="68" cy="348" r="8"/><path d="M68 356v26 M52 366h32 M68 382l-11 15 M68 382l11 15"/></g>
+<g fill="none" stroke="#203B55" stroke-width="1.8" stroke-linecap="round"><circle cx="965" cy="347" r="8"/><path d="M965 355v26 M949 365h32 M965 381l-11 15 M965 381l11 15"/></g>
+<ellipse cx="380" cy="128" rx="171" ry="29" fill="#ECF3F8" stroke="#99AFBF" stroke-width="1.2"/>
+<ellipse cx="380" cy="198" rx="171" ry="29" fill="#ECF3F8" stroke="#99AFBF" stroke-width="1.2"/>
+<ellipse cx="380" cy="268" rx="171" ry="29" fill="#ECF3F8" stroke="#99AFBF" stroke-width="1.2"/>
+<ellipse cx="380" cy="338" rx="171" ry="29" fill="#ECF3F8" stroke="#99AFBF" stroke-width="1.2"/>
+<ellipse cx="380" cy="408" rx="171" ry="29" fill="#ECF3F8" stroke="#99AFBF" stroke-width="1.2"/>
+<ellipse cx="380" cy="478" rx="171" ry="29" fill="#ECF3F8" stroke="#99AFBF" stroke-width="1.2"/>
+<ellipse cx="380" cy="548" rx="171" ry="29" fill="#ECF3F8" stroke="#99AFBF" stroke-width="1.2"/>
+<ellipse cx="380" cy="618" rx="171" ry="29" fill="#ECF3F8" stroke="#99AFBF" stroke-width="1.2"/>
+<ellipse cx="726" cy="618" rx="142" ry="30" fill="#EAF4F0" stroke="#99AFBF" stroke-width="1.2"/>
+<rect x="569" y="459" width="307" height="51" rx="5" fill="#F3F6F7" stroke="#99AFBF"/>
+<text x="68" y="419" font-size="17" font-weight="700" text-anchor="middle" fill="#203B55">Doctor</text>
+<text x="965" y="418" font-size="17" font-weight="700" text-anchor="middle" fill="#203B55">Patient</text>
+<text x="380" y="133" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">View Waiting Triage Queue</text>
+<text x="380" y="193" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Review Case Summary</text>
+<text x="380" y="213" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">and Clinical Facts</text>
+<text x="380" y="263" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Accept Case and Enter</text>
+<text x="380" y="283" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">DOCTOR_ACTIVE Mode</text>
+<text x="380" y="343" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Exchange Messages with Patient</text>
+<text x="380" y="403" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">View Authorized</text>
+<text x="380" y="423" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Patient Health Profile</text>
+<text x="380" y="483" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Clear Active Danger Flag</text>
+<text x="380" y="553" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Prepare Handoff Draft</text>
+<text x="380" y="623" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Confirm Handoff</text>
+<text x="726" y="613" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Validate Draft and</text>
+<text x="726" y="633" font-size="17" font-weight="600" text-anchor="middle" fill="#203B55">Case Snapshot</text>
+<text x="554" y="611" font-size="13" font-weight="650" text-anchor="middle" fill="#203B55" paint-order="stroke" stroke="#FDFEFF" stroke-width="6" stroke-linejoin="round">«include»</text>
+<text x="579" y="479" font-size="13" font-weight="400" text-anchor="start" fill="#4B6373">Danger clearance is restricted to</text>
+<text x="579" y="498" font-size="13" font-weight="400" text-anchor="start" fill="#4B6373">the doctor authorized for the active case.</text>
+<text x="145" y="696" font-size="13" font-weight="400" text-anchor="start" fill="#4B6373">Handoff actions include returning the case to AI, clearing danger or closing the case.</text>
+</svg>

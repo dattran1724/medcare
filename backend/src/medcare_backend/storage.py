@@ -54,7 +54,21 @@ class LocalStore:
     def occupied_slots(self, date):
         return set(self._connection.execute("""SELECT json_extract(value,'$.doctor_id'), json_extract(value,'$.time')
             FROM agent_data WHERE namespace='appointments' AND json_extract(value,'$.date')=?
-            AND json_extract(value,'$.status') != 'CANCELLED'""", (date,)).fetchall())
+            AND json_extract(value,'$.status') IN ('PENDING', 'CONFIRMED')""", (date,)).fetchall())
+
+    def active_appointments(self, from_date):
+        return [json.loads(row[0]) for row in self._connection.execute("""
+            SELECT value FROM agent_data WHERE namespace='appointments'
+            AND json_extract(value,'$.date') >= ?
+            AND json_extract(value,'$.status') IN ('PENDING', 'CONFIRMED')
+            """, (from_date,))]
+
+    def expired_appointment_ids(self, cutoff):
+        return [row[0] for row in self._connection.execute("""
+            SELECT json_extract(value,'$.id') FROM agent_data WHERE namespace='appointments'
+            AND json_extract(value,'$.status') = 'PENDING'
+            AND json_extract(value,'$.confirmation_deadline') <= ?
+            """, (cutoff,))]
 
     def list_appointments(self, offset, limit, *, status, field, owner):
         where = " FROM agent_data WHERE namespace='appointments'"

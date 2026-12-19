@@ -67,6 +67,7 @@ def test_register_hashes_password_and_session_has_httponly_cookie(auth_client):
     result = register(client, email=" TEST@EXAMPLE.COM ")
     assert result.status_code == 201
     assert set(result.json()["user"]) == {"id", "name", "email", "role"}
+    assert result.json()["requires_profile_completion"] is True
     assert result.json()["user"]["email"] == "test@example.com"
     assert "HttpOnly" in result.headers["set-cookie"]
     assert "SameSite=strict" in result.headers["set-cookie"]
@@ -75,6 +76,23 @@ def test_register_hashes_password_and_session_has_httponly_cookie(auth_client):
     assert account["password_hash"] != credentials()["password"]
     assert "password" not in account
     assert client.get("/auth/session").json()["user"]["id"] == result.json()["user"]["id"]
+
+
+def test_patient_profile_completion_persists_across_sign_ins():
+    store = LocalStore(":memory:")
+    from medcare_backend.api import create_app as create_backend_app
+
+    with TestClient(create_backend_app(storage=store)) as client:
+        patient = register(client).json()
+        assert patient["requires_profile_completion"] is True
+        partial = {"name": patient["user"]["name"], "phone": "0901234567"}
+        assert client.put("/health-profile", json=partial).status_code == 200
+        assert client.get("/auth/session").json()["requires_profile_completion"] is True
+        full = partial | {"sex": "female", "birth_date": "1996-03-15", "revision": 1}
+        assert client.put("/health-profile", json=full).status_code == 200
+        client.post("/auth/logout")
+        assert client.post("/auth/login", json=credentials()).json().get("requires_profile_completion", False) is False
+        assert client.get("/auth/session").json().get("requires_profile_completion", False) is False
 
 
 def test_login_uses_password_and_persisted_role(auth_client):

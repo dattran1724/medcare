@@ -209,6 +209,8 @@ requirements missing; never force all content into the last question. History is
 context, not new patient evidence.
 If ambiguous, use UNCERTAIN case resolution/status; never guess a case or a value.
 For OLD_CASE use an existing supplied case ID, including a resolved case if relevant.
+A request to speak to a doctor is not a chief complaint. If a pending doctor case
+has no chief complaint yet, use its ID and record the complaint only when the user states it.
 For NEW_CASE, new_problem must be a verbatim excerpt of the new message, not a
 normalized diagnosis. For multiple distinct problems use UNCERTAIN, not one case.
 Every fact source must reference the new message ID and an exact nonempty excerpt.

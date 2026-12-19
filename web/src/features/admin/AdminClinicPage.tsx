@@ -1,7 +1,11 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { PageHeading } from "../../components/ui";
 import { api } from "../../lib/api-client";
-import type { ClinicEditor, SpecialtyTopic } from "../clinic/catalog";
+import type {
+  ClinicEditor,
+  ProfileMilestone,
+  SpecialtyTopic,
+} from "../clinic/catalog";
 
 const sections = {
   specialties: "Chuyên khoa",
@@ -9,7 +13,83 @@ const sections = {
   articles: "Cẩm nang",
 };
 type Section = keyof typeof sections;
+const doctorFields = {
+  focus_areas: "Lĩnh vực khám",
+  patient_groups: "Đối tượng tiếp nhận",
+  qualifications: "Bằng cấp và đào tạo",
+  work_history: "Quá trình công tác bổ sung",
+  visit_process: "Nội dung buổi khám",
+  visit_preparation: "Chuẩn bị trước buổi khám",
+} as const;
+const doctorFieldKeys = Object.keys(
+  doctorFields,
+) as (keyof typeof doctorFields)[];
 const days = ["Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7", "Chủ nhật"];
+
+const milestoneFields = {
+  period: "Thời gian",
+  title: "Bằng cấp hoặc vai trò",
+  organization: "Đơn vị",
+  description: "Nội dung",
+} as const;
+const milestoneKeys = Object.keys(
+  milestoneFields,
+) as (keyof typeof milestoneFields)[];
+
+function MilestoneFields({
+  name,
+  title,
+  entries = [],
+}: {
+  name: string;
+  title: string;
+  entries?: ProfileMilestone[];
+}) {
+  const [rows, setRows] = useState(entries.map((_, index) => index));
+  const next = useRef(rows.length);
+  return (
+    <fieldset>
+      <legend>{title}</legend>
+      {rows.map((row, index) => (
+        <fieldset key={row}>
+          <legend>Mốc {index + 1}</legend>
+          {milestoneKeys.map((key) => (
+            <label key={key}>
+              {milestoneFields[key]}
+              <input
+                name={`${name}_${key}`}
+                defaultValue={entries[row]?.[key] ?? ""}
+                maxLength={key === "period" ? 60 : 220}
+                required={key === "period" || key === "title"}
+              />
+            </label>
+          ))}
+          <button
+            type="button"
+            className="button button-outline button-small"
+            onClick={() =>
+              setRows((previous) => previous.filter((id) => id !== row))
+            }
+          >
+            Gỡ mốc
+          </button>
+        </fieldset>
+      ))}
+      {rows.length < 12 && (
+        <button
+          type="button"
+          className="button button-outline button-small"
+          onClick={() => {
+            const row = next.current++;
+            setRows((previous) => [...previous, row]);
+          }}
+        >
+          Thêm mốc
+        </button>
+      )}
+    </fieldset>
+  );
+}
 
 function TopicFields({ topics = [] }: { topics?: SpecialtyTopic[] }) {
   const [rows, setRows] = useState(topics.map((_, index) => index));
@@ -239,6 +319,7 @@ export default function AdminClinicPage() {
         name: field("name"),
         description: field("description"),
         price: field("price") ? Number(field("price")) : null,
+        location: field("location") || null,
         details: hasDetails
           ? {
               audience,
@@ -267,13 +348,67 @@ export default function AdminClinicPage() {
         setError("Dùng định dạng HH:MM cho khung giờ.");
         return;
       }
+      const overrides = field("date_overrides")
+        .split("\n")
+        .map((line) => line.trim())
+        .filter(Boolean);
+      const dateOverrides: Record<string, string[]> = {};
+      for (const line of overrides) {
+        const match = /^(\d{4}-\d{2}-\d{2})\s*=\s*(.*)$/.exec(line);
+        const slots = match?.[2].split(/[\s,]+/).filter(Boolean) ?? [];
+        if (
+          !match ||
+          match[1] in dateOverrides ||
+          slots.some((time) => !/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/.test(time))
+        ) {
+          setError(
+            "Mỗi ngày ngoại lệ chỉ nhập một lần, theo mẫu YYYY-MM-DD = HH:MM, HH:MM.",
+          );
+          return;
+        }
+        dateOverrides[match[1]] = slots;
+      }
+      const profile = Object.fromEntries(
+        doctorFieldKeys.map((key) => [
+          key,
+          field(key)
+            .split("\n")
+            .map((line) => line.trim())
+            .filter(Boolean),
+        ]),
+      );
+      const readMilestones = (name: string) => {
+        const fields = Object.fromEntries(
+          milestoneKeys.map((key) => [
+            key,
+            values
+              .getAll(`${name}_${key}`)
+              .map((value) => String(value).trim()),
+          ]),
+        );
+        return fields.period.map((period, index) => ({
+          period,
+          title: fields.title[index],
+          organization: fields.organization[index] || null,
+          description: fields.description[index] || null,
+        }));
+      };
       const value = {
+        ...profile,
+        sample_profile_id: doctor?.sample_profile_id,
+        position: field("position") || null,
+        department: field("department") || null,
+        profile_source_url: field("profile_source_url") || null,
+        training_history: readMilestones("training_history"),
+        career_history: readMilestones("career_history"),
+        portrait_url: field("portrait_url") || null,
         email: field("email"),
         specialty: field("specialty"),
         title: field("title"),
         experience: field("experience"),
         description: field("description"),
         times,
+        date_overrides: dateOverrides,
         days: values.getAll("days").map(Number),
       };
       void publish({ ...catalog, doctors: update(catalog.doctors, value) });
@@ -433,6 +568,15 @@ export default function AdminClinicPage() {
                     />
                   </label>
                   <label>
+                    Địa điểm khám
+                    <input
+                      name="location"
+                      defaultValue={specialty?.location ?? ""}
+                      maxLength={250}
+                    />
+                  </label>
+
+                  <label>
                     Đối tượng tiếp nhận
                     <textarea
                       name="audience"
@@ -531,6 +675,58 @@ export default function AdminClinicPage() {
                       maxLength={1600}
                     />
                   </label>
+                  <label>
+                    Đường dẫn ảnh bác sĩ
+                    <input
+                      name="portrait_url"
+                      type="url"
+                      defaultValue={doctor?.portrait_url || ""}
+                    />
+                  </label>
+                  <label>
+                    Vai trò hiện tại
+                    <input
+                      name="position"
+                      defaultValue={doctor?.position ?? ""}
+                      maxLength={220}
+                    />
+                  </label>
+                  <label>
+                    Đơn vị công tác
+                    <input
+                      name="department"
+                      defaultValue={doctor?.department ?? ""}
+                      maxLength={220}
+                    />
+                  </label>
+                  <label>
+                    Đường dẫn nguồn thông tin hồ sơ
+                    <input
+                      name="profile_source_url"
+                      type="url"
+                      defaultValue={doctor?.profile_source_url ?? ""}
+                    />
+                  </label>
+                  {doctorFieldKeys.map((key) => (
+                    <label key={key}>
+                      {doctorFields[key]} (mỗi mục một dòng)
+                      <textarea
+                        name={key}
+                        rows={3}
+                        defaultValue={doctor?.[key]?.join("\n")}
+                      />
+                    </label>
+                  ))}
+                  <MilestoneFields
+                    name="training_history"
+                    title="Các mốc đào tạo"
+                    entries={doctor?.training_history}
+                  />
+                  <MilestoneFields
+                    name="career_history"
+                    title="Các mốc công tác"
+                    entries={doctor?.career_history}
+                  />
                   <fieldset>
                     <legend>Ngày làm việc hằng tuần</legend>
                     <div className="button-row">
@@ -553,6 +749,20 @@ export default function AdminClinicPage() {
                       name="times"
                       defaultValue={doctor?.times.join(", ")}
                     />
+                  </label>
+                  <label>
+                    Lịch riêng theo ngày
+                    <textarea
+                      name="date_overrides"
+                      rows={4}
+                      defaultValue={Object.entries(doctor?.date_overrides ?? {})
+                        .map(([date, slots]) => date + " = " + slots.join(", "))
+                        .join("\n")}
+                    />
+                    <small>
+                      Mỗi dòng theo mẫu YYYY-MM-DD = 08:00, 09:30. Để trống phần
+                      giờ sau dấu = nếu bác sĩ nghỉ cả ngày.
+                    </small>
                   </label>
                 </>
               )}
@@ -601,6 +811,10 @@ export default function AdminClinicPage() {
                       rows={9}
                       required
                     />
+                    <small>
+                      Ngăn các đoạn bằng một dòng trống. Thêm ## trước tiêu đề
+                      mục để tạo mục lục.
+                    </small>
                   </label>
                 </>
               )}

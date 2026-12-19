@@ -11,6 +11,7 @@ from fastapi.testclient import TestClient
 from medical_chatbot.api import create_app
 from medical_chatbot.auth import Register, create_account
 from medical_chatbot.agents.intake.graph import DANGER_WARNING, build_intake_graph
+from medical_chatbot.agents.intake.risk_assessor import requests_doctor
 from medical_chatbot.storage import LocalStore, StorageError
 
 PASSWORD = "SyntheticDoctor123!"
@@ -34,6 +35,8 @@ def workflow(calls):
         calls.append(("screen", payload))
         message = payload["new_message"]
         text = message["content"]
+        if text == "Tôi muốn gặp bác sĩ để tư vấn.":
+            return "invalid screening response"
         source = dict(message_id=message["message_id"], source_text=text)
         return json.dumps(dict(result="DANGEROUS" if "khó thở" in text or "choáng" in text else "SAFE",
             reason="Synthetic screening only", emergency="khó thở" in text, evidence=[source],
@@ -42,8 +45,14 @@ def workflow(calls):
         calls.append(("extract", payload))
         cases = payload["clinical_state"]["cases"]
         message = payload["new_message"]
+        if message["content"] in {"Tôi muốn gặp bác sĩ.", "Tôi muốn gặp bác sĩ để tư vấn.",
+                                  "Toi muon gap bac si.", "Tôi đang choáng."}:
+            return json.dumps({"case_result": {"resolution": "UNCERTAIN"}})
+        if message["content"] == "Tôi đang khó thở.":
+            return "invalid JSON"
         resolution = (dict(resolution="OLD_CASE", target_case_id=payload["clinical_state"]["current_case_id"])
-                      if cases else dict(resolution="NEW_CASE", new_problem="đau đầu"))
+                      if cases and message["content"] != "Tôi đau đầu từ hôm qua."
+                      else dict(resolution="NEW_CASE", new_problem="đau đầu"))
         facts = []
         if "hôm qua" in message["content"]:
             facts.append(dict(field="present_illness.onset", key="onset", value="hôm qua", status="PRESENT",
@@ -96,6 +105,58 @@ def doctor_message(client, path, message_id="d1"):
     response = client.post(path + "/messages", json=body)
     assert response.status_code == 200
     return body, response.json()
+
+
+@pytest.mark.parametrize(("content", "action", "reason"), [
+    ("Tôi muốn gặp bác sĩ.", "HANDOFF_DOCTOR", "USER_REQUEST"),
+    ("Tôi muốn gặp bác sĩ để tư vấn.", "HANDOFF_DOCTOR", "USER_REQUEST"),
+    ("Toi muon gap bac si.", "HANDOFF_DOCTOR", "USER_REQUEST"),
+    ("Tôi đang choáng.", "HANDOFF_DOCTOR", "DANGER"),
+    ("Tôi đang khó thở.", "EMERGENCY", "DANGER"),
+])
+def test_first_message_reaches_doctor_queue_without_extracted_case(rig, content, action, reason):
+    login(rig)
+    cid = rig.patient.post("/conversations").json()["conversation"]["conversation_id"]
+    url = f"/conversations/{cid}/messages"
+    body = {"message_id": "u1", "content": content}
+    response = rig.patient.post(url, json=body)
+    assert response.status_code == 200
+    result = response.json()
+    assert result["output"]["next_action"] == action
+    queue = rig.client.get("/doctor/notifications", params={"status": "PENDING"}).json()
+    assert queue["total"] == 1
+    item, = queue["items"]
+    assert (item["conversation_id"], item["reason"]) == (cid, reason)
+    case_id = item["case_id"]
+    case, = result["session"]["conversation"]["clinical_state"]["cases"]
+    assert case["case_id"] == case_id and case["chief_complaint"] is None
+    assert case["workflow"]["status"] == "WAITING_DOCTOR"
+    assert case["response_mode"] == "AI_ACTIVE"
+    assert (result["output"]["risk_warning"] is not None) == (reason == "DANGER")
+    if result["processing_errors"]:
+        assert rig.patient.post(url + "/u1/retry", json={"retry_id": "r1"}).status_code == 409
+
+    assert rig.patient.post(url, json=body).json() == result
+    follow_up = rig.patient.post(url, json={"message_id": "u2", "content": "Tôi đau đầu từ hôm qua."}).json()
+    assert follow_up["output"]["response_text"]
+    assert (follow_up["output"]["risk_warning"] is not None) == (reason == "DANGER")
+    updated, = follow_up["session"]["conversation"]["clinical_state"]["cases"]
+    assert (updated["case_id"], updated["chief_complaint"]) == (case_id, "đau đầu")
+    assert rig.client.get("/doctor/notifications").json()["total"] == 1
+    accepted = rig.client.post(f"/doctor/conversations/{cid}/cases/{case_id}/accept")
+    assert accepted.status_code == 200
+    assert any(m["content"] == content for m in accepted.json()["conversation"]["messages"])
+    assert rig.client.get("/doctor/notifications").json()["total"] == 0
+
+
+@pytest.mark.parametrize("content", [
+    "Tôi không muốn gặp bác sĩ.",
+    "Tôi có cần gặp bác sĩ không?",
+    "Tôi muốn gặp bác sĩ nhưng chưa muốn gửi yêu cầu.",
+    "Tôi cần chuẩn bị gì trước khi đi khám?",
+])
+def test_direct_doctor_request_does_not_match_questions_or_negations(content):
+    assert not requests_doctor(content)
 
 
 def review_body(draft, action="RETURN_TO_AI"):

@@ -20,12 +20,6 @@ const DoctorQueue = lazy(() =>
   })),
 );
 const DoctorCase = lazy(() => import("../features/doctor/DoctorCase"));
-const AssessmentPage = lazy(() => import("../features/profile/AssessmentPage"));
-const ResearchAssessmentPage = lazy(() =>
-  import("../features/profile/AssessmentPage").then((module) => ({
-    default: module.ResearchAssessmentPage,
-  })),
-);
 const AuthPage = lazy(() => import("../features/auth/AuthPage"));
 const AdminLayout = lazy(() => import("../features/admin/AdminLayout"));
 const AdminConversationsPage = lazy(
@@ -92,7 +86,6 @@ export default function App() {
           <Route path="tai-khoan" element={<AccountsPage />} />
           <Route path="lich-hen" element={<AppointmentsPage scope="admin" />} />
           <Route path="danh-muc" element={<AdminClinicPage />} />
-          <Route path="mo-hinh-ml" element={<ResearchAssessmentPage />} />
           <Route path="hoi-thoai" element={<AdminConversationsPage />} />
           <Route
             path="hoi-thoai/:conversationId"
@@ -156,7 +149,6 @@ export default function App() {
               </RequireAccount>
             }
           />
-          <Route path="danh-gia" element={<AssessmentPage />} />
           <Route
             path="dang-nhap"
             element={<AuthPage key="login" mode="login" />}

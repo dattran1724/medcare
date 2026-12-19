@@ -216,7 +216,6 @@ export default function Layout() {
             <h3>Sức khỏe của bạn</h3>
             <Link to="/ho-so">Hồ sơ sức khỏe</Link>
             <Link to="/lich-hen">Lịch hẹn của tôi</Link>
-            <Link to="/danh-gia">Đánh giá nguy cơ</Link>
           </div>
           <div>
             <h3>Thông tin phòng khám</h3>

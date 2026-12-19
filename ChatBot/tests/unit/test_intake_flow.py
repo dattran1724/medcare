@@ -673,15 +673,23 @@ def test_new_raw_emergency_is_not_hidden_by_old_nonemergency_when_extraction_fai
     initial = run_turn(graph(risk_json=lambda p: screening(p, result="DANGEROUS")), session(), message()).session
     result = run_turn(graph(risk_json=lambda p: screening(p, result="DANGEROUS", emergency=True),
                             extract_json=lambda _: "invalid"), initial, message("new emergency", "u2"))
-    assert result.output.next_action == "CONTINUE_AI"
+    assert result.output.next_action == "EMERGENCY"
     assert result.output.risk_warning
+    cases = result.session.conversation.clinical_state.cases
+    assert not cases[0].risk_assessment.requires_emergency_care
+    assert cases[1].risk_assessment.requires_emergency_care
+    assert cases[1].workflow.status == "WAITING_DOCTOR"
 
 
 def test_unmapped_danger_is_not_forgotten_on_the_next_safe_screen():
     initial = run_turn(graph(risk_json=lambda p: screening(p, result="DANGEROUS", emergency=True),
                              extract_json=lambda _: "invalid"), session(), message()).session
     result = run_turn(graph(), initial, message("headache for two days", "u2"))
-    assert result.output.next_action == "EMERGENCY"
+    assert result.output.next_action == "ASK_MORE"
+    assert result.output.risk.emergency
+    assert result.output.risk_warning
+    case, = result.session.conversation.clinical_state.cases
+    assert case.workflow.status == "WAITING_DOCTOR"
 
 
 def test_mapped_user_history_is_included_in_doctor_review():
